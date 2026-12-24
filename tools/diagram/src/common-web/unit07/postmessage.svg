@@ -1,0 +1,15 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="24" width="300" height="64" rx="32"/><text class="t" x="170" y="56">부모 (app.com)</text>
+<rect class="box" x="400" y="24" width="300" height="64" rx="32"/><text class="t" x="550" y="56">iframe (pay.io)</text>
+<line class="tick" x1="60" y1="88" x2="60" y2="590"/>
+<line class="tick" x1="660" y1="88" x2="660" y2="590"/>
+<text class="t" x="360" y="132">① postMessage(주문,</text>
+<text class="w" x="360" y="174" text-anchor="middle">'https://pay.io')</text>
+<path class="flow" d="M60,200 L652,200" marker-end="url(#p)"/>
+<rect class="ok" x="300" y="224" width="400" height="104" rx="14"/><text class="ts" x="500" y="256">② origin이 app.com?</text><text class="ts" x="500" y="296">데이터 형식이 맞나?</text>
+<text class="t" x="360" y="374">③ postMessage(결과,</text>
+<text class="w" x="360" y="416" text-anchor="middle">'https://app.com')</text>
+<path class="flow" d="M660,442 L68,442" marker-end="url(#p)"/>
+<rect class="ok" x="20" y="466" width="400" height="104" rx="14"/><text class="ts" x="220" y="498">④ origin이 pay.io?</text><text class="ts" x="220" y="538">데이터 형식이 맞나?</text>
+<text class="cap" x="360" y="632">보낼 때는 받을 곳을, 받을 때는 보낸 곳을 확인</text>
+</svg>

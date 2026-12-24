@@ -1,0 +1,11 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="40" y="82">H</text><text class="t" x="40" y="182">M</text><text class="t" x="40" y="282">L</text>
+<rect class="ghost" x="230" y="50" width="110" height="64" rx="12"/><text class="ts" x="285" y="82">대기</text>
+<rect class="box" x="340" y="50" width="100" height="64" rx="12"/><text class="ts" x="390" y="82">H</text>
+<rect class="ghost" x="300" y="150" width="140" height="64" rx="12"/><text class="ts" x="370" y="182">대기</text>
+<rect class="box" x="440" y="150" width="260" height="64" rx="12"/><text class="ts" x="570" y="182">M 실행</text>
+<rect class="res" x="90" y="250" width="140" height="64" rx="12"/><text class="ts" x="160" y="282">락 쥠</text>
+<rect class="ok" x="230" y="250" width="110" height="64" rx="12"/><text class="ts" x="285" y="282">상속</text>
+<text class="m" x="700" y="355" text-anchor="end">시간 →</text>
+<text class="cap" x="360" y="410">L이 H의 우선순위를 물려받아 M에게 밀리지 않는다</text>
+</svg>

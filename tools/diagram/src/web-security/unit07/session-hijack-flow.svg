@@ -1,0 +1,10 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="64">① 피해자가 로그인</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">서버가 세션 ID abc123 발급</text>
+<line class="flow" x1="360" y1="134" x2="360" y2="168" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="174" width="640" height="100" rx="14"/><text class="t" x="360" y="208">② 공격자가 abc123 탈취</text><text class="ts" x="360" y="244" style="font-weight:500;fill:#555">XSS·스니핑·ID 추측</text>
+<line class="flowr" x1="360" y1="278" x2="360" y2="312" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="318" width="640" height="100" rx="14"/><text class="t" x="360" y="352">③ 공격자가 Cookie: abc123 전송</text><text class="ts" x="360" y="388" style="font-weight:500;fill:#555">서버는 피해자와 구분하지 못함</text>
+<line class="flowr" x1="360" y1="422" x2="360" y2="456" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="462" width="640" height="100" rx="14"/><text class="t" x="360" y="496">④ 피해자 계정으로 접근</text><text class="ts" x="360" y="532" style="font-weight:500;fill:#555">개인정보 열람·결제</text>
+<text class="cap" x="360" y="612">로그인 이후의 세션 ID를 훔쳐 그대로 쓴다</text>
+</svg>

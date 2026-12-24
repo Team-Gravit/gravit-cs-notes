@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="300" height="100" rx="14"/><text class="t" x="190" y="68">mutable</text><text class="ts" x="190" y="104" style="font-weight:500;fill:#555">MutableList&lt;Int&gt;</text>
+<rect class="box" x="380" y="30" width="300" height="100" rx="14"/><text class="t" x="530" y="68">readOnly</text><text class="ts" x="530" y="104" style="font-weight:500;fill:#555">List&lt;Int&gt;</text>
+<line class="solid" x1="190" y1="134" x2="300" y2="246" marker-end="url(#k)"/>
+<line class="solid" x1="530" y1="134" x2="420" y2="246" marker-end="url(#k)"/>
+<text class="w" x="40" y="205">① add(4)</text>
+<text class="r" x="680" y="205" text-anchor="end">② 4가 보임</text>
+<rect class="res" x="130" y="250" width="460" height="100" rx="14"/><text class="t" x="360" y="288">ArrayList 객체 하나</text><text class="ts" x="360" y="324" style="font-weight:500;fill:#555">[1, 2, 3, 4]</text>
+<line class="flowr" x1="360" y1="414" x2="360" y2="358" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="418" width="640" height="90" rx="14"/><text class="ts" x="360" y="463">자바 코드 · as MutableList → 변경 가능</text>
+<text class="cap" x="360" y="545">List 타입은 객체가 아니라 보는 창구만 제한한다</text>
+</svg>

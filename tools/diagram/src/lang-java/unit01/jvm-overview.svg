@@ -1,0 +1,13 @@
+<svg width="720" height="810" viewBox="0 0 720 810" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="200" height="80" rx="14"/><text class="t" x="140" y="70">.java</text>
+<rect class="box" x="480" y="30" width="200" height="80" rx="14"/><text class="t" x="580" y="70">.class</text>
+<line class="flow" x1="246" y1="70" x2="472" y2="70" marker-end="url(#p)"/><text class="w" x="360" y="52" text-anchor="middle">javac</text>
+<line class="flow" x1="580" y1="116" x2="580" y2="186" marker-end="url(#p)"/><text class="w" x="562" y="158" text-anchor="end">바이트코드</text>
+<rect class="box" x="40" y="194" width="640" height="110" rx="14"/><text class="t" x="360" y="236">클래스 로더 서브시스템</text><text class="m" x="360" y="278" text-anchor="middle">로딩 → 링킹 → 초기화</text>
+<line class="flow" x1="360" y1="310" x2="360" y2="362" marker-end="url(#p)"/>
+<rect class="res" x="40" y="370" width="640" height="280" rx="14"/><text class="t" x="360" y="406">런타임 데이터 영역</text>
+<rect class="box" x="60" y="430" width="290" height="200" rx="14"/><text class="t" x="205" y="462">모든 스레드 공유</text><text class="ts" x="205" y="526">힙</text><text class="ts" x="205" y="572">메타스페이스</text>
+<rect class="box" x="370" y="430" width="290" height="200" rx="14"/><text class="t" x="515" y="462">스레드마다 하나</text><text class="ts" x="515" y="508">JVM 스택</text><text class="ts" x="515" y="548">PC 레지스터</text><text class="ts" x="515" y="588">네이티브 스택</text>
+<line class="flow" x1="360" y1="656" x2="360" y2="682" marker-end="url(#p)"/>
+<rect class="box" x="40" y="688" width="640" height="100" rx="14"/><text class="t" x="360" y="724">실행 엔진</text><text class="m" x="360" y="764" text-anchor="middle">인터프리터 · JIT 컴파일러 · GC</text>
+</svg>

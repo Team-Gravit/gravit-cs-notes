@@ -1,0 +1,11 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="140" y="30" width="440" height="84" rx="14"/><text class="t" x="360" y="62">GC 루트</text><text class="ts" x="360" y="94" style="font-weight:500;fill:#555">global · 모듈 스코프 · 활성 타이머</text>
+<rect class="res" x="140" y="164" width="440" height="72" rx="14"/><text class="t" x="360" y="200">캐시 Map</text>
+<rect class="bad" x="140" y="286" width="440" height="72" rx="14"/><text class="t" x="360" y="322">요청 컨텍스트 객체</text>
+<rect class="bad" x="140" y="408" width="440" height="72" rx="14"/><text class="t" x="360" y="444">응답 버퍼 (수 MB)</text>
+<line class="solid" x1="360" y1="116" x2="360" y2="156" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="238" x2="360" y2="278" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="360" x2="360" y2="400" marker-end="url(#k)"/>
+<text class="r" x="380" y="266">요청은 이미 끝남</text>
+<text class="cap" x="360" y="530">루트에서 닿는 한, 필요 없어져도 회수되지 않는다</text>
+</svg>

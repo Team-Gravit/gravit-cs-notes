@@ -1,0 +1,12 @@
+<svg width="720" height="742" viewBox="0 0 720 742" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">좋은 설정: 안쪽이 먼저 포기한다</text>
+<text class="l" x="30" y="104">클라이언트: 5초까지 기다림</text><rect class="box" x="30" y="120" width="660" height="56" rx="10"/>
+<text class="l" x="30" y="226">API 서버: 4초 안에 응답</text><rect class="box" x="30" y="242" width="528" height="56" rx="10"/>
+<text class="l" x="30" y="348">결제 API 호출: 3초에 포기</text><rect class="ok" x="30" y="364" width="396" height="56" rx="10"/>
+<line class="tick" x1="30" y1="460" x2="690" y2="460"/>
+<text class="l" x="30" y="514" style="font-weight:700">나쁜 설정: 결제 호출을 8초까지 대기</text>
+<rect class="box" x="30" y="538" width="413" height="64" rx="10"/><text class="ts" x="236" y="570">클라이언트 대기 5초</text>
+<rect class="bad" x="443" y="538" width="247" height="64" rx="10"/><text class="ts" x="566" y="570">서버만 대기</text>
+<text class="r" x="690" y="646" text-anchor="end">응답을 받을 사람이 없다</text>
+<text class="cap" x="360" y="712">안쪽 호출은 바깥이 포기하기 전에 끝나야 한다</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="360" y="38">헤더 . 페이로드 . 서명</text>
+<rect class="box" x="40" y="80" width="640" height="100" rx="14"/><text class="t" x="360" y="112">① 헤더 — 서명 알고리즘</text><text class="ts" x="360" y="150">{"alg": "HS256"}</text>
+<rect class="box" x="40" y="200" width="640" height="130" rx="14"/><text class="t" x="360" y="232">② 페이로드 — 클레임</text><text class="ts" x="360" y="270">{"sub": "7", "role": "USER",</text><text class="ts" x="360" y="304">"exp": 1757000000}</text>
+<line class="flow" x1="360" y1="332" x2="360" y2="382" marker-end="url(#p)"/><text class="w" x="378" y="366">①②를 키로 서명</text>
+<rect class="res" x="40" y="390" width="640" height="100" rx="14"/><text class="t" x="360" y="422">③ 서명</text><text class="ts" x="360" y="460">내용이 한 글자라도 바뀌면 검증 실패</text>
+<text class="cap" x="360" y="540">①②는 Base64URL 인코딩일 뿐, 누구나 읽는다</text>
+</svg>

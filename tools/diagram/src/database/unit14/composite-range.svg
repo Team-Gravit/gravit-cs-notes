@@ -1,0 +1,14 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">인덱스 (country, status, created_at)의 정렬 순서</text>
+<rect class="res" x="40" y="56" width="500" height="52" rx="8"/><text class="ts" x="54" y="82" style="text-anchor:start">country</text><text class="ts" x="190" y="82" style="text-anchor:start">status</text><text class="ts" x="350" y="82" style="text-anchor:start">created_at</text>
+<rect class="box" x="40" y="108" width="500" height="52" rx="0" style="fill:#f4f4f4;stroke:#bbb"/><text class="m" x="54" y="134" dominant-baseline="central">KR</text><text class="m" x="190" y="134" dominant-baseline="central">active</text><text class="m" x="350" y="134" dominant-baseline="central">01-05</text>
+<rect class="box" x="40" y="160" width="500" height="52" rx="0" style="fill:#f4f4f4;stroke:#bbb"/><text class="m" x="54" y="186" dominant-baseline="central">KR</text><text class="m" x="190" y="186" dominant-baseline="central">active</text><text class="m" x="350" y="186" dominant-baseline="central">01-20</text>
+<rect class="ok" x="40" y="212" width="500" height="52" rx="0"/><text class="ts" x="54" y="238" style="text-anchor:start">KR</text><text class="ts" x="190" y="238" style="text-anchor:start">inactive</text><text class="r" x="350" y="238" dominant-baseline="central">01-02</text>
+<rect class="ok" x="40" y="264" width="500" height="52" rx="0"/><text class="ts" x="54" y="290" style="text-anchor:start">KR</text><text class="ts" x="190" y="290" style="text-anchor:start">inactive</text><text class="g" x="350" y="290" dominant-baseline="central">02-10</text>
+<rect class="ok" x="40" y="316" width="500" height="52" rx="0"/><text class="ts" x="54" y="342" style="text-anchor:start">KR</text><text class="ts" x="190" y="342" style="text-anchor:start">pending</text><text class="r" x="350" y="342" dominant-baseline="central">01-08</text>
+<rect class="box" x="40" y="368" width="500" height="52" rx="0" style="fill:#f4f4f4;stroke:#bbb"/><text class="m" x="54" y="394" dominant-baseline="central">US</text><text class="m" x="190" y="394" dominant-baseline="central">active</text><text class="m" x="350" y="394" dominant-baseline="central">01-10</text>
+<line class="solid" x1="560" y1="214" x2="560" y2="366"/><line class="solid" x1="548" y1="214" x2="560" y2="214"/><line class="solid" x1="548" y1="366" x2="560" y2="366"/>
+<text class="l" x="574" y="274" style="font-weight:700">읽는</text><text class="l" x="574" y="310" style="font-weight:700">범위</text>
+<text class="l" x="40" y="456">country = 'KR' AND status &gt; 'active'</text><text class="l" x="40" y="492">AND created_at &gt; '01-15'</text>
+<text class="cap" x="360" y="540">범위 안에서 created_at은 정렬돼 있지 않아 하나씩 확인</text>
+</svg>

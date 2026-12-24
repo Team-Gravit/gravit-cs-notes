@@ -1,0 +1,15 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">인사(30) NOT IN (10, 20, NULL)</text>
+<rect class="box" x="30" y="62" width="300" height="70" rx="14"/><text class="ts" x="180" y="97">30 &lt;&gt; 10</text>
+<line class="solid" x1="334" y1="97" x2="386" y2="97" marker-end="url(#k)"/>
+<rect class="ok" x="390" y="62" width="300" height="70" rx="14"/><text class="ts" x="540" y="97">TRUE</text>
+<rect class="box" x="30" y="148" width="300" height="70" rx="14"/><text class="ts" x="180" y="183">30 &lt;&gt; 20</text>
+<line class="solid" x1="334" y1="183" x2="386" y2="183" marker-end="url(#k)"/>
+<rect class="ok" x="390" y="148" width="300" height="70" rx="14"/><text class="ts" x="540" y="183">TRUE</text>
+<rect class="box" x="30" y="234" width="300" height="70" rx="14"/><text class="ts" x="180" y="269">30 &lt;&gt; NULL</text>
+<line class="solid" x1="334" y1="269" x2="386" y2="269" marker-end="url(#k)"/>
+<rect class="bad" x="390" y="234" width="300" height="70" rx="14"/><text class="ts" x="540" y="269">UNKNOWN</text>
+<line class="solid" x1="540" y1="308" x2="540" y2="334" marker-end="url(#k)"/>
+<rect class="bad" x="30" y="338" width="660" height="70" rx="14"/><text class="ts" x="360" y="373">AND 결합 → UNKNOWN → 행 탈락</text>
+<text class="cap" x="360" y="454">TRUE는 둘뿐, UNKNOWN이 하나면 통과 못 한다</text>
+</svg>

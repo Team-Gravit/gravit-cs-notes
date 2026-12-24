@@ -1,0 +1,15 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 초기 Map (id → 노드)</text>
+<rect class="res" x="40" y="54" width="200" height="90" rx="14"/><text class="t" x="140" y="82">a</text><text class="ts" x="140" y="118" style="font-weight:500;fill:#555">노드</text>
+<rect class="res" x="260" y="54" width="200" height="90" rx="14"/><text class="t" x="360" y="82">b</text><text class="ts" x="360" y="118" style="font-weight:500;fill:#555">노드</text>
+<rect class="res" x="480" y="54" width="200" height="90" rx="14"/><text class="t" x="580" y="82">c</text><text class="ts" x="580" y="118" style="font-weight:500;fill:#555">노드</text>
+<text class="l" x="40" y="196" style="font-weight:700">② b 삭제 + 해제 때 delete(b)</text>
+<rect class="res" x="40" y="214" width="200" height="90" rx="14"/><text class="t" x="140" y="242">a</text><text class="ts" x="140" y="278" style="font-weight:500;fill:#555">노드</text>
+<rect class="ghost" x="260" y="214" width="200" height="90" rx="14"/><text class="t" x="360" y="242">b</text><text class="ts" x="360" y="278" style="font-weight:500;fill:#555">삭제됨</text>
+<rect class="res" x="480" y="214" width="200" height="90" rx="14"/><text class="t" x="580" y="242">c</text><text class="ts" x="580" y="278" style="font-weight:500;fill:#555">노드</text>
+<text class="l" x="40" y="356" style="font-weight:700">②′ delete를 빼먹으면</text>
+<rect class="res" x="40" y="374" width="200" height="90" rx="14"/><text class="t" x="140" y="402">a</text><text class="ts" x="140" y="438" style="font-weight:500;fill:#555">노드</text>
+<rect class="bad" x="260" y="374" width="200" height="90" rx="14"/><text class="t" x="360" y="402">b</text><text class="ts" x="360" y="438" style="font-weight:500;fill:#555">낡은 노드</text>
+<rect class="res" x="480" y="374" width="200" height="90" rx="14"/><text class="t" x="580" y="402">c</text><text class="ts" x="580" y="438" style="font-weight:500;fill:#555">노드</text>
+<text class="cap" x="360" y="528">해제 때 지우지 않으면 낡은 노드가 남는다</text>
+</svg>

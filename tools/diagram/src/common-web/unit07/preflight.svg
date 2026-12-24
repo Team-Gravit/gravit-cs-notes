@@ -1,0 +1,24 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="24" width="300" height="64" rx="32"/><text class="t" x="170" y="56">브라우저 (app.com)</text>
+<rect class="box" x="400" y="24" width="300" height="64" rx="32"/><text class="t" x="550" y="56">서버 (api.io)</text>
+<line class="tick" x1="60" y1="88" x2="60" y2="810"/>
+<line class="tick" x1="660" y1="88" x2="660" y2="810"/>
+<text class="t" x="360" y="128">① OPTIONS /users/1 (프리플라이트)</text>
+<text class="ts" x="360" y="172">Origin: https://app.com</text>
+<text class="ts" x="360" y="210">Access-Control-Request-Method: PUT</text>
+<text class="ts" x="360" y="248">Access-Control-Request-Headers:</text>
+<text class="ts" x="360" y="286">authorization, content-type</text>
+<path class="flow" d="M60,310 L652,310" marker-end="url(#p)"/>
+<text class="t" x="360" y="354">② 204 — 허용 범위 응답</text>
+<text class="ts" x="360" y="398">…Allow-Origin: https://app.com</text>
+<text class="ts" x="360" y="436">…Allow-Methods: PUT</text>
+<text class="ts" x="360" y="474">…Allow-Headers: Authorization,</text>
+<text class="ts" x="360" y="512">Content-Type</text>
+<path class="flow" d="M660,536 L68,536" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="560" width="660" height="68" rx="14"/><text class="ts" x="360" y="594">③ 모두 허용? 아니면 본 요청을 안 보냄</text>
+<text class="t" x="360" y="668">④ PUT /users/1 (본 요청)</text>
+<path class="flow" d="M60,696 L652,696" marker-end="url(#p)"/>
+<text class="t" x="360" y="746">⑤ 200 + …Allow-Origin</text>
+<path class="flow" d="M660,776 L68,776" marker-end="url(#p)"/>
+<text class="cap" x="360" y="848">허락을 받은 뒤에야 서버 데이터가 바뀐다</text>
+</svg>

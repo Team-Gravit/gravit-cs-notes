@@ -1,0 +1,14 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="300" height="76" rx="14"/><text class="t" x="190" y="58">조회 요청</text>
+<line class="flow" x1="190" y1="98" x2="190" y2="147" marker-end="url(#p)"/>
+<rect class="res" x="40" y="155" width="300" height="90" rx="14"/><text class="t" x="190" y="200">Bloom Filter</text>
+<line class="flow" x1="342" y1="200" x2="432" y2="200" marker-end="url(#p)"/><text class="w" x="388" y="180" text-anchor="middle">없다</text>
+<rect class="ok" x="440" y="155" width="250" height="90" rx="14"/><text class="ts" x="565" y="200">바로 '없음' 응답</text>
+<line class="flow" x1="190" y1="247" x2="190" y2="327" marker-end="url(#p)"/><text class="w" x="208" y="290">있을 수도 있다</text>
+<rect class="res" x="40" y="335" width="300" height="76" rx="14"/><text class="t" x="190" y="373">캐시</text>
+<line class="flow" x1="190" y1="413" x2="190" y2="487" marker-end="url(#p)"/><text class="w" x="208" y="453">미스</text>
+<rect class="res" x="40" y="495" width="300" height="76" rx="14"/><text class="t" x="190" y="533">DB</text>
+<text class="m" x="380" y="522">없는 키인데 통과했다면</text>
+<text class="m" x="380" y="560">(오탐) 여기서 걸러짐</text>
+<text class="cap" x="360" y="618">'없다'는 답은 확실해서 뒤로 보내지 않는다</text>
+</svg>

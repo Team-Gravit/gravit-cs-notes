@@ -1,0 +1,25 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30" style="font-weight:700">① key 없음 — 위치(인덱스)로 짝짓기</text>
+<text class="l" x="40" y="85" dominant-baseline="central">이전</text>
+<rect class="box" x="130" y="50" width="110" height="70" rx="12"/><text class="t" x="185" y="85">A</text>
+<rect class="box" x="256" y="50" width="110" height="70" rx="12"/><text class="t" x="311" y="85">B</text>
+<rect class="box" x="382" y="50" width="110" height="70" rx="12"/><text class="t" x="437" y="85">C</text>
+<text class="l" x="40" y="175" dominant-baseline="central">이후</text>
+<rect class="bad" x="130" y="140" width="110" height="70" rx="12"/><text class="t" x="185" y="175">X</text>
+<rect class="bad" x="256" y="140" width="110" height="70" rx="12"/><text class="t" x="311" y="175">A</text>
+<rect class="bad" x="382" y="140" width="110" height="70" rx="12"/><text class="t" x="437" y="175">B</text>
+<rect class="bad" x="508" y="140" width="110" height="70" rx="12"/><text class="t" x="563" y="175">C</text>
+<rect class="bad" x="40" y="230" width="640" height="100" rx="14"/><text class="ts" x="360" y="262">0~2번 칸은 내용이 바뀐 것으로 처리, 3번 새로 생성</text><text class="ts" x="360" y="300">상태는 칸에 남아 X가 A의 상태를 물려받음</text>
+<text class="l" x="40" y="388" style="font-weight:700">② key 있음 — key로 짝짓기</text>
+<text class="l" x="40" y="443" dominant-baseline="central">이전</text>
+<rect class="box" x="130" y="408" width="110" height="70" rx="12"/><text class="t" x="185" y="443">A</text>
+<rect class="box" x="256" y="408" width="110" height="70" rx="12"/><text class="t" x="311" y="443">B</text>
+<rect class="box" x="382" y="408" width="110" height="70" rx="12"/><text class="t" x="437" y="443">C</text>
+<text class="l" x="40" y="533" dominant-baseline="central">이후</text>
+<rect class="ok" x="130" y="498" width="110" height="70" rx="12"/><text class="t" x="185" y="533">X</text>
+<rect class="box" x="256" y="498" width="110" height="70" rx="12"/><text class="t" x="311" y="533">A</text>
+<rect class="box" x="382" y="498" width="110" height="70" rx="12"/><text class="t" x="437" y="533">B</text>
+<rect class="box" x="508" y="498" width="110" height="70" rx="12"/><text class="t" x="563" y="533">C</text>
+<rect class="ok" x="40" y="588" width="640" height="100" rx="14"/><text class="ts" x="360" y="620">X만 새로 생성</text><text class="ts" x="360" y="658">A·B·C는 그대로 유지 (상태도 유지)</text>
+<text class="cap" x="360" y="730">key가 있어야 "같은 항목"을 알아본다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="40" y="34">컴파일 타임</text>
+<rect class="box" x="40" y="52" width="640" height="88" rx="14"/><text class="t" x="360" y="82">.ts 소스</text><text class="ts" x="360" y="116" style="font-weight:500;fill:#555">타입 + 값이 섞여 있음</text>
+<line class="flow" x1="360" y1="142" x2="360" y2="186" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="190" width="640" height="88" rx="14"/><text class="t" x="360" y="220">타입 검사</text><text class="ts" x="360" y="254" style="font-weight:500;fill:#555">오류는 여기서만 보고된다</text>
+<line class="flow" x1="360" y1="280" x2="360" y2="324" marker-end="url(#p)"/>
+<rect class="box" x="40" y="328" width="640" height="88" rx="14"/><text class="t" x="360" y="358">타입 제거</text><text class="ts" x="360" y="392" style="font-weight:500;fill:#555">값만 남은 .js 생성</text>
+<line class="flow" x1="360" y1="418" x2="360" y2="462" marker-end="url(#p)"/>
+<text class="w" x="380" y="446">런타임</text>
+<rect class="bad" x="40" y="466" width="640" height="88" rx="14"/><text class="t" x="360" y="496">JS 실행</text><text class="ts" x="360" y="530" style="font-weight:500;fill:#555">타입 정보 없음 → 검사 불가</text>
+<text class="cap" x="360" y="598">타입은 검사 단계에서 끝나고 실행 시점에는 없다</text>
+</svg>

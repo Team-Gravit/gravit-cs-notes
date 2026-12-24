@@ -1,0 +1,10 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① batch size 없음 — 부모마다 1회</text>
+<rect class="bad" x="40" y="64" width="200" height="80" rx="14"/><text class="ts" x="140" y="104">order_id = 1</text>
+<rect class="bad" x="260" y="64" width="200" height="80" rx="14"/><text class="ts" x="360" y="104">order_id = 2</text>
+<rect class="bad" x="480" y="64" width="200" height="80" rx="14"/><text class="ts" x="580" y="104">… N회</text>
+<text class="l" x="40" y="214" style="font-weight:700">② batch size 100 — 100건씩 묶어 1회</text>
+<rect class="ok" x="40" y="234" width="640" height="80" rx="14"/><text class="ts" x="360" y="274">order_id IN (1, 2, …, 100)</text>
+<text class="m" x="360" y="354" text-anchor="middle">101번째부터는 다음 묶음으로 다시 1회</text>
+<text class="cap" x="360" y="440">쿼리 수가 N회에서 약 N / batch size 회로 줄어든다</text>
+</svg>

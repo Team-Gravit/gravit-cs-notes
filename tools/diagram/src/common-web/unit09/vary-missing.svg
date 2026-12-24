@@ -1,0 +1,13 @@
+<svg width="720" height="578" viewBox="0 0 720 578" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① a.com 페이지가 먼저 API를 요청</text>
+<rect class="box" x="30" y="66" width="230" height="96" rx="14"/><text class="ts" x="145" y="96">a.com의</text><text class="ts" x="145" y="132">요청</text>
+<rect class="res" x="370" y="66" width="320" height="96" rx="14"/><text class="ts" x="530" y="96">CDN에 응답 저장</text><text class="ts" x="530" y="132">Allow-Origin: a.com</text>
+<path class="flow" d="M264,114 L362,114" marker-end="url(#p)"/>
+<text class="l" x="30" y="230" style="font-weight:700">② b.com 페이지가 같은 URL을 요청</text>
+<rect class="box" x="30" y="252" width="230" height="96" rx="14"/><text class="ts" x="145" y="282">b.com의</text><text class="ts" x="145" y="318">요청</text>
+<rect class="res" x="370" y="252" width="320" height="96" rx="14"/><text class="ts" x="530" y="282">URL이 같으므로</text><text class="ts" x="530" y="318">①의 저장본을 반환</text>
+<path class="flow" d="M264,300 L362,300" marker-end="url(#p)"/>
+<path class="flowr" d="M530,352 L530,398" marker-end="url(#rd)"/>
+<rect class="bad" x="30" y="406" width="660" height="96" rx="14"/><text class="ts" x="360" y="436">b.com이 Allow-Origin: a.com을 받음</text><text class="ts" x="360" y="472">→ 브라우저가 CORS 에러로 차단</text>
+<text class="cap" x="360" y="552">Vary: Origin이 있으면 출처별로 구분해 저장한다</text>
+</svg>

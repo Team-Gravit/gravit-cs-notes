@@ -1,0 +1,14 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="210" y="34">filter</text><text class="t" x="410" y="34">map</text><text class="t" x="610" y="34">findFirst</text>
+<text class="t" x="60" y="115">a</text>
+<rect class="bad" x="120" y="75" width="180" height="70" rx="14"/><text class="ts" x="210" y="110">✗ 버림</text>
+<text class="t" x="60" y="205">bb</text>
+<rect class="ok" x="120" y="165" width="180" height="70" rx="14"/><text class="ts" x="210" y="200">✓ 통과</text>
+<rect class="ok" x="320" y="165" width="180" height="70" rx="14"/><text class="ts" x="410" y="200">BB</text>
+<rect class="ok" x="520" y="165" width="180" height="70" rx="14"/><text class="ts" x="610" y="200">✓ 종료</text>
+<text class="t" x="60" y="295">ccc</text>
+<rect class="ghost" x="120" y="255" width="580" height="70" rx="14"/><text class="ts" x="410" y="290" style="fill:#888">처리 안 함</text>
+<text class="t" x="60" y="385">dddd</text>
+<rect class="ghost" x="120" y="345" width="580" height="70" rx="14"/><text class="ts" x="410" y="380" style="fill:#888">처리 안 함</text>
+<text class="cap" x="360" y="468">한 원소씩 끝까지, 결과가 나오면 멈춤</text>
+</svg>

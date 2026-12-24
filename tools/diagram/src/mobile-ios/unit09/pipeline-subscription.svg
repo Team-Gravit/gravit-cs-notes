@@ -1,0 +1,11 @@
+<svg width="720" height="350" viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="360" y="38" text-anchor="middle">값 · 완료 · 에러  ▶</text>
+<rect class="box" x="30" y="60" width="190" height="90" rx="14"/><text class="t" x="125" y="105">Publisher</text>
+<rect class="box" x="265" y="60" width="190" height="90" rx="14"/><text class="t" x="360" y="105">Operator</text>
+<rect class="box" x="500" y="60" width="190" height="90" rx="14"/><text class="t" x="595" y="105">Subscriber</text>
+<line class="flow" x1="222" y1="105" x2="260" y2="105" marker-end="url(#p)"/>
+<line class="flow" x1="457" y1="105" x2="495" y2="105" marker-end="url(#p)"/>
+<path class="flow" d="M595,154 L595,225 L125,225 L125,160" marker-end="url(#p)"/>
+<text class="w" x="360" y="268" text-anchor="middle">◀  Subscription: 수요 요청 · 취소</text>
+<text class="cap" x="360" y="326">값은 아래로 흐르고, 수요는 위로 거슬러 올라간다</text>
+</svg>

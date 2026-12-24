@@ -1,0 +1,27 @@
+<svg width="720" height="800" viewBox="0 0 720 800" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="230" y1="50" x2="130" y2="120"/><line class="solid" x1="230" y1="50" x2="330" y2="120"/><line class="solid" x1="130" y1="120" x2="80" y2="190"/><line class="solid" x1="130" y1="120" x2="180" y2="190"/>
+<circle class="bad" cx="230" cy="50" r="28"/><text class="t" x="230" y="50">4</text>
+<circle class="box" cx="130" cy="120" r="28"/><text class="t" x="130" y="120">10</text>
+<circle class="box" cx="330" cy="120" r="28"/><text class="t" x="330" y="120">3</text>
+<circle class="box" cx="80" cy="190" r="28"/><text class="t" x="80" y="190">5</text>
+<circle class="box" cx="180" cy="190" r="28"/><text class="t" x="180" y="190">1</text>
+<text class="r" x="450" y="80">① 4 &lt; 10</text><text class="l" x="450" y="118">→ 교환</text>
+<line class="flow" x1="230" y1="228" x2="230" y2="262" marker-end="url(#p)"/>
+<line class="solid" x1="230" y1="290" x2="130" y2="360"/><line class="solid" x1="230" y1="290" x2="330" y2="360"/><line class="solid" x1="130" y1="360" x2="80" y2="430"/><line class="solid" x1="130" y1="360" x2="180" y2="430"/>
+<circle class="ok" cx="230" cy="290" r="28"/><text class="t" x="230" y="290">10</text>
+<circle class="bad" cx="130" cy="360" r="28"/><text class="t" x="130" y="360">4</text>
+<circle class="box" cx="330" cy="360" r="28"/><text class="t" x="330" y="360">3</text>
+<circle class="box" cx="80" cy="430" r="28"/><text class="t" x="80" y="430">5</text>
+<circle class="box" cx="180" cy="430" r="28"/><text class="t" x="180" y="430">1</text>
+<text class="r" x="450" y="320">② 4 &lt; 5</text><text class="l" x="450" y="358">→ 교환</text>
+<line class="flow" x1="230" y1="468" x2="230" y2="502" marker-end="url(#p)"/>
+<line class="solid" x1="230" y1="530" x2="130" y2="600"/><line class="solid" x1="230" y1="530" x2="330" y2="600"/><line class="solid" x1="130" y1="600" x2="80" y2="670"/><line class="solid" x1="130" y1="600" x2="180" y2="670"/>
+<circle class="ok" cx="230" cy="530" r="28"/><text class="t" x="230" y="530">10</text>
+<circle class="ok" cx="130" cy="600" r="28"/><text class="t" x="130" y="600">5</text>
+<circle class="box" cx="330" cy="600" r="28"/><text class="t" x="330" y="600">3</text>
+<circle class="ok" cx="80" cy="670" r="28"/><text class="t" x="80" y="670">4</text>
+<circle class="box" cx="180" cy="670" r="28"/><text class="t" x="180" y="670">1</text>
+<text class="g" x="450" y="560">③ 4는 잎</text><text class="l" x="450" y="598">→ 끝</text>
+<text class="cap" x="360" y="745">자식보다 작으면 교환하며</text>
+<text class="cap" x="360" y="779">제자리를 찾을 때까지 내려간다</text>
+</svg>

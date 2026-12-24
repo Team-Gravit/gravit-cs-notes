@@ -1,0 +1,19 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="34" style="font-weight:700">① 참조만 저장하면</text>
+<rect class="box" x="20" y="62" width="170" height="84" rx="14"/><text class="t" x="105" y="104">src</text>
+<rect class="bad" x="270" y="52" width="200" height="104" rx="14"/><text class="t" x="370" y="86">리스트</text><text class="ts" x="370" y="126" style="font-weight:500;fill:#555">item1, item2</text>
+<rect class="box" x="550" y="62" width="150" height="84" rx="14"/><text class="t" x="625" y="104">Order</text>
+<line class="solid" x1="192" y1="104" x2="268" y2="104" marker-end="url(#k)"/>
+<line class="solid" x1="548" y1="104" x2="472" y2="104" marker-end="url(#k)"/>
+<text class="r" x="360" y="204" text-anchor="middle">src에 추가하면 Order도 바뀐다</text>
+<line class="tick" x1="20" y1="244" x2="700" y2="244"/>
+<text class="l" x="20" y="288" style="font-weight:700">② List.copyOf로 복사하면</text>
+<rect class="box" x="20" y="326" width="170" height="84" rx="14"/><text class="t" x="105" y="368">src</text>
+<rect class="res" x="270" y="316" width="200" height="104" rx="14"/><text class="t" x="370" y="350">리스트</text><text class="ts" x="370" y="390" style="font-weight:500;fill:#555">item1</text>
+<line class="solid" x1="192" y1="368" x2="268" y2="368" marker-end="url(#k)"/>
+<line class="flow" x1="370" y1="422" x2="370" y2="478" marker-end="url(#p)"/><text class="w" x="392" y="458">copyOf</text>
+<rect class="box" x="20" y="500" width="170" height="84" rx="14"/><text class="t" x="105" y="542">Order</text>
+<rect class="ok" x="270" y="490" width="200" height="104" rx="14"/><text class="t" x="370" y="524">불변 복사본</text><text class="ts" x="370" y="564" style="font-weight:500;fill:#555">item1</text>
+<line class="solid" x1="192" y1="542" x2="268" y2="542" marker-end="url(#k)"/>
+<text class="cap" x="360" y="640">복사본은 src와 끊어져서 바뀌지 않는다</text>
+</svg>

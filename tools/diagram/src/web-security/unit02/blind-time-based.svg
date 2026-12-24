@@ -1,0 +1,12 @@
+<svg width="720" height="730" viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="300" height="64" rx="32"/><text class="t" x="185" y="62">공격자</text><line class="tick" x1="185" y1="94" x2="185" y2="647"/>
+<rect class="res" x="385" y="30" width="300" height="64" rx="32"/><text class="t" x="535" y="62">웹 앱 · DB</text><line class="tick" x1="535" y1="94" x2="535" y2="647"/>
+<rect class="box" x="35" y="113" width="300" height="96" rx="14"/><text class="t" x="185" y="143">① 조건 + SLEEP 주입</text><text class="ts" x="185" y="179" style="font-weight:500;fill:#555">첫 글자 &gt; m ?</text>
+<rect class="res" x="385" y="259" width="300" height="96" rx="14"/><text class="t" x="535" y="289">② 조건이 참이면</text><text class="ts" x="535" y="325" style="font-weight:500;fill:#555">SLEEP(5) 실행</text>
+<rect class="ok" x="35" y="405" width="300" height="96" rx="14"/><text class="t" x="185" y="435">③ 응답이 5초 늦음</text><text class="ts" x="185" y="471" style="font-weight:500;fill:#555">→ 참, 첫 글자 &gt; m</text>
+<rect class="box" x="35" y="551" width="300" height="96" rx="14"/><text class="t" x="185" y="581">④ 범위를 반으로 줄여</text><text class="ts" x="185" y="617" style="font-weight:500;fill:#555">같은 요청 반복</text>
+<path class="flow" d="M340,161 C360,161 360,285 379,285" marker-end="url(#p)"/>
+<path class="flow" d="M381,335 C360,335 360,453 342,453" marker-end="url(#p)"/>
+<line class="solid" x1="185" y1="501" x2="185" y2="547" marker-end="url(#k)"/>
+<text class="cap" x="360" y="705">응답 시간이 참/거짓을 알려 주는 신호다</text>
+</svg>

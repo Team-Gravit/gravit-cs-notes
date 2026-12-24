@@ -114,17 +114,17 @@ arr = [1, 2, 3]
 
 ## 4. 이미지 규칙
 
-- 이미지는 외부 저장소(`Team-Gravit/gravit-images`)에 업로드 후 **절대 URL**로 참조
+- 이미지는 이 레포의 `images/`에 두고 **절대 URL**로 참조
 - 상대 경로 사용 금지
 
 ```markdown
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-images/main/<과목>/unit{NN}/<파일명>.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<과목>/unit{NN}/<파일명>.png" width="100%">
 ```
 
 - `width="100%"` 속성 필수
-- 이미지 경로 구조: `<과목>/unit{NN}/<파일명>`
-  - 예) `data-structure/unit05/image01.png`
-  - 예) `database/unit01/image2.png`
+- 이미지 경로 구조: `images/<과목>/unit{NN}/<파일명>`
+  - 예) `images/data-structure/unit05/image01.png`
+  - 예) `images/database/unit01/image2.png`
 
 ---
 

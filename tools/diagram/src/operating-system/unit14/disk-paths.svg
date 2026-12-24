@@ -1,0 +1,55 @@
+<svg width="720" height="876" viewBox="0 0 720 876" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="60" y="34" text-anchor="middle">0</text><text class="m" x="610" y="34" text-anchor="middle">100</text><text class="m" x="335" y="34" text-anchor="middle">실린더 번호</text>
+<text class="l" x="40" y="88" style="font-weight:700">FCFS</text><text class="w" x="680" y="88" text-anchor="end">이동 215</text>
+<line class="tick" x1="60" y1="102" x2="60" y2="282"/><line class="tick" x1="610" y1="102" x2="610" y2="282"/>
+<line class="flow" x1="362.5" y1="120" x2="555.0" y2="134" marker-end="url(#p)"/>
+<line class="flow" x1="555.0" y1="156" x2="115.0" y2="170" marker-end="url(#p)"/>
+<line class="flow" x1="115.0" y1="192" x2="445.0" y2="206" marker-end="url(#p)"/>
+<line class="flow" x1="445.0" y1="228" x2="225.0" y2="242" marker-end="url(#p)"/>
+<circle cx="362.5" cy="110" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="378.5" y="120" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">55</text>
+<circle cx="555.0" cy="146" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="571.0" y="156" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">90</text>
+<circle cx="115.0" cy="182" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="99.0" y="192" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">10</text>
+<circle cx="445.0" cy="218" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="461.0" y="228" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">70</text>
+<circle cx="225.0" cy="254" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="209.0" y="264" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">30</text>
+<text class="l" x="40" y="332" style="font-weight:700">SSTF</text><text class="w" x="680" y="332" text-anchor="end">이동 115</text>
+<line class="tick" x1="60" y1="346" x2="60" y2="526"/><line class="tick" x1="610" y1="346" x2="610" y2="526"/>
+<line class="flow" x1="362.5" y1="364" x2="445.0" y2="378" marker-end="url(#p)"/>
+<line class="flow" x1="445.0" y1="400" x2="555.0" y2="414" marker-end="url(#p)"/>
+<line class="flow" x1="555.0" y1="436" x2="225.0" y2="450" marker-end="url(#p)"/>
+<line class="flow" x1="225.0" y1="472" x2="115.0" y2="486" marker-end="url(#p)"/>
+<circle cx="362.5" cy="354" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="378.5" y="364" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">55</text>
+<circle cx="445.0" cy="390" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="461.0" y="400" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">70</text>
+<circle cx="555.0" cy="426" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="571.0" y="436" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">90</text>
+<circle cx="225.0" cy="462" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="209.0" y="472" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">30</text>
+<circle cx="115.0" cy="498" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="99.0" y="508" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">10</text>
+<text class="l" x="40" y="576" style="font-weight:700">SCAN (큰 쪽 먼저)</text><text class="w" x="680" y="576" text-anchor="end">이동 135</text>
+<line class="tick" x1="60" y1="590" x2="60" y2="806"/><line class="tick" x1="610" y1="590" x2="610" y2="806"/>
+<line class="flow" x1="362.5" y1="608" x2="445.0" y2="622" marker-end="url(#p)"/>
+<line class="flow" x1="445.0" y1="644" x2="555.0" y2="658" marker-end="url(#p)"/>
+<line class="flow" x1="555.0" y1="680" x2="610.0" y2="694" marker-end="url(#p)"/>
+<line class="flow" x1="610.0" y1="716" x2="225.0" y2="730" marker-end="url(#p)"/>
+<line class="flow" x1="225.0" y1="752" x2="115.0" y2="766" marker-end="url(#p)"/>
+<circle cx="362.5" cy="598" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="378.5" y="608" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">55</text>
+<circle cx="445.0" cy="634" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="461.0" y="644" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">70</text>
+<circle cx="555.0" cy="670" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="571.0" y="680" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">90</text>
+<circle cx="610.0" cy="706" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="626.0" y="716" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">100</text>
+<circle cx="225.0" cy="742" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="209.0" y="752" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">30</text>
+<circle cx="115.0" cy="778" r="9" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="99.0" y="788" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">10</text>
+<text class="cap" x="360" y="856">시작 위치 55(보라 점), 요청 90·10·70·30</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="52" style="font-weight:700">일반 HTTP</text>
+<rect class="box" x="40" y="68" width="90" height="64" rx="12"/><text class="t" x="85" y="100">IP</text>
+<rect class="box" x="130" y="68" width="100" height="64" rx="12"/><text class="t" x="180" y="100">TCP</text>
+<rect class="box" x="230" y="68" width="450" height="64" rx="12"/><text class="t" x="455" y="100">HTTP 평문</text>
+<text class="l" x="40" y="182" style="font-weight:700">HTTPS (TLS)</text>
+<rect class="box" x="40" y="198" width="90" height="64" rx="12"/><text class="t" x="85" y="230">IP</text>
+<rect class="box" x="130" y="198" width="100" height="64" rx="12"/><text class="t" x="180" y="230">TCP</text>
+<rect class="res" x="230" y="198" width="450" height="64" rx="12"/><text class="t" x="455" y="230">🔒 TLS로 감싼 HTTP</text>
+<text class="l" x="40" y="312" style="font-weight:700">VPN 터널</text>
+<rect class="box" x="40" y="328" width="150" height="64" rx="12"/><text class="t" x="115" y="360">외부 IP</text>
+<rect class="box" x="190" y="328" width="110" height="64" rx="12"/><text class="t" x="245" y="360">터널</text>
+<rect class="res" x="300" y="328" width="380" height="64" rx="12"/><text class="t" x="490" y="360">🔒 내부 IP·TCP·데이터</text>
+<text class="cap" x="360" y="450">암호화한 만큼 중간 장비가 읽는 헤더가 줄어든다</text>
+</svg>

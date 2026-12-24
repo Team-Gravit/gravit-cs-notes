@@ -1,0 +1,15 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① some Shape — 구체 타입이 하나로 고정</text>
+<rect class="box" x="40" y="62" width="250" height="110" rx="14"/><text class="t" x="165" y="100">some Shape</text><text class="ts" x="165" y="142" style="font-weight:500;fill:#555">호출자가 보는 타입</text>
+<line class="solid" x1="296" y1="117" x2="414" y2="117" marker-end="url(#k)"/>
+<rect class="ok" x="420" y="62" width="260" height="110" rx="14"/><text class="t" x="550" y="100">Circle</text><text class="ts" x="550" y="142" style="font-weight:500;fill:#555">컴파일러만 안다</text>
+<text class="m" x="360" y="218" text-anchor="middle">정적 디스패치 · 타입 정체성 유지</text>
+<text class="l" x="40" y="294" style="font-weight:700">② any Shape — 값마다 박스에 담김</text>
+<rect class="box" x="190" y="316" width="340" height="70" rx="14"/><text class="t" x="360" y="351">any Shape 변수</text>
+<line class="solid" x1="300" y1="390" x2="195" y2="436" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="390" x2="525" y2="436" marker-end="url(#k)"/>
+<rect class="res" x="40" y="440" width="310" height="150" rx="14"/><text class="t" x="195" y="478">Circle 박스</text><text class="ts" x="195" y="522" style="font-weight:500;fill:#555">값 + 메타데이터</text><text class="ts" x="195" y="558" style="font-weight:500;fill:#555">+ 위트니스 테이블</text>
+<rect class="res" x="370" y="440" width="310" height="150" rx="14"/><text class="t" x="525" y="478">Square 박스</text><text class="ts" x="525" y="522" style="font-weight:500;fill:#555">값 + 메타데이터</text><text class="ts" x="525" y="558" style="font-weight:500;fill:#555">+ 위트니스 테이블</text>
+<text class="m" x="360" y="632" text-anchor="middle">실행 때 위트니스 테이블로 간접 호출</text>
+<text class="cap" x="360" y="676">some은 타입 하나로 고정, any는 값마다 박스</text>
+</svg>

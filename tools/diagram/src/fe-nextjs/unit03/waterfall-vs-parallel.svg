@@ -1,0 +1,12 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 순차 await — 총 600ms</text>
+<text class="l" x="30" y="100">getUser</text><rect class="bad" x="200" y="62" width="167" height="56" rx="10"/><text class="ts" x="283.5" y="90">200ms</text>
+<text class="l" x="30" y="168">getPosts</text><rect class="bad" x="367" y="130" width="167" height="56" rx="10"/><text class="ts" x="450.5" y="158">200ms</text>
+<text class="l" x="30" y="236">getBanners</text><rect class="bad" x="533" y="198" width="167" height="56" rx="10"/><text class="ts" x="616.5" y="226">200ms</text>
+<text class="l" x="30" y="316" style="font-weight:700">② Promise.all — 총 200ms</text>
+<text class="l" x="30" y="376">getUser</text><rect class="ok" x="200" y="338" width="167" height="56" rx="10"/><text class="ts" x="283.5" y="366">200ms</text>
+<text class="l" x="30" y="444">getPosts</text><rect class="ok" x="200" y="406" width="167" height="56" rx="10"/><text class="ts" x="283.5" y="434">200ms</text>
+<text class="l" x="30" y="512">getBanners</text><rect class="ok" x="200" y="474" width="167" height="56" rx="10"/><text class="ts" x="283.5" y="502">200ms</text>
+<text class="g" x="388" y="444">모두 동시에 출발</text>
+<text class="cap" x="360" y="580">독립 요청은 한꺼번에 출발시킨다</text>
+</svg>

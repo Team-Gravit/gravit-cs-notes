@@ -1,0 +1,12 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 스택 폭 300 &gt; 콘텐츠 합 200 → 남는 100</text>
+<rect class="res" x="40" y="56" width="640" height="100" rx="14"/>
+<rect class="box" x="50" y="66" width="203" height="80" rx="10"/><text class="ts" x="151" y="92">제목</text><text class="ts" x="151" y="122" style="fill:#555;font-weight:500">허깅 750</text>
+<rect class="ok" x="253" y="66" width="417" height="80" rx="10"/><text class="ts" x="461" y="92">부제</text><text class="ts" x="461" y="122" style="fill:#555;font-weight:500">허깅 250 → 늘어남</text>
+<text class="l" x="40" y="236" style="font-weight:700">② 스택 폭 150 &lt; 콘텐츠 합 200 → 모자란 50</text>
+<rect class="res" x="40" y="256" width="320" height="100" rx="14"/>
+<rect class="box" x="50" y="266" width="203" height="80" rx="10"/><text class="ts" x="151" y="292">제목</text><text class="ts" x="151" y="322" style="fill:#555;font-weight:500">저항 1000</text>
+<rect class="bad" x="253" y="266" width="97" height="80" rx="10"/><text class="ts" x="301" y="292">부제</text><text class="ts" x="301" y="322" style="fill:#555;font-weight:500">750</text>
+<rect class="ghost" x="368" y="266" width="97" height="80" rx="10"/><text class="r" x="416" y="306" text-anchor="middle">잘림</text>
+<text class="cap" x="360" y="416">값이 낮은 쪽이 양보한다 (늘어나거나, 잘리거나)</text>
+</svg>

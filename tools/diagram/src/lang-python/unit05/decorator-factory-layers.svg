@@ -1,0 +1,13 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">@retry(times=2) 가 풀리는 순서</text>
+<rect class="box" x="30" y="66" width="310" height="80" rx="14"/><text class="t" x="185" y="106">retry(times=2)</text>
+<rect class="res" x="430" y="66" width="260" height="80" rx="14"/><text class="t" x="560" y="106">decorator</text>
+<line class="flow" x1="344" y1="106" x2="424" y2="106" marker-end="url(#p)"/><text class="w" x="384" y="90" text-anchor="middle">반환</text>
+<rect class="box" x="30" y="206" width="310" height="80" rx="14"/><text class="t" x="185" y="246">decorator(fetch)</text>
+<rect class="res" x="430" y="206" width="260" height="80" rx="14"/><text class="t" x="560" y="246">wrapper</text>
+<line class="flow" x1="344" y1="246" x2="424" y2="246" marker-end="url(#p)"/><text class="w" x="384" y="230" text-anchor="middle">반환</text>
+<line class="flow" x1="520" y1="150" x2="250" y2="200" marker-end="url(#p)"/><text class="w" x="130" y="190" text-anchor="middle">다시 호출</text>
+<rect class="ok" x="30" y="336" width="660" height="80" rx="14"/><text class="t" x="360" y="376">fetch = wrapper</text>
+<line class="flow" x1="560" y1="290" x2="560" y2="330" marker-end="url(#p)"/><text class="w" x="536" y="316" text-anchor="end">대입</text>
+<text class="cap" x="360" y="450">괄호가 있으면 호출이 한 번 더 일어난다</text>
+</svg>

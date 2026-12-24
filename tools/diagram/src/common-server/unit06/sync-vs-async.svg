@@ -1,0 +1,20 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① 동기: 모두 끝나야 응답</text>
+<rect class="box" x="30" y="66" width="180" height="96" rx="14"/><text class="t" x="120" y="96">결제</text><text class="ts" x="120" y="132">300ms</text>
+<rect class="bad" x="270" y="66" width="180" height="96" rx="14"/><text class="t" x="360" y="96">알림</text><text class="ts" x="360" y="132">500ms</text>
+<rect class="box" x="510" y="66" width="180" height="96" rx="14"/><text class="t" x="600" y="96">통계</text><text class="ts" x="600" y="132">200ms</text>
+<line class="flow" x1="214" y1="114" x2="262" y2="114" marker-end="url(#p)"/>
+<line class="flow" x1="454" y1="114" x2="502" y2="114" marker-end="url(#p)"/>
+<text class="r" x="360" y="204" text-anchor="middle">응답 1초 이상 · 알림이 죽으면 주문도 실패</text>
+<text class="l" x="30" y="276" style="font-weight:700">② 비동기: 큐에 넣고 바로 응답</text>
+<rect class="ok" x="30" y="298" width="250" height="96" rx="14"/><text class="t" x="155" y="328">주문 서버</text><text class="ts" x="155" y="364">50ms 뒤 응답</text>
+<rect class="res" x="440" y="298" width="250" height="96" rx="14"/><text class="t" x="565" y="346">메시지 큐</text>
+<line class="flow" x1="284" y1="346" x2="432" y2="346" marker-end="url(#p)"/><text class="w" x="358" y="328" text-anchor="middle">발행</text>
+<rect class="box" x="30" y="486" width="180" height="96" rx="14"/><text class="t" x="120" y="516">결제</text><text class="ts" x="120" y="552">컨슈머</text>
+<rect class="box" x="270" y="486" width="180" height="96" rx="14"/><text class="t" x="360" y="516">알림</text><text class="ts" x="360" y="552">컨슈머</text>
+<rect class="box" x="510" y="486" width="180" height="96" rx="14"/><text class="t" x="600" y="516">통계</text><text class="ts" x="600" y="552">컨슈머</text>
+<path class="flow" d="M500,398 C500,445 120,430 120,478" marker-end="url(#p)"/>
+<path class="flow" d="M550,398 C550,445 360,430 360,478" marker-end="url(#p)"/>
+<path class="flow" d="M600,398 L600,478" marker-end="url(#p)"/>
+<text class="cap" x="360" y="630">컨슈머가 죽어도 메시지는 큐에 남는다</text>
+</svg>

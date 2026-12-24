@@ -1,0 +1,10 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="100" y="30" width="520" height="84" rx="14"/><text class="t" x="360" y="72">CMS에서 글 발행</text>
+<line class="flow" x1="360" y1="118" x2="360" y2="162" marker-end="url(#p)"/><text class="w" x="378" y="146">웹훅 POST</text>
+<rect class="box" x="100" y="168" width="520" height="96" rx="14"/><text class="t" x="360" y="200">라우트 핸들러</text><text class="ts" x="360" y="236" style="font-weight:500;fill:#555">비밀 키 검증 → revalidateTag</text>
+<line class="solid" x1="360" y1="268" x2="360" y2="312" marker-end="url(#k)"/><text class="l" x="378" y="296">stale 표시</text>
+<rect class="res" x="100" y="318" width="520" height="84" rx="14"/><text class="t" x="360" y="360">서버 캐시 (posts 태그)</text>
+<line class="flow" x1="360" y1="406" x2="360" y2="450" marker-end="url(#p)"/><text class="w" x="378" y="434">다음 방문</text>
+<rect class="ok" x="100" y="456" width="520" height="96" rx="14"/><text class="t" x="360" y="488">옛 페이지 반환</text><text class="ts" x="360" y="524" style="font-weight:500;fill:#555">뒤에서 재생성 → 이후 새 페이지</text>
+<text class="cap" x="360" y="590">웹훅은 표시만 하고, 재생성은 방문이 시작한다</text>
+</svg>

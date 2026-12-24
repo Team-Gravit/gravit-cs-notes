@@ -1,0 +1,22 @@
+<svg width="720" height="804" viewBox="0 0 720 804" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">클라이언트</text><line class="tick" x1="190" y1="94" x2="190" y2="694"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">서버</text><line class="tick" x1="530" y1="94" x2="530" y2="694"/>
+<rect class="box" x="35.0" y="100" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="130">① Access Token으로</text>
+<text class="ts" x="190" y="166" style="font-weight:500;fill:#555">요청</text>
+<rect class="bad" x="375.0" y="256" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="286">② 만료(exp) 확인</text>
+<text class="ts" x="530" y="322" style="font-weight:500;fill:#555">→ 401</text>
+<rect class="box" x="35.0" y="412" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="442">③ Refresh Token</text>
+<text class="ts" x="190" y="478" style="font-weight:500;fill:#555">전송</text>
+<rect class="ok" x="375.0" y="568" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="598">④ 저장값과 대조</text>
+<text class="ts" x="530" y="634" style="font-weight:500;fill:#555">→ 새 Access 발급</text>
+<path class="flow" d="M190,202 C190,225 530,225 530,248" marker-end="url(#p)"/>
+<path class="flowr" d="M530,358 C530,381 190,381 190,404" marker-end="url(#rd)"/>
+<text class="r" x="360" y="391" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">401</text>
+<path class="flow" d="M190,514 C190,537 530,537 530,560" marker-end="url(#p)"/>
+<text class="w" x="360" y="547" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">재발급 요청</text>
+<text class="cap" x="360" y="776">Access가 만료되면 Refresh로만 새 토큰을 받는다</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="90" y1="190" x2="280" y2="300"/>
+<line class="solid" x1="280" y1="80" x2="280" y2="300"/>
+<line class="solid" x1="560" y1="80" x2="560" y2="300"/>
+<line class="solid" x1="280" y1="80" x2="560" y2="80"/>
+<line class="flowr" x1="90" y1="190" x2="280" y2="80"/>
+<line class="tick" x1="280" y1="300" x2="560" y2="80"/>
+<line class="tick" x1="280" y1="300" x2="560" y2="300"/>
+<circle class="box" cx="90" cy="190" r="32"/><text class="t" x="90" y="190">A</text>
+<circle class="box" cx="280" cy="80" r="32"/><text class="t" x="280" y="80">B</text>
+<circle class="box" cx="280" cy="300" r="32"/><text class="t" x="280" y="300">C</text>
+<circle class="box" cx="560" cy="80" r="32"/><text class="t" x="560" y="80">D</text>
+<circle class="box" cx="560" cy="300" r="32"/><text class="t" x="560" y="300">E</text>
+<text class="l" x="165" y="267" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">1</text>
+<text class="l" x="306" y="190" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">2</text>
+<text class="l" x="586" y="190" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">3</text>
+<text class="l" x="420" y="50" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">5</text>
+<text class="r" x="150" y="112" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">4</text>
+<text class="m" x="450" y="176" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">8</text>
+<text class="m" x="420" y="336" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">10</text>
+<line class="solid" x1="40" y1="395" x2="100" y2="395"/><text class="l" x="112" y="396" dominant-baseline="central">MST에 포함</text>
+<line class="flowr" x1="330" y1="395" x2="390" y2="395"/><text class="r" x="402" y="396" dominant-baseline="central">사이클이라 거부</text>
+<line class="tick" x1="40" y1="445" x2="100" y2="445"/><text class="m" x="112" y="446" dominant-baseline="central">검사하기 전에 끝남</text>
+<text class="cap" x="360" y="506">뽑힌 간선 1+2+3+5 = 11, 정점 5개에 간선 4개</text>
+</svg>

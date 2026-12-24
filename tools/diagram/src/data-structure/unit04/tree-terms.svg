@@ -1,0 +1,20 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="338" y1="84" x2="262" y2="166"/>
+<line class="solid" x1="382" y1="84" x2="458" y2="166"/>
+<line class="solid" x1="223" y1="217" x2="177" y2="293"/>
+<line class="solid" x1="257" y1="217" x2="303" y2="293"/>
+<line class="solid" x1="471" y1="221" x2="449" y2="289"/>
+<circle class="res" cx="360" cy="60" r="32"/><text class="t" x="360" y="60">A</text>
+<circle class="box" cx="240" cy="190" r="32"/><text class="t" x="240" y="190">B</text>
+<circle class="box" cx="480" cy="190" r="32"/><text class="t" x="480" y="190">C</text>
+<circle class="ok" cx="160" cy="320" r="32"/><text class="t" x="160" y="320">D</text>
+<circle class="ok" cx="320" cy="320" r="32"/><text class="t" x="320" y="320">E</text>
+<circle class="ok" cx="440" cy="320" r="32"/><text class="t" x="440" y="320">F</text>
+<text class="m" x="30" y="70">깊이 0</text>
+<text class="m" x="30" y="200">깊이 1</text>
+<text class="m" x="30" y="330">깊이 2</text>
+<line class="flow" x1="680" y1="40" x2="680" y2="320" marker-end="url(#p)"/>
+<text class="w" x="660" y="190" text-anchor="end">높이 2</text>
+<text class="m" x="360" y="395" text-anchor="middle">연보라 = 루트, 초록 = 리프(자식 없음)</text>
+<text class="cap" x="360" y="430">깊이는 루트에서 내려오고, 높이는 리프까지 내려간다</text>
+</svg>

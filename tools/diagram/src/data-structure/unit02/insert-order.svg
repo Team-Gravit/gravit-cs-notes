@@ -1,0 +1,33 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 삽입 전</text>
+<rect class="box" x="30" y="98" width="120" height="64" rx="14"/><text class="t" x="90" y="130">10</text>
+<rect class="box" x="210" y="98" width="120" height="64" rx="14"/><text class="t" x="270" y="130">20</text>
+<rect class="box" x="570" y="98" width="120" height="64" rx="14"/><text class="t" x="630" y="130">40</text>
+<line class="solid" x1="154" y1="130" x2="204" y2="130" marker-end="url(#k)"/>
+<path class="solid" d="M270,98 C270,46 630,46 630,92" fill="none" marker-end="url(#k)"/>
+<text class="l" x="40" y="206" style="font-weight:700">② 30이 먼저 40을 가리킨다</text>
+<rect class="box" x="30" y="268" width="120" height="64" rx="14"/><text class="t" x="90" y="300">10</text>
+<rect class="box" x="210" y="268" width="120" height="64" rx="14"/><text class="t" x="270" y="300">20</text>
+<rect class="res" x="390" y="268" width="120" height="64" rx="14"/><text class="t" x="450" y="300">30</text>
+<rect class="box" x="570" y="268" width="120" height="64" rx="14"/><text class="t" x="630" y="300">40</text>
+<line class="solid" x1="154" y1="300" x2="204" y2="300" marker-end="url(#k)"/>
+<path class="solid" d="M270,268 C270,216 630,216 630,262" fill="none" marker-end="url(#k)"/>
+<line class="solid" x1="514" y1="300" x2="564" y2="300" marker-end="url(#k)"/>
+<text class="l" x="40" y="376" style="font-weight:700">③ 20이 30을 가리킨다</text>
+<rect class="box" x="30" y="438" width="120" height="64" rx="14"/><text class="t" x="90" y="470">10</text>
+<rect class="box" x="210" y="438" width="120" height="64" rx="14"/><text class="t" x="270" y="470">20</text>
+<rect class="res" x="390" y="438" width="120" height="64" rx="14"/><text class="t" x="450" y="470">30</text>
+<rect class="box" x="570" y="438" width="120" height="64" rx="14"/><text class="t" x="630" y="470">40</text>
+<line class="solid" x1="154" y1="470" x2="204" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="334" y1="470" x2="384" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="514" y1="470" x2="564" y2="470" marker-end="url(#k)"/>
+<text class="l" x="40" y="546" style="font-weight:700">✗ 순서를 바꿔 ③을 먼저 하면</text>
+<rect class="box" x="30" y="608" width="120" height="64" rx="14"/><text class="t" x="90" y="640">10</text>
+<rect class="box" x="210" y="608" width="120" height="64" rx="14"/><text class="t" x="270" y="640">20</text>
+<rect class="res" x="390" y="608" width="120" height="64" rx="14"/><text class="t" x="450" y="640">30</text>
+<rect class="bad" x="570" y="608" width="120" height="64" rx="14"/><text class="t" x="630" y="640">40</text>
+<line class="solid" x1="154" y1="640" x2="204" y2="640" marker-end="url(#k)"/>
+<line class="solid" x1="334" y1="640" x2="384" y2="640" marker-end="url(#k)"/>
+<text class="r" x="700" y="702" text-anchor="end">찾아갈 길 없음</text>
+<text class="cap" x="360" y="756">새 노드가 뒤를 먼저 잡아야 40을 잃지 않는다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="63">posts (이미 평가됨)</text><text class="ts" x="360" y="102" style="font-weight:500;fill:#555">_result_cache = [행, 행, …]</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="156" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="162" width="640" height="76" rx="14"/><text class="ts" x="360" y="200">다시 순회 · len(posts) → 쿼리 없음</text>
+<rect class="ghost" x="40" y="296" width="640" height="100" rx="14"/><text class="t" x="360" y="329">posts.filter(…) (새 객체)</text><text class="ts" x="360" y="368" style="font-weight:500;fill:#555">_result_cache = None</text>
+<text class="w" x="40" y="274">캐시는 새 객체로 넘어가지 않음</text>
+<line class="flowr" x1="360" y1="398" x2="360" y2="432" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="438" width="640" height="76" rx="14"/><text class="ts" x="360" y="476">순회하면 SELECT를 다시 실행</text>
+<text class="cap" x="360" y="574">캐시는 QuerySet 객체 하나에 붙어 있다</text>
+</svg>

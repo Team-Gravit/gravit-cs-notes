@@ -1,0 +1,17 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="20" width="250" height="64" rx="32"/><text class="t" x="160" y="52">브라우저</text>
+<rect class="res" x="435" y="20" width="250" height="64" rx="32"/><text class="t" x="560" y="52">서버</text>
+<line class="tick" x1="160" y1="84" x2="160" y2="580"/>
+<line class="tick" x1="560" y1="84" x2="560" y2="580"/>
+<rect class="box" x="35" y="110" width="250" height="96" rx="14"/><text class="ts" x="160" y="140">① 로그인 요청</text><text class="ts" x="160" y="176">POST /login</text>
+<path class="flow" d="M289,158 L429,158" marker-end="url(#p)"/>
+<rect class="box" x="435" y="130" width="250" height="96" rx="14"/><text class="ts" x="560" y="160">② 세션 생성</text><text class="ts" x="560" y="196">sid=abc123</text>
+<path class="flow" d="M431,208 C360,208 360,288 291,288" marker-end="url(#p)"/>
+<text class="w" x="388" y="276">Set-Cookie</text>
+<rect class="res" x="35" y="240" width="250" height="96" rx="14"/><text class="ts" x="160" y="270">③ 쿠키 저장</text><text class="ts" x="160" y="306">sid=abc123</text>
+<rect class="box" x="35" y="370" width="250" height="96" rx="14"/><text class="ts" x="160" y="400">④ 다음 요청</text><text class="ts" x="160" y="436">GET /orders</text>
+<path class="flow" d="M289,418 C360,418 360,508 429,508" marker-end="url(#p)"/>
+<text class="w" x="370" y="428">Cookie 자동 첨부</text>
+<rect class="ok" x="435" y="460" width="250" height="96" rx="14"/><text class="ts" x="560" y="490">⑤ abc123 조회</text><text class="ts" x="560" y="526">사용자 식별</text>
+<text class="cap" x="360" y="630">개발자가 코드를 쓰지 않아도 쿠키가 실린다</text>
+</svg>

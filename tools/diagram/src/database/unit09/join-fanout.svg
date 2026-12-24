@@ -1,0 +1,17 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="140" y="20" width="440" height="76" rx="14"/><text class="t" x="360" y="58">orders: 주문 #1, 금액 100</text>
+<line class="flow" x1="300" y1="100" x2="195" y2="180" marker-end="url(#p)"/>
+<line class="flow" x1="420" y1="100" x2="525" y2="180" marker-end="url(#p)"/>
+<text class="w" x="360" y="150" text-anchor="middle">JOIN</text>
+<rect class="box" x="40" y="190" width="310" height="76" rx="14"/><text class="t" x="195" y="228">items: 상품 A</text>
+<rect class="box" x="370" y="190" width="310" height="76" rx="14"/><text class="t" x="525" y="228">items: 상품 B</text>
+<line class="flowr" x1="195" y1="270" x2="195" y2="330" marker-end="url(#rd)"/>
+<line class="flowr" x1="525" y1="270" x2="525" y2="330" marker-end="url(#rd)"/>
+<text class="m" x="360" y="304" text-anchor="middle">행 복제</text>
+<rect class="bad" x="40" y="340" width="310" height="76" rx="14"/><text class="t" x="195" y="378">금액 100 + A</text>
+<rect class="bad" x="370" y="340" width="310" height="76" rx="14"/><text class="t" x="525" y="378">금액 100 + B</text>
+<line class="flowr" x1="360" y1="420" x2="360" y2="480" marker-end="url(#rd)"/>
+<text class="r" x="376" y="456">SUM</text>
+<rect class="bad" x="50" y="490" width="620" height="80" rx="14"/><text class="t" x="360" y="530">SUM(금액) = 200 (실제는 100)</text>
+<text class="cap" x="360" y="614">1쪽 행이 N쪽 행 수만큼 복제되어 합계가 N배가 된다</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="420" height="70" rx="14"/><text class="t" x="250" y="55">CPU 코어</text>
+<line class="flow" x1="250" y1="92" x2="250" y2="124" marker-end="url(#p)"/>
+<rect class="res" x="40" y="126" width="200" height="70" rx="14"/><text class="t" x="140" y="161">L1 명령어</text>
+<rect class="res" x="260" y="126" width="200" height="70" rx="14"/><text class="t" x="360" y="161">L1 데이터</text>
+<text class="w" x="490" y="161">약 2ns</text>
+<line class="flow" x1="250" y1="198" x2="250" y2="230" marker-end="url(#p)"/>
+<rect class="res" x="40" y="232" width="420" height="70" rx="14"/><text class="t" x="250" y="267">L2 · 코어 전용</text>
+<text class="w" x="490" y="267">약 7ns</text>
+<line class="flow" x1="250" y1="304" x2="250" y2="336" marker-end="url(#p)"/>
+<rect class="res" x="40" y="338" width="420" height="70" rx="14"/><text class="t" x="250" y="373">L3 · 코어 공유</text>
+<text class="w" x="490" y="373">약 26ns</text>
+<line class="flow" x1="250" y1="410" x2="250" y2="442" marker-end="url(#p)"/>
+<rect class="box" x="40" y="444" width="420" height="70" rx="14"/><text class="t" x="250" y="479">메모리 (DRAM)</text>
+<text class="r" x="490" y="479">약 90ns</text>
+<text class="cap" x="360" y="566">미스가 나면 한 단계 아래로 내려가 찾는다</text>
+</svg>

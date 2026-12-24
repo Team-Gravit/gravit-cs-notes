@@ -1,0 +1,18 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="30" y="98">0ms</text><text class="m" x="30" y="136">첫 응답</text>
+<rect class="box" x="210" y="20" width="480" height="192" rx="14"/>
+<rect class="ok" x="226" y="34" width="448" height="48" rx="10"/><text class="ts" x="450" y="58">헤더</text>
+<rect class="ghost" x="226" y="92" width="448" height="48" rx="10"/><text class="ts" x="450" y="116">게시글 스켈레톤</text>
+<rect class="ghost" x="226" y="150" width="448" height="48" rx="10"/><text class="ts" x="450" y="174">추천 스켈레톤</text>
+<text class="w" x="30" y="310">150ms</text><text class="m" x="30" y="348">게시글 도착</text>
+<rect class="box" x="210" y="232" width="480" height="192" rx="14"/>
+<rect class="ok" x="226" y="246" width="448" height="48" rx="10"/><text class="ts" x="450" y="270">헤더</text>
+<rect class="ok" x="226" y="304" width="448" height="48" rx="10"/><text class="ts" x="450" y="328">게시글</text>
+<rect class="ghost" x="226" y="362" width="448" height="48" rx="10"/><text class="ts" x="450" y="386">추천 스켈레톤</text>
+<text class="w" x="30" y="522">900ms</text><text class="m" x="30" y="560">추천 도착</text>
+<rect class="box" x="210" y="444" width="480" height="192" rx="14"/>
+<rect class="ok" x="226" y="458" width="448" height="48" rx="10"/><text class="ts" x="450" y="482">헤더</text>
+<rect class="ok" x="226" y="516" width="448" height="48" rx="10"/><text class="ts" x="450" y="540">게시글</text>
+<rect class="ok" x="226" y="574" width="448" height="48" rx="10"/><text class="ts" x="450" y="598">추천</text>
+<text class="cap" x="360" y="690">경계마다 도착한 순서대로 채워진다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="730" viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="30" width="600" height="90" rx="14"/><text class="t" x="360" y="57">요청 스레드 시작</text><text class="ts" x="360" y="93" style="font-weight:500;fill:#555">Holder: 비어 있음</text>
+<line class="flow" x1="360" y1="122" x2="360" y2="166" marker-end="url(#p)"/>
+<rect class="ok" x="60" y="170" width="600" height="100" rx="14"/><text class="t" x="360" y="202">JwtFilter가 세팅</text><text class="ts" x="360" y="238" style="font-weight:500;fill:#555">Holder: kim · ROLE_USER</text>
+<line class="flow" x1="190" y1="272" x2="190" y2="326" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="272" x2="530" y2="326" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="330" width="320" height="130" rx="14"/><text class="t" x="190" y="366">컨트롤러</text><text class="ts" x="190" y="402" style="font-weight:500;fill:#555">같은 스레드</text><text class="ts" x="190" y="438" style="font-weight:500;fill:#555">kim 보임</text>
+<rect class="bad" x="370" y="330" width="320" height="130" rx="14"/><text class="t" x="530" y="366">@Async 스레드</text><text class="ts" x="530" y="402" style="font-weight:500;fill:#555">새 스레드</text><text class="ts" x="530" y="438" style="font-weight:500;fill:#555">Holder 비어 있음</text>
+<path class="flow" d="M190,462 L190,492 L330,492 L330,522" marker-end="url(#p)"/>
+<path class="flow" d="M530,462 L530,492 L390,492 L390,522" marker-end="url(#p)"/>
+<rect class="box" x="60" y="530" width="600" height="100" rx="14"/><text class="t" x="360" y="562">응답 후</text><text class="ts" x="360" y="598" style="font-weight:500;fill:#555">FilterChainProxy가 Holder를 비움</text>
+<text class="cap" x="360" y="676">Holder는 스레드마다 따로 있어서</text>
+<text class="cap" x="360" y="712">새 스레드에는 전파되지 않는다</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">부모 departments · id 10, 20만 존재</text>
+<rect class="box" x="40" y="150" width="290" height="100" rx="14"/><text class="t" x="185" y="185">자식 INSERT</text><text class="ts" x="185" y="219">dept_id = 30</text>
+<line class="solid" x1="334" y1="200" x2="372" y2="200" marker-end="url(#k)"/>
+<rect class="bad" x="380" y="150" width="300" height="100" rx="14"/><text class="t" x="530" y="185">거부</text><text class="ts" x="530" y="219">부모에 30이 없음</text>
+<rect class="box" x="40" y="280" width="290" height="100" rx="14"/><text class="t" x="185" y="315">부모 DELETE</text><text class="ts" x="185" y="349">id = 20</text>
+<line class="solid" x1="334" y1="330" x2="372" y2="330" marker-end="url(#k)"/>
+<rect class="bad" x="380" y="280" width="300" height="100" rx="14"/><text class="t" x="530" y="315">거부</text><text class="ts" x="530" y="349">자식이 아직 참조 중</text>
+<rect class="box" x="40" y="410" width="290" height="100" rx="14"/><text class="t" x="185" y="445">자식 INSERT</text><text class="ts" x="185" y="479">dept_id = NULL</text>
+<line class="solid" x1="334" y1="460" x2="372" y2="460" marker-end="url(#k)"/>
+<rect class="ok" x="380" y="410" width="300" height="100" rx="14"/><text class="t" x="530" y="445">통과</text><text class="ts" x="530" y="479">부모 검사를 건너뜀</text>
+<text class="cap" x="360" y="560">존재하지 않는 부모만 막고, NULL은 검사 대상이 아니다</text>
+</svg>

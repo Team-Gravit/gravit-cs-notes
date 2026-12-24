@@ -1,0 +1,19 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="30" width="260" height="70" rx="14"/><text class="t" x="190" y="65">HTML</text>
+<rect class="box" x="400" y="30" width="260" height="70" rx="14"/><text class="t" x="530" y="65">CSS</text>
+<path class="flow" d="M190,104 L190,146" marker-end="url(#p)"/>
+<path class="flow" d="M530,104 L530,146" marker-end="url(#p)"/>
+<text class="w" x="205" y="135">파싱</text><text class="w" x="545" y="135">파싱</text>
+<rect class="res" x="60" y="152" width="260" height="70" rx="14"/><text class="t" x="190" y="187">DOM</text>
+<rect class="res" x="400" y="152" width="260" height="70" rx="14"/><text class="t" x="530" y="187">CSSOM</text>
+<path class="flow" d="M190,226 L300,276" marker-end="url(#p)"/>
+<path class="flow" d="M530,226 L420,276" marker-end="url(#p)"/>
+<rect class="res" x="170" y="282" width="380" height="70" rx="14"/><text class="t" x="360" y="317">① 렌더 트리</text>
+<path class="flow" d="M360,356 L360,384" marker-end="url(#p)"/>
+<rect class="box" x="170" y="390" width="380" height="70" rx="14"/><text class="t" x="360" y="425">② 레이아웃 (어디에)</text>
+<path class="flow" d="M360,464 L360,492" marker-end="url(#p)"/>
+<rect class="box" x="170" y="498" width="380" height="70" rx="14"/><text class="t" x="360" y="533">③ 페인트 (어떻게)</text>
+<path class="flow" d="M360,572 L360,600" marker-end="url(#p)"/>
+<rect class="box" x="170" y="606" width="380" height="70" rx="14"/><text class="t" x="360" y="641">④ 합성 → 화면</text>
+<text class="cap" x="360" y="710">DOM과 CSSOM이 모두 있어야 ①이 시작된다</text>
+</svg>

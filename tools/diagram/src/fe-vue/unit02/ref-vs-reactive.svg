@@ -1,0 +1,9 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="270" height="150" rx="14"/><text class="t" x="165" y="82">ref(0)</text><text class="ts" x="165" y="128" style="font-weight:500;fill:#555">원시값·객체 모두</text>
+<line class="solid" x1="304" y1="105" x2="366" y2="105" marker-end="url(#k)"/><text class="l" x="335" y="82" text-anchor="middle">감쌈</text>
+<rect class="res" x="370" y="30" width="320" height="150" rx="14"/><text class="t" x="530" y="60">RefImpl</text><text class="ts" x="530" y="106">get value → track</text><text class="ts" x="530" y="148">set value → trigger</text>
+<rect class="box" x="30" y="220" width="270" height="150" rx="14"/><text class="t" x="165" y="272">reactive(obj)</text><text class="ts" x="165" y="318" style="font-weight:500;fill:#555">객체만</text>
+<line class="solid" x1="304" y1="295" x2="366" y2="295" marker-end="url(#k)"/><text class="l" x="335" y="272" text-anchor="middle">감쌈</text>
+<rect class="res" x="370" y="220" width="320" height="150" rx="14"/><text class="t" x="530" y="250">Proxy</text><text class="ts" x="530" y="296">get(key) → track</text><text class="ts" x="530" y="338">set(key) → trigger</text>
+<text class="cap" x="360" y="425">둘 다 접근을 가로채는 통로를 만든다</text>
+</svg>

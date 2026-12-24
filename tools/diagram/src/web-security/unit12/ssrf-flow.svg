@@ -1,0 +1,9 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="480" height="80" rx="14"/><text class="t" x="280" y="70">공격자</text>
+<line class="flow" x1="280" y1="112" x2="280" y2="190" marker-end="url(#p)"/><text class="w" x="300" y="157">내부 주소를 url로 전달</text>
+<rect class="box" x="40" y="198" width="480" height="96" rx="14"/><text class="t" x="280" y="233">웹 서버 (외부에 열려 있음)</text><text class="ts" x="280" y="269">url을 검증 없이 요청</text>
+<line class="flow" x1="280" y1="296" x2="280" y2="374" marker-end="url(#p)"/><text class="w" x="300" y="341">서버가 대신 요청</text>
+<rect class="res" x="40" y="382" width="480" height="96" rx="14"/><text class="t" x="280" y="417">내부 메타데이터 서버</text><text class="ts" x="280" y="453">외부에서는 직접 접근 불가</text>
+<path class="flow" d="M522,430 H610 V70 H528" marker-end="url(#p)"/><text class="w" x="624" y="260">응답</text>
+<text class="cap" x="360" y="535">서버가 공격자 대신 내부망에 요청을 보낸다</text>
+</svg>

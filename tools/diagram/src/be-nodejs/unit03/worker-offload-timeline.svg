@@ -1,0 +1,13 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="260" height="64" rx="32"/><text class="t" x="160" y="62">이벤트 루프</text><line class="tick" x1="160" y1="94" x2="160" y2="578"/>
+<rect class="res" x="430" y="30" width="260" height="64" rx="32"/><text class="t" x="560" y="62">워커 스레드</text><line class="tick" x1="560" y1="94" x2="560" y2="578"/>
+<rect class="box" x="30" y="113" width="260" height="96" rx="14"/><text class="t" x="160" y="161">① 요청 A 수신</text>
+<rect class="res" x="430" y="235" width="260" height="96" rx="14"/><text class="t" x="560" y="265">② 계산</text><text class="ts" x="560" y="301" style="font-weight:500;fill:#555">500ms 소요</text>
+<rect class="ok" x="30" y="357" width="260" height="96" rx="14"/><text class="t" x="160" y="387">③ 요청 B</text><text class="ts" x="160" y="423" style="font-weight:500;fill:#555">즉시 처리</text>
+<rect class="box" x="30" y="479" width="260" height="96" rx="14"/><text class="t" x="160" y="509">④ 결과 받아</text><text class="ts" x="160" y="545" style="font-weight:500;fill:#555">A 응답</text>
+<path class="flow" d="M294,161 C360,161 360,283 424,283" marker-end="url(#p)"/>
+<text class="w" x="360" y="226" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">작업 전달</text>
+<path class="flow" d="M426,283 C360,283 360,527 296,527" marker-end="url(#p)"/>
+<text class="w" x="360" y="410" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">결과</text>
+<text class="cap" x="360" y="630">계산 중에도 루프는 다른 요청을 받는다</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg width="720" height="465" viewBox="0 0 720 465" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30">동기식 TDM — 슬롯 주인이 고정</text>
+<rect class="box" x="40" y="55" width="76" height="70" rx="14"/><text class="t" x="78.0" y="90.0">A</text>
+<rect class="ghost" x="120" y="55" width="76" height="70" rx="10"/>
+<rect class="box" x="200" y="55" width="76" height="70" rx="14"/><text class="t" x="238.0" y="90.0">C</text>
+<rect class="ghost" x="280" y="55" width="76" height="70" rx="10"/>
+<rect class="box" x="360" y="55" width="76" height="70" rx="14"/><text class="t" x="398.0" y="90.0">A</text>
+<rect class="ghost" x="440" y="55" width="76" height="70" rx="10"/>
+<rect class="ghost" x="520" y="55" width="76" height="70" rx="10"/>
+<rect class="ghost" x="600" y="55" width="76" height="70" rx="10"/>
+<text class="r" x="360" y="175" text-anchor="middle">빈 슬롯 5칸 = 낭비</text>
+<text class="l" x="40" y="235">통계적 TDM — 보낼 데이터만 담는다</text>
+<rect class="res" x="40" y="260" width="76" height="70" rx="14"/><text class="t" x="78.0" y="295.0">A</text>
+<rect class="res" x="120" y="260" width="76" height="70" rx="14"/><text class="t" x="158.0" y="295.0">C</text>
+<rect class="res" x="200" y="260" width="76" height="70" rx="14"/><text class="t" x="238.0" y="295.0">A</text>
+<text class="l" x="295" y="305">남은 칸은 다음 데이터가 사용</text>
+<text class="g" x="40" y="375">대신 슬롯마다 주인 표시가 필요하다</text>
+<text class="cap" x="360" y="435" text-anchor="middle">빈 칸 낭비 대 주인 표시 부담의 맞바꿈</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="140" y="30" width="440" height="90" rx="14"/><text class="t" x="360" y="62">네트워크 정상</text><text class="ts" x="360" y="97">C와 A를 둘 다 만족 가능</text>
+<line class="flowr" x1="270" y1="124" x2="200" y2="200" marker-end="url(#rd)"/><line class="flowr" x1="450" y1="124" x2="520" y2="200" marker-end="url(#rd)"/>
+<text class="r" x="360" y="172" text-anchor="middle">분단 발생</text>
+<rect class="box" x="30" y="206" width="320" height="150" rx="14"/><text class="t" x="190" y="240">CP 선택</text><text class="ts" x="190" y="282">일관성 유지</text><text class="r" x="190" y="326" text-anchor="middle">A 포기: 오류 응답</text>
+<rect class="box" x="370" y="206" width="320" height="150" rx="14"/><text class="t" x="530" y="240">AP 선택</text><text class="ts" x="530" y="282">가용성 유지</text><text class="r" x="530" y="326" text-anchor="middle">C 포기: 옛 값 응답</text>
+<text class="cap" x="360" y="404">C와 A의 선택은 분단이 생겼을 때만 필요하다</text>
+</svg>

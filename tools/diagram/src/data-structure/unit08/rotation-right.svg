@@ -1,0 +1,27 @@
+<svg width="720" height="930" viewBox="0 0 720 930" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 회전 전</text>
+<line class="solid" x1="376.2" y1="128.3" x2="293.8" y2="191.7"/>
+<line class="solid" x1="427.0" y1="123.0" x2="550" y2="182"/>
+<line class="solid" x1="246.8" y1="229.0" x2="170" y2="292"/>
+<line class="flow" x1="293.2" y1="229.0" x2="370" y2="292"/>
+<circle class="box" cx="400" cy="110" r="30"/><text class="t" x="400" y="110">y</text>
+<circle class="box" cx="270" cy="210" r="30"/><text class="t" x="270" y="210">x</text>
+<rect class="res" x="502" y="182" width="96" height="56" rx="12"/><text class="ts" x="550" y="210">C</text>
+<rect class="res" x="122" y="292" width="96" height="56" rx="12"/><text class="ts" x="170" y="320">A</text>
+<rect class="ok" x="322" y="292" width="96" height="56" rx="12"/><text class="ts" x="370" y="320">B</text>
+<text class="w" x="40" y="396">B는 x의 오른쪽 자식</text>
+<line class="flow" x1="360" y1="420" x2="360" y2="480" marker-end="url(#p)"/>
+<text class="w" x="380" y="458">y에서 오른쪽 회전</text>
+<text class="l" x="40" y="520" style="font-weight:700">② 회전 후</text>
+<line class="solid" x1="422.9" y1="609.4" x2="507.1" y2="680.6"/>
+<line class="solid" x1="374.6" y1="606.0" x2="270" y2="672"/>
+<line class="flow" x1="506.8" y1="719.0" x2="430" y2="782"/>
+<line class="solid" x1="553.2" y1="719.0" x2="630" y2="782"/>
+<circle class="box" cx="400" cy="590" r="30"/><text class="t" x="400" y="590">x</text>
+<circle class="box" cx="530" cy="700" r="30"/><text class="t" x="530" y="700">y</text>
+<rect class="res" x="222" y="672" width="96" height="56" rx="12"/><text class="ts" x="270" y="700">A</text>
+<rect class="ok" x="382" y="782" width="96" height="56" rx="12"/><text class="ts" x="430" y="810">B</text>
+<rect class="res" x="582" y="782" width="96" height="56" rx="12"/><text class="ts" x="630" y="810">C</text>
+<text class="w" x="40" y="776">B는 y의 왼쪽 자식</text>
+<text class="cap" x="360" y="900">바뀐 링크는 3개, 중위 순서 A x B y C는 그대로</text>
+</svg>

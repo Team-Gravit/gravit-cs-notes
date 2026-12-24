@@ -1,0 +1,24 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="50">루트</text>
+<rect class="res" x="260" y="20" width="200" height="70" rx="14"/><text class="t" x="360" y="55">30 | 60</text>
+<line class="solid" x1="290" y1="92" x2="140" y2="168" marker-end="url(#k)"/>
+<line class="flow" x1="360" y1="92" x2="360" y2="166" marker-end="url(#p)"/>
+<line class="solid" x1="430" y1="92" x2="580" y2="168" marker-end="url(#k)"/>
+<text class="w" x="376" y="132">①</text>
+<text class="l" x="30" y="136">브랜치</text>
+<rect class="res" x="30" y="174" width="200" height="70" rx="14"/><text class="t" x="130" y="209">10 | 20</text>
+<rect class="res" x="260" y="174" width="200" height="70" rx="14"/><text class="t" x="360" y="209">40 | 50</text>
+<rect class="res" x="490" y="174" width="200" height="70" rx="14"/><text class="t" x="590" y="209">70 | 80</text>
+<line class="solid" x1="290" y1="246" x2="140" y2="338" marker-end="url(#k)"/>
+<line class="flow" x1="360" y1="246" x2="360" y2="336" marker-end="url(#p)"/>
+<line class="solid" x1="430" y1="246" x2="580" y2="338" marker-end="url(#k)"/>
+<text class="w" x="376" y="296">②</text>
+<text class="l" x="30" y="306">리프</text>
+<rect class="res" x="30" y="344" width="180" height="70" rx="14"/><text class="ts" x="120" y="379">30 … 39</text>
+<rect class="ok" x="270" y="344" width="180" height="70" rx="14"/><text class="ts" x="360" y="379">40 … 49</text>
+<rect class="res" x="510" y="344" width="180" height="70" rx="14"/><text class="ts" x="600" y="379">50 … 59</text>
+<line class="solid" x1="214" y1="379" x2="262" y2="379" marker-end="url(#k)"/>
+<line class="solid" x1="454" y1="379" x2="502" y2="379" marker-end="url(#k)"/>
+<text class="w" x="360" y="456" text-anchor="middle">45 검색: ① → ② → 리프에서 찾음</text>
+<text class="cap" x="360" y="512">리프는 정렬된 채 이어져 있어 옆으로 계속 읽는다</text>
+</svg>

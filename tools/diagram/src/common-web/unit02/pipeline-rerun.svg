@@ -1,0 +1,29 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="130" y="36">크기·위치</text><text class="ts" x="130" y="76" style="font-weight:500;fill:#666">width, left</text>
+<text class="t" x="360" y="36">색</text><text class="ts" x="360" y="76" style="font-weight:500;fill:#666">color</text>
+<text class="t" x="590" y="36">변형·투명도</text><text class="ts" x="590" y="76" style="font-weight:500;fill:#666">transform</text>
+
+<rect class="res" x="30" y="108" width="200" height="66" rx="14"/><text class="ts" x="130" y="141">스타일</text>
+<rect class="res" x="30" y="208" width="200" height="66" rx="14"/><text class="ts" x="130" y="241">레이아웃</text>
+<rect class="res" x="30" y="308" width="200" height="66" rx="14"/><text class="ts" x="130" y="341">페인트</text>
+<rect class="res" x="30" y="408" width="200" height="66" rx="14"/><text class="ts" x="130" y="441">합성</text>
+
+<rect class="res" x="260" y="108" width="200" height="66" rx="14"/><text class="ts" x="360" y="141">스타일</text>
+<rect class="ghost" x="260" y="208" width="200" height="66" rx="14"/><text class="ts" x="360" y="241" style="fill:#999">건너뜀</text>
+<rect class="res" x="260" y="308" width="200" height="66" rx="14"/><text class="ts" x="360" y="341">페인트</text>
+<rect class="res" x="260" y="408" width="200" height="66" rx="14"/><text class="ts" x="360" y="441">합성</text>
+
+<rect class="res" x="490" y="108" width="200" height="66" rx="14"/><text class="ts" x="590" y="141">스타일</text>
+<rect class="ghost" x="490" y="208" width="200" height="66" rx="14"/><text class="ts" x="590" y="241" style="fill:#999">건너뜀</text>
+<rect class="ghost" x="490" y="308" width="200" height="66" rx="14"/><text class="ts" x="590" y="341" style="fill:#999">건너뜀</text>
+<rect class="res" x="490" y="408" width="200" height="66" rx="14"/><text class="ts" x="590" y="441">합성</text>
+
+<path class="flow" d="M130,176 L130,204" marker-end="url(#p)"/><path class="flow" d="M130,276 L130,304" marker-end="url(#p)"/><path class="flow" d="M130,376 L130,404" marker-end="url(#p)"/>
+<path class="flow" d="M360,176 L360,204" marker-end="url(#p)"/><path class="flow" d="M360,276 L360,304" marker-end="url(#p)"/><path class="flow" d="M360,376 L360,404" marker-end="url(#p)"/>
+<path class="flow" d="M590,176 L590,204" marker-end="url(#p)"/><path class="flow" d="M590,276 L590,304" marker-end="url(#p)"/><path class="flow" d="M590,376 L590,404" marker-end="url(#p)"/>
+
+<text class="t" x="130" y="510">Reflow</text>
+<text class="t" x="360" y="510">Repaint</text>
+<text class="t" x="590" y="510">합성만</text>
+<text class="cap" x="360" y="566">건너뛰는 단계가 많을수록 싸다</text>
+</svg>

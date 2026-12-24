@@ -1,0 +1,20 @@
+<svg width="720" height="670" viewBox="0 0 720 670" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30">허브 — 모두가 한 선을 공유</text>
+<rect class="box" x="60" y="55" width="180" height="70" rx="14"/><text class="t" x="150.0" y="90.0">호스트 A</text>
+<rect class="box" x="270" y="55" width="180" height="70" rx="14"/><text class="t" x="360.0" y="90.0">호스트 B</text>
+<rect class="box" x="480" y="55" width="180" height="70" rx="14"/><text class="t" x="570.0" y="90.0">호스트 C</text>
+<line class="flowr" x1="150" y1="127" x2="150" y2="205" marker-end="url(#rd)"/>
+<line class="flowr" x1="360" y1="127" x2="360" y2="205" marker-end="url(#rd)"/>
+<line class="flow" x1="570" y1="208" x2="570" y2="130" marker-end="url(#p)"/>
+<text class="r" x="255" y="172" text-anchor="middle">충돌</text>
+<rect class="bad" x="40" y="210" width="640" height="70" rx="14"/><text class="t" x="360.0" y="245.0">허브 (받은 신호를 모든 포트로 복제)</text>
+<text class="l" x="40" y="330">스위치 — 포트마다 별도 링크</text>
+<rect class="box" x="60" y="355" width="180" height="70" rx="14"/><text class="t" x="150.0" y="390.0">호스트 A</text>
+<rect class="box" x="270" y="355" width="180" height="70" rx="14"/><text class="t" x="360.0" y="390.0">호스트 B</text>
+<rect class="box" x="480" y="355" width="180" height="70" rx="14"/><text class="t" x="570.0" y="390.0">호스트 C</text>
+<line class="solid" x1="150" y1="431" x2="150" y2="505" marker-start="url(#k)" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="431" x2="360" y2="505" marker-start="url(#k)" marker-end="url(#k)"/>
+<line class="solid" x1="570" y1="431" x2="570" y2="505" marker-start="url(#k)" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="510" width="640" height="70" rx="14"/><text class="t" x="360.0" y="545.0">스위치 (송신·수신 경로 분리)</text>
+<text class="cap" x="360" y="640" text-anchor="middle">충돌 도메인: 허브는 하나, 스위치는 포트마다</text>
+</svg>

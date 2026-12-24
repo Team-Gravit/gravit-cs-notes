@@ -1,0 +1,11 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="60">① 로딩</text><text class="m" x="360" y="98" text-anchor="middle">.class를 읽어 메타스페이스에 배치</text>
+<line class="flow" x1="360" y1="126" x2="360" y2="164" marker-end="url(#p)"/>
+<rect class="res" x="40" y="172" width="640" height="210" rx="14"/><text class="t" x="360" y="204">② 링킹</text>
+<rect class="box" x="60" y="232" width="190" height="130" rx="14"/><text class="t" x="155" y="272">검증</text><text class="m" x="155" y="318" text-anchor="middle">타입 검사</text>
+<rect class="box" x="265" y="232" width="190" height="130" rx="14"/><text class="t" x="360" y="272">준비</text><text class="m" x="360" y="318" text-anchor="middle">기본값 대입</text>
+<rect class="box" x="470" y="232" width="190" height="130" rx="14"/><text class="t" x="565" y="272">분석</text><text class="m" x="565" y="318" text-anchor="middle">참조 확정</text>
+<line class="flow" x1="360" y1="388" x2="360" y2="426" marker-end="url(#p)"/>
+<rect class="box" x="40" y="434" width="640" height="90" rx="14"/><text class="t" x="360" y="464">③ 초기화</text><text class="m" x="360" y="502" text-anchor="middle">static 코드 실행 (&lt;clinit&gt;)</text>
+<text class="cap" x="360" y="566">static 변수는 준비에서 기본값, 초기화에서 실제 값</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 두 모듈이 각각 providers에 등록</text>
+<rect class="box" x="40" y="62" width="280" height="80" rx="14"/><text class="t" x="180" y="102">UsersModule</text>
+<rect class="bad" x="440" y="62" width="240" height="80" rx="14"/><text class="t" x="560" y="102">Cache #1</text>
+<line class="solid" x1="324" y1="102" x2="432" y2="102" marker-end="url(#k)"/>
+<rect class="box" x="40" y="162" width="280" height="80" rx="14"/><text class="t" x="180" y="202">OrdersModule</text>
+<rect class="bad" x="440" y="162" width="240" height="80" rx="14"/><text class="t" x="560" y="202">Cache #2</text>
+<line class="solid" x1="324" y1="202" x2="432" y2="202" marker-end="url(#k)"/>
+<text class="l" x="40" y="304" style="font-weight:700">② CacheModule이 export, 나머지는 import</text>
+<rect class="box" x="40" y="326" width="280" height="80" rx="14"/><text class="t" x="180" y="366">UsersModule</text>
+<rect class="box" x="40" y="426" width="280" height="80" rx="14"/><text class="t" x="180" y="466">OrdersModule</text>
+<rect class="ok" x="440" y="376" width="240" height="80" rx="14"/><text class="t" x="560" y="416">Cache #1 (공유)</text>
+<line class="solid" x1="324" y1="376" x2="432" y2="400" marker-end="url(#k)"/>
+<line class="solid" x1="324" y1="456" x2="432" y2="432" marker-end="url(#k)"/>
+<text class="cap" x="360" y="544">인스턴스는 providers에 적은 횟수만큼 만들어진다</text>
+</svg>

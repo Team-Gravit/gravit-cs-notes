@@ -1,0 +1,13 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="180" height="70" rx="14"/><text class="t" x="130" y="65">요청</text>
+<line class="flow" x1="222" y1="65" x2="288" y2="65" marker-end="url(#p)"/>
+<rect class="res" x="292" y="30" width="388" height="70" rx="14"/><text class="t" x="486" y="65">URLCache 조회</text>
+<line class="solid" x1="60" y1="102" x2="60" y2="450"/>
+<line class="flow" x1="60" y1="190" x2="96" y2="190" marker-end="url(#p)"/>
+<line class="flow" x1="60" y1="320" x2="96" y2="320" marker-end="url(#p)"/>
+<line class="flow" x1="60" y1="450" x2="96" y2="450" marker-end="url(#p)"/>
+<rect class="ok" x="100" y="140" width="580" height="100" rx="14"/><text class="t" x="390" y="176">① max-age 이내</text><text class="ts" x="390" y="212">네트워크 없이 즉시 응답</text>
+<rect class="box" x="100" y="270" width="580" height="100" rx="14"/><text class="t" x="390" y="306">② 만료 + ETag 있음</text><text class="ts" x="390" y="342">조건부 요청 → 304면 캐시 재사용</text>
+<rect class="box" x="100" y="400" width="580" height="100" rx="14"/><text class="t" x="390" y="436">③ 캐시 없음 · no-store</text><text class="ts" x="390" y="472">일반 요청 (no-store는 저장 안 함)</text>
+<text class="cap" x="360" y="566">서버 헤더가 "네트워크를 쓸지"를 결정한다</text>
+</svg>

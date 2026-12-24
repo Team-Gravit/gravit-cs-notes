@@ -1,0 +1,10 @@
+<svg width="720" height="676" viewBox="0 0 720 676" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="104" rx="14"/><text class="t" x="360" y="63">① 공격자가 게시글을 쓴다</text><text class="ts" x="360" y="101" style="font-weight:500;fill:#555">내용에 악성 스크립트를 넣는다</text>
+<line class="flow" x1="360" y1="138" x2="360" y2="176" marker-end="url(#p)"/>
+<rect class="res" x="40" y="184" width="640" height="104" rx="14"/><text class="t" x="360" y="236">② 서버가 DB에 그대로 저장</text>
+<line class="flow" x1="360" y1="292" x2="360" y2="330" marker-end="url(#p)"/>
+<rect class="box" x="40" y="338" width="640" height="104" rx="14"/><text class="t" x="360" y="371">③ 피해자가 글을 연다</text><text class="ts" x="360" y="409" style="font-weight:500;fill:#555">서버가 DB 값을 HTML에 넣어 응답</text>
+<line class="flow" x1="360" y1="446" x2="360" y2="484" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="492" width="640" height="104" rx="14"/><text class="t" x="360" y="525">④ 피해자 브라우저에서 실행</text><text class="ts" x="360" y="563" style="font-weight:500;fill:#555">글을 여는 사람마다 반복된다</text>
+<text class="cap" x="360" y="652">한 번 저장되면 열람자 모두가 피해자가 된다</text>
+</svg>

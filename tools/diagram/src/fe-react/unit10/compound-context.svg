@@ -1,0 +1,11 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="110" y="30" width="500" height="100" rx="14"/><text class="t" x="360" y="68">Tabs (Provider)</text><text class="ts" x="360" y="104" style="fill:#555">active · setActive 소유</text>
+<rect class="box" x="30" y="250" width="300" height="90" rx="14"/><text class="t" x="180" y="295">Tabs.Tab</text>
+<rect class="box" x="390" y="250" width="300" height="90" rx="14"/><text class="t" x="540" y="295">Tabs.Panel</text>
+<line class="flow" x1="180" y1="246" x2="180" y2="136" marker-end="url(#p)"/><text class="w" x="166" y="200" text-anchor="end">setActive</text>
+<line class="solid" x1="540" y1="136" x2="540" y2="244" marker-end="url(#k)"/><text class="l" x="552" y="200">active 읽기</text>
+<rect class="bad" x="30" y="440" width="300" height="90" rx="14"/><text class="t" x="180" y="470">Tabs 밖의</text><text class="t" x="180" y="506">Tabs.Tab</text>
+<line class="flowr" x1="334" y1="485" x2="384" y2="485" marker-end="url(#rd)"/>
+<rect class="bad" x="390" y="440" width="300" height="90" rx="14"/><text class="t" x="540" y="470">context가 null</text><text class="t" x="540" y="506">→ 에러 throw</text>
+<text class="cap" x="360" y="580">상태는 Provider 한 곳, 자식은 Context로 읽는다</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="130" rx="14"/><text class="t" x="360" y="52">① 개념적 — 무엇을 저장하나</text><text class="ts" x="360" y="92" style="font-weight:500">엔터티: 회원 · 게시글 · 태그</text><text class="ts" x="360" y="128" style="font-weight:500">게시글 – 태그는 M:N 관계</text>
+<line class="flow" x1="360" y1="152" x2="360" y2="196" marker-end="url(#p)"/><text class="w" x="378" y="180">구체화</text>
+<rect class="box" x="40" y="206" width="640" height="130" rx="14"/><text class="t" x="360" y="238">② 논리적 — 어떻게 쪼개나</text><text class="ts" x="360" y="278" style="font-weight:500">속성·식별자 정의, 정규화</text><text class="ts" x="360" y="314" style="font-weight:500">M:N → 연결 엔터티 post_tags</text>
+<line class="flow" x1="360" y1="338" x2="360" y2="382" marker-end="url(#p)"/><text class="w" x="378" y="366">구체화</text>
+<rect class="res" x="40" y="392" width="640" height="130" rx="14"/><text class="t" x="360" y="424">③ 물리적 — DBMS에 어떻게 담나</text><text class="ts" x="360" y="464" style="font-weight:500">DECIMAL · DATETIME 등 타입 지정</text><text class="ts" x="360" y="500" style="font-weight:500">태그 검색용 tag_id 인덱스</text>
+<text class="cap" x="360" y="574">논리까지는 DBMS와 무관, 물리에서 DBMS가 정해진다</text>
+</svg>

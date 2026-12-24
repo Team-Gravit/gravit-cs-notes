@@ -1,0 +1,10 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="200" height="170" rx="14"/><text class="t" x="130" y="70">헤더</text><text class="ts" x="130" y="120">alg: HS256</text><text class="ts" x="130" y="160">서명 알고리즘</text>
+<rect class="box" x="260" y="30" width="200" height="170" rx="14"/><text class="t" x="360" y="70">페이로드</text><text class="ts" x="360" y="120">userId, role</text><text class="ts" x="360" y="160">exp (만료)</text>
+<rect class="res" x="490" y="30" width="200" height="170" rx="14"/><text class="t" x="590" y="70">서명</text><text class="ts" x="590" y="120">변조 검증용</text><text class="ts" x="590" y="160">비밀키 필요</text>
+<text class="t" x="245" y="115">.</text><text class="t" x="475" y="115">.</text>
+<line class="solid" x1="130" y1="204" x2="130" y2="252" marker-end="url(#k)"/><line class="solid" x1="360" y1="204" x2="360" y2="252" marker-end="url(#k)"/>
+<rect class="res" x="40" y="260" width="640" height="80" rx="14"/><text class="ts" x="360" y="300">HMAC-SHA256(헤더.페이로드, 비밀키)</text>
+<line class="solid" x1="590" y1="258" x2="590" y2="206" marker-end="url(#k)"/>
+<text class="cap" x="360" y="395">서명은 헤더와 페이로드 전체로 계산한 값이다</text>
+</svg>

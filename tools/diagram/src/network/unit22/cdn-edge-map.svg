@@ -1,0 +1,16 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="130" y="30" width="460" height="90" rx="14"/><text class="t" x="360" y="60">오리진 서버 (미국)</text><text class="ts" x="360" y="99" style="font-weight:500;fill:#555">원본 콘텐츠</text>
+<line class="flow" x1="240" y1="122" x2="120" y2="226" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="122" x2="360" y2="226" marker-end="url(#p)"/>
+<line class="flow" x1="480" y1="122" x2="600" y2="226" marker-end="url(#p)"/>
+<rect class="res" x="20" y="230" width="200" height="90" rx="14"/><text class="t" x="120" y="275">엣지 서울</text>
+<rect class="res" x="260" y="230" width="200" height="90" rx="14"/><text class="t" x="360" y="275">엣지 도쿄</text>
+<rect class="res" x="500" y="230" width="200" height="90" rx="14"/><text class="t" x="600" y="275">엣지 파리</text>
+<line class="solid" x1="120" y1="400" x2="120" y2="326" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="400" x2="360" y2="326" marker-end="url(#k)"/>
+<line class="solid" x1="600" y1="400" x2="600" y2="326" marker-end="url(#k)"/>
+<rect class="box" x="20" y="404" width="200" height="80" rx="14"/><text class="t" x="120" y="444">한국 사용자</text>
+<rect class="box" x="260" y="404" width="200" height="80" rx="14"/><text class="t" x="360" y="444">일본 사용자</text>
+<rect class="box" x="500" y="404" width="200" height="80" rx="14"/><text class="t" x="600" y="444">유럽 사용자</text>
+<text class="cap" x="360" y="522">가까운 엣지가 오리진의 사본으로 대신 응답한다</text>
+</svg>

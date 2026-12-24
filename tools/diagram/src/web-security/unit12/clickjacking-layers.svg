@@ -1,0 +1,7 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="40" y="30" width="640" height="210" rx="14"/><text class="l" x="64" y="72">① 클릭을 받는 층: 투명 iframe</text>
+<rect class="bad" x="190" y="112" width="340" height="90" rx="14"/><text class="t" x="360" y="157">계정 삭제 (투명)</text>
+<rect class="res" x="40" y="280" width="640" height="210" rx="14"/><text class="l" x="64" y="322">② 눈에 보이는 층: 공격자 페이지</text>
+<rect class="box" x="190" y="362" width="340" height="90" rx="14"/><text class="t" x="360" y="407">경품 받기!</text>
+<text class="cap" x="360" y="535">두 버튼이 같은 자리에 겹쳐 클릭은 위 층이 받는다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="170" height="70" rx="14"/><text class="ts" x="125" y="65">필터·컨트롤러</text>
+<rect class="box" x="230" y="30" width="250" height="70" rx="14"/><text class="ts" x="355" y="65">@Transactional</text>
+<rect class="box" x="500" y="30" width="180" height="70" rx="14"/><text class="ts" x="590" y="65">응답 직렬화</text>
+<text class="l" x="40" y="150" style="font-weight:700">톰캣 스레드 1개</text>
+<rect class="res" x="40" y="168" width="640" height="64" rx="14"/><text class="ts" x="360" y="200">요청 시작부터 응답 끝까지 점유</text>
+<text class="l" x="40" y="274" style="font-weight:700">DB 커넥션 1개</text>
+<rect class="ghost" x="40" y="292" width="190" height="64" rx="14"/>
+<rect class="res" x="230" y="292" width="250" height="64" rx="14"/><text class="ts" x="355" y="324">트랜잭션 동안</text>
+<rect class="ghost" x="480" y="292" width="200" height="64" rx="14" style="stroke:#D33"/><text class="r" x="580" y="324" text-anchor="middle" dominant-baseline="central">OSIV면 연장</text>
+<text class="cap" x="360" y="414">스레드는 요청 전체, 커넥션은 트랜잭션 동안</text>
+</svg>

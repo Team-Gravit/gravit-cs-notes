@@ -1,0 +1,9 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="320" height="80" rx="14"/><text class="t" x="200" y="70">보내는 사람의 메일 앱</text>
+<rect class="res" x="40" y="200" width="320" height="80" rx="14"/><text class="t" x="200" y="240">보내는 쪽 메일 서버</text>
+<rect class="res" x="40" y="370" width="320" height="80" rx="14"/><text class="t" x="200" y="410">받는 쪽 메일 서버</text>
+<rect class="box" x="40" y="540" width="320" height="80" rx="14"/><text class="t" x="200" y="580">받는 사람의 메일 앱</text>
+<line class="flow" x1="200" y1="112" x2="200" y2="192" marker-end="url(#p)"/><text class="w" x="225" y="162">SMTP 587·465</text>
+<line class="flow" x1="200" y1="282" x2="200" y2="362" marker-end="url(#p)"/><text class="w" x="225" y="332">SMTP 25</text>
+<line class="solid" x1="200" y1="538" x2="200" y2="458" marker-end="url(#k)"/><text class="l" x="225" y="508">IMAP·POP3로 가져옴</text>
+</svg>

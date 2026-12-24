@@ -1,0 +1,16 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 경계가 위에 있을 때</text>
+<rect class="box" x="30" y="60" width="660" height="70" rx="14"/><text class="t" x="360" y="95">Page · "use client"</text>
+<rect class="bad" x="30" y="160" width="210" height="100" rx="14"/><text class="t" x="135" y="195">Header</text><text class="m" x="135" y="235" text-anchor="middle">클라이언트</text>
+<rect class="bad" x="255" y="160" width="210" height="100" rx="14"/><text class="t" x="360" y="195">Article</text><text class="m" x="360" y="235" text-anchor="middle">클라이언트</text>
+<rect class="bad" x="480" y="160" width="210" height="100" rx="14"/><text class="t" x="585" y="195">LikeButton</text><text class="m" x="585" y="235" text-anchor="middle">클라이언트</text>
+<line class="solid" x1="135" y1="132" x2="135" y2="152" marker-end="url(#k)"/><line class="solid" x1="360" y1="132" x2="360" y2="152" marker-end="url(#k)"/><line class="solid" x1="585" y1="132" x2="585" y2="152" marker-end="url(#k)"/>
+<text class="r" x="30" y="302">번들: 페이지 전체</text>
+<text class="l" x="30" y="370" style="font-weight:700">② 경계를 잎으로 내렸을 때</text>
+<rect class="box" x="30" y="390" width="660" height="70" rx="14"/><text class="t" x="360" y="425">Page (서버)</text>
+<rect class="ok" x="30" y="490" width="210" height="100" rx="14"/><text class="t" x="135" y="525">Header</text><text class="m" x="135" y="565" text-anchor="middle">서버</text>
+<rect class="ok" x="255" y="490" width="210" height="100" rx="14"/><text class="t" x="360" y="525">Article</text><text class="m" x="360" y="565" text-anchor="middle">서버 · 번들 0</text>
+<rect class="box" x="480" y="490" width="210" height="100" rx="14"/><text class="t" x="585" y="525">LikeButton</text><text class="m" x="585" y="565" text-anchor="middle">클라이언트</text>
+<line class="solid" x1="135" y1="462" x2="135" y2="482" marker-end="url(#k)"/><line class="solid" x1="360" y1="462" x2="360" y2="482" marker-end="url(#k)"/><line class="solid" x1="585" y1="462" x2="585" y2="482" marker-end="url(#k)"/>
+<text class="g" x="30" y="630">번들: 버튼 하나</text>
+</svg>

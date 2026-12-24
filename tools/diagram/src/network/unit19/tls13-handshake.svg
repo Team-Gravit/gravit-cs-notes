@@ -1,0 +1,13 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">클라이언트</text><line class="tick" x1="190" y1="94" x2="190" y2="700"/>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">서버</text><line class="tick" x1="530" y1="94" x2="530" y2="700"/>
+<rect class="box" x="35" y="113" width="310" height="96" rx="14"/><text class="t" x="190" y="143">① ClientHello</text><text class="ts" x="190" y="179" style="font-weight:500;fill:#555">key_share(x25519)</text>
+<rect class="box" x="375" y="235" width="310" height="96" rx="14"/><text class="t" x="530" y="265">② ServerHello</text><text class="ts" x="530" y="301" style="font-weight:500;fill:#555">인증서·Finished</text>
+<rect class="box" x="35" y="357" width="310" height="96" rx="14"/><text class="t" x="190" y="387">③ 인증서 검증</text><text class="ts" x="190" y="423" style="font-weight:500;fill:#555">세션 키 계산</text>
+<rect class="ok" x="35" y="479" width="310" height="96" rx="14"/><text class="t" x="190" y="509">④ Finished</text><text class="ts" x="190" y="545" style="font-weight:500;fill:#555">+ 첫 HTTP 요청</text>
+<rect class="ok" x="375" y="601" width="310" height="96" rx="14"/><text class="t" x="530" y="631">⑤ 응답</text><text class="ts" x="530" y="667" style="font-weight:500;fill:#555">(암호화됨)</text>
+<path class="flow" d="M349,161 C359,161 359,283 369,283" marker-end="url(#p)"/>
+<path class="flow" d="M371,283 C361,283 361,405 351,405" marker-end="url(#p)"/>
+<path class="flow" d="M349,527 C359,527 359,649 369,649" marker-end="url(#p)"/>
+<text class="cap" x="360" y="752">왕복 1회(1-RTT) 뒤 첫 요청을 보낸다</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg width="720" height="730" viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="220" y="30" width="280" height="70" rx="14"/><text class="t" x="360" y="65">파일 확장자</text>
+<line class="flow" x1="330" y1="102" x2="140" y2="142" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="102" x2="360" y2="142" marker-end="url(#p)"/>
+<line class="flow" x1="390" y1="102" x2="580" y2="142" marker-end="url(#p)"/>
+<rect class="box" x="30" y="150" width="200" height="70" rx="14"/><text class="t" x="130" y="185">.mjs</text>
+<rect class="box" x="260" y="150" width="200" height="70" rx="14"/><text class="t" x="360" y="185">.cjs</text>
+<rect class="box" x="490" y="150" width="200" height="70" rx="14"/><text class="t" x="590" y="185">.js</text>
+<line class="solid" x1="130" y1="222" x2="130" y2="262" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="222" x2="360" y2="262" marker-end="url(#k)"/>
+<line class="solid" x1="590" y1="222" x2="590" y2="262" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="270" width="200" height="70" rx="14"/><text class="t" x="130" y="305">ESM</text>
+<rect class="ok" x="260" y="270" width="200" height="70" rx="14"/><text class="t" x="360" y="305">CommonJS</text>
+<rect class="res" x="490" y="270" width="200" height="70" rx="14"/><text class="t" x="590" y="305">type 필드?</text>
+<line class="flow" x1="550" y1="342" x2="140" y2="402" marker-end="url(#p)"/>
+<line class="flow" x1="580" y1="342" x2="365" y2="402" marker-end="url(#p)"/>
+<line class="flow" x1="590" y1="342" x2="590" y2="402" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="410" width="200" height="84" rx="14"/><text class="t" x="130" y="437">module</text><text class="ts" x="130" y="473" style="font-weight:500;fill:#555">→ ESM</text>
+<rect class="ok" x="260" y="410" width="200" height="84" rx="14"/><text class="t" x="360" y="437">commonjs</text><text class="ts" x="360" y="473" style="font-weight:500;fill:#555">→ CommonJS</text>
+<rect class="ok" x="490" y="410" width="200" height="84" rx="14"/><text class="t" x="590" y="437">없음</text><text class="ts" x="590" y="473" style="font-weight:500;fill:#555">→ 구문 감지</text>
+<line class="flow" x1="590" y1="496" x2="590" y2="538" marker-end="url(#p)"/>
+<rect class="ghost" x="30" y="546" width="660" height="100" rx="14"/><text class="t" x="360" y="580">import·export 구문이 있으면 ESM</text><text class="ts" x="360" y="618" style="font-weight:500;fill:#555">Node 22.7+ · 20.19+ 에서 기본 켜짐</text>
+<text class="cap" x="360" y="692">확장자가 먼저, .js는 type 필드가 정한다</text>
+</svg>

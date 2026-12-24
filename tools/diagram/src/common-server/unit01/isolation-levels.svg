@@ -1,0 +1,9 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="130" y="30" width="560" height="100" rx="14"/><text class="t" x="410" y="62">READ UNCOMMITTED</text><text class="ts" x="410" y="100">세 가지 모두 발생</text>
+<rect class="box" x="130" y="150" width="560" height="100" rx="14"/><text class="t" x="410" y="182">READ COMMITTED</text><text class="ts" x="410" y="220">Dirty Read 차단</text>
+<rect class="box" x="130" y="270" width="560" height="100" rx="14"/><text class="t" x="410" y="302">REPEATABLE READ</text><text class="ts" x="410" y="340">+ Non-Repeatable Read 차단</text>
+<rect class="ok" x="130" y="390" width="560" height="100" rx="14"/><text class="t" x="410" y="422">SERIALIZABLE</text><text class="ts" x="410" y="460">+ Phantom Read 차단</text>
+<line class="solid" x1="80" y1="40" x2="80" y2="478" marker-end="url(#k)"/>
+<text class="l" x="52" y="260" text-anchor="middle" transform="rotate(-90 52 260)">더 엄격하게</text>
+<text class="cap" x="360" y="545">아래로 갈수록 정합성은 오르고 동시성은 준다</text>
+</svg>

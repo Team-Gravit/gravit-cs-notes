@@ -1,0 +1,19 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="cap" x="360" y="46">bank.com에 로그인한 채 evil.com을 열면</text>
+<rect class="box" x="30" y="80" width="230" height="190" rx="14"/>
+<text class="t" x="145" y="150">evil.com의</text>
+<text class="t" x="145" y="192">스크립트</text>
+<rect class="res" x="460" y="80" width="230" height="190" rx="14"/>
+<text class="t" x="575" y="175">bank.com</text>
+<text class="ts" x="360" y="98">① 요청 + 쿠키</text>
+<path class="flow" d="M266,128 L452,128" marker-end="url(#p)"/>
+<path class="flow" d="M454,222 L268,222" marker-end="url(#p)"/>
+<text class="ts" x="360" y="250">② 내 잔액</text>
+<text class="l" x="30" y="326" style="font-weight:700">③ 응답을 스크립트에 넘길까?</text>
+<rect class="bad" x="30" y="346" width="660" height="96" rx="14"/>
+<text class="t" x="360" y="376">SOP가 없다면: 넘긴다</text>
+<text class="ts" x="360" y="416">잔액을 읽어 공격자 서버로 전송</text>
+<rect class="ok" x="30" y="462" width="660" height="96" rx="14"/>
+<text class="t" x="360" y="492">SOP가 있으면: 넘기지 않는다</text>
+<text class="ts" x="360" y="532">출처가 다르므로 읽기 차단</text>
+</svg>

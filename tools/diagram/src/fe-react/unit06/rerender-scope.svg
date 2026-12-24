@@ -1,0 +1,13 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① state가 Page에 있을 때 (키 입력마다)</text>
+<rect class="bad" x="40" y="60" width="640" height="76" rx="14"/><text class="t" x="360" y="98">Page: state 변경 → 렌더</text>
+<line class="solid" x1="190" y1="138" x2="190" y2="176" marker-end="url(#k)"/><line class="solid" x1="530" y1="138" x2="530" y2="176" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="180" width="300" height="92" rx="14"/><text class="t" x="190" y="209">input</text><text class="ts" x="190" y="246" style="font-weight:500;fill:#555">렌더됨</text>
+<rect class="bad" x="380" y="180" width="300" height="92" rx="14"/><text class="t" x="530" y="209">HeavyList</text><text class="ts" x="530" y="246" style="font-weight:500;fill:#555">불필요한 렌더</text>
+<text class="l" x="40" y="336" style="font-weight:700">② state를 SearchInput으로 내렸을 때</text>
+<rect class="box" x="40" y="356" width="640" height="76" rx="14"/><text class="t" x="360" y="394">Page: 렌더 안 함</text>
+<line class="solid" x1="190" y1="434" x2="190" y2="472" marker-end="url(#k)"/><line class="solid" x1="530" y1="434" x2="530" y2="472" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="476" width="300" height="92" rx="14"/><text class="t" x="190" y="505">SearchInput</text><text class="ts" x="190" y="542" style="font-weight:500;fill:#555">state 보유 · 렌더</text>
+<rect class="ghost" x="380" y="476" width="300" height="92" rx="14"/><text class="t" x="530" y="505">HeavyList</text><text class="ts" x="530" y="542" style="font-weight:500;fill:#555">건너뜀</text>
+<text class="cap" x="360" y="610">state가 있는 컴포넌트와 그 자식만 다시 그려진다</text>
+</svg>

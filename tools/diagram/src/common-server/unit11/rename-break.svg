@@ -1,0 +1,10 @@
+<svg width="720" height="538" viewBox="0 0 720 538" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="280" height="100" rx="14"/><text class="t" x="180" y="60">v2 인스턴스</text><text class="ts" x="180" y="100">새 컬럼만 쓴다</text>
+<rect class="box" x="400" y="30" width="280" height="100" rx="14"/><text class="t" x="540" y="60">v1 인스턴스</text><text class="ts" x="540" y="100">옛 컬럼만 읽는다</text>
+<rect class="res" x="20" y="270" width="680" height="190" rx="14"/><text class="t" x="360" y="304">DB: 방금 가입한 회원의 행</text>
+<rect class="box" x="40" y="340" width="280" height="100" rx="14"/><text class="t" x="180" y="370">nickname</text><text class="ts" x="180" y="410">'lee'</text>
+<rect class="bad" x="400" y="340" width="280" height="100" rx="14"/><text class="t" x="540" y="370">user_name</text><text class="ts" x="540" y="410">NULL</text>
+<line class="flow" x1="180" y1="134" x2="180" y2="332" marker-end="url(#p)"/><text class="w" x="198" y="208">① 가입 저장</text>
+<line class="flowr" x1="540" y1="332" x2="540" y2="138" marker-end="url(#rd)"/><text class="r" x="522" y="194" text-anchor="end">② 이름 조회</text><text class="r" x="522" y="232" text-anchor="end">→ 빈 값</text>
+<text class="cap" x="360" y="508">한쪽 버전이 쓴 값을 다른 버전이 못 읽는다</text>
+</svg>

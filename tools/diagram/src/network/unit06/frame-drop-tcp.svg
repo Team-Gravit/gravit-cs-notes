@@ -1,0 +1,21 @@
+<svg width="720" height="770" viewBox="0 0 720 770" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="52">① 송신 측: 프레임 전송</text>
+<text class="ts" x="360" y="90" style="font-weight:500;fill:#555">이더넷 프레임을 링크로 보냄</text>
+<rect class="bad" x="40" y="210" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="242">② 수신 측: FCS 불일치</text>
+<text class="ts" x="360" y="280" style="font-weight:500;fill:#555">폐기 · 송신 측에 알림 없음</text>
+<rect class="box" x="40" y="400" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="432">③ 송신 측: ACK가 안 옴</text>
+<text class="ts" x="360" y="470" style="font-weight:500;fill:#555">TCP 타이머 만료</text>
+<rect class="ok" x="40" y="590" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="622">④ 수신 측: 재전송본 도착</text>
+<text class="ts" x="360" y="660" style="font-weight:500;fill:#555">FCS 일치 → 상위 계층으로 전달</text>
+<line class="flowr" x1="300" y1="124" x2="300" y2="202" marker-end="url(#rd)"/>
+<text class="r" x="330" y="163" dominant-baseline="central">비트 오류</text>
+<line class="solid" x1="300" y1="314" x2="300" y2="392" marker-end="url(#k)"/>
+<text class="l" x="330" y="353" dominant-baseline="central">응답 없음</text>
+<line class="flow" x1="300" y1="504" x2="300" y2="582" marker-end="url(#p)"/>
+<text class="w" x="330" y="543" dominant-baseline="central">TCP 재전송</text>
+<text class="cap" x="360" y="740">복구는 링크가 아닌 TCP가 한다</text>
+</svg>

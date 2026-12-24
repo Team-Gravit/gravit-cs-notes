@@ -1,0 +1,14 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">B(무게 2, 가치 10) 처리 전: [0,6,6,6,6,6]</text>
+<text class="l" x="40" y="100" style="font-weight:700">① w를 작은 쪽 → 큰 쪽으로</text>
+<text class="m" x="40" y="132">dp[4]를 구할 때 dp[2]는 이미 B를 넣은 값</text>
+<rect class="box" x="40" y="150" width="100" height="70"/><rect class="box" x="140" y="150" width="100" height="70"/><rect class="box" x="240" y="150" width="100" height="70"/><rect class="box" x="340" y="150" width="100" height="70"/><rect class="bad" x="440" y="150" width="100" height="70"/><rect class="bad" x="540" y="150" width="100" height="70"/>
+<text class="t" x="90" y="185">0</text><text class="t" x="190" y="185">6</text><text class="t" x="290" y="185">10</text><text class="t" x="390" y="185">16</text><text class="t" x="490" y="185">20</text><text class="t" x="590" y="185">26</text>
+<text class="m" x="90" y="246" text-anchor="middle">w=0</text><text class="m" x="190" y="246" text-anchor="middle">1</text><text class="m" x="290" y="246" text-anchor="middle">2</text><text class="m" x="390" y="246" text-anchor="middle">3</text><text class="m" x="490" y="246" text-anchor="middle">4</text><text class="m" x="590" y="246" text-anchor="middle">5</text>
+<text class="r" x="40" y="290">B가 중복 선택됨 (w=4: B+B = 20)</text>
+<text class="l" x="40" y="350" style="font-weight:700">② w를 큰 쪽 → 작은 쪽으로</text>
+<text class="m" x="40" y="382">dp[4]를 구할 때 dp[2]는 아직 이전 물건까지의 값</text>
+<rect class="box" x="40" y="400" width="100" height="70"/><rect class="box" x="140" y="400" width="100" height="70"/><rect class="box" x="240" y="400" width="100" height="70"/><rect class="ok" x="340" y="400" width="100" height="70"/><rect class="ok" x="440" y="400" width="100" height="70"/><rect class="ok" x="540" y="400" width="100" height="70"/>
+<text class="t" x="90" y="435">0</text><text class="t" x="190" y="435">6</text><text class="t" x="290" y="435">10</text><text class="t" x="390" y="435">16</text><text class="t" x="490" y="435">16</text><text class="t" x="590" y="435">16</text>
+<text class="cap" x="360" y="528">갱신 전의 값을 읽어야 물건이 한 번만 쓰인다</text>
+</svg>

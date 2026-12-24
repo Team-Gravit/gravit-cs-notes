@@ -1,0 +1,15 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="210" y="40" text-anchor="middle" style="font-weight:700">Front(앞)</text>
+<text class="l" x="510" y="40" text-anchor="middle" style="font-weight:700">Rear(뒤)</text>
+<rect class="res" x="160" y="64" width="100" height="84" rx="10"/><text class="t" x="210" y="106">10</text>
+<rect class="box" x="260" y="64" width="100" height="84" rx="10"/><text class="t" x="310" y="106">20</text>
+<rect class="box" x="360" y="64" width="100" height="84" rx="10"/><text class="t" x="410" y="106">30</text>
+<rect class="res" x="460" y="64" width="100" height="84" rx="10"/><text class="t" x="510" y="106">40</text>
+<rect class="box" x="30" y="236" width="320" height="104" rx="14"/>
+<text class="ts" x="190" y="266">addFirst()</text><text class="ts" x="190" y="312">removeFirst()</text>
+<rect class="box" x="370" y="236" width="320" height="104" rx="14"/>
+<text class="ts" x="530" y="266">addLast()</text><text class="ts" x="530" y="312">removeLast()</text>
+<line class="flow" x1="190" y1="232" x2="205" y2="156" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="232" x2="515" y2="156" marker-end="url(#p)"/>
+<text class="cap" x="360" y="382">양쪽 끝 모두에서 넣고 뺀다</text>
+</svg>

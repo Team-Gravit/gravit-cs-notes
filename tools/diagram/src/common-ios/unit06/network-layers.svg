@@ -1,0 +1,10 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="140" y="30" width="440" height="90" rx="14"/><text class="t" x="360" y="75">View · ViewModel</text>
+<line class="solid" x1="360" y1="122" x2="360" y2="176" marker-end="url(#k)"/><text class="l" x="378" y="156">프로토콜만 안다</text>
+<rect class="res" x="140" y="180" width="440" height="90" rx="14"/><text class="t" x="360" y="225">HTTPClient 프로토콜</text>
+<line class="solid" x1="250" y1="272" x2="190" y2="336" marker-end="url(#k)"/>
+<line class="solid" x1="470" y1="272" x2="530" y2="336" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="340" width="320" height="100" rx="14"/><text class="t" x="190" y="376">URLSessionClient</text><text class="ts" x="190" y="412" style="font-weight:500;fill:#555">운영 · 실제 서버</text>
+<rect class="box" x="390" y="340" width="300" height="100" rx="14"/><text class="t" x="540" y="376">MockClient</text><text class="ts" x="540" y="412" style="font-weight:500;fill:#555">테스트 · 가짜 응답</text>
+<text class="cap" x="360" y="494">호출부는 구현이 바뀌어도 그대로다</text>
+</svg>

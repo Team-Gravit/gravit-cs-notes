@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">value: string | number | null</text>
+<rect class="ok" x="40" y="210" width="280" height="80" rx="14"/><text class="t" x="180" y="250">null (반환)</text>
+<rect class="box" x="400" y="210" width="280" height="80" rx="14"/><text class="t" x="540" y="250">string | number</text>
+<line class="flow" x1="180" y1="114" x2="180" y2="202" marker-end="url(#p)"/><text class="w" x="196" y="164">=== null</text>
+<line class="flow" x1="540" y1="114" x2="540" y2="202" marker-end="url(#p)"/><text class="w" x="556" y="164">아니면</text>
+<rect class="ok" x="300" y="400" width="180" height="80" rx="14"/><text class="t" x="390" y="440">string</text>
+<rect class="ok" x="510" y="400" width="180" height="80" rx="14"/><text class="t" x="600" y="440">number</text>
+<line class="flow" x1="480" y1="294" x2="400" y2="392" marker-end="url(#p)"/><text class="w" x="384" y="346" text-anchor="end">string이면</text>
+<line class="flow" x1="600" y1="294" x2="600" y2="392" marker-end="url(#p)"/><text class="w" x="616" y="346">아니면</text>
+<text class="cap" x="360" y="530">분기를 지날 때마다 타입이 줄어든다</text>
+</svg>

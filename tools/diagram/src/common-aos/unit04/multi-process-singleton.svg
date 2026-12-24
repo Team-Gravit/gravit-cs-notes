@@ -1,0 +1,10 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="20" y="20" width="680" height="190" rx="16"/><text class="l" x="44" y="56" style="font-weight:700">프로세스 A (기본)</text>
+<rect class="box" x="44" y="80" width="300" height="100" rx="14"/><text class="t" x="194" y="115">Application</text><text class="ts" x="194" y="151" style="font-weight:500;fill:#555">인스턴스 1개</text>
+<rect class="ok" x="376" y="80" width="300" height="100" rx="14"/><text class="t" x="526" y="115">싱글턴</text><text class="ts" x="526" y="151" style="font-weight:500;fill:#555">token = "abc"</text>
+<line class="flow" x1="360" y1="214" x2="360" y2="296" marker-end="url(#p)"/><text class="w" x="380" y="256">IPC로만 전달</text>
+<rect class="ghost" x="20" y="300" width="680" height="190" rx="16"/><text class="l" x="44" y="336" style="font-weight:700">프로세스 B (:remote)</text>
+<rect class="box" x="44" y="360" width="300" height="100" rx="14"/><text class="t" x="194" y="395">Application</text><text class="ts" x="194" y="431" style="font-weight:500;fill:#555">새 인스턴스 생성</text>
+<rect class="bad" x="376" y="360" width="300" height="100" rx="14"/><text class="t" x="526" y="395">싱글턴</text><text class="ts" x="526" y="431" style="font-weight:500;fill:#555">token = null</text>
+<text class="cap" x="360" y="530">프로세스마다 Application과 정적 상태가 따로 생긴다</text>
+</svg>

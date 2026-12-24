@@ -1,0 +1,14 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="36" style="font-weight:700">① 입력 후 — 회전해도 둘 다 유지</text>
+<rect class="box" x="30" y="56" width="300" height="96" rx="14"/><text class="t" x="180" y="88">ViewModel</text><text class="ts" x="180" y="124">query = "abc"</text>
+<rect class="res" x="390" y="56" width="300" height="96" rx="14"/><text class="t" x="540" y="88">SavedStateHandle</text><text class="ts" x="540" y="124">"abc"</text>
+<line class="solid" x1="332" y1="104" x2="386" y2="104" marker-end="url(#k)"/>
+<text class="l" x="30" y="206" style="font-weight:700">② 백그라운드에서 프로세스 종료</text>
+<rect class="bad" x="30" y="226" width="300" height="96" rx="14"/><text class="t" x="180" y="258">ViewModel</text><text class="ts" x="180" y="294">사라짐</text>
+<rect class="res" x="390" y="226" width="300" height="96" rx="14"/><text class="t" x="540" y="258">저장된 Bundle</text><text class="ts" x="540" y="294">"abc"</text>
+<text class="l" x="30" y="376" style="font-weight:700">③ 복귀 — Bundle에서 복원</text>
+<rect class="ok" x="30" y="396" width="300" height="96" rx="14"/><text class="t" x="180" y="428">새 ViewModel</text><text class="ts" x="180" y="464">query = "abc"</text>
+<rect class="res" x="390" y="396" width="300" height="96" rx="14"/><text class="t" x="540" y="428">저장된 Bundle</text><text class="ts" x="540" y="464">"abc"</text>
+<line class="flow" x1="388" y1="444" x2="334" y2="444" marker-end="url(#p)"/>
+<text class="cap" x="360" y="536">새 ViewModel은 Bundle의 값으로 복원된다</text>
+</svg>

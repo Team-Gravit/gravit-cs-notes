@@ -1,0 +1,11 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 멤버 함수 — 객체의 실제 타입</text>
+<rect class="box" x="40" y="62" width="290" height="96" rx="14"/><text class="t" x="185" y="94">s.method()</text><text class="ts" x="185" y="130" style="font-weight:500;fill:#555">s는 Shape 변수</text>
+<path class="flow" d="M336,110 L384,110" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="62" width="290" height="96" rx="14"/><text class="t" x="535" y="94">Circle.method()</text><text class="ts" x="535" y="130" style="font-weight:500;fill:#555">실행 중 객체가 Circle</text>
+<text class="l" x="40" y="224" style="font-weight:700">② 확장 함수 — 변수의 선언 타입</text>
+<rect class="box" x="40" y="242" width="290" height="96" rx="14"/><text class="t" x="185" y="274">s.describe()</text><text class="ts" x="185" y="310" style="font-weight:500;fill:#555">s는 Shape 변수</text>
+<path class="flowr" d="M336,290 L384,290" marker-end="url(#rd)"/>
+<rect class="bad" x="390" y="242" width="290" height="96" rx="14"/><text class="t" x="535" y="274">Shape용 확장</text><text class="ts" x="535" y="310" style="font-weight:500;fill:#555">컴파일할 때 고정</text>
+<text class="cap" x="360" y="394">확장 함수는 실제 객체가 아니라 변수 타입을 본다</text>
+</svg>

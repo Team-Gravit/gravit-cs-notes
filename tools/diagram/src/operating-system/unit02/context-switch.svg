@@ -1,0 +1,16 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">프로세스 A</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">프로세스 B</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="ok" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="161.0">A 실행 중</text>
+<rect class="box" x="35.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="265.0">PCB_A에 저장</text>
+<text class="ts" x="190" y="301.0" style="font-weight:500;fill:#555">PC=0x1040</text>
+<rect class="box" x="375.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="387.0">PCB_B에서 복원</text>
+<text class="ts" x="530" y="423.0" style="font-weight:500;fill:#555">PC=0x2008</text>
+<rect class="ok" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="527.0">B 실행 중</text>
+<path class="flow" d="M349.0,283.0 C359.0,283.0 359.0,405.0 369.0,405.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="630">저장·복원하는 동안 어느 프로세스도 실행되지 않는다</text>
+</svg>

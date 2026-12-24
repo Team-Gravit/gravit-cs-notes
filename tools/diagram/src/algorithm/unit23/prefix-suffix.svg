@@ -1,0 +1,18 @@
+<svg width="720" height="390" viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="72" style="dominant-baseline:central">문자열</text>
+<rect class="box" x="190" y="40" width="114" height="64" rx="10"/><text class="t" x="247" y="72">A</text>
+<rect class="box" x="310" y="40" width="114" height="64" rx="10"/><text class="t" x="367" y="72">B</text>
+<rect class="box" x="430" y="40" width="114" height="64" rx="10"/><text class="t" x="487" y="72">A</text>
+<rect class="box" x="550" y="40" width="114" height="64" rx="10"/><text class="t" x="607" y="72">B</text>
+
+<text class="l" x="30" y="166" style="dominant-baseline:central">접두사</text>
+<rect class="ok" x="190" y="134" width="114" height="64" rx="10"/><text class="t" x="247" y="166">A</text>
+<rect class="ok" x="310" y="134" width="114" height="64" rx="10"/><text class="t" x="367" y="166">B</text>
+
+<text class="l" x="30" y="260" style="dominant-baseline:central">접미사</text>
+<rect class="ok" x="430" y="228" width="114" height="64" rx="10"/><text class="t" x="487" y="260">A</text>
+<rect class="ok" x="550" y="228" width="114" height="64" rx="10"/><text class="t" x="607" y="260">B</text>
+
+<text class="g" x="360" y="330" text-anchor="middle">AB = AB</text>
+<text class="cap" x="360" y="372">ABAB에서 접두사=접미사 최대 길이는 2</text>
+</svg>

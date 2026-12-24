@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="230" y="30" width="260" height="80" rx="14"/><text class="t" x="360" y="70">:app</text>
+<rect class="box" x="40" y="220" width="290" height="90" rx="14"/><text class="t" x="185" y="265">:feature:home</text>
+<rect class="box" x="390" y="220" width="290" height="90" rx="14"/><text class="t" x="535" y="265">:feature:checkout</text>
+<rect class="res" x="230" y="420" width="260" height="80" rx="14"/><text class="t" x="360" y="460">:data:book</text>
+<line class="solid" x1="300" y1="114" x2="210" y2="214" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="114" x2="510" y2="214" marker-end="url(#k)"/>
+<line class="solid" x1="210" y1="314" x2="300" y2="414" marker-end="url(#k)"/>
+<line class="solid" x1="510" y1="314" x2="420" y2="414" marker-end="url(#k)"/>
+<line class="flowr" x1="334" y1="265" x2="386" y2="265"/>
+<text class="r" x="360" y="190" text-anchor="middle">직접 참조 ✗</text>
+<text class="cap" x="360" y="538">feature끼리는 서로를 모른다. 이동은 :app이 중재한다</text>
+</svg>

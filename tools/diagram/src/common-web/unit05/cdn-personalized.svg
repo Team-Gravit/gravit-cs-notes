@@ -1,0 +1,18 @@
+<svg width="720" height="680" viewBox="0 0 720 680" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">✕ 사용자 이름이 든 HTML을 캐싱</text>
+<rect class="box" x="30" y="65" width="180" height="90" rx="14"/><text class="t" x="120" y="110">사용자 A</text>
+<rect class="res" x="270" y="65" width="180" height="90" rx="14"/><text class="t" x="360" y="110">CDN</text>
+<rect class="box" x="510" y="65" width="180" height="90" rx="14"/><text class="t" x="600" y="110">사용자 B</text>
+<line class="flow" x1="212" y1="110" x2="262" y2="110" marker-end="url(#p)"/>
+<line class="flowr" x1="452" y1="110" x2="502" y2="110" marker-end="url(#rd)"/>
+<rect class="bad" x="30" y="180" width="660" height="80" rx="14"/><text class="ts" x="360" y="220">A의 요청으로 저장된 “A님” 화면을 B가 받음</text>
+
+<text class="l" x="30" y="330" style="font-weight:700">○ 공통 부분만 캐싱</text>
+<rect class="res" x="30" y="355" width="270" height="100" rx="14"/><text class="t" x="165" y="387">CDN</text><text class="ts" x="165" y="427">공통 HTML</text>
+<rect class="box" x="30" y="485" width="270" height="100" rx="14"/><text class="t" x="165" y="517">API 서버</text><text class="ts" x="165" y="557">사용자 이름</text>
+<rect class="ok" x="450" y="420" width="240" height="100" rx="14"/><text class="t" x="570" y="452">브라우저</text><text class="ts" x="570" y="492">둘을 합침</text>
+<line class="flow" x1="302" y1="405" x2="442" y2="450" marker-end="url(#p)"/>
+<line class="flow" x1="302" y1="535" x2="442" y2="492" marker-end="url(#p)"/>
+
+<text class="cap" x="360" y="650">개인 정보 응답은 공유 캐시에 저장하지 않는다</text>
+</svg>

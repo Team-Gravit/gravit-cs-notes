@@ -1,0 +1,12 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="70" rx="14"/><text class="t" x="360" y="65">클라이언트 (HTTP 요청)</text>
+<line class="solid" x1="360" y1="102" x2="360" y2="142" marker-end="url(#k)"/>
+<rect class="box" x="40" y="144" width="640" height="130" rx="14"/><text class="t" x="360" y="173">톰캣 (서블릿 컨테이너)</text><text class="ts" x="360" y="209">스레드 풀에서 스레드 1개 배정</text><text class="ts" x="360" y="245">Request / Response 생성</text>
+<line class="solid" x1="360" y1="276" x2="360" y2="326" marker-end="url(#k)"/><text class="l" x="376" y="303" style="dominant-baseline:central">같은 스레드로 호출</text>
+<rect class="box" x="40" y="328" width="640" height="70" rx="14"/><text class="t" x="360" y="363">Filter 체인 (서블릿 스펙)</text>
+<line class="solid" x1="360" y1="400" x2="360" y2="440" marker-end="url(#k)"/>
+<rect class="box" x="40" y="442" width="640" height="70" rx="14"/><text class="t" x="360" y="477">DispatcherServlet</text>
+<line class="flow" x1="360" y1="514" x2="360" y2="574" marker-end="url(#p)"/><text class="w" x="376" y="546" style="dominant-baseline:central">컨트롤러 빈 조회·호출</text>
+<rect class="res" x="40" y="576" width="640" height="110" rx="14"/><text class="t" x="360" y="613">ApplicationContext (스프링 컨테이너)</text><text class="ts" x="360" y="649">컨트롤러 빈 (싱글톤, 하나를 공유)</text>
+<text class="cap" x="360" y="732">톰캣은 스레드를 주고, 스프링은 빈으로 요청을 처리한다</text>
+</svg>

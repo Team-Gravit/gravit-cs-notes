@@ -1,0 +1,10 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">n개를 A → C로 (B는 보조 기둥)</text>
+<rect class="box" x="40" y="62" width="640" height="98" rx="14"/><text class="ts" x="360" y="92">① 위의 n−1개를 A → B</text><text class="ts" x="360" y="130" style="font-weight:500;fill:#555">T(n−1)번</text>
+<line class="flow" x1="360" y1="162" x2="360" y2="190" marker-end="url(#p)"/>
+<rect class="res" x="40" y="194" width="640" height="98" rx="14"/><text class="ts" x="360" y="224">② 가장 큰 원판 1개를 A → C</text><text class="ts" x="360" y="262" style="font-weight:500;fill:#555">1번</text>
+<line class="flow" x1="360" y1="294" x2="360" y2="322" marker-end="url(#p)"/>
+<rect class="box" x="40" y="326" width="640" height="98" rx="14"/><text class="ts" x="360" y="356">③ 옮겨 둔 n−1개를 B → C</text><text class="ts" x="360" y="394" style="font-weight:500;fill:#555">T(n−1)번</text>
+<rect class="ok" x="40" y="452" width="640" height="64" rx="12"/><text class="ts" x="360" y="484">T(n) = 2T(n−1) + 1 = 2^n − 1</text>
+<text class="cap" x="360" y="574">원판이 하나 늘면 이동 횟수는 두 배보다 1 많아진다</text>
+</svg>

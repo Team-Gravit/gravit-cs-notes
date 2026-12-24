@@ -1,0 +1,12 @@
+<svg width="720" height="715" viewBox="0 0 720 715" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">A 렌더: 스토어 값 1을 읽음</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="148" marker-end="url(#p)"/><text class="w" x="380" y="138">양보</text>
+<rect class="bad" x="40" y="154" width="640" height="80" rx="14"/><text class="t" x="360" y="194">그 사이 스토어가 2로 변경</text>
+<line class="flow" x1="360" y1="238" x2="360" y2="272" marker-end="url(#p)"/>
+<rect class="box" x="40" y="278" width="640" height="80" rx="14"/><text class="t" x="360" y="318">B 렌더: 스토어 값 2를 읽음</text>
+<line class="flowr" x1="360" y1="362" x2="360" y2="396" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="402" width="640" height="80" rx="14"/><text class="t" x="360" y="442">한 화면에 A=1, B=2 (찢어짐)</text>
+<line class="flow" x1="360" y1="486" x2="360" y2="520" marker-end="url(#p)"/><text class="w" x="380" y="512">useSyncExternalStore</text>
+<rect class="ok" x="40" y="526" width="640" height="110" rx="14"/><text class="t" x="360" y="562">커밋 전에 스냅샷을 다시 확인</text><text class="ts" x="360" y="598" style="font-weight:500;fill:#555">달라졌으면 버리고 동기로 재렌더</text>
+<text class="cap" x="360" y="684">렌더 도중 바뀐 외부 값이 화면에 섞이지 못한다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 게시글 50개 직렬화 (기본)</text>
+<rect class="box" x="40" y="60" width="640" height="64" rx="14"/><text class="ts" x="60" y="100" style="text-anchor:start">게시글 목록 조회</text><text class="t" x="660" y="100" style="text-anchor:end">1회</text>
+<rect class="bad" x="40" y="136" width="640" height="64" rx="14"/><text class="ts" x="60" y="176" style="text-anchor:start">행마다 author 로드</text><text class="t" x="660" y="176" style="text-anchor:end">50회</text>
+<rect class="bad" x="40" y="212" width="640" height="64" rx="14"/><text class="ts" x="60" y="252" style="text-anchor:start">행마다 COUNT</text><text class="t" x="660" y="252" style="text-anchor:end">50회</text>
+<text class="t" x="660" y="318" style="text-anchor:end">합계 101회</text>
+<text class="l" x="40" y="388" style="font-weight:700">② get_queryset()에서 미리 가져오면</text>
+<rect class="ok" x="40" y="408" width="640" height="96" rx="14"/><text class="ts" x="60" y="444" style="text-anchor:start">select_related + annotate</text><text class="ts" x="60" y="486" style="text-anchor:start;fill:#555">JOIN과 COUNT를 한 쿼리로</text><text class="t" x="660" y="468" style="text-anchor:end">1회</text>
+<text class="cap" x="360" y="570">쿼리 수는 행 수에 비례하므로 뷰에서 한 번에 가져온다</text>
+</svg>

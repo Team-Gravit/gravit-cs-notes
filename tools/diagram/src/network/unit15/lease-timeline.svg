@@ -1,0 +1,14 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="40" y="62">0 ~ 50%</text>
+<rect class="ok" x="250" y="25" width="430" height="80" rx="14"/><text class="t" x="465" y="65">기존 주소 그대로 사용</text>
+<line class="flow" x1="465" y1="107" x2="465" y2="148" marker-end="url(#p)"/>
+<text class="m" x="40" y="192">T1 = 50%</text>
+<rect class="res" x="250" y="150" width="430" height="110" rx="14"/><text class="t" x="465" y="187">갱신 (Renewing)</text><text class="ts" x="465" y="227">원래 서버에 유니캐스트</text>
+<line class="flow" x1="465" y1="262" x2="465" y2="303" marker-end="url(#p)"/>
+<text class="m" x="40" y="347">T2 = 87.5%</text>
+<rect class="res" x="250" y="305" width="430" height="110" rx="14"/><text class="t" x="465" y="342">재바인딩 (Rebinding)</text><text class="ts" x="465" y="382">아무 서버에 브로드캐스트</text>
+<line class="flowr" x1="465" y1="417" x2="465" y2="458" marker-end="url(#rd)"/>
+<text class="m" x="40" y="502">100% 만료</text>
+<rect class="bad" x="250" y="460" width="430" height="110" rx="14"/><text class="t" x="465" y="497">주소 사용 중단</text><text class="ts" x="465" y="537">INIT부터 DORA 다시</text>
+<text class="cap" x="360" y="602">답이 없을수록 더 넓게 묻는다</text>
+</svg>

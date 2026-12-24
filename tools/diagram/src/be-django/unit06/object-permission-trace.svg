@@ -1,0 +1,14 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="20" y="30" width="230" height="64" rx="32"/><text class="t" x="135" y="62">사용자 B</text>
+<rect class="res" x="380" y="30" width="320" height="64" rx="32"/><text class="t" x="540" y="62">DRF 뷰</text>
+<rect class="box" x="20" y="123" width="230" height="96" rx="14"/><text class="t" x="135" y="171">PUT /posts/7/</text>
+<rect class="ok" x="380" y="123" width="320" height="96" rx="14"/><text class="t" x="540" y="153">인증 → 사용자 B</text><text class="ts" x="540" y="189" style="font-weight:500;fill:#555">has_permission 통과</text>
+<rect class="box" x="380" y="259" width="320" height="96" rx="14"/><text class="t" x="540" y="289">get_object(7)</text><text class="ts" x="540" y="325" style="font-weight:500;fill:#555">글 작성자는 A</text>
+<rect class="bad" x="380" y="395" width="320" height="96" rx="14"/><text class="t" x="540" y="425">객체 권한 검사</text><text class="ts" x="540" y="461" style="font-weight:500;fill:#555">A ≠ B → False</text>
+<rect class="bad" x="20" y="395" width="230" height="96" rx="14"/><text class="t" x="135" y="443">403 Forbidden</text>
+<path class="flow" d="M254,171 L374,171" marker-end="url(#p)"/><text class="w" x="315" y="140" text-anchor="middle">요청</text>
+<path class="flowr" d="M376,443 L256,443" marker-end="url(#rd)"/><text class="r" x="315" y="412" text-anchor="middle">거부</text>
+<path d="M540,219 L540,253" stroke="#111" stroke-width="3" fill="none" marker-end="url(#k)"/>
+<path d="M540,355 L540,389" stroke="#111" stroke-width="3" fill="none" marker-end="url(#k)"/>
+<text class="cap" x="360" y="535">뷰에 들어온 뒤 객체 검사에서 거부된다</text>
+</svg>

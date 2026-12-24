@@ -1,0 +1,13 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="80" rx="14"/><text class="ts" x="360" y="70">row 0 의 cell A 가 화면 밖으로</text>
+<line class="flow" x1="100" y1="114" x2="100" y2="196" marker-end="url(#p)"/>
+<text class="w" x="130" y="164">큐에 반환</text>
+<rect class="res" x="40" y="200" width="640" height="80" rx="14"/><text class="ts" x="360" y="240">재사용 큐에서 대기 (옛 값 그대로)</text>
+<line class="flow" x1="100" y1="284" x2="100" y2="366" marker-end="url(#p)"/>
+<text class="w" x="130" y="334">dequeue → prepareForReuse</text>
+<rect class="bad" x="40" y="370" width="640" height="80" rx="14"/><text class="ts" x="360" y="410">row 3 에 쓰이지만 아직 row 0 값</text>
+<line class="flow" x1="100" y1="454" x2="100" y2="536" marker-end="url(#p)"/>
+<text class="w" x="130" y="504">cellForRowAt 에서 configure</text>
+<rect class="ok" x="40" y="540" width="640" height="80" rx="14"/><text class="ts" x="360" y="580">row 3 의 값으로 덮어쓴 cell A</text>
+<text class="cap" x="360" y="660">새로 만드는 게 아니라 같은 인스턴스가 돌아온다</text>
+</svg>

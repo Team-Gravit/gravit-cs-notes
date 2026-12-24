@@ -1,0 +1,11 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">/dashboard를 처음 열 때</text>
+<rect class="res" x="40" y="62" width="310" height="90" rx="14"/><text class="t" x="195" y="107">프레임워크 청크</text>
+<rect class="res" x="370" y="62" width="310" height="90" rx="14"/><text class="t" x="525" y="107">공용 레이아웃</text>
+<rect class="ok" x="40" y="182" width="310" height="90" rx="14"/><text class="t" x="195" y="212">/dashboard 청크</text><text class="ts" x="195" y="248" style="font-weight:500;fill:#555">함께 받음</text>
+<rect class="ghost" x="370" y="182" width="310" height="90" rx="14"/><text class="t" x="525" y="212">/settings 청크</text><text class="ts" x="525" y="248" style="font-weight:500;fill:#555">아직 안 받음</text>
+<rect class="ghost" x="40" y="342" width="310" height="90" rx="14"/><text class="t" x="195" y="372">서버 컴포넌트</text><text class="ts" x="195" y="408" style="font-weight:500;fill:#555">번들에 없음</text>
+<rect class="box" x="370" y="342" width="310" height="90" rx="14"/><text class="t" x="525" y="387">Link가 화면에 보임</text>
+<line class="flow" x1="525" y1="338" x2="525" y2="280" marker-end="url(#p)"/><text class="w" x="545" y="312">프리페치</text>
+<text class="cap" x="360" y="478">방문하지 않은 라우트는 받지 않는다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="240" height="100" rx="14"/><text class="t" x="160" y="68">val items</text><text class="ts" x="160" y="104" style="font-weight:500;fill:#555">참조</text>
+<rect class="res" x="440" y="30" width="240" height="100" rx="14"/><text class="t" x="560" y="68">MutableList</text><text class="ts" x="560" y="104" style="font-weight:500;fill:#555">[1, 2, 3]</text>
+<line class="solid" x1="284" y1="80" x2="432" y2="80" marker-end="url(#k)"/>
+<line class="flowr" x1="160" y1="134" x2="160" y2="216" marker-end="url(#rd)"/>
+<line class="flow" x1="560" y1="134" x2="560" y2="216" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="220" width="240" height="110" rx="14"/><text class="t" x="160" y="262">items = …</text><text class="ts" x="160" y="300" style="font-weight:500;fill:#555">재대입 불가</text>
+<rect class="ok" x="440" y="220" width="240" height="110" rx="14"/><text class="t" x="560" y="262">items.add(4)</text><text class="ts" x="560" y="300" style="font-weight:500;fill:#555">내부 변경 허용</text>
+<text class="cap" x="360" y="378">val은 참조만 고정하고 객체 내부는 막지 않는다</text>
+</svg>

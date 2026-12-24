@@ -1,0 +1,10 @@
+<svg width="720" height="550" viewBox="0 0 720 550" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="24" width="640" height="88" rx="14"/><text class="t" x="360" y="52">① List&lt;String&gt; strs = new ArrayList&lt;&gt;()</text><text class="ts" x="360" y="88" style="font-weight:500;fill:#555">String만 담는 리스트</text>
+<line class="solid" x1="360" y1="114" x2="360" y2="140" marker-end="url(#k)"/>
+<rect class="box" x="40" y="144" width="640" height="88" rx="14"/><text class="t" x="360" y="172">② List raw = strs</text><text class="ts" x="360" y="208" style="font-weight:500;fill:#555">같은 리스트를 raw 참조로 가리킨다</text>
+<line class="solid" x1="360" y1="234" x2="360" y2="260" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="264" width="640" height="88" rx="14"/><text class="t" x="360" y="292">③ raw.add(42)</text><text class="ts" x="360" y="328" style="font-weight:500;fill:#555">unchecked 경고만 나오고 컴파일 통과</text>
+<line class="flowr" x1="360" y1="354" x2="360" y2="380" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="384" width="640" height="88" rx="14"/><text class="t" x="360" y="412">④ String s = strs.get(0)</text><text class="ts" x="360" y="448" style="font-weight:500;fill:#555">꺼내는 순간 ClassCastException</text>
+<text class="cap" x="360" y="520">raw 참조는 컴파일 타임 검사만 건너뛴다</text>
+</svg>

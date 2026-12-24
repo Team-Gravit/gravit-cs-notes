@@ -1,0 +1,8 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="150" rx="14"/><text class="t" x="360" y="69">① ArgumentResolver 목록 순회</text><text class="ts" x="360" y="105">@PathVariable · @RequestParam → URL·쿼리 값</text><text class="ts" x="360" y="141">@RequestBody → 컨버터로 역직렬화</text>
+<line class="solid" x1="360" y1="182" x2="360" y2="232" marker-end="url(#k)"/><text class="l" x="376" y="208" style="dominant-baseline:central">조립된 인자</text>
+<rect class="res" x="40" y="234" width="640" height="90" rx="14"/><text class="t" x="360" y="261">② 컨트롤러 메서드 호출</text><text class="ts" x="360" y="297">리플렉션으로 실행</text>
+<line class="solid" x1="360" y1="326" x2="360" y2="376" marker-end="url(#k)"/><text class="l" x="376" y="352" style="dominant-baseline:central">반환값</text>
+<rect class="box" x="40" y="378" width="640" height="150" rx="14"/><text class="t" x="360" y="417">③ ReturnValueHandler 목록 순회</text><text class="ts" x="360" y="453">@ResponseBody · ResponseEntity → 본문 기록</text><text class="ts" x="360" y="489">String 뷰 이름 → ModelAndView로 반환</text>
+<text class="cap" x="360" y="572">인자는 들어올 때, 반환값은 나갈 때 각각 전담 객체가 처리한다</text>
+</svg>

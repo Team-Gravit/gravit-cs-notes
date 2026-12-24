@@ -1,0 +1,8 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="62">① 렌더 중 use(promise)</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">Promise가 아직 pending</text>
+<line class="flow" x1="360" y1="124" x2="360" y2="168" marker-end="url(#p)"/>
+<rect class="res" x="40" y="174" width="640" height="100" rx="14"/><text class="t" x="360" y="210">② 가장 가까운 Suspense까지 중단</text><text class="ts" x="360" y="246" style="font-weight:500;fill:#555">fallback을 화면에 커밋</text>
+<line class="flow" x1="360" y1="278" x2="360" y2="322" marker-end="url(#p)"/><text class="w" x="380" y="308">Promise 완료</text>
+<rect class="ok" x="40" y="328" width="640" height="100" rx="14"/><text class="t" x="360" y="364">③ 경계 아래를 다시 렌더</text><text class="ts" x="360" y="400" style="font-weight:500;fill:#555">fallback → 실제 콘텐츠로 교체</text>
+<text class="cap" x="360" y="488">대기 신호는 렌더 중에 올라가 경계가 받는다</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg width="720" height="800" viewBox="0 0 720 800" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① Context: cart가 바뀌면</text>
+<rect class="res" x="40" y="66" width="640" height="76" rx="14"/><text class="t" x="360" y="104">AppContext { user, theme, cart }</text>
+<line class="flowr" x1="130" y1="146" x2="130" y2="208" marker-end="url(#rd)"/>
+<line class="flowr" x1="360" y1="146" x2="360" y2="208" marker-end="url(#rd)"/>
+<line class="flowr" x1="590" y1="146" x2="590" y2="208" marker-end="url(#rd)"/>
+<rect class="bad" x="30" y="214" width="200" height="104" rx="14"/><text class="t" x="130" y="246">Header</text><text class="ts" x="130" y="286" style="font-weight:500;fill:#555">theme만 사용</text>
+<rect class="bad" x="260" y="214" width="200" height="104" rx="14"/><text class="t" x="360" y="246">Sidebar</text><text class="ts" x="360" y="286" style="font-weight:500;fill:#555">user만 사용</text>
+<rect class="box" x="490" y="214" width="200" height="104" rx="14"/><text class="t" x="590" y="246">CartBadge</text><text class="ts" x="590" y="286" style="font-weight:500;fill:#555">cart 사용</text>
+<text class="r" x="360" y="362" text-anchor="middle">셋 다 리렌더 (앞의 둘은 낭비)</text>
+<line x1="40" y1="396" x2="680" y2="396" stroke="#BBB" stroke-width="2"/>
+<text class="l" x="40" y="440" style="font-weight:700">② 스토어 + selector: cart가 바뀌면</text>
+<rect class="res" x="40" y="462" width="640" height="76" rx="14"/><text class="t" x="360" y="500">store { user, theme, cart }</text>
+<line class="flow" x1="590" y1="542" x2="590" y2="604" marker-end="url(#p)"/>
+<rect class="ghost" x="30" y="610" width="200" height="104" rx="14"/><text class="t" x="130" y="642">Header</text><text class="ts" x="130" y="682" style="font-weight:500;fill:#555">그대로</text>
+<rect class="ghost" x="260" y="610" width="200" height="104" rx="14"/><text class="t" x="360" y="642">Sidebar</text><text class="ts" x="360" y="682" style="font-weight:500;fill:#555">그대로</text>
+<rect class="ok" x="490" y="610" width="200" height="104" rx="14"/><text class="t" x="590" y="642">CartBadge</text><text class="ts" x="590" y="682" style="font-weight:500;fill:#555">리렌더</text>
+<text class="cap" x="360" y="768">selector로 고른 값이 바뀐 컴포넌트만 리렌더된다</text>
+</svg>

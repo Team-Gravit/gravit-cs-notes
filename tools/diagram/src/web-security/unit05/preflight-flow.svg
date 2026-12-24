@@ -1,0 +1,16 @@
+<svg width="720" height="790" viewBox="0 0 720 790" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="200" height="64" rx="32"/><text class="t" x="130" y="62">브라우저</text><line class="tick" x1="130" y1="94" x2="130" y2="710"/>
+<rect class="res" x="490" y="30" width="200" height="64" rx="32"/><text class="t" x="590" y="62">서버</text><line class="tick" x1="590" y1="94" x2="590" y2="710"/>
+<text class="w" x="360" y="150" text-anchor="middle">① OPTIONS 사전 요청</text>
+<line class="flow" x1="136" y1="190" x2="584" y2="190" marker-end="url(#p)"/>
+<text class="m" x="360" y="235" text-anchor="middle">Request-Method: PUT</text>
+<text class="w" x="360" y="300" text-anchor="middle">② 허용 정책 응답</text>
+<line class="flow" x1="584" y1="340" x2="136" y2="340" marker-end="url(#p)"/>
+<text class="m" x="360" y="385" text-anchor="middle">Allow-Methods: PUT</text>
+<text class="w" x="360" y="450" text-anchor="middle">③ 실제 PUT 요청</text>
+<line class="flow" x1="136" y1="490" x2="584" y2="490" marker-end="url(#p)"/>
+<text class="m" x="360" y="535" text-anchor="middle">정책이 허용할 때만 전송</text>
+<text class="w" x="360" y="600" text-anchor="middle">④ 실제 응답</text>
+<line class="flow" x1="584" y1="640" x2="136" y2="640" marker-end="url(#p)"/>
+<text class="cap" x="360" y="755">먼저 OPTIONS로 묻고, 허용될 때만 실제 요청을 보낸다</text>
+</svg>

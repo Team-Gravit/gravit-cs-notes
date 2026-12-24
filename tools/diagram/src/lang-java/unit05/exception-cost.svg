@@ -1,0 +1,10 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="80" rx="14"/><text class="ts" x="360" y="60">① new SomeException("msg")</text>
+<line class="solid" x1="360" y1="102" x2="360" y2="138" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="140" width="640" height="110" rx="14"/><text class="t" x="360" y="177">② fillInStackTrace()</text><text class="ts" x="360" y="217">네이티브 호출로 스택 프레임 전부 순회</text>
+<line class="solid" x1="360" y1="252" x2="360" y2="288" marker-end="url(#k)"/>
+<rect class="box" x="40" y="290" width="640" height="80" rx="14"/><text class="ts" x="360" y="330">③ throw e</text>
+<line class="solid" x1="360" y1="372" x2="360" y2="408" marker-end="url(#k)"/>
+<rect class="res" x="40" y="410" width="640" height="80" rx="14"/><text class="ts" x="360" y="450">④ 예외 테이블로 catch 탐색, finally 실행</text>
+<text class="cap" x="360" y="535">스택 캡처(②)는 예외를 만들 때 한 번 일어난다</text>
+</svg>

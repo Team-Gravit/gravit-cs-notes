@@ -1,0 +1,14 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="200" height="80" rx="14"/><text class="t" x="130" y="70">호출자 A</text>
+<rect class="box" x="260" y="30" width="200" height="80" rx="14"/><text class="t" x="360" y="70">호출자 B</text>
+<rect class="box" x="490" y="30" width="200" height="80" rx="14"/><text class="t" x="590" y="70">호출자 C</text>
+<line class="flow" x1="130" y1="114" x2="300" y2="196" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="114" x2="360" y2="196" marker-end="url(#p)"/>
+<line class="flow" x1="590" y1="114" x2="420" y2="196" marker-end="url(#p)"/>
+<text class="w" x="30" y="160">await 호출</text>
+<rect class="res" x="140" y="200" width="440" height="90" rx="14"/><text class="t" x="360" y="245">메일박스 (요청 대기 큐)</text>
+<line class="solid" x1="360" y1="294" x2="360" y2="346" marker-end="url(#k)"/>
+<text class="l" x="380" y="326">하나씩 꺼내 실행</text>
+<rect class="box" x="60" y="350" width="600" height="110" rx="14"/><text class="t" x="360" y="385">actor (직렬 실행기)</text><text class="ts" x="360" y="428" style="font-weight:500;fill:#555">격리된 상태: value, cache …</text>
+<text class="cap" x="360" y="520">동기 구간은 한 번에 하나만, await에서는 끼어들 수 있다</text>
+</svg>

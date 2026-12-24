@@ -1,0 +1,25 @@
+<svg width="720" height="605" viewBox="0 0 720 605" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="ts" x="220" y="40">빌드할 때</text><text class="ts" x="415" y="40">요청 때 서버</text><text class="ts" x="610" y="40">브라우저</text>
+
+<text class="t" x="60" y="120">CSR</text>
+<rect class="ghost" x="130" y="75" width="180" height="90" rx="14"/>
+<rect class="ghost" x="325" y="75" width="180" height="90" rx="14"/>
+<rect class="ok" x="520" y="75" width="180" height="90" rx="14"/><text class="ts" x="610" y="120">HTML 생성</text>
+
+<text class="t" x="60" y="235">SSR</text>
+<rect class="ghost" x="130" y="190" width="180" height="90" rx="14"/>
+<rect class="ok" x="325" y="190" width="180" height="90" rx="14"/><text class="ts" x="415" y="235">HTML 생성</text>
+<rect class="ghost" x="520" y="190" width="180" height="90" rx="14"/>
+
+<text class="t" x="60" y="350">SSG</text>
+<rect class="ok" x="130" y="305" width="180" height="90" rx="14"/><text class="ts" x="220" y="350">HTML 생성</text>
+<rect class="ghost" x="325" y="305" width="180" height="90" rx="14"/>
+<rect class="ghost" x="520" y="305" width="180" height="90" rx="14"/>
+
+<text class="t" x="60" y="465">ISR</text>
+<rect class="ok" x="130" y="420" width="180" height="90" rx="14"/><text class="ts" x="220" y="465">HTML 생성</text>
+<rect class="ok" x="325" y="420" width="180" height="90" rx="14"/><text class="ts" x="415" y="447">만료되면</text><text class="ts" x="415" y="483">다시 생성</text>
+<rect class="ghost" x="520" y="420" width="180" height="90" rx="14"/>
+
+<text class="cap" x="360" y="575">내용이 담긴 HTML을 만드는 때와 곳이 다르다</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="720" height="405" viewBox="0 0 720 405" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="lane" x1="180" y1="60" x2="130" y2="135"/>
+<circle class="box" cx="180" cy="60" r="26"/><text class="t" x="180" y="60">A</text>
+<circle class="box" cx="130" cy="135" r="26"/><text class="t" x="130" y="135">B</text>
+<text class="m" x="180" y="195" text-anchor="middle">B가 왼쪽 자식</text>
+<text class="l" x="180" y="240" text-anchor="middle">전위: A B</text>
+<text class="l" x="180" y="280" text-anchor="middle">후위: B A</text>
+<text class="w" x="180" y="320" text-anchor="middle">중위: B A</text>
+<line class="lane" x1="540" y1="60" x2="590" y2="135"/>
+<circle class="box" cx="540" cy="60" r="26"/><text class="t" x="540" y="60">A</text>
+<circle class="box" cx="590" cy="135" r="26"/><text class="t" x="590" y="135">B</text>
+<text class="m" x="540" y="195" text-anchor="middle">B가 오른쪽 자식</text>
+<text class="l" x="540" y="240" text-anchor="middle">전위: A B</text>
+<text class="l" x="540" y="280" text-anchor="middle">후위: B A</text>
+<text class="w" x="540" y="320" text-anchor="middle">중위: A B</text>
+<text class="cap" x="360" y="375">전위·후위는 같고 중위만 다르다</text>
+</svg>

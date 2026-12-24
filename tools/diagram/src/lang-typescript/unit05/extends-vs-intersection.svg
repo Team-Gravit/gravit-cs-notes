@@ -1,0 +1,15 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① interface extends</text>
+<rect class="box" x="40" y="64" width="230" height="96" rx="14"/><text class="t" x="155" y="94">Base</text><text class="ts" x="155" y="130" style="font-weight:500;fill:#555">value: string</text>
+<rect class="box" x="450" y="64" width="230" height="96" rx="14"/><text class="t" x="565" y="94">Ext</text><text class="ts" x="565" y="130" style="font-weight:500;fill:#555">value: number</text>
+<line class="flow" x1="276" y1="112" x2="444" y2="112" marker-end="url(#p)"/><text class="w" x="360" y="96" text-anchor="middle">extends</text>
+<line class="solid" x1="565" y1="164" x2="565" y2="196" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="200" width="640" height="76" rx="14"/><text class="ts" x="360" y="238">선언하는 줄에서 바로 오류</text>
+<text class="l" x="40" y="344" style="font-weight:700">② 교차 타입 &amp;</text>
+<rect class="box" x="40" y="364" width="230" height="96" rx="14"/><text class="t" x="155" y="394">Base</text><text class="ts" x="155" y="430" style="font-weight:500;fill:#555">value: string</text>
+<rect class="box" x="450" y="364" width="230" height="96" rx="14"/><text class="t" x="565" y="394">추가 타입</text><text class="ts" x="565" y="430" style="font-weight:500;fill:#555">value: number</text>
+<line class="flow" x1="276" y1="412" x2="444" y2="412" marker-end="url(#p)"/><text class="w" x="360" y="396" text-anchor="middle">&amp;</text>
+<line class="solid" x1="565" y1="464" x2="565" y2="496" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="500" width="640" height="130" rx="14"/><text class="t" x="360" y="534">선언은 오류 없이 통과</text><text class="ts" x="360" y="570" style="font-weight:500;fill:#555">value는 string &amp; number = never</text><text class="ts" x="360" y="606" style="font-weight:500;fill:#555">값을 넣는 순간에야 오류</text>
+<text class="cap" x="360" y="686">충돌이 드러나는 시점이 다르다</text>
+</svg>

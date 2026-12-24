@@ -1,0 +1,11 @@
+<svg width="720" height="730" viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="300" height="64" rx="32"/><text class="t" x="185" y="62">공격자</text><line class="tick" x1="185" y1="94" x2="185" y2="647"/>
+<rect class="res" x="385" y="30" width="300" height="64" rx="32"/><text class="t" x="535" y="62">웹 앱 · DB</text><line class="tick" x1="535" y1="94" x2="535" y2="647"/>
+<rect class="box" x="35" y="113" width="300" height="96" rx="14"/><text class="t" x="185" y="143">① 가입: 이름 입력</text><text class="ts" x="185" y="179" style="font-weight:500;fill:#555">admin'--</text>
+<rect class="ok" x="385" y="259" width="300" height="96" rx="14"/><text class="t" x="535" y="289">② 바인딩해 저장</text><text class="ts" x="535" y="325" style="font-weight:500;fill:#555">DB에는 원본 그대로</text>
+<rect class="box" x="35" y="405" width="300" height="96" rx="14"/><text class="t" x="185" y="435">③ 비밀번호 변경</text><text class="ts" x="185" y="471" style="font-weight:500;fill:#555">요청</text>
+<rect class="bad" x="385" y="551" width="300" height="96" rx="14"/><text class="t" x="535" y="581">④ 저장값을 꺼내 연결</text><text class="ts" x="535" y="617" style="font-weight:500;fill:#555">name='admin'--'</text>
+<path class="flow" d="M338,161 C360,161 360,307 382,307" marker-end="url(#p)"/>
+<path class="flowr" d="M338,453 C360,453 360,599 382,599" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="705">저장은 안전했지만 재사용 시점에 구문이 된다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="200" height="110" rx="14"/><text class="t" x="130" y="58">C[19] = 4</text><text class="ts" x="130" y="98">+1원 → 5</text>
+<rect class="ok" x="260" y="20" width="200" height="110" rx="14"/><text class="t" x="360" y="58">C[15] = 3</text><text class="ts" x="360" y="98">+5원 → 4</text>
+<rect class="box" x="490" y="20" width="200" height="110" rx="14"/><text class="t" x="590" y="58">C[4] = 4</text><text class="ts" x="590" y="98">+16원 → 5</text>
+<line class="solid" x1="150" y1="134" x2="300" y2="236" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="134" x2="360" y2="236" marker-end="url(#k)"/>
+<line class="solid" x1="570" y1="134" x2="420" y2="236" marker-end="url(#k)"/>
+<rect class="ok" x="110" y="240" width="500" height="80" rx="14"/><text class="t" x="360" y="280">C[20] = min(5, 4, 5) = 4</text>
+<text class="cap" x="360" y="380">마지막 동전이 1원·5원·16원인 경우를 모두 비교한다</text>
+</svg>

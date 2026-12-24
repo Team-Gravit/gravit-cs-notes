@@ -1,0 +1,16 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="42">단방향 (simplex) — 한쪽으로만</text>
+<rect class="box" x="40" y="70" width="190" height="70" rx="14"/><text class="t" x="135.0" y="105.0">방송국</text>
+<rect class="box" x="490" y="70" width="190" height="70" rx="14"/><text class="t" x="585.0" y="105.0">라디오</text>
+<line class="flow" x1="236" y1="105" x2="482" y2="105" marker-end="url(#p)"/>
+<text class="l" x="40" y="192">반이중 (half duplex) — 양쪽, 번갈아</text>
+<rect class="box" x="40" y="220" width="190" height="70" rx="14"/><text class="t" x="135.0" y="255.0">무전기 A</text>
+<rect class="box" x="490" y="220" width="190" height="70" rx="14"/><text class="t" x="585.0" y="255.0">무전기 B</text>
+<line class="flow" x1="240" y1="255" x2="478" y2="255" marker-start="url(#p)" marker-end="url(#p)"/>
+<text class="l" x="40" y="342">전이중 (full duplex) — 양쪽, 동시에</text>
+<rect class="box" x="40" y="370" width="190" height="70" rx="14"/><text class="t" x="135.0" y="405.0">전화 A</text>
+<rect class="box" x="490" y="370" width="190" height="70" rx="14"/><text class="t" x="585.0" y="405.0">전화 B</text>
+<line class="flow" x1="236" y1="391" x2="482" y2="391" marker-end="url(#p)"/>
+<line class="flow" x1="484" y1="419" x2="238" y2="419" marker-end="url(#p)"/>
+<text class="cap" x="360" y="480" text-anchor="middle">반이중과 전이중은 "동시에 되는가"로 갈린다</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg width="720" height="566" viewBox="0 0 720 566" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34">C: int a[2][3]</text>
+<rect class="box" x="60" y="52" width="100" height="70" rx="10"/><text class="t" x="110" y="87">0,0</text>
+<rect class="box" x="160" y="52" width="100" height="70" rx="10"/><text class="t" x="210" y="87">0,1</text>
+<rect class="box" x="260" y="52" width="100" height="70" rx="10"/><text class="t" x="310" y="87">0,2</text>
+<rect class="res" x="360" y="52" width="100" height="70" rx="10"/><text class="t" x="410" y="87">1,0</text>
+<rect class="res" x="460" y="52" width="100" height="70" rx="10"/><text class="t" x="510" y="87">1,1</text>
+<rect class="res" x="560" y="52" width="100" height="70" rx="10"/><text class="t" x="610" y="87">1,2</text>
+<text class="m" x="360" y="160" text-anchor="middle">한 덩어리로 연속</text>
+<text class="l" x="40" y="226">Java: int[2][3]</text>
+<rect class="res" x="285" y="246" width="90" height="64" rx="10"/><text class="t" x="330" y="278">행0</text>
+<rect class="res" x="375" y="246" width="90" height="64" rx="10"/><text class="t" x="420" y="278">행1</text>
+<line class="solid" x1="330" y1="312" x2="175" y2="382" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="312" x2="505" y2="382" marker-end="url(#k)"/>
+<rect class="box" x="40" y="386" width="90" height="64" rx="10"/><text class="t" x="85" y="418">0,0</text>
+<rect class="box" x="130" y="386" width="90" height="64" rx="10"/><text class="t" x="175" y="418">0,1</text>
+<rect class="box" x="220" y="386" width="90" height="64" rx="10"/><text class="t" x="265" y="418">0,2</text>
+<rect class="res" x="370" y="386" width="90" height="64" rx="10"/><text class="t" x="415" y="418">1,0</text>
+<rect class="res" x="460" y="386" width="90" height="64" rx="10"/><text class="t" x="505" y="418">1,1</text>
+<rect class="res" x="550" y="386" width="90" height="64" rx="10"/><text class="t" x="595" y="418">1,2</text>
+<text class="m" x="360" y="488" text-anchor="middle">행마다 별도 배열, 서로 떨어질 수 있음</text>
+<text class="cap" x="360" y="536">Java는 행끼리 이어진다는 보장이 없다</text>
+</svg>

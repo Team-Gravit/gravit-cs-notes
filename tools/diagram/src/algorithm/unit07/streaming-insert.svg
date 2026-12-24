@@ -1,0 +1,23 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 정렬된 상태에 22 도착</text>
+<rect class="res" x="40" y="60" width="100" height="70" rx="14"/><text class="t" x="90" y="95">12</text>
+<rect class="res" x="150" y="60" width="100" height="70" rx="14"/><text class="t" x="200" y="95">25</text>
+<rect class="res" x="260" y="60" width="100" height="70" rx="14"/><text class="t" x="310" y="95">64</text>
+<rect class="box" x="560" y="60" width="120" height="70" rx="14"/><text class="t" x="620" y="95">22</text>
+<line class="flow" x1="552" y1="95" x2="388" y2="95" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="140" x2="360" y2="180" marker-end="url(#p)"/>
+<text class="l" x="40" y="210" style="font-weight:700">② 삽입 한 번 (25·64만 밀림)</text>
+<rect class="res" x="40" y="230" width="100" height="70" rx="14"/><text class="t" x="90" y="265">12</text>
+<rect class="ok" x="150" y="230" width="100" height="70" rx="14"/><text class="t" x="200" y="265">22</text>
+<rect class="res" x="260" y="230" width="100" height="70" rx="14"/><text class="t" x="310" y="265">25</text>
+<rect class="res" x="370" y="230" width="100" height="70" rx="14"/><text class="t" x="420" y="265">64</text>
+<line class="flow" x1="360" y1="310" x2="360" y2="350" marker-end="url(#p)"/>
+<text class="l" x="40" y="380" style="font-weight:700">③ 11 도착 → 맨 앞에 삽입</text>
+<rect class="ok" x="40" y="400" width="100" height="70" rx="14"/><text class="t" x="90" y="435">11</text>
+<rect class="res" x="150" y="400" width="100" height="70" rx="14"/><text class="t" x="200" y="435">12</text>
+<rect class="res" x="260" y="400" width="100" height="70" rx="14"/><text class="t" x="310" y="435">22</text>
+<rect class="res" x="370" y="400" width="100" height="70" rx="14"/><text class="t" x="420" y="435">25</text>
+<rect class="res" x="480" y="400" width="100" height="70" rx="14"/><text class="t" x="530" y="435">64</text>
+<rect class="bad" x="40" y="500" width="640" height="80" rx="14"/><text class="ts" x="360" y="540">병합·퀵 정렬: 전부 모인 뒤에야 시작</text>
+<text class="cap" x="360" y="620">삽입 정렬은 값이 올 때마다 정렬 상태를 유지한다</text>
+</svg>

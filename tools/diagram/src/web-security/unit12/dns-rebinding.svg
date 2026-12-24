@@ -1,0 +1,18 @@
+<svg width="720" height="778" viewBox="0 0 720 778" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="250" height="56" rx="28"/><text class="t" x="155" y="58">서버</text>
+<rect class="res" x="440" y="30" width="250" height="56" rx="28"/><text class="t" x="565" y="58">공격자 DNS</text>
+<rect class="box" x="30" y="116" width="250" height="120" rx="14"/><text class="t" x="155" y="158">① 검증용 조회</text><text class="ts" x="155" y="194" style="font-weight:500;fill:#555">evil.example</text>
+<rect class="box" x="440" y="116" width="250" height="120" rx="14"/><text class="t" x="565" y="158">공인 IP 응답</text><text class="ts" x="565" y="194" style="font-weight:500;fill:#555">203.0.113.5</text>
+<line class="flow" x1="286" y1="160" x2="432" y2="160" marker-end="url(#p)"/><text class="w" x="360" y="134" text-anchor="middle">조회</text>
+<line class="flow" x1="434" y1="204" x2="288" y2="204" marker-end="url(#p)"/><text class="w" x="360" y="236" text-anchor="middle">응답</text>
+<line class="flow" x1="155" y1="236" x2="155" y2="280" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="286" width="250" height="96" rx="14"/><text class="t" x="155" y="316">② 검증 통과</text><text class="ts" x="155" y="352" style="font-weight:500;fill:#555">요청 시작</text>
+<line class="flow" x1="155" y1="382" x2="155" y2="426" marker-end="url(#p)"/>
+<rect class="box" x="30" y="432" width="250" height="120" rx="14"/><text class="t" x="155" y="474">③ 연결용 조회</text><text class="ts" x="155" y="510" style="font-weight:500;fill:#555">evil.example</text>
+<rect class="bad" x="440" y="432" width="250" height="120" rx="14"/><text class="t" x="565" y="474">내부 IP 응답</text><text class="ts" x="565" y="510" style="font-weight:500;fill:#555">169.254.169.254</text>
+<line class="flow" x1="286" y1="476" x2="432" y2="476" marker-end="url(#p)"/><text class="w" x="360" y="450" text-anchor="middle">다시 조회</text>
+<line class="flowr" x1="434" y1="520" x2="288" y2="520" marker-end="url(#rd)"/><text class="r" x="360" y="552" text-anchor="middle">응답</text>
+<line class="flowr" x1="155" y1="552" x2="155" y2="596" marker-end="url(#rd)"/>
+<rect class="bad" x="30" y="602" width="250" height="96" rx="14"/><text class="t" x="155" y="632">④ 내부로 연결</text><text class="ts" x="155" y="668" style="font-weight:500;fill:#555">메타데이터 노출</text>
+<text class="cap" x="360" y="750">검증과 연결에서 이름을 따로 풀면 뚫린다</text>
+</svg>

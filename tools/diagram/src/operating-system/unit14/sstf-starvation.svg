@@ -1,0 +1,18 @@
+<svg width="720" height="380" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="60" y="34" text-anchor="middle">0</text><text class="m" x="610" y="34" text-anchor="middle">100</text>
+<line class="tick" x1="60" y1="60" x2="60" y2="316"/><line class="tick" x1="610" y1="60" x2="610" y2="316"/>
+<rect class="bad" x="512.5" y="54" width="140" height="244" rx="14"/>
+<text class="r" x="582.5" y="171.0" text-anchor="middle">95</text><text class="r" x="582.5" y="208.0" text-anchor="middle">대기</text>
+<circle cx="362.5" cy="80" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="344.5" y="90" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">55</text>
+<line class="flow" x1="362.5" y1="92" x2="379.0" y2="130" marker-end="url(#p)"/>
+<circle cx="379.0" cy="144" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="361.0" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">58</text>
+<line class="flow" x1="379.0" y1="156" x2="346.0" y2="194" marker-end="url(#p)"/>
+<circle cx="346.0" cy="208" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="328.0" y="218" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">52</text>
+<line class="flow" x1="346.0" y1="220" x2="368.0" y2="258" marker-end="url(#p)"/>
+<circle cx="368.0" cy="272" r="9" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<text class="l" x="350.0" y="282" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">56</text>
+<text class="cap" x="360" y="356">가까운 새 요청이 계속 오면 95는 계속 밀린다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① stable 인자 (String, Int, val 클래스)</text>
+<rect class="ok" x="40" y="56" width="640" height="100" rx="14"/><text class="t" x="360" y="106">equals()가 같으면 → 건너뜀</text>
+<text class="l" x="40" y="206" style="font-weight:700">② unstable 인자 + Strong Skipping (기본)</text>
+<rect class="ok" x="40" y="222" width="305" height="100" rx="14"/><text class="t" x="192" y="256">같은 참조(===)</text><text class="ts" x="192" y="292" style="font-weight:500;fill:#555">건너뜀</text>
+<rect class="bad" x="375" y="222" width="305" height="100" rx="14"/><text class="t" x="527" y="256">새 인스턴스</text><text class="ts" x="527" y="292" style="font-weight:500;fill:#555">재실행</text>
+<text class="l" x="40" y="372" style="font-weight:700">③ unstable 인자 + Strong Skipping 꺼짐</text>
+<rect class="bad" x="40" y="388" width="640" height="100" rx="14"/><text class="t" x="360" y="438">값이 같아도 항상 재실행</text>
+<text class="cap" x="360" y="546">인자 타입과 모드가 비교 방식을 정한다</text>
+</svg>

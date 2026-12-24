@@ -1,0 +1,13 @@
+<svg width="720" height="776" viewBox="0 0 720 776" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">탐색 시작</text>
+<rect class="box" x="40" y="64" width="640" height="108" rx="14"/><text class="t" x="360" y="98">① TTFB</text><text class="ts" x="360" y="140" style="font-weight:500">서버·CDN이 HTML 첫 바이트를 보냄</text>
+<line class="flow" x1="360" y1="174" x2="360" y2="202" marker-end="url(#p)"/>
+<rect class="box" x="40" y="206" width="640" height="108" rx="14"/><text class="t" x="360" y="240">② 리소스 로드 지연</text><text class="ts" x="360" y="282" style="font-weight:500">LCP 이미지 요청을 늦게 시작함</text>
+<line class="flow" x1="360" y1="316" x2="360" y2="344" marker-end="url(#p)"/>
+<rect class="box" x="40" y="348" width="640" height="108" rx="14"/><text class="t" x="360" y="382">③ 리소스 로드 시간</text><text class="ts" x="360" y="424" style="font-weight:500">이미지를 내려받음 (크기·네트워크)</text>
+<line class="flow" x1="360" y1="458" x2="360" y2="486" marker-end="url(#p)"/>
+<rect class="box" x="40" y="490" width="640" height="108" rx="14"/><text class="t" x="360" y="524">④ 요소 렌더 지연</text><text class="ts" x="360" y="566" style="font-weight:500">받았지만 CSS·JS에 막혀 못 그림</text>
+<line class="flow" x1="360" y1="600" x2="360" y2="628" marker-end="url(#p)"/>
+<rect class="ok" x="210" y="632" width="300" height="70" rx="14"/><text class="t" x="360" y="667">LCP 시점</text>
+<text class="cap" x="360" y="750">네 구간의 합이 LCP다</text>
+</svg>

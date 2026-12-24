@@ -1,0 +1,12 @@
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="290" height="100" rx="14"/><text class="t" x="175" y="68">현재 행 x=200</text><text class="ts" x="175" y="102" style="font-weight:500;fill:#555">TX52 · 미커밋</text>
+<rect class="res" x="30" y="230" width="290" height="100" rx="14"/><text class="t" x="175" y="268">undo의 x=100</text><text class="ts" x="175" y="302" style="font-weight:500;fill:#555">TX40 · 커밋됨</text>
+<line class="solid" x1="175" y1="132" x2="175" y2="222" marker-end="url(#k)"/>
+<text class="l" x="193" y="182">이전 버전</text>
+<rect class="box" x="430" y="130" width="260" height="100" rx="14"/><text class="t" x="560" y="168">TX45 읽기</text><text class="ts" x="560" y="202" style="font-weight:500;fill:#555">→ x=100</text>
+<path class="flowr" d="M426,160 C380,160 380,80 330,80" marker-end="url(#rd)"/>
+<text class="r" x="375" y="62" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">건너뜀</text>
+<path class="flow" d="M426,200 C380,200 380,280 330,280" marker-end="url(#p)"/>
+<text class="w" x="375" y="318" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">읽음</text>
+<text class="cap" x="360" y="390">락을 기다리지 않고 자기 시점의 버전을 고른다</text>
+</svg>

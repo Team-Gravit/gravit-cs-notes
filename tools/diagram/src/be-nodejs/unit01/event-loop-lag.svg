@@ -1,0 +1,12 @@
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="40" y="30" width="480" height="64" rx="12"/><text class="ts" x="280" y="62">긴 동기 작업 (콜 스택 점유)</text>
+<rect class="ok" x="520" y="30" width="160" height="64" rx="12"/><text class="ts" x="600" y="62">fn 실행</text>
+<line class="flowr" x1="200" y1="100" x2="200" y2="196"/>
+<line class="solid" x1="520" y1="100" x2="520" y2="196"/>
+<line class="lane" x1="40" y1="160" x2="680" y2="160"/>
+<text class="l" x="40" y="236">0</text>
+<text class="r" x="200" y="236" text-anchor="middle">100ms 예정</text>
+<text class="l" x="520" y="236" text-anchor="middle">300ms 실제</text>
+<rect class="bad" x="200" y="266" width="320" height="64" rx="12"/><text class="ts" x="360" y="298">지연(lag) 200ms</text>
+<text class="cap" x="360" y="385">타이머는 "최소" 시간일 뿐, 앞선 작업이 끝나야 실행된다</text>
+</svg>

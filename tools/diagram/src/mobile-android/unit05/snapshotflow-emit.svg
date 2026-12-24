@@ -1,0 +1,11 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="20" width="640" height="90" rx="14"/><text class="t" x="360" y="47">① 블록이 읽은 State를 기록</text><text class="ts" x="360" y="83">firstVisibleItemIndex</text>
+<line class="solid" x1="360" y1="112" x2="360" y2="156" marker-end="url(#k)"/><text class="l" x="378" y="140">값 변경</text>
+<rect class="box" x="40" y="160" width="640" height="90" rx="14"/><text class="t" x="360" y="187">② 블록을 다시 실행</text><text class="ts" x="360" y="223">결과 = index &gt; 0</text>
+<line class="flow" x1="190" y1="252" x2="190" y2="316" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="252" x2="530" y2="316" marker-end="url(#p)"/>
+<text class="w" x="208" y="294">이전과 같음</text><text class="w" x="548" y="294">다름</text>
+<rect class="bad" x="40" y="320" width="300" height="100" rx="14"/><text class="ts" x="190" y="353">방출 안 함</text><text class="ts" x="190" y="389">false → false</text>
+<rect class="ok" x="380" y="320" width="300" height="100" rx="14"/><text class="ts" x="530" y="353">collect로 방출</text><text class="ts" x="530" y="389">false → true</text>
+<text class="cap" x="360" y="476">읽은 State가 바뀌어도 결과가 같으면 방출하지 않는다</text>
+</svg>

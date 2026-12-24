@@ -1,0 +1,14 @@
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="360" y="38" text-anchor="middle">반환 시간 = 10 (도착 → 완료)</text>
+<line class="flow" x1="40" y1="62" x2="678" y2="62" marker-end="url(#p)"/>
+<text class="w" x="136" y="108" text-anchor="middle">응답 3</text>
+<line class="flow" x1="40" y1="128" x2="228" y2="128" marker-end="url(#p)"/>
+<rect class="ghost" x="40" y="150" width="192" height="80" rx="10"/><text class="ts" x="136" y="190">대기</text>
+<rect class="ok" x="232" y="150" width="128" height="80" rx="10"/><text class="ts" x="296" y="190">실행</text>
+<rect class="ghost" x="360" y="150" width="192" height="80" rx="10"/><text class="ts" x="456" y="190">대기</text>
+<rect class="ok" x="552" y="150" width="128" height="80" rx="10"/><text class="ts" x="616" y="190">실행</text>
+<text class="m" x="40" y="268" text-anchor="middle">0</text><text class="m" x="232" y="268" text-anchor="middle">3</text><text class="m" x="360" y="268" text-anchor="middle">5</text><text class="m" x="552" y="268" text-anchor="middle">8</text><text class="m" x="680" y="268" text-anchor="middle">10</text>
+<line class="lane" x1="40" y1="300" x2="232" y2="300"/><line class="lane" x1="360" y1="300" x2="552" y2="300"/>
+<text class="l" x="136" y="340" text-anchor="middle">대기 3</text><text class="l" x="456" y="340" text-anchor="middle">대기 3</text>
+<text class="cap" x="360" y="394">대기 시간 = 3 + 3 = 6 (Ready Queue에 있던 합)</text>
+</svg>

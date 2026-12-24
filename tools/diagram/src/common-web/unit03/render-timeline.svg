@@ -1,0 +1,14 @@
+<svg width="720" height="556" viewBox="0 0 720 556" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="48" style="font-weight:700">짧은 태스크: 사이사이에 화면 갱신</text>
+<rect class="box" x="30" y="72" width="128" height="80" rx="14"/><text class="ts" x="94" y="112">태스크</text>
+<rect class="box" x="166" y="72" width="128" height="80" rx="14"/><text class="ts" x="230" y="112">태스크</text>
+<rect class="ok" x="302" y="72" width="100" height="80" rx="14"/><text class="ts" x="352" y="112">렌더</text>
+<rect class="box" x="410" y="72" width="172" height="80" rx="14"/><text class="ts" x="496" y="112">태스크</text>
+<rect class="ok" x="590" y="72" width="100" height="80" rx="14"/><text class="ts" x="640" y="112">렌더</text>
+<text class="l" x="30" y="226" style="font-weight:700">긴 태스크: 끝날 때까지 갱신 없음</text>
+<rect class="bad" x="30" y="250" width="552" height="80" rx="14"/><text class="ts" x="306" y="290">긴 태스크 하나</text>
+<rect class="ok" x="590" y="250" width="100" height="80" rx="14"/><text class="ts" x="640" y="290">렌더</text>
+<path class="flowr" d="M200,404 L200,338" marker-end="url(#rd)"/><text class="r" x="220" y="390">이때 들어온 클릭은 대기</text>
+<line class="solid" x1="30" y1="440" x2="680" y2="440" marker-end="url(#k)"/><text class="m" x="636" y="478">시간</text>
+<text class="cap" x="360" y="528">렌더링은 실행 중인 태스크를 끊지 못한다</text>
+</svg>

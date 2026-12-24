@@ -1,0 +1,12 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="30" width="600" height="100" rx="14"/><text class="t" x="360" y="68">호출 측 (다른 앱·Safari·QR)</text><text class="ts" x="360" y="102">open(myapp://order/123)</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="188" marker-end="url(#p)"/>
+<rect class="res" x="60" y="190" width="600" height="100" rx="14"/><text class="t" x="360" y="228">시스템</text><text class="ts" x="360" y="262">myapp 스킴을 등록한 앱을 찾아 실행</text>
+<line class="flow" x1="220" y1="292" x2="190" y2="348" marker-end="url(#p)"/>
+<line class="flow" x1="500" y1="292" x2="530" y2="348" marker-end="url(#p)"/>
+<rect class="box" x="30" y="350" width="320" height="130" rx="14"/><text class="t" x="190" y="385">앱이 꺼져 있음</text><text class="ts" x="190" y="420">willConnectTo</text><text class="ts" x="190" y="452">connectionOptions</text>
+<rect class="box" x="370" y="350" width="320" height="130" rx="14"/><text class="t" x="530" y="385">앱이 실행 중</text><text class="ts" x="530" y="436">openURLContexts</text>
+<line class="flow" x1="190" y1="482" x2="260" y2="538" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="482" x2="460" y2="538" marker-end="url(#p)"/>
+<rect class="ok" x="60" y="540" width="600" height="70" rx="14"/><text class="t" x="360" y="575">URL 파싱 → 라우터 → 화면 이동</text>
+</svg>

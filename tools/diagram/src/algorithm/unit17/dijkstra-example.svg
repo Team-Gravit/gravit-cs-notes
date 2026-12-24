@@ -1,0 +1,22 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="flowr" x1="125" y1="176" x2="321" y2="96" marker-end="url(#rd)"/>
+<line class="flowr" x1="395" y1="286" x2="591" y2="206" marker-end="url(#rd)"/>
+<line class="solid" x1="125" y1="204" x2="321" y2="284" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="262" x2="360" y2="122" marker-end="url(#k)"/>
+<line class="solid" x1="395" y1="94" x2="591" y2="174" marker-end="url(#k)"/>
+<circle class="res" cx="90" cy="190" r="34"/><text class="t" x="90" y="190">A</text>
+<circle class="box" cx="360" cy="80" r="34"/><text class="t" x="360" y="80">B</text>
+<circle class="box" cx="360" cy="300" r="34"/><text class="t" x="360" y="300">C</text>
+<circle class="box" cx="630" cy="190" r="34"/><text class="t" x="630" y="190">D</text>
+<text class="r" x="205" y="115" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">4</text>
+<text class="l" x="205" y="285" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">1</text>
+<text class="l" x="385" y="190" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">2</text>
+<text class="l" x="515" y="115" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">1</text>
+<text class="r" x="515" y="275" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">5</text>
+<text class="g" x="90" y="128" text-anchor="middle" dominant-baseline="central">0</text>
+<text class="g" x="412" y="60" text-anchor="middle" dominant-baseline="central">3</text>
+<text class="g" x="412" y="328" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="g" x="630" y="128" text-anchor="middle" dominant-baseline="central">4</text>
+<text class="cap" x="360" y="382">초록 숫자 = 시작점 A에서의 최종 거리</text>
+<text class="cap" x="360" y="420">검은 선 = 최단 경로 A→C→B→D</text>
+</svg>

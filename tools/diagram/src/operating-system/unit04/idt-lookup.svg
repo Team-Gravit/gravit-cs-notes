@@ -1,0 +1,11 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="300" height="90" rx="14"/><text class="t" x="190" y="75">번호 N = 14</text>
+<rect class="bad" x="400" y="30" width="280" height="90" rx="14"/><text class="t" x="540" y="75">사용자 코드</text>
+<rect class="res" x="40" y="190" width="640" height="150" rx="14"/><text class="t" x="360" y="225">IDT (커널 메모리)</text>
+<text class="ts" x="360" y="272">IDT[0] … IDT[14] … IDT[255]</text><text class="ts" x="360" y="312">각 칸 = 핸들러 주소 + 권한</text>
+<rect class="box" x="40" y="410" width="300" height="90" rx="14"/><text class="t" x="190" y="455">핸들러(ISR)</text>
+<line class="flow" x1="190" y1="122" x2="190" y2="182" marker-end="url(#p)"/><text class="w" x="210" y="156">인덱스</text>
+<line class="flow" x1="190" y1="342" x2="190" y2="402" marker-end="url(#p)"/><text class="w" x="210" y="376">점프</text>
+<line class="flowr" x1="540" y1="122" x2="540" y2="182" marker-end="url(#rd)"/><text class="r" x="556" y="156">거부</text>
+<text class="cap" x="360" y="560">번호가 곧 테이블 칸 번호다</text>
+</svg>

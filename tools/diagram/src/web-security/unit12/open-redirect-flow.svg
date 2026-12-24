@@ -1,0 +1,8 @@
+<svg width="720" height="630" viewBox="0 0 720 630" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="110" rx="14"/><text class="t" x="360" y="68">trusted.com 링크를 클릭</text><text class="ts" x="360" y="108">?redirect=evil-phishing.com</text>
+<line class="flow" x1="360" y1="142" x2="360" y2="228" marker-end="url(#p)"/><text class="w" x="380" y="192">요청</text>
+<rect class="res" x="40" y="236" width="640" height="110" rx="14"/><text class="t" x="360" y="274">trusted.com 서버</text><text class="ts" x="360" y="314">redirect 값을 검증 없이 사용</text>
+<line class="flowr" x1="360" y1="348" x2="360" y2="434" marker-end="url(#rd)"/><text class="r" x="380" y="398">302 이동 응답</text>
+<rect class="bad" x="40" y="442" width="640" height="110" rx="14"/><text class="t" x="360" y="480">evil-phishing.com</text><text class="ts" x="360" y="520">정상 사이트처럼 꾸민 로그인 창</text>
+<text class="cap" x="360" y="598">신뢰하는 도메인 링크가 피싱 사이트로 이어진다</text>
+</svg>

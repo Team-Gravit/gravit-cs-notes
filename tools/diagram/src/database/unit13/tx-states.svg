@@ -1,0 +1,13 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="220" height="90" rx="14"/><text class="t" x="150" y="75">활동</text>
+<rect class="box" x="460" y="30" width="220" height="90" rx="14"/><text class="t" x="570" y="62">부분 완료</text><text class="ts" x="570" y="94" style="font-weight:500;fill:#555">커밋 직전</text>
+<rect class="ok" x="460" y="230" width="220" height="90" rx="14"/><text class="t" x="570" y="275">완료</text>
+<rect class="bad" x="40" y="230" width="220" height="90" rx="14"/><text class="t" x="150" y="275">실패</text>
+<rect class="bad" x="40" y="410" width="220" height="90" rx="14"/><text class="t" x="150" y="455">철회</text>
+<line class="solid" x1="262" y1="75" x2="452" y2="75" marker-end="url(#k)"/><text class="l" x="357" y="55" text-anchor="middle">연산 끝</text>
+<line class="solid" x1="570" y1="122" x2="570" y2="222" marker-end="url(#k)"/><text class="l" x="588" y="178">커밋</text>
+<line class="flowr" x1="150" y1="122" x2="150" y2="222" marker-end="url(#rd)"/><text class="r" x="168" y="178">오류</text>
+<line class="flowr" x1="462" y1="108" x2="262" y2="240" marker-end="url(#rd)"/><text class="r" x="378" y="150" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">장애</text>
+<line class="solid" x1="150" y1="322" x2="150" y2="402" marker-end="url(#k)"/><text class="l" x="168" y="366">롤백</text>
+<text class="cap" x="360" y="545">완료 또는 철회로 끝난다</text>
+</svg>

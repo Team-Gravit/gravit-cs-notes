@@ -1,0 +1,18 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="20" width="300" height="64" rx="32"/><text class="t" x="360" y="52">저장할 데이터</text>
+<path class="solid" d="M330,88 C330,110 120,104 120,126" marker-end="url(#k)"/>
+<path class="solid" d="M360,88 L360,126" marker-end="url(#k)"/>
+<path class="solid" d="M390,88 C390,110 600,104 600,126" marker-end="url(#k)"/>
+<rect class="box" x="10" y="130" width="220" height="100" rx="14"/><text class="ts" x="120" y="162">키로 통째로</text><text class="ts" x="120" y="198">읽는다</text>
+<rect class="box" x="250" y="130" width="220" height="100" rx="14"/><text class="ts" x="360" y="162">조건으로 걸러</text><text class="ts" x="360" y="198">일부만 읽는다</text>
+<rect class="box" x="490" y="130" width="220" height="100" rx="14"/><text class="ts" x="600" y="162">내용 해석 없이</text><text class="ts" x="600" y="198">덩어리째 저장</text>
+<path class="solid" d="M120,234 L120,258" marker-end="url(#k)"/><path class="solid" d="M360,234 L360,258" marker-end="url(#k)"/><path class="solid" d="M600,234 L600,258" marker-end="url(#k)"/>
+<rect class="res" x="10" y="262" width="220" height="70" rx="14"/><text class="t" x="120" y="297">DataStore</text>
+<rect class="res" x="250" y="262" width="220" height="70" rx="14"/><text class="t" x="360" y="297">Room</text>
+<rect class="res" x="490" y="262" width="220" height="70" rx="14"/><text class="t" x="600" y="297">파일</text>
+<path class="solid" d="M120,336 L120,360" marker-end="url(#k)"/><path class="solid" d="M360,336 L360,360" marker-end="url(#k)"/><path class="solid" d="M600,336 L600,360" marker-end="url(#k)"/>
+<rect class="box" x="10" y="364" width="220" height="100" rx="14"/><text class="ts" x="120" y="396">설정, 플래그</text><text class="ts" x="120" y="432" style="font-weight:500;fill:#555">온보딩 완료</text>
+<rect class="box" x="250" y="364" width="220" height="100" rx="14"/><text class="ts" x="360" y="396">목록, 메시지</text><text class="ts" x="360" y="432" style="font-weight:500;fill:#555">검색 기록</text>
+<rect class="box" x="490" y="364" width="220" height="100" rx="14"/><text class="ts" x="600" y="396">이미지</text><text class="ts" x="600" y="432" style="font-weight:500;fill:#555">다운로드, 로그</text>
+<text class="cap" x="360" y="510">개수가 아니라 읽는 방식으로 고른다</text>
+</svg>

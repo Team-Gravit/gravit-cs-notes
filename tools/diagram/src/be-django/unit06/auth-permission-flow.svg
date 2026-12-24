@@ -1,0 +1,18 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="380" height="100" rx="14"/><text class="t" x="210" y="62">① 인증</text><text class="m" x="210" y="102" text-anchor="middle">authentication_classes</text>
+<line class="solid" x1="210" y1="134" x2="210" y2="164" marker-end="url(#k)"/>
+<line class="flowr" x1="404" y1="80" x2="466" y2="80" marker-end="url(#rd)"/>
+<rect class="bad" x="472" y="30" width="228" height="100" rx="14"/><text class="t" x="586" y="62">인증 실패</text><text class="r" x="586" y="102" text-anchor="middle">401 또는 403</text>
+<rect class="box" x="20" y="170" width="380" height="100" rx="14"/><text class="t" x="210" y="202">② 권한 검사</text><text class="m" x="210" y="242" text-anchor="middle">has_permission</text>
+<line class="solid" x1="210" y1="274" x2="210" y2="304" marker-end="url(#k)"/>
+<line class="flowr" x1="404" y1="220" x2="466" y2="220" marker-end="url(#rd)"/>
+<rect class="bad" x="472" y="170" width="228" height="100" rx="14"/><text class="t" x="586" y="202">권한 거부</text><text class="r" x="586" y="242" text-anchor="middle">401 또는 403</text>
+<rect class="box" x="20" y="310" width="380" height="100" rx="14"/><text class="t" x="210" y="342">③ 스로틀 검사</text><text class="m" x="210" y="382" text-anchor="middle">check_throttles</text>
+<line class="solid" x1="210" y1="414" x2="210" y2="444" marker-end="url(#k)"/>
+<rect class="box" x="20" y="450" width="380" height="100" rx="14"/><text class="t" x="210" y="482">④ 뷰 본문</text><text class="m" x="210" y="522" text-anchor="middle">get_object()</text>
+<line class="solid" x1="210" y1="554" x2="210" y2="584" marker-end="url(#k)"/>
+<rect class="box" x="20" y="590" width="380" height="100" rx="14"/><text class="t" x="210" y="622">⑤ 객체 권한 검사</text><text class="m" x="210" y="662" text-anchor="middle">has_object_permission</text>
+<line class="flowr" x1="404" y1="640" x2="466" y2="640" marker-end="url(#rd)"/>
+<rect class="bad" x="472" y="590" width="228" height="100" rx="14"/><text class="t" x="586" y="622">권한 거부</text><text class="r" x="586" y="662" text-anchor="middle">401 또는 403</text>
+<text class="cap" x="360" y="742">객체 권한은 뷰 본문 안에서 마지막에 검사된다</text>
+</svg>

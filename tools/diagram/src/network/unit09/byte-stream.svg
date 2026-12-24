@@ -1,0 +1,12 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="310" height="96" rx="14"/><text class="t" x="195" y="62">send #1</text><text class="ts" x="195" y="98" style="font-weight:500;fill:#555">HELLO</text>
+<rect class="box" x="370" y="30" width="310" height="96" rx="14"/><text class="t" x="525" y="62">send #2</text><text class="ts" x="525" y="98" style="font-weight:500;fill:#555">WORLD</text>
+<line class="flow" x1="195" y1="130" x2="195" y2="184" marker-end="url(#p)"/>
+<line class="flow" x1="525" y1="130" x2="525" y2="184" marker-end="url(#p)"/>
+<rect class="res" x="40" y="190" width="640" height="96" rx="14"/><text class="t" x="360" y="222">TCP 바이트 스트림</text><text class="ts" x="360" y="258" style="font-weight:500;fill:#555">HELLOWORLD (경계 없음)</text>
+<line class="flow" x1="195" y1="290" x2="195" y2="344" marker-end="url(#p)"/>
+<line class="flow" x1="525" y1="290" x2="525" y2="344" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="350" width="310" height="96" rx="14"/><text class="t" x="195" y="382">recv #1</text><text class="ts" x="195" y="418" style="font-weight:500;fill:#555">HELLOWO</text>
+<rect class="bad" x="370" y="350" width="310" height="96" rx="14"/><text class="t" x="525" y="382">recv #2</text><text class="ts" x="525" y="418" style="font-weight:500;fill:#555">RLD</text>
+<text class="cap" x="360" y="500">send 2번 ≠ recv 2번: 경계가 없다</text>
+</svg>

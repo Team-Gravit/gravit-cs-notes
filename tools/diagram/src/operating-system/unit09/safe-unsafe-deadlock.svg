@@ -1,0 +1,7 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="30" y="20" width="660" height="330" rx="18"/><text class="m" x="55" y="62">모든 상태</text>
+<rect class="ok" x="55" y="95" width="250" height="230" rx="14"/><text class="t" x="180" y="190">안전 상태</text><text class="ts" x="180" y="235" style="font-weight:500;fill:#555">끝낼 순서가 있다</text>
+<rect class="box" x="335" y="95" width="335" height="230" rx="14"/><text class="t" x="502" y="130">불안전 상태</text>
+<rect class="bad" x="365" y="170" width="275" height="125" rx="14"/><text class="t" x="502" y="215">데드락</text><text class="ts" x="502" y="258" style="font-weight:500;fill:#555">이미 멈춤</text>
+<text class="cap" x="360" y="400">데드락은 불안전 상태의 일부다</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="335" y1="70" x2="265" y2="130"/>
+<line class="solid" x1="385" y1="70" x2="455" y2="130"/>
+<line class="solid" x1="220" y1="175" x2="180" y2="225"/>
+<line class="solid" x1="260" y1="175" x2="300" y2="225"/>
+<line class="solid" x1="468" y1="180" x2="452" y2="220"/>
+<circle class="res" cx="360" cy="50" r="32"/><text class="t" x="360" y="50">A</text>
+<circle class="box" cx="240" cy="150" r="32"/><text class="t" x="240" y="150">B</text>
+<circle class="box" cx="480" cy="150" r="32"/><text class="t" x="480" y="150">C</text>
+<circle class="box" cx="160" cy="250" r="32"/><text class="t" x="160" y="250">D</text>
+<circle class="box" cx="320" cy="250" r="32"/><text class="t" x="320" y="250">E</text>
+<circle class="box" cx="440" cy="250" r="32"/><text class="t" x="440" y="250">F</text>
+<text class="l" x="30" y="350" style="font-weight:700">전위</text>
+<rect class="res" x="140" y="314" width="80" height="52" rx="10"/><text class="t" x="180" y="340">A</text>
+<rect class="box" x="235" y="314" width="80" height="52" rx="10"/><text class="t" x="275" y="340">B</text>
+<rect class="box" x="330" y="314" width="80" height="52" rx="10"/><text class="t" x="370" y="340">D</text>
+<rect class="box" x="425" y="314" width="80" height="52" rx="10"/><text class="t" x="465" y="340">E</text>
+<rect class="box" x="520" y="314" width="80" height="52" rx="10"/><text class="t" x="560" y="340">C</text>
+<rect class="box" x="615" y="314" width="80" height="52" rx="10"/><text class="t" x="655" y="340">F</text>
+<text class="l" x="30" y="416" style="font-weight:700">중위</text>
+<rect class="box" x="140" y="380" width="80" height="52" rx="10"/><text class="t" x="180" y="406">D</text>
+<rect class="box" x="235" y="380" width="80" height="52" rx="10"/><text class="t" x="275" y="406">B</text>
+<rect class="box" x="330" y="380" width="80" height="52" rx="10"/><text class="t" x="370" y="406">E</text>
+<rect class="res" x="425" y="380" width="80" height="52" rx="10"/><text class="t" x="465" y="406">A</text>
+<rect class="box" x="520" y="380" width="80" height="52" rx="10"/><text class="t" x="560" y="406">F</text>
+<rect class="box" x="615" y="380" width="80" height="52" rx="10"/><text class="t" x="655" y="406">C</text>
+<text class="l" x="30" y="482" style="font-weight:700">후위</text>
+<rect class="box" x="140" y="446" width="80" height="52" rx="10"/><text class="t" x="180" y="472">D</text>
+<rect class="box" x="235" y="446" width="80" height="52" rx="10"/><text class="t" x="275" y="472">E</text>
+<rect class="box" x="330" y="446" width="80" height="52" rx="10"/><text class="t" x="370" y="472">B</text>
+<rect class="box" x="425" y="446" width="80" height="52" rx="10"/><text class="t" x="465" y="472">F</text>
+<rect class="box" x="520" y="446" width="80" height="52" rx="10"/><text class="t" x="560" y="472">C</text>
+<rect class="res" x="615" y="446" width="80" height="52" rx="10"/><text class="t" x="655" y="472">A</text>
+<text class="l" x="30" y="548" style="font-weight:700">레벨</text>
+<rect class="res" x="140" y="512" width="80" height="52" rx="10"/><text class="t" x="180" y="538">A</text>
+<rect class="box" x="235" y="512" width="80" height="52" rx="10"/><text class="t" x="275" y="538">B</text>
+<rect class="box" x="330" y="512" width="80" height="52" rx="10"/><text class="t" x="370" y="538">C</text>
+<rect class="box" x="425" y="512" width="80" height="52" rx="10"/><text class="t" x="465" y="538">D</text>
+<rect class="box" x="520" y="512" width="80" height="52" rx="10"/><text class="t" x="560" y="538">E</text>
+<rect class="box" x="615" y="512" width="80" height="52" rx="10"/><text class="t" x="655" y="538">F</text>
+<text class="cap" x="360" y="620">루트 A가 맨 앞·가운데·맨 뒤 중 어디에 나오는지 비교한다</text>
+</svg>

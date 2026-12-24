@@ -1,0 +1,15 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="290" height="100" rx="14"/><text class="t" x="175" y="64">부모 ↔ 자식</text><text class="ts" style="font-weight:500;fill:#555" x="175" y="102">직접 연결</text>
+<line class="solid" x1="326" y1="80" x2="394" y2="80" marker-end="url(#k)"/>
+<rect class="res" x="400" y="30" width="290" height="100" rx="14"/><text class="t" x="545" y="64">props + emit</text><text class="ts" style="font-weight:500;fill:#555" x="545" y="102">양방향이면 v-model</text>
+<rect class="box" x="30" y="155" width="290" height="100" rx="14"/><text class="t" x="175" y="189">조상 ↔ 후손</text><text class="ts" style="font-weight:500;fill:#555" x="175" y="227">깊이 중첩</text>
+<line class="solid" x1="326" y1="205" x2="394" y2="205" marker-end="url(#k)"/>
+<rect class="res" x="400" y="155" width="290" height="100" rx="14"/><text class="t" x="545" y="189">provide + inject</text><text class="ts" style="font-weight:500;fill:#555" x="545" y="227">읽기 전용 컨텍스트</text>
+<rect class="box" x="30" y="280" width="290" height="100" rx="14"/><text class="t" x="175" y="314">형제</text><text class="ts" style="font-weight:500;fill:#555" x="175" y="352">공통 부모 있음</text>
+<line class="solid" x1="326" y1="330" x2="394" y2="330" marker-end="url(#k)"/>
+<rect class="res" x="400" y="280" width="290" height="100" rx="14"/><text class="t" x="545" y="314">상태 끌어올리기</text><text class="ts" style="font-weight:500;fill:#555" x="545" y="352">부모가 상태 보유</text>
+<rect class="box" x="30" y="405" width="290" height="100" rx="14"/><text class="t" x="175" y="439">무관한 컴포넌트</text><text class="ts" style="font-weight:500;fill:#555" x="175" y="477">앱 전역</text>
+<line class="solid" x1="326" y1="455" x2="394" y2="455" marker-end="url(#k)"/>
+<rect class="res" x="400" y="405" width="290" height="100" rx="14"/><text class="t" x="545" y="439">Pinia</text><text class="ts" style="font-weight:500;fill:#555" x="545" y="477">또는 공유 컴포저블</text>
+<text class="cap" x="360" y="552">관계가 정해지면 통신 방법이 정해진다</text>
+</svg>

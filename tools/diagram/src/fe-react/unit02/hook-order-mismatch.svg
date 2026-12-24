@@ -1,0 +1,16 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 첫 렌더 (user 있음)</text>
+<rect class="box" x="30" y="60" width="270" height="90" rx="14"/><text class="t" x="165" y="90">1번째 호출</text><text class="ts" x="165" y="124">name</text>
+<rect class="res" x="420" y="60" width="270" height="90" rx="14"/><text class="t" x="555" y="90">셀 #0</text><text class="ts" x="555" y="124">name = 'Kim'</text>
+<line class="solid" x1="304" y1="105" x2="412" y2="105" marker-end="url(#k)"/>
+<rect class="box" x="30" y="166" width="270" height="90" rx="14"/><text class="t" x="165" y="196">2번째 호출</text><text class="ts" x="165" y="230">open</text>
+<rect class="res" x="420" y="166" width="270" height="90" rx="14"/><text class="t" x="555" y="196">셀 #1</text><text class="ts" x="555" y="230">open = false</text>
+<line class="solid" x1="304" y1="211" x2="412" y2="211" marker-end="url(#k)"/>
+<text class="l" x="40" y="318" style="font-weight:700">② 다음 렌더 (user 없음)</text>
+<rect class="box" x="30" y="338" width="270" height="90" rx="14"/><text class="t" x="165" y="368">1번째 호출</text><text class="ts" x="165" y="402">open</text>
+<rect class="bad" x="420" y="338" width="270" height="90" rx="14"/><text class="t" x="555" y="368">셀 #0</text><text class="ts" x="555" y="402">name = 'Kim'</text>
+<line class="flowr" x1="304" y1="383" x2="412" y2="383" marker-end="url(#rd)"/>
+<rect class="ghost" x="30" y="444" width="270" height="90" rx="14"/><text class="ts" x="165" y="489" style="fill:#888">2번째 호출 없음</text>
+<rect class="ghost" x="420" y="444" width="270" height="90" rx="14"/><text class="ts" x="555" y="489" style="fill:#888">셀 #1 (안 읽힘)</text>
+<text class="cap" x="360" y="584">호출 순서가 바뀌면 open이 name의 셀을 읽는다</text>
+</svg>

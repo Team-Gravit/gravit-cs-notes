@@ -1,0 +1,12 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="320" height="96" rx="14"/><text class="t" x="200" y="78">CPU 바운드인가?</text>
+<rect class="ok" x="430" y="30" width="250" height="96" rx="14"/><text class="t" x="555" y="60">multiprocessing</text><text class="ts" x="555" y="98" style="font-weight:500;fill:#555">NumPy 같은 C 확장</text>
+<line class="flow" x1="364" y1="78" x2="424" y2="78" marker-end="url(#p)"/><text class="w" x="394" y="54" text-anchor="middle">예</text>
+<line class="flow" x1="200" y1="128" x2="200" y2="184" marker-end="url(#p)"/><text class="w" x="218" y="164">아니오</text>
+<rect class="box" x="40" y="190" width="320" height="96" rx="14"/><text class="t" x="200" y="220">연결이 많고</text><text class="ts" x="200" y="258" style="font-weight:500;fill:#555">async 라이브러리가?</text>
+<rect class="ok" x="430" y="190" width="250" height="96" rx="14"/><text class="t" x="555" y="238">asyncio</text>
+<line class="flow" x1="364" y1="238" x2="424" y2="238" marker-end="url(#p)"/><text class="w" x="394" y="214" text-anchor="middle">예</text>
+<line class="flow" x1="200" y1="288" x2="200" y2="344" marker-end="url(#p)"/><text class="w" x="218" y="324">아니오</text>
+<rect class="ok" x="40" y="350" width="320" height="96" rx="14"/><text class="t" x="200" y="380">threading</text><text class="ts" x="200" y="418" style="font-weight:500;fill:#555">동기 코드 그대로</text>
+<text class="cap" x="360" y="490">병렬이 필요하면 프로세스, 대기만 겹치면 스레드나 asyncio</text>
+</svg>

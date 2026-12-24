@@ -1,0 +1,10 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">t = ([1, 2], 3) 에서 t[0] += [4]</text>
+<rect class="box" x="40" y="66" width="640" height="64" rx="14"/><text class="ts" x="360" y="98">① t[0]에서 리스트를 꺼낸다</text>
+<rect class="ok" x="40" y="152" width="640" height="64" rx="14"/><text class="ts" x="360" y="184">② 리스트.__iadd__([4]) → [1, 2, 4] 성공</text>
+<rect class="bad" x="40" y="238" width="640" height="64" rx="14"/><text class="ts" x="360" y="270">③ t[0] = 결과 → TypeError (튜플은 재할당 불가)</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="148" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="218" x2="360" y2="234" marker-end="url(#p)"/>
+<rect class="res" x="40" y="338" width="640" height="64" rx="14"/><text class="ts" x="360" y="370">예외 후 t = ([1, 2, 4], 3) — ②는 이미 반영됨</text>
+<text class="cap" x="360" y="450">+=는 제자리 수정 뒤 항상 재할당까지 한다</text>
+</svg>

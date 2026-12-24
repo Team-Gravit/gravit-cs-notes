@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="380" height="76" rx="14"/><text class="t" x="230" y="68">createReadStream</text>
+<rect class="box" x="40" y="156" width="380" height="76" rx="14"/><text class="t" x="230" y="194">LineSplitter (줄 조립)</text>
+<rect class="box" x="40" y="282" width="380" height="76" rx="14"/><text class="t" x="230" y="320">Batcher (1000건씩)</text>
+<rect class="bad" x="40" y="408" width="380" height="76" rx="14"/><text class="t" x="230" y="446">DB Writer (insertMany)</text>
+<line class="flow" x1="230" y1="108" x2="230" y2="152" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="234" x2="230" y2="278" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="360" x2="230" y2="404" marker-end="url(#p)"/>
+<line class="flowr" x1="470" y1="446" x2="470" y2="68" marker-end="url(#rd)"/>
+<text class="r" x="490" y="230">느린 단계가</text>
+<text class="r" x="490" y="270">속도를 정함</text>
+<text class="cap" x="360" y="535">DB 쓰기가 느리면 위 단계도 멈춰서 메모리는 일정하다</text>
+</svg>

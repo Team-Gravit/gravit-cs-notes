@@ -1,0 +1,15 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="40" style="font-weight:700">메시지 전달 — 커널을 거쳐 복사</text>
+<rect class="box" x="20" y="65" width="200" height="100" rx="14"/><text class="t" x="120" y="97">프로세스 A</text><text class="ts" x="120" y="136">write()</text>
+<rect class="res" x="260" y="65" width="200" height="100" rx="14"/><text class="t" x="360" y="97">커널 버퍼</text><text class="ts" x="360" y="136">복사 2번</text>
+<rect class="box" x="500" y="65" width="200" height="100" rx="14"/><text class="t" x="600" y="97">프로세스 B</text><text class="ts" x="600" y="136">read()</text>
+<line class="flow" x1="222" y1="115" x2="254" y2="115" marker-end="url(#p)"/>
+<line class="flow" x1="462" y1="115" x2="494" y2="115" marker-end="url(#p)"/>
+<text class="l" x="20" y="232" style="font-weight:700">공유 메모리 — 같은 메모리를 함께 씀</text>
+<rect class="box" x="20" y="257" width="200" height="100" rx="14"/><text class="t" x="120" y="289">프로세스 A</text><text class="ts" x="120" y="328">직접 읽고 쓰기</text>
+<rect class="res" x="260" y="257" width="200" height="100" rx="14"/><text class="t" x="360" y="289">공유 영역</text><text class="ts" x="360" y="328">복사 없음</text>
+<rect class="box" x="500" y="257" width="200" height="100" rx="14"/><text class="t" x="600" y="289">프로세스 B</text><text class="ts" x="600" y="328">직접 읽고 쓰기</text>
+<line class="solid" x1="222" y1="307" x2="254" y2="307" marker-end="url(#k)"/>
+<line class="solid" x1="498" y1="307" x2="466" y2="307" marker-end="url(#k)"/>
+<text class="cap" x="360" y="412">빠른 대신 동시 접근 동기화는 직접 해야 한다</text>
+</svg>

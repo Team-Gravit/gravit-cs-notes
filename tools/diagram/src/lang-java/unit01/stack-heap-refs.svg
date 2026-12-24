@@ -1,0 +1,12 @@
+<svg width="720" height="630" viewBox="0 0 720 630" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① calc() 실행 중</text>
+<rect class="box" x="40" y="60" width="280" height="90" rx="14"/><text class="t" x="180" y="90">calc 프레임</text><text class="m" x="180" y="128" text-anchor="middle">u (참조)</text>
+<rect class="box" x="40" y="164" width="280" height="90" rx="14"/><text class="t" x="180" y="194">main 프레임</text><text class="m" x="180" y="232" text-anchor="middle">n = 3 (값)</text>
+<rect class="res" x="440" y="60" width="240" height="90" rx="14"/><text class="t" x="560" y="105">User 객체</text>
+<line class="solid" x1="324" y1="105" x2="432" y2="105" marker-end="url(#k)"/>
+<text class="l" x="40" y="320" style="font-weight:700">② calc() 반환 후</text>
+<rect class="ghost" x="40" y="340" width="280" height="90" rx="14"/><text class="m" x="180" y="385" text-anchor="middle">calc (pop됨)</text>
+<rect class="box" x="40" y="444" width="280" height="90" rx="14"/><text class="t" x="180" y="474">main 프레임</text><text class="m" x="180" y="512" text-anchor="middle">n = 3 (값)</text>
+<rect class="bad" x="440" y="340" width="240" height="90" rx="14"/><text class="t" x="560" y="372">User 객체</text><text class="r" x="560" y="410" text-anchor="middle">가리키는 참조 없음</text>
+<text class="cap" x="360" y="590">프레임이 pop되면 거기서 나가던 참조도 사라진다</text>
+</svg>

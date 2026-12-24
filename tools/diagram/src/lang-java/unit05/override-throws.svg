@@ -1,0 +1,19 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">호출자</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">실제 객체 C</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① b.read() 호출</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">처리: IOException</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② C.read()</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">throws Exception</text>
+<rect class="bad" x="375.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="387.0">③ Exception 발생</text>
+<text class="ts" x="530" y="423.0" style="font-weight:500;fill:#555">호출자는 모른다</text>
+<rect class="bad" x="35.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="509.0">④ 처리 안 된</text>
+<text class="ts" x="190" y="545.0" style="font-weight:500;fill:#555">checked 예외 유출</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flowr" d="M371.0,405.0 C361.0,405.0 361.0,527.0 351.0,527.0" marker-end="url(#rd)"/>
+<text class="cap" x="360.0" y="630">그래서 ②의 선언을 컴파일러가 거부한다</text>
+</svg>

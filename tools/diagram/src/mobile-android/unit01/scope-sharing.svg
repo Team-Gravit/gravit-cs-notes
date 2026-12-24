@@ -1,0 +1,16 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="36" style="font-weight:700">① viewModels() — 각자의 Store</text>
+<rect class="box" x="30" y="56" width="250" height="84" rx="14"/><text class="t" x="155" y="98">Fragment A</text>
+<rect class="bad" x="390" y="56" width="300" height="84" rx="14"/><text class="t" x="540" y="82">A의 Store</text><text class="ts" x="540" y="118">VM 인스턴스 1</text>
+<line class="solid" x1="282" y1="98" x2="386" y2="98" marker-end="url(#k)"/>
+<rect class="box" x="30" y="160" width="250" height="84" rx="14"/><text class="t" x="155" y="202">Fragment B</text>
+<rect class="bad" x="390" y="160" width="300" height="84" rx="14"/><text class="t" x="540" y="186">B의 Store</text><text class="ts" x="540" y="222">VM 인스턴스 2</text>
+<line class="solid" x1="282" y1="202" x2="386" y2="202" marker-end="url(#k)"/>
+<text class="l" x="30" y="300" style="font-weight:700">② activityViewModels() — Activity의 Store</text>
+<rect class="box" x="15" y="324" width="200" height="90" rx="14"/><text class="ts" x="115" y="369">Fragment A</text>
+<rect class="ok" x="245" y="324" width="230" height="90" rx="14"/><text class="t" x="360" y="350">Activity Store</text><text class="ts" x="360" y="388">VM 인스턴스 1</text>
+<rect class="box" x="505" y="324" width="200" height="90" rx="14"/><text class="ts" x="605" y="369">Fragment B</text>
+<line class="solid" x1="217" y1="369" x2="241" y2="369" marker-end="url(#k)"/>
+<line class="solid" x1="503" y1="369" x2="479" y2="369" marker-end="url(#k)"/>
+<text class="cap" x="360" y="468">Store의 주인이 같아야 같은 ViewModel을 받는다</text>
+</svg>

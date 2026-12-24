@@ -1,0 +1,17 @@
+<svg width="720" height="460" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① Top-Down: 큰 문제에서 시작</text>
+<rect class="box" x="40" y="60" width="180" height="70" rx="14"/><text class="t" x="130" y="95">F(5) 호출</text>
+<rect class="box" x="270" y="60" width="180" height="70" rx="14"/><text class="t" x="360" y="95">F(4) 호출</text>
+<rect class="res" x="500" y="60" width="180" height="70" rx="14"/><text class="t" x="590" y="95">F(1) = 1</text>
+<line class="flow" x1="224" y1="95" x2="266" y2="95" marker-end="url(#p)"/>
+<line class="flow" x1="454" y1="95" x2="496" y2="95" marker-end="url(#p)"/>
+<text class="m" x="40" y="172">기저에서 값이 올라오며 표에 저장</text>
+<text class="l" x="40" y="240" style="font-weight:700">② Bottom-Up: 작은 문제부터</text>
+<rect class="res" x="40" y="260" width="180" height="70" rx="14"/><text class="t" x="130" y="295">dp[1] = 1</text>
+<rect class="box" x="270" y="260" width="180" height="70" rx="14"/><text class="t" x="360" y="295">dp[2] = 1</text>
+<rect class="ok" x="500" y="260" width="180" height="70" rx="14"/><text class="t" x="590" y="295">dp[5] = 5</text>
+<line class="solid" x1="224" y1="295" x2="266" y2="295" marker-end="url(#k)"/>
+<line class="solid" x1="454" y1="295" x2="496" y2="295" marker-end="url(#k)"/>
+<text class="m" x="40" y="372">반복문으로 dp[2]부터 dp[n]까지 채움</text>
+<text class="cap" x="360" y="436">같은 표를 채우되 시작하는 쪽이 다르다</text>
+</svg>

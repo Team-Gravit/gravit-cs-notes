@@ -1,0 +1,21 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="50" width="340" height="70" rx="14"/><text class="t" x="210" y="85">① 미들웨어</text>
+<rect class="box" x="40" y="158" width="340" height="70" rx="14"/><text class="t" x="210" y="193">② 가드</text>
+<rect class="box" x="40" y="266" width="340" height="70" rx="14"/><text class="t" x="210" y="301">③ 인터셉터 (전)</text>
+<rect class="box" x="40" y="374" width="340" height="70" rx="14"/><text class="t" x="210" y="409">④ 파이프</text>
+<rect class="ok" x="40" y="482" width="340" height="70" rx="14"/><text class="t" x="210" y="517">⑤ 핸들러</text>
+<rect class="box" x="40" y="590" width="340" height="70" rx="14"/><text class="t" x="210" y="625">⑥ 인터셉터 (후)</text>
+<line class="solid" x1="210" y1="122" x2="210" y2="154" marker-end="url(#k)"/>
+<line class="solid" x1="210" y1="230" x2="210" y2="262" marker-end="url(#k)"/>
+<line class="solid" x1="210" y1="338" x2="210" y2="370" marker-end="url(#k)"/>
+<line class="solid" x1="210" y1="446" x2="210" y2="478" marker-end="url(#k)"/>
+<line class="solid" x1="210" y1="554" x2="210" y2="586" marker-end="url(#k)"/>
+<rect class="bad" x="480" y="50" width="200" height="610" rx="14"/><text class="t" x="580" y="337">⑦ 예외</text><text class="t" x="580" y="373">필터</text>
+<line class="flowr" x1="384" y1="85" x2="472" y2="85" marker-end="url(#rd)"/>
+<line class="flowr" x1="384" y1="193" x2="472" y2="193" marker-end="url(#rd)"/>
+<line class="flowr" x1="384" y1="301" x2="472" y2="301" marker-end="url(#rd)"/>
+<line class="flowr" x1="384" y1="409" x2="472" y2="409" marker-end="url(#rd)"/>
+<line class="flowr" x1="384" y1="517" x2="472" y2="517" marker-end="url(#rd)"/>
+<line class="flowr" x1="384" y1="625" x2="472" y2="625" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="710">어느 단계에서 던진 예외든 필터가 받는다</text>
+</svg>

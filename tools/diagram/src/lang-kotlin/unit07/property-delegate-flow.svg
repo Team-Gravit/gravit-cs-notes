@@ -1,0 +1,8 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="76" rx="14"/><text class="ts" x="360" y="68">a.x 읽기 (호출부는 평범한 접근)</text>
+<line class="flow" x1="360" y1="108" x2="360" y2="152" marker-end="url(#p)"/>
+<rect class="box" x="40" y="156" width="640" height="76" rx="14"/><text class="ts" x="360" y="194">컴파일러가 만든 get()</text>
+<line class="flow" x1="360" y1="234" x2="360" y2="316" marker-end="url(#p)"/><text class="w" x="380" y="282">this와 프로퍼티 정보 전달</text>
+<rect class="res" x="40" y="320" width="640" height="110" rx="14"/><text class="t" x="360" y="358">숨은 필드 x$delegate</text><text class="ts" x="360" y="400" style="font-weight:500;fill:#555">getValue(thisRef, property)</text>
+<text class="cap" x="360" y="480">접근자 본문이 위임 객체 호출로 바뀔 뿐이다</text>
+</svg>

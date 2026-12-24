@@ -1,0 +1,10 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">노드 A</text><line class="tick" x1="190" y1="94" x2="190" y2="634"/>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">노드 B</text><line class="tick" x1="530" y1="94" x2="530" y2="634"/>
+<rect class="box" x="35" y="120" width="310" height="96" rx="14"/><text class="t" x="190" y="150">① A에 x=2 쓰기</text><text class="ts" x="190" y="186" style="font-weight:500;fill:#555">B는 아직 x=1</text>
+<path class="flowr" d="M190,220 C190,308 290,308 367,308" marker-end="url(#rd)"/><text class="r" x="205" y="356">복제 끊김</text>
+<rect class="box" x="375" y="260" width="310" height="96" rx="14"/><text class="t" x="530" y="290">② B에서 x 읽기</text><text class="ts" x="530" y="326" style="font-weight:500;fill:#555">(복제가 끊긴 상태)</text>
+<rect class="res" x="375" y="390" width="310" height="96" rx="14"/><text class="t" x="530" y="420">CP: 오류로 거부</text><text class="ts" x="530" y="456" style="font-weight:500;fill:#555">AP: x=1 응답</text>
+<rect class="ok" x="375" y="520" width="310" height="96" rx="14"/><text class="t" x="530" y="550">③ 분단 복구</text><text class="ts" x="530" y="586" style="font-weight:500;fill:#555">B도 x=2를 받음</text>
+<text class="cap" x="360" y="672">분단 중 B의 읽기: CP는 거부, AP는 옛 값</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="710" viewBox="0 0 720 710" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="660" height="84" rx="14"/><text class="t" x="360" y="62">외부 시스템과 동기화하는가?</text>
+<line class="flow" x1="160" y1="106" x2="160" y2="180" marker-end="url(#p)"/><text class="w" x="176" y="146">아니오</text>
+<line class="flow" x1="500" y1="106" x2="500" y2="180" marker-end="url(#p)"/><text class="w" x="516" y="146">예</text>
+<rect class="ok" x="30" y="184" width="260" height="250" rx="14"/><text class="t" x="160" y="230">이펙트 아님</text><text class="ts" x="160" y="296">렌더 중 계산</text><text class="ts" x="160" y="342">이벤트 핸들러</text><text class="ts" x="160" y="388">key로 리셋</text>
+<rect class="res" x="310" y="184" width="380" height="70" rx="14"/><text class="t" x="500" y="219">이펙트 작성</text>
+<rect class="box" x="310" y="270" width="380" height="70" rx="14"/><text class="ts" x="500" y="305">클린업이 짝으로 있나</text>
+<rect class="box" x="310" y="354" width="380" height="70" rx="14"/><text class="ts" x="500" y="389">의존성에 빠진 값 없나</text>
+<rect class="box" x="310" y="438" width="380" height="70" rx="14"/><text class="ts" x="500" y="473">이중 실행해도 결과 같나</text>
+<rect class="box" x="310" y="522" width="380" height="96" rx="14"/><text class="ts" x="500" y="556">페인트 전 DOM 보정이면</text><text class="ts" x="500" y="592">useLayoutEffect</text>
+<text class="cap" x="360" y="670">먼저 "동기화인가"를 묻고, 맞을 때만 이펙트를 쓴다</text>
+</svg>

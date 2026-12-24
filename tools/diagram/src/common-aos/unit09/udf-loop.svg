@@ -1,0 +1,10 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="200" y="30" width="320" height="80" rx="14"/><text class="t" x="360" y="70">Repository</text>
+<rect class="box" x="200" y="220" width="320" height="90" rx="14"/><text class="t" x="360" y="265">ViewModel (상태 홀더)</text>
+<rect class="box" x="200" y="420" width="320" height="90" rx="14"/><text class="t" x="360" y="465">UI</text>
+<line class="flow" x1="290" y1="218" x2="290" y2="114" marker-end="url(#p)"/><text class="w" x="272" y="170" text-anchor="end">요청</text>
+<line class="solid" x1="430" y1="114" x2="430" y2="216" marker-end="url(#k)"/><text class="l" x="448" y="170">데이터</text>
+<line class="flow" x1="290" y1="418" x2="290" y2="314" marker-end="url(#p)"/><text class="w" x="272" y="368" text-anchor="end">이벤트</text>
+<line class="solid" x1="430" y1="314" x2="430" y2="416" marker-end="url(#k)"/><text class="l" x="448" y="368">UiState</text>
+<text class="cap" x="360" y="552">상태는 아래로, 이벤트는 위로 흐른다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="52" style="font-weight:700">① PC → 라우터 구간</text>
+<rect class="res" x="40" y="68" width="250" height="92" rx="12"/><text class="t" x="165" y="97">프레임 헤더</text><text class="ts" x="165" y="131" style="font-weight:500;fill:#555">PC → 라우터</text>
+<rect class="ok" x="290" y="68" width="390" height="92" rx="12"/><text class="t" x="485" y="97">IP · TCP · 데이터</text><text class="ts" x="485" y="131" style="font-weight:500;fill:#555">그대로</text>
+<line class="flow" x1="360" y1="164" x2="360" y2="226" marker-end="url(#p)"/><text class="w" x="380" y="204">프레임만 새로 씌운다</text>
+<text class="l" x="40" y="258" style="font-weight:700">② 라우터 → 서버 구간</text>
+<rect class="res" x="40" y="274" width="250" height="92" rx="12"/><text class="t" x="165" y="303">프레임 헤더</text><text class="ts" x="165" y="337" style="font-weight:500;fill:#555">라우터 → 서버</text>
+<rect class="ok" x="290" y="274" width="390" height="92" rx="12"/><text class="t" x="485" y="303">IP · TCP · 데이터</text><text class="ts" x="485" y="337" style="font-weight:500;fill:#555">그대로</text>
+<text class="cap" x="360" y="400">홉마다 바뀌는 것은 프레임 헤더다</text>
+</svg>

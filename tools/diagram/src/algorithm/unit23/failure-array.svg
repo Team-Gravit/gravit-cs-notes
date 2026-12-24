@@ -1,0 +1,26 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="40" style="dominant-baseline:central">i</text>
+<text class="m" x="237" y="40" style="text-anchor:middle;dominant-baseline:central">0</text>
+<text class="m" x="337" y="40" style="text-anchor:middle;dominant-baseline:central">1</text>
+<text class="m" x="437" y="40" style="text-anchor:middle;dominant-baseline:central">2</text>
+<text class="m" x="537" y="40" style="text-anchor:middle;dominant-baseline:central">3</text>
+<text class="m" x="637" y="40" style="text-anchor:middle;dominant-baseline:central">4</text>
+
+<text class="l" x="20" y="116" style="dominant-baseline:central">패턴</text>
+<rect class="box" x="190" y="84" width="94" height="64" rx="10"/><text class="t" x="237" y="116">A</text>
+<rect class="box" x="290" y="84" width="94" height="64" rx="10"/><text class="t" x="337" y="116">B</text>
+<rect class="box" x="390" y="84" width="94" height="64" rx="10"/><text class="t" x="437" y="116">A</text>
+<rect class="box" x="490" y="84" width="94" height="64" rx="10"/><text class="t" x="537" y="116">B</text>
+<rect class="box" x="590" y="84" width="94" height="64" rx="10"/><text class="t" x="637" y="116">C</text>
+
+<text class="l" x="20" y="200" style="dominant-baseline:central">failure</text>
+<rect class="box" x="190" y="168" width="94" height="64" rx="10"/><text class="t" x="237" y="200">0</text>
+<rect class="box" x="290" y="168" width="94" height="64" rx="10"/><text class="t" x="337" y="200">0</text>
+<rect class="ok" x="390" y="168" width="94" height="64" rx="10"/><text class="t" x="437" y="200">1</text>
+<rect class="ok" x="490" y="168" width="94" height="64" rx="10"/><text class="t" x="537" y="200">2</text>
+<rect class="box" x="590" y="168" width="94" height="64" rx="10"/><text class="t" x="637" y="200">0</text>
+
+<line class="flow" x1="537" y1="282" x2="537" y2="240" marker-end="url(#p)"/>
+<text class="w" x="537" y="318" text-anchor="middle">ABAB: 앞 AB = 뒤 AB</text>
+<text class="cap" x="360" y="382">failure[i] = 접두사=접미사 최대 길이</text>
+</svg>

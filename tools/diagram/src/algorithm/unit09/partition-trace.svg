@@ -1,0 +1,58 @@
+<svg width="720" height="812" viewBox="0 0 720 812" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 첫 탐색: low는 8, high는 2에서 멈춤</text>
+<rect class="box" x="72" y="64" width="64" height="60"/><text class="ts" x="104" y="94">5</text>
+<rect class="box" x="136" y="64" width="64" height="60"/><text class="ts" x="168" y="94">3</text>
+<rect class="res" x="200" y="64" width="64" height="60"/><text class="ts" x="232" y="94">8</text>
+<rect class="box" x="264" y="64" width="64" height="60"/><text class="ts" x="296" y="94">4</text>
+<rect class="box" x="328" y="64" width="64" height="60"/><text class="ts" x="360" y="94">9</text>
+<rect class="box" x="392" y="64" width="64" height="60"/><text class="ts" x="424" y="94">1</text>
+<rect class="box" x="456" y="64" width="64" height="60"/><text class="ts" x="488" y="94">6</text>
+<rect class="res" x="520" y="64" width="64" height="60"/><text class="ts" x="552" y="94">2</text>
+<rect class="box" x="584" y="64" width="64" height="60"/><text class="ts" x="616" y="94">7</text>
+<text class="m" x="104" y="192" text-anchor="middle">피벗</text>
+<line class="solid" x1="232" y1="162" x2="232" y2="132" marker-end="url(#k)"/><text class="l" x="232" y="192" text-anchor="middle" style="font-weight:700">low</text>
+<line class="solid" x1="552" y1="162" x2="552" y2="132" marker-end="url(#k)"/><text class="l" x="552" y="192" text-anchor="middle" style="font-weight:700">high</text>
+
+<text class="l" x="40" y="229" style="font-weight:700">② 8↔2 교환 후 이어서: 9와 1에서 멈춤</text>
+<rect class="box" x="72" y="249" width="64" height="60"/><text class="ts" x="104" y="279">5</text>
+<rect class="box" x="136" y="249" width="64" height="60"/><text class="ts" x="168" y="279">3</text>
+<rect class="box" x="200" y="249" width="64" height="60"/><text class="ts" x="232" y="279">2</text>
+<rect class="box" x="264" y="249" width="64" height="60"/><text class="ts" x="296" y="279">4</text>
+<rect class="res" x="328" y="249" width="64" height="60"/><text class="ts" x="360" y="279">9</text>
+<rect class="res" x="392" y="249" width="64" height="60"/><text class="ts" x="424" y="279">1</text>
+<rect class="box" x="456" y="249" width="64" height="60"/><text class="ts" x="488" y="279">6</text>
+<rect class="box" x="520" y="249" width="64" height="60"/><text class="ts" x="552" y="279">8</text>
+<rect class="box" x="584" y="249" width="64" height="60"/><text class="ts" x="616" y="279">7</text>
+<text class="m" x="104" y="377" text-anchor="middle">피벗</text>
+<line class="solid" x1="360" y1="347" x2="360" y2="317" marker-end="url(#k)"/><text class="l" x="354" y="377" text-anchor="middle" style="font-weight:700">low</text>
+<line class="solid" x1="424" y1="347" x2="424" y2="317" marker-end="url(#k)"/><text class="l" x="432" y="377" text-anchor="middle" style="font-weight:700">high</text>
+
+<text class="l" x="40" y="414" style="font-weight:700">③ 9↔1 교환 후 두 포인터가 만남</text>
+<rect class="box" x="72" y="434" width="64" height="60"/><text class="ts" x="104" y="464">5</text>
+<rect class="box" x="136" y="434" width="64" height="60"/><text class="ts" x="168" y="464">3</text>
+<rect class="box" x="200" y="434" width="64" height="60"/><text class="ts" x="232" y="464">2</text>
+<rect class="box" x="264" y="434" width="64" height="60"/><text class="ts" x="296" y="464">4</text>
+<rect class="res" x="328" y="434" width="64" height="60"/><text class="ts" x="360" y="464">1</text>
+<rect class="box" x="392" y="434" width="64" height="60"/><text class="ts" x="424" y="464">9</text>
+<rect class="box" x="456" y="434" width="64" height="60"/><text class="ts" x="488" y="464">6</text>
+<rect class="box" x="520" y="434" width="64" height="60"/><text class="ts" x="552" y="464">8</text>
+<rect class="box" x="584" y="434" width="64" height="60"/><text class="ts" x="616" y="464">7</text>
+<text class="m" x="104" y="562" text-anchor="middle">피벗</text>
+<line class="solid" x1="360" y1="532" x2="360" y2="502" marker-end="url(#k)"/><text class="l" x="360" y="562" text-anchor="middle" style="font-weight:700">low = high</text>
+
+<text class="l" x="40" y="599" style="font-weight:700">④ 만난 자리의 1과 피벗 5를 교환</text>
+<rect class="box" x="72" y="619" width="64" height="60"/><text class="ts" x="104" y="649">1</text>
+<rect class="box" x="136" y="619" width="64" height="60"/><text class="ts" x="168" y="649">3</text>
+<rect class="box" x="200" y="619" width="64" height="60"/><text class="ts" x="232" y="649">2</text>
+<rect class="box" x="264" y="619" width="64" height="60"/><text class="ts" x="296" y="649">4</text>
+<rect class="ok" x="328" y="619" width="64" height="60"/><text class="ts" x="360" y="649">5</text>
+<rect class="box" x="392" y="619" width="64" height="60"/><text class="ts" x="424" y="649">9</text>
+<rect class="box" x="456" y="619" width="64" height="60"/><text class="ts" x="488" y="649">6</text>
+<rect class="box" x="520" y="619" width="64" height="60"/><text class="ts" x="552" y="649">8</text>
+<rect class="box" x="584" y="619" width="64" height="60"/><text class="ts" x="616" y="649">7</text>
+<line class="lane" x1="72" y1="692" x2="328" y2="692"/><line class="lane" x1="392" y1="692" x2="648" y2="692"/>
+<text class="m" x="200" y="730" text-anchor="middle">5보다 작음</text>
+<text class="g" x="360" y="730" text-anchor="middle">확정</text>
+<text class="m" x="520" y="730" text-anchor="middle">5보다 큼</text>
+<text class="cap" x="360" y="784">5의 왼쪽은 모두 작고, 오른쪽은 모두 크다</text>
+</svg>

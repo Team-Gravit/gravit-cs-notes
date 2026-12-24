@@ -1,0 +1,11 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="40" y="20" width="640" height="90" rx="14"/><text class="t" x="360" y="50">Preamble 7B + SFD 1B</text><text class="m" x="360" y="86" text-anchor="middle">동기화용 · 길이에 불포함</text>
+<rect x="26" y="130" width="668" height="262" rx="18" fill="none" stroke="#B43FD3" stroke-width="4" stroke-dasharray="12 9"/>
+<text class="w" x="44" y="164">FCS 계산 범위</text>
+<rect class="box" x="40" y="182" width="200" height="90" rx="14"/><text class="ts" x="140" y="212">목적지 MAC</text><text class="m" x="140" y="248" text-anchor="middle">6B</text>
+<rect class="box" x="260" y="182" width="200" height="90" rx="14"/><text class="ts" x="360" y="212">출발지 MAC</text><text class="m" x="360" y="248" text-anchor="middle">6B</text>
+<rect class="box" x="480" y="182" width="200" height="90" rx="14"/><text class="ts" x="580" y="212">Type/Length</text><text class="m" x="580" y="248" text-anchor="middle">2B</text>
+<rect class="res" x="40" y="290" width="640" height="90" rx="14"/><text class="t" x="360" y="320">데이터 46~1500B</text><text class="m" x="360" y="356" text-anchor="middle">46B보다 짧으면 패딩으로 채움</text>
+<rect class="ok" x="40" y="414" width="640" height="80" rx="14"/><text class="t" x="360" y="454">FCS 4B (CRC-32 값)</text>
+<text class="cap" x="360" y="544">프레임은 최소 64B, 최대 1518B</text>
+</svg>

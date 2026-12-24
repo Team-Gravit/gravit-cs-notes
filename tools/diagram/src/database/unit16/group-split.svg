@@ -1,0 +1,11 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="110" rx="14"/><text class="t" x="360" y="64">employees 4행 (dept_id : salary)</text><text class="ts" x="360" y="108" style="font-weight:500;fill:#555">10:3000   20:4000   10:5000   20:5000</text>
+<line class="flow" x1="360" y1="144" x2="360" y2="214" marker-end="url(#p)"/><text class="w" x="380" y="186">같은 dept_id끼리 묶음</text>
+<rect class="box" x="40" y="222" width="310" height="100" rx="14"/><text class="t" x="195" y="258">그룹 10</text><text class="ts" x="195" y="296" style="font-weight:500;fill:#555">3000 · 5000</text>
+<rect class="box" x="370" y="222" width="310" height="100" rx="14"/><text class="t" x="525" y="258">그룹 20</text><text class="ts" x="525" y="296" style="font-weight:500;fill:#555">4000 · 5000</text>
+<line class="flow" x1="195" y1="326" x2="195" y2="396" marker-end="url(#p)"/><text class="w" x="215" y="368">AVG</text>
+<line class="flow" x1="525" y1="326" x2="525" y2="396" marker-end="url(#p)"/><text class="w" x="545" y="368">AVG</text>
+<rect class="ok" x="40" y="404" width="310" height="90" rx="14"/><text class="t" x="195" y="449">10 → 4000</text>
+<rect class="ok" x="370" y="404" width="310" height="90" rx="14"/><text class="t" x="525" y="449">20 → 4500</text>
+<text class="cap" x="360" y="540">그룹마다 집계 함수를 한 번씩 → 그룹당 한 행</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="40" y="40">CPU 이용률</text>
+<line class="solid" x1="80" y1="60" x2="80" y2="420"/>
+<line class="solid" x1="80" y1="420" x2="690" y2="420"/>
+<path d="M80,415 C190,395 270,90 400,90 C520,90 580,310 680,395" fill="none" stroke="#B43FD3" stroke-width="5"/>
+<line class="flowr" x1="410" y1="90" x2="410" y2="420"/>
+<text class="g" x="400" y="62" text-anchor="middle">정점</text>
+<text class="r" x="430" y="250">스레싱</text>
+<text class="l" x="96" y="150">프레임 충분</text>
+<text class="l" x="360" y="470" text-anchor="middle">다중 프로그래밍 정도 →</text>
+<text class="cap" x="360" y="535">프로세스를 늘릴수록 오히려 CPU가 논다</text>
+</svg>

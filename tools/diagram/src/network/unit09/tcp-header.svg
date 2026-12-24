@@ -1,0 +1,19 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34" style="font-weight:700">TCP 헤더 (최소 20바이트)</text>
+<rect class="box" x="40" y="56" width="320" height="70" rx="12"/><text class="t" x="200" y="91">출발 포트</text>
+<rect class="box" x="360" y="56" width="320" height="70" rx="12"/><text class="t" x="520" y="91">목적 포트</text>
+<rect class="res" x="40" y="136" width="640" height="70" rx="12"/><text class="t" x="360" y="171">시퀀스 번호</text>
+<rect class="res" x="40" y="216" width="640" height="70" rx="12"/><text class="t" x="360" y="251">ACK 번호</text>
+<rect class="box" x="40" y="296" width="170" height="70" rx="12"/><text class="t" x="125" y="331">헤더 길이</text>
+<rect class="res" x="210" y="296" width="170" height="70" rx="12"/><text class="t" x="295" y="331">플래그</text>
+<rect class="box" x="380" y="296" width="300" height="70" rx="12"/><text class="t" x="530" y="331">윈도우 크기</text>
+<rect class="box" x="40" y="376" width="320" height="70" rx="12"/><text class="t" x="200" y="411">체크섬</text>
+<rect class="box" x="360" y="376" width="320" height="70" rx="12"/><text class="t" x="520" y="411">긴급 포인터</text>
+<rect class="ghost" x="40" y="456" width="640" height="70" rx="12"/><text class="t" x="360" y="491">옵션 (가변)</text>
+<text class="l" x="40" y="590" style="font-weight:700">UDP 헤더 (8바이트)</text>
+<rect class="box" x="40" y="612" width="320" height="70" rx="12"/><text class="t" x="200" y="647">출발 포트</text>
+<rect class="box" x="360" y="612" width="320" height="70" rx="12"/><text class="t" x="520" y="647">목적 포트</text>
+<rect class="box" x="40" y="692" width="320" height="70" rx="12"/><text class="t" x="200" y="727">길이</text>
+<rect class="box" x="360" y="692" width="320" height="70" rx="12"/><text class="t" x="520" y="727">체크섬</text>
+<text class="cap" x="360" y="830">보라 칸이 연결·순서 관리를 맡는다</text>
+</svg>

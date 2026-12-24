@@ -1,0 +1,11 @@
+<svg width="720" height="330" viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="205" height="130" rx="14"/><text class="ts" x="122" y="78">요청 검증</text><text class="ts" x="122" y="112">외부 조회</text>
+<rect class="res" x="257" y="30" width="205" height="130" rx="14"/><text class="ts" x="360" y="78">atomic</text><text class="ts" x="360" y="112">DB 변경만</text>
+<rect class="ok" x="494" y="30" width="205" height="130" rx="14"/><text class="ts" x="596" y="78">on_commit</text><text class="ts" x="596" y="112">외부 호출·큐잉</text>
+<line class="solid" x1="227" y1="95" x2="253" y2="95" marker-end="url(#k)"/>
+<line class="solid" x1="464" y1="95" x2="490" y2="95" marker-end="url(#k)"/>
+<text class="m" x="122" y="200" text-anchor="middle">트랜잭션 밖</text>
+<text class="w" x="360" y="200" text-anchor="middle">짧고 좁게</text>
+<text class="g" x="596" y="200" text-anchor="middle">커밋 이후</text>
+<text class="cap" x="360" y="280">락을 쥐는 구간에는 DB 작업만 둔다</text>
+</svg>

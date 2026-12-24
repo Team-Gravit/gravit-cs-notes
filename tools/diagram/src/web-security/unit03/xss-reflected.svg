@@ -1,0 +1,10 @@
+<svg width="720" height="676" viewBox="0 0 720 676" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="104" rx="14"/><text class="t" x="360" y="63">① 공격자가 URL을 만든다</text><text class="ts" x="360" y="101" style="font-weight:500;fill:#555">파라미터에 악성 스크립트를 담는다</text>
+<line class="flow" x1="360" y1="138" x2="360" y2="176" marker-end="url(#p)"/>
+<rect class="box" x="40" y="184" width="640" height="104" rx="14"/><text class="t" x="360" y="217">② 피해자가 링크를 클릭</text><text class="ts" x="360" y="255" style="font-weight:500;fill:#555">메일·메신저·게시글로 전달된다</text>
+<line class="flow" x1="360" y1="292" x2="360" y2="330" marker-end="url(#p)"/>
+<rect class="box" x="40" y="338" width="640" height="104" rx="14"/><text class="t" x="360" y="371">③ 서버가 파라미터를 응답에 포함</text><text class="ts" x="360" y="409" style="font-weight:500;fill:#555">DB에는 저장하지 않는다</text>
+<line class="flow" x1="360" y1="446" x2="360" y2="484" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="492" width="640" height="104" rx="14"/><text class="t" x="360" y="525">④ 피해자 브라우저에서 실행</text><text class="ts" x="360" y="563" style="font-weight:500;fill:#555">링크를 클릭한 사람만 피해</text>
+<text class="cap" x="360" y="652">저장 없이 요청 한 번의 응답에 반사된다</text>
+</svg>

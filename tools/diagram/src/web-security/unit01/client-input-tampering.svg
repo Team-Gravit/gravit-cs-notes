@@ -1,0 +1,12 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="200" height="64" rx="32"/><text class="t" x="130" y="62">공격자</text><line class="tick" x1="130" y1="94" x2="130" y2="520"/>
+<rect class="res" x="490" y="30" width="200" height="64" rx="32"/><text class="t" x="590" y="62">서버</text><line class="tick" x1="590" y1="94" x2="590" y2="520"/>
+<text class="w" x="360" y="150" text-anchor="middle">화면을 거치지 않고 직접 전송</text>
+<line class="flow" x1="136" y1="180" x2="584" y2="180" marker-end="url(#p)"/>
+<text class="l" x="360" y="226" text-anchor="middle">POST /orders · price=100</text>
+<rect class="bad" x="395" y="262" width="300" height="104" rx="14"/><text class="t" x="545" y="298">가격 검증 없음</text><text class="ts" x="545" y="336" style="font-weight:500;fill:#555">100원 그대로 저장</text>
+<text class="r" x="360" y="428" text-anchor="middle">200 OK</text>
+<line class="flowr" x1="584" y1="448" x2="136" y2="448" marker-end="url(#rd)"/>
+<text class="r" x="360" y="494" text-anchor="middle">5만 원짜리를 100원에 구매</text>
+<text class="cap" x="360" y="572">화면의 검증은 서버를 지켜 주지 않는다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="680" viewBox="0 0 720 680" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34" style="font-weight:700">① 기본: 인스턴스마다 캐시 사본</text>
+<rect class="box" x="40" y="58" width="310" height="92" rx="14"/><text class="t" x="195" y="90">인스턴스 A</text><text class="ts" x="195" y="124" style="font-weight:500;fill:#555">웹훅 수신</text>
+<line class="solid" x1="195" y1="152" x2="195" y2="188" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="194" width="310" height="92" rx="14"/><text class="t" x="195" y="240">사본 비움</text>
+<rect class="box" x="370" y="58" width="310" height="92" rx="14"/><text class="t" x="525" y="90">인스턴스 B</text><text class="ts" x="525" y="124" style="font-weight:500;fill:#555">웹훅 못 받음</text>
+<line class="solid" x1="525" y1="152" x2="525" y2="188" marker-end="url(#k)"/>
+<rect class="bad" x="370" y="194" width="310" height="92" rx="14"/><text class="t" x="525" y="226">사본 그대로</text><text class="ts" x="525" y="260" style="font-weight:500;fill:#555">옛 데이터 응답</text>
+<text class="l" x="40" y="352" style="font-weight:700">② cacheHandler: 저장소 하나를 공유</text>
+<rect class="box" x="40" y="376" width="310" height="76" rx="14"/><text class="t" x="195" y="414">인스턴스 A</text>
+<line class="solid" x1="195" y1="454" x2="195" y2="498" marker-end="url(#k)"/>
+<rect class="box" x="370" y="376" width="310" height="76" rx="14"/><text class="t" x="525" y="414">인스턴스 B</text>
+<line class="solid" x1="525" y1="454" x2="525" y2="498" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="504" width="640" height="92" rx="14"/><text class="t" x="360" y="536">공유 캐시 (Redis · S3 등)</text><text class="ts" x="360" y="570" style="font-weight:500;fill:#555">한 번 비우면 모든 인스턴스에 적용</text>
+<text class="cap" x="360" y="640">공유하지 않으면 무효화는 받은 인스턴스에만 적용된다</text>
+</svg>

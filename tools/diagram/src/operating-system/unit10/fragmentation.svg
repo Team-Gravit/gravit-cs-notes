@@ -1,0 +1,20 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 내부 단편화: 300KB 칸 안에서 낭비</text>
+<rect class="res" x="40" y="58" width="469" height="84" rx="10"/><text class="t" x="274" y="100">프로세스 220KB</text>
+<rect class="bad" x="509" y="58" width="171" height="84" rx="10"/><text class="ts" x="594" y="82">낭비</text><text class="ts" x="594" y="118">80KB</text>
+<text class="l" x="40" y="206" style="font-weight:700">② 외부 단편화: 칸 밖에서 조각남</text>
+<rect class="res" x="40" y="224" width="107" height="84" rx="10"/><text class="t" x="93" y="266">P1</text>
+<rect class="ghost" x="147" y="224" width="107" height="84" rx="10"/><text class="ts" x="200" y="248">빈 칸</text><text class="ts" x="200" y="284">100KB</text>
+<rect class="res" x="254" y="224" width="106" height="84" rx="10"/><text class="t" x="307" y="266">P2</text>
+<rect class="ghost" x="360" y="224" width="107" height="84" rx="10"/><text class="ts" x="413" y="248">빈 칸</text><text class="ts" x="413" y="284">100KB</text>
+<rect class="res" x="467" y="224" width="107" height="84" rx="10"/><text class="t" x="520" y="266">P3</text>
+<rect class="ghost" x="574" y="224" width="106" height="84" rx="10"/><text class="ts" x="627" y="248">빈 칸</text><text class="ts" x="627" y="284">100KB</text>
+<text class="r" x="360" y="344" text-anchor="middle">합계 300KB가 비었지만 200KB는 못 넣는다</text>
+<text class="l" x="40" y="414" style="font-weight:700">③ 압축 후: 빈 공간이 하나로</text>
+<rect class="res" x="40" y="432" width="107" height="84" rx="10"/><text class="t" x="93" y="474">P1</text>
+<rect class="res" x="147" y="432" width="107" height="84" rx="10"/><text class="t" x="200" y="474">P2</text>
+<rect class="res" x="254" y="432" width="106" height="84" rx="10"/><text class="t" x="307" y="474">P3</text>
+<rect class="ok" x="360" y="432" width="320" height="84" rx="10"/><text class="t" x="520" y="474">빈 공간 300KB</text>
+<text class="g" x="360" y="552" text-anchor="middle">이제 200KB가 들어간다</text>
+<text class="cap" x="360" y="620">압축은 프로세스를 옮겨야 해서 비용이 크다</text>
+</svg>

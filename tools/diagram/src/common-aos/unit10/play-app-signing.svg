@@ -1,0 +1,11 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="96" rx="14"/><text class="t" x="360" y="50">개발자</text><text class="ts" x="360" y="86" style="font-weight:500;fill:#555">업로드 키로 AAB 서명</text>
+<line class="flow" x1="360" y1="118" x2="360" y2="168" marker-end="url(#p)"/><text class="w" x="378" y="150">업로드</text>
+<rect class="res" x="40" y="170" width="640" height="140" rx="14"/><text class="t" x="360" y="200">Google Play</text><text class="ts" x="360" y="244" style="font-weight:500;fill:#555">업로드 인증서로 신원 확인</text><text class="ts" x="360" y="280" style="font-weight:500;fill:#555">앱 서명 키로 APK 재서명</text>
+<line class="flow" x1="360" y1="312" x2="360" y2="362" marker-end="url(#p)"/><text class="w" x="378" y="344">배포</text>
+<rect class="box" x="40" y="364" width="640" height="96" rx="14"/><text class="t" x="360" y="394">사용자 기기</text><text class="ts" x="360" y="430" style="font-weight:500;fill:#555">인증서가 같아야 업데이트 허용</text>
+<rect class="bad" x="40" y="510" width="270" height="110" rx="14"/><text class="t" x="175" y="542">업로드 키</text><text class="ts" x="175" y="586" style="font-weight:500;fill:#555">분실·유출</text>
+<line class="flow" x1="312" y1="565" x2="408" y2="565" marker-end="url(#p)"/>
+<rect class="ok" x="410" y="510" width="270" height="110" rx="14"/><text class="t" x="545" y="542">키 재설정</text><text class="ts" x="545" y="586" style="font-weight:500;fill:#555">서명 키는 그대로</text>
+<text class="cap" x="360" y="662">업로드 키는 잃어도 재설정할 수 있다</text>
+</svg>

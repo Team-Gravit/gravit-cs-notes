@@ -1,0 +1,10 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="62">0초 · 캐시 미스</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">1.1.1.1을 TTL 300초로 저장</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="164" marker-end="url(#k)"/>
+<rect class="box" x="40" y="166" width="640" height="100" rx="14"/><text class="t" x="360" y="198">100초 · 관리자가 IP 변경</text><text class="ts" x="360" y="234" style="font-weight:500;fill:#555">권한 NS는 2.2.2.2로 바뀜</text>
+<line class="solid" x1="360" y1="268" x2="360" y2="300" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="302" width="640" height="100" rx="14"/><text class="t" x="360" y="334">120초 · 캐시 히트</text><text class="ts" x="360" y="370" style="font-weight:500;fill:#555">남은 TTL 동안 옛 IP 1.1.1.1 반환</text>
+<line class="solid" x1="360" y1="404" x2="360" y2="436" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="438" width="640" height="100" rx="14"/><text class="t" x="360" y="470">301초 · 만료 후 재조회</text><text class="ts" x="360" y="506" style="font-weight:500;fill:#555">2.2.2.2로 갱신</text>
+<text class="cap" x="360" y="590">TTL이 끝날 때까지 옛 값이 그대로 나간다</text>
+</svg>

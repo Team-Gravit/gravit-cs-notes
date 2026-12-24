@@ -1,0 +1,11 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="30" width="190" height="80" rx="14"/><text class="t" x="155" y="70">스레드 A</text>
+<rect class="box" x="265" y="30" width="190" height="80" rx="14"/><text class="t" x="360" y="70">스레드 B</text>
+<rect class="res" x="40" y="200" width="640" height="190" rx="14"/><text class="t" x="565" y="228">Eden</text>
+<rect class="box" x="60" y="260" width="190" height="116" rx="14"/><text class="t" x="155" y="304">TLAB A</text><text class="m" x="155" y="344" text-anchor="middle">A 전용</text>
+<rect class="box" x="265" y="260" width="190" height="116" rx="14"/><text class="t" x="360" y="304">TLAB B</text><text class="m" x="360" y="344" text-anchor="middle">B 전용</text>
+<rect class="ghost" x="470" y="260" width="190" height="116" rx="14"/><text class="m" x="565" y="318" text-anchor="middle">남은 공간</text>
+<line class="flow" x1="155" y1="116" x2="155" y2="254" marker-end="url(#p)"/><text class="w" x="172" y="180">new</text>
+<line class="flow" x1="360" y1="116" x2="360" y2="254" marker-end="url(#p)"/><text class="w" x="377" y="180">new</text>
+<text class="cap" x="360" y="440">스레드마다 Eden 한 조각을 전용으로 받는다</text>
+</svg>

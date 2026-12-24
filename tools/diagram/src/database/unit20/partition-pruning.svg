@@ -1,0 +1,11 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">WHERE created_at이 2024년 (파티션 키 사용)</text>
+<rect class="ghost" x="40" y="56" width="200" height="96" rx="14"/><text class="t" x="140" y="86">p2023</text><text class="ts" x="140" y="122">건너뜀</text>
+<rect class="ok" x="260" y="56" width="200" height="96" rx="14"/><text class="t" x="360" y="86">p2024</text><text class="ts" x="360" y="122">스캔</text>
+<rect class="ghost" x="480" y="56" width="200" height="96" rx="14"/><text class="t" x="580" y="86">p2025</text><text class="ts" x="580" y="122">건너뜀</text>
+<text class="l" x="40" y="226" style="font-weight:700">WHERE order_id = 5 (파티션 키 아님)</text>
+<rect class="bad" x="40" y="246" width="200" height="96" rx="14"/><text class="t" x="140" y="276">p2023</text><text class="ts" x="140" y="312">스캔</text>
+<rect class="bad" x="260" y="246" width="200" height="96" rx="14"/><text class="t" x="360" y="276">p2024</text><text class="ts" x="360" y="312">스캔</text>
+<rect class="bad" x="480" y="246" width="200" height="96" rx="14"/><text class="t" x="580" y="276">p2025</text><text class="ts" x="580" y="312">스캔</text>
+<text class="cap" x="360" y="410">파티션 키가 조건에 없으면 전부 읽는다</text>
+</svg>

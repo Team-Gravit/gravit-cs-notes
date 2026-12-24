@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="40" y="30" width="640" height="96" rx="14"/><text class="t" x="360" y="62">SupervisorJob 스코프</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">Active 유지 → 새 launch 가능</text>
+<rect class="bad" x="40" y="250" width="200" height="96" rx="14"/><text class="t" x="140" y="282">launch A</text><text class="ts" x="140" y="320" style="font-weight:500;fill:#555">예외 발생</text>
+<rect class="ok" x="260" y="250" width="200" height="96" rx="14"/><text class="t" x="360" y="282">launch B</text><text class="ts" x="360" y="320" style="font-weight:500;fill:#555">계속 실행</text>
+<rect class="ok" x="480" y="250" width="200" height="96" rx="14"/><text class="t" x="580" y="282">launch C</text><text class="ts" x="580" y="320" style="font-weight:500;fill:#555">계속 실행</text>
+<line class="flowr" x1="140" y1="246" x2="140" y2="170"/><text class="r" x="140" y="150" text-anchor="middle">✕</text><text class="r" x="154" y="214" style="paint-order:stroke;stroke:#fff;stroke-width:8px">전파 차단</text>
+<line class="solid" x1="360" y1="128" x2="360" y2="244" marker-end="url(#k)"/>
+<line class="solid" x1="580" y1="128" x2="580" y2="244" marker-end="url(#k)"/>
+<line class="flow" x1="140" y1="350" x2="140" y2="414" marker-end="url(#p)"/>
+<rect class="res" x="40" y="420" width="400" height="80" rx="14"/><text class="ts" x="240" y="460">CoroutineExceptionHandler</text>
+<text class="cap" x="360" y="540">실패는 A에서 끝나고 B·C는 영향받지 않는다</text>
+</svg>

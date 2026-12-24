@@ -1,0 +1,21 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">뷰모델</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">SwiftUI 뷰</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="res" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① 변경 직전 발행</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">objectWillChange</text>
+<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② 뷰 무효화 표시</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">구독 중인 뷰 전부</text>
+<rect class="res" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">③ 새 값 저장</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">items = 새 배열</text>
+<rect class="ok" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ body 재평가</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">새 값으로 UI 갱신</text>
+<path class="flow" d="M349,161 C359,161 359,283 369,283" marker-end="url(#p)"/>
+<text class="w" x="330" y="232" text-anchor="end">알림</text>
+<path class="flow" d="M349,405 C359,405 359,527 369,527" marker-end="url(#p)"/>
+<text class="w" x="330" y="476" text-anchor="end">이후 갱신</text>
+<text class="cap" x="360" y="630">알림이 먼저, 새 값 저장 뒤에 body가 다시 평가된다</text>
+</svg>

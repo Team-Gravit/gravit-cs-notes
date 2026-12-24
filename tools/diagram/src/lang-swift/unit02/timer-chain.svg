@@ -1,0 +1,8 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="210" y="30" width="300" height="80" rx="14"/><text class="t" x="360" y="70">RunLoop</text>
+<rect class="box" x="210" y="200" width="300" height="80" rx="14"/><text class="t" x="360" y="240">Timer</text>
+<rect class="bad" x="210" y="370" width="300" height="80" rx="14"/><text class="t" x="360" y="410">화면 (self)</text>
+<line class="solid" x1="360" y1="114" x2="360" y2="192" marker-end="url(#k)"/><text class="l" x="378" y="156">쥐고 있음</text>
+<line class="solid" x1="360" y1="284" x2="360" y2="362" marker-end="url(#k)"/><text class="l" x="378" y="326">target·클로저로 캡처</text>
+<text class="cap" x="360" y="500">invalidate() 로 RunLoop 의 참조를 끊어야 풀린다</text>
+</svg>

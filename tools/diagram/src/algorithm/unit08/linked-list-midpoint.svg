@@ -1,0 +1,45 @@
+<svg width="720" height="790" viewBox="0 0 720 790" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30" style="font-weight:700">① 시작: 둘 다 첫 노드</text>
+<rect class="box" x="45" y="48" width="90" height="64" rx="14"/><text class="t" x="90" y="80">1</text>
+<line class="solid" x1="138" y1="80" x2="170" y2="80" marker-end="url(#k)"/>
+<rect class="box" x="175" y="48" width="90" height="64" rx="14"/><text class="t" x="220" y="80">2</text>
+<line class="solid" x1="268" y1="80" x2="300" y2="80" marker-end="url(#k)"/>
+<rect class="box" x="305" y="48" width="90" height="64" rx="14"/><text class="t" x="350" y="80">3</text>
+<line class="solid" x1="398" y1="80" x2="430" y2="80" marker-end="url(#k)"/>
+<rect class="box" x="435" y="48" width="90" height="64" rx="14"/><text class="t" x="480" y="80">4</text>
+<line class="solid" x1="528" y1="80" x2="560" y2="80" marker-end="url(#k)"/>
+<rect class="box" x="565" y="48" width="90" height="64" rx="14"/><text class="t" x="610" y="80">5</text>
+<text class="w" x="90" y="152" text-anchor="middle">↑ slow</text>
+<text class="r" x="90" y="186" text-anchor="middle">↑ fast</text>
+
+<text class="l" x="40" y="240" style="font-weight:700">② slow 1칸, fast 2칸</text>
+<rect class="box" x="45" y="258" width="90" height="64" rx="14"/><text class="t" x="90" y="290">1</text>
+<line class="solid" x1="138" y1="290" x2="170" y2="290" marker-end="url(#k)"/>
+<rect class="box" x="175" y="258" width="90" height="64" rx="14"/><text class="t" x="220" y="290">2</text>
+<line class="solid" x1="268" y1="290" x2="300" y2="290" marker-end="url(#k)"/>
+<rect class="box" x="305" y="258" width="90" height="64" rx="14"/><text class="t" x="350" y="290">3</text>
+<line class="solid" x1="398" y1="290" x2="430" y2="290" marker-end="url(#k)"/>
+<rect class="box" x="435" y="258" width="90" height="64" rx="14"/><text class="t" x="480" y="290">4</text>
+<line class="solid" x1="528" y1="290" x2="560" y2="290" marker-end="url(#k)"/>
+<rect class="box" x="565" y="258" width="90" height="64" rx="14"/><text class="t" x="610" y="290">5</text>
+<text class="w" x="220" y="362" text-anchor="middle">↑ slow</text>
+<text class="r" x="350" y="362" text-anchor="middle">↑ fast</text>
+
+<text class="l" x="40" y="450" style="font-weight:700">③ fast가 끝에 닿으면 멈춤</text>
+<rect class="box" x="45" y="468" width="90" height="64" rx="14"/><text class="t" x="90" y="500">1</text>
+<line class="solid" x1="138" y1="500" x2="170" y2="500" marker-end="url(#k)"/>
+<rect class="box" x="175" y="468" width="90" height="64" rx="14"/><text class="t" x="220" y="500">2</text>
+<line class="solid" x1="268" y1="500" x2="300" y2="500" marker-end="url(#k)"/>
+<rect class="ok" x="305" y="468" width="90" height="64" rx="14"/><text class="t" x="350" y="500">3</text>
+<line class="solid" x1="398" y1="500" x2="430" y2="500" marker-end="url(#k)"/>
+<rect class="box" x="435" y="468" width="90" height="64" rx="14"/><text class="t" x="480" y="500">4</text>
+<line class="solid" x1="528" y1="500" x2="560" y2="500" marker-end="url(#k)"/>
+<rect class="box" x="565" y="468" width="90" height="64" rx="14"/><text class="t" x="610" y="500">5</text>
+<text class="w" x="350" y="572" text-anchor="middle">↑ slow = 중간</text>
+<text class="r" x="610" y="572" text-anchor="middle">↑ fast</text>
+
+<text class="l" x="40" y="650" style="font-weight:700">slow 뒤를 끊어 둘로 나눈다</text>
+<rect class="ok" x="45" y="668" width="320" height="64" rx="14"/><text class="t" x="205" y="700">앞: 1→2→3</text>
+<rect class="box" x="395" y="668" width="280" height="64" rx="14"/><text class="t" x="535" y="700">뒤: 4→5</text>
+<text class="cap" x="360" y="772">중간 찾기에 O(n)이 든다</text>
+</svg>

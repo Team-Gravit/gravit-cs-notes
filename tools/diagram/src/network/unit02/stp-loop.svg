@@ -1,0 +1,19 @@
+<svg width="720" height="870" viewBox="0 0 720 870" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30" style="font-weight:700">① STP 없이 스위치를 이중으로 연결하면</text>
+<rect class="box" x="230" y="55" width="260" height="65" rx="14"/><text class="t" x="360" y="88">스위치 1</text>
+<rect class="box" x="40" y="185" width="200" height="65" rx="14"/><text class="t" x="140" y="218">스위치 2</text>
+<rect class="box" x="480" y="185" width="200" height="65" rx="14"/><text class="t" x="580" y="218">스위치 3</text>
+<line class="flowr" x1="440" y1="122" x2="560" y2="181" marker-end="url(#rd)"/>
+<line class="flowr" x1="480" y1="217" x2="246" y2="217" marker-end="url(#rd)"/>
+<line class="flowr" x1="160" y1="181" x2="280" y2="122" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="285" width="640" height="100" rx="14"/><text class="t" x="360" y="321">브로드캐스트가 고리를 계속 돈다</text><text class="ts" x="360" y="357">대역폭 고갈 · MAC 테이블 흔들림</text>
+<text class="l" x="40" y="450" style="font-weight:700">② STP: 한 링크를 막아 트리로 만든다</text>
+<rect class="box" x="230" y="475" width="260" height="65" rx="14"/><text class="t" x="360" y="508">스위치 1 (루트)</text>
+<rect class="box" x="40" y="605" width="200" height="65" rx="14"/><text class="t" x="140" y="638">스위치 2</text>
+<rect class="box" x="480" y="605" width="200" height="65" rx="14"/><text class="t" x="580" y="638">스위치 3</text>
+<line class="solid" x1="280" y1="542" x2="160" y2="601"/><line class="solid" x1="440" y1="542" x2="560" y2="601"/>
+<line class="tick" x1="244" y1="637" x2="476" y2="637" style="stroke-width:5"/>
+<text class="r" x="360" y="615" text-anchor="middle">✕ 차단</text>
+<rect class="ok" x="40" y="705" width="640" height="100" rx="14"/><text class="t" x="360" y="741">루프 없는 트리 하나만 사용</text><text class="ts" x="360" y="777">사용 중 링크가 끊기면 차단 링크 개방</text>
+<text class="cap" x="360" y="850">이중화는 남기고 루프만 없앤다</text>
+</svg>

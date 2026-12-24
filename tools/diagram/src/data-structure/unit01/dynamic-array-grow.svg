@@ -1,0 +1,21 @@
+<svg width="720" height="480" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34">① 용량 4가 가득 찬 상태</text>
+<rect class="box" x="56" y="52" width="76" height="70" rx="10"/><text class="t" x="94" y="87">1</text>
+<rect class="box" x="132" y="52" width="76" height="70" rx="10"/><text class="t" x="170" y="87">2</text>
+<rect class="box" x="208" y="52" width="76" height="70" rx="10"/><text class="t" x="246" y="87">3</text>
+<rect class="box" x="284" y="52" width="76" height="70" rx="10"/><text class="t" x="322" y="87">4</text>
+<text class="l" x="40" y="170">② 용량 8 새 배열에 4개 복사</text>
+<rect class="res" x="56" y="188" width="76" height="70" rx="10"/><text class="t" x="94" y="223">1</text>
+<rect class="res" x="132" y="188" width="76" height="70" rx="10"/><text class="t" x="170" y="223">2</text>
+<rect class="res" x="208" y="188" width="76" height="70" rx="10"/><text class="t" x="246" y="223">3</text>
+<rect class="res" x="284" y="188" width="76" height="70" rx="10"/><text class="t" x="322" y="223">4</text>
+<rect class="ghost" x="360" y="188" width="76" height="70" rx="10"/><rect class="ghost" x="436" y="188" width="76" height="70" rx="10"/><rect class="ghost" x="512" y="188" width="76" height="70" rx="10"/><rect class="ghost" x="588" y="188" width="76" height="70" rx="10"/>
+<text class="l" x="40" y="306">③ 5를 추가, 빈 칸 3개 남음</text>
+<rect class="box" x="56" y="324" width="76" height="70" rx="10"/><text class="t" x="94" y="359">1</text>
+<rect class="box" x="132" y="324" width="76" height="70" rx="10"/><text class="t" x="170" y="359">2</text>
+<rect class="box" x="208" y="324" width="76" height="70" rx="10"/><text class="t" x="246" y="359">3</text>
+<rect class="box" x="284" y="324" width="76" height="70" rx="10"/><text class="t" x="322" y="359">4</text>
+<rect class="ok" x="360" y="324" width="76" height="70" rx="10"/><text class="t" x="398" y="359">5</text>
+<rect class="ghost" x="436" y="324" width="76" height="70" rx="10"/><rect class="ghost" x="512" y="324" width="76" height="70" rx="10"/><rect class="ghost" x="588" y="324" width="76" height="70" rx="10"/>
+<text class="cap" x="360" y="450">가득 차면 더 큰 배열로 옮겨 담는다</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 순환 → 부팅 실패</text>
+<rect class="bad" x="40" y="62" width="160" height="80" rx="14"/><text class="t" x="120" y="102">Users</text>
+<rect class="bad" x="520" y="62" width="160" height="80" rx="14"/><text class="t" x="600" y="102">Orders</text>
+<line class="flowr" x1="206" y1="86" x2="512" y2="86" marker-end="url(#rd)"/>
+<line class="flowr" x1="514" y1="120" x2="208" y2="120" marker-end="url(#rd)"/>
+<text class="l" x="40" y="204" style="font-weight:700">② 공통 모듈로 추출</text>
+<rect class="box" x="40" y="226" width="160" height="80" rx="14"/><text class="t" x="120" y="266">Users</text>
+<rect class="res" x="280" y="226" width="160" height="80" rx="14"/><text class="t" x="360" y="266">Shared</text>
+<rect class="box" x="520" y="226" width="160" height="80" rx="14"/><text class="t" x="600" y="266">Orders</text>
+<line class="solid" x1="204" y1="266" x2="272" y2="266" marker-end="url(#k)"/>
+<line class="solid" x1="516" y1="266" x2="448" y2="266" marker-end="url(#k)"/>
+<text class="l" x="40" y="368" style="font-weight:700">③ 이벤트로 역전</text>
+<rect class="box" x="40" y="390" width="160" height="80" rx="14"/><text class="t" x="120" y="430">Users</text>
+<rect class="res" x="280" y="390" width="160" height="80" rx="14"/><text class="t" x="360" y="430">EventBus</text>
+<rect class="box" x="520" y="390" width="160" height="80" rx="14"/><text class="t" x="600" y="430">Orders</text>
+<line class="solid" x1="204" y1="430" x2="272" y2="430" marker-end="url(#k)"/>
+<line class="solid" x1="516" y1="430" x2="448" y2="430" marker-end="url(#k)"/>
+<text class="m" x="240" y="412" text-anchor="middle">발행</text>
+<text class="m" x="480" y="412" text-anchor="middle">구독</text>
+<text class="cap" x="360" y="532">화살표가 한 방향으로만 모이면 순환이 사라진다</text>
+</svg>

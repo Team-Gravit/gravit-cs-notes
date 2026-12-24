@@ -1,0 +1,39 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="38" style="font-weight:700">① 입력</text>
+<rect class="box" x="44" y="54" width="72" height="64" rx="10"/><text class="ts" x="80" y="86">170</text>
+<rect class="box" x="124" y="54" width="72" height="64" rx="10"/><text class="ts" x="160" y="86">045</text>
+<rect class="box" x="204" y="54" width="72" height="64" rx="10"/><text class="ts" x="240" y="86">075</text>
+<rect class="box" x="284" y="54" width="72" height="64" rx="10"/><text class="ts" x="320" y="86">090</text>
+<rect class="box" x="364" y="54" width="72" height="64" rx="10"/><text class="ts" x="400" y="86">802</text>
+<rect class="box" x="444" y="54" width="72" height="64" rx="10"/><text class="ts" x="480" y="86">024</text>
+<rect class="box" x="524" y="54" width="72" height="64" rx="10"/><text class="ts" x="560" y="86">002</text>
+<rect class="box" x="604" y="54" width="72" height="64" rx="10"/><text class="ts" x="640" y="86">066</text>
+<text class="l" x="40" y="168" style="font-weight:700">② 1의 자리로 정렬한 뒤</text>
+<rect class="ok" x="44" y="184" width="72" height="64" rx="10"/><text class="ts" x="80" y="216">17<tspan class="w">0</tspan></text>
+<rect class="box" x="124" y="184" width="72" height="64" rx="10"/><text class="ts" x="160" y="216">09<tspan class="w">0</tspan></text>
+<rect class="box" x="204" y="184" width="72" height="64" rx="10"/><text class="ts" x="240" y="216">80<tspan class="w">2</tspan></text>
+<rect class="box" x="284" y="184" width="72" height="64" rx="10"/><text class="ts" x="320" y="216">00<tspan class="w">2</tspan></text>
+<rect class="box" x="364" y="184" width="72" height="64" rx="10"/><text class="ts" x="400" y="216">02<tspan class="w">4</tspan></text>
+<rect class="box" x="444" y="184" width="72" height="64" rx="10"/><text class="ts" x="480" y="216">04<tspan class="w">5</tspan></text>
+<rect class="ok" x="524" y="184" width="72" height="64" rx="10"/><text class="ts" x="560" y="216">07<tspan class="w">5</tspan></text>
+<rect class="box" x="604" y="184" width="72" height="64" rx="10"/><text class="ts" x="640" y="216">06<tspan class="w">6</tspan></text>
+<text class="l" x="40" y="298" style="font-weight:700">③ 10의 자리로 정렬한 뒤</text>
+<rect class="box" x="44" y="314" width="72" height="64" rx="10"/><text class="ts" x="80" y="346">8<tspan class="w">0</tspan>2</text>
+<rect class="box" x="124" y="314" width="72" height="64" rx="10"/><text class="ts" x="160" y="346">0<tspan class="w">0</tspan>2</text>
+<rect class="box" x="204" y="314" width="72" height="64" rx="10"/><text class="ts" x="240" y="346">0<tspan class="w">2</tspan>4</text>
+<rect class="box" x="284" y="314" width="72" height="64" rx="10"/><text class="ts" x="320" y="346">0<tspan class="w">4</tspan>5</text>
+<rect class="box" x="364" y="314" width="72" height="64" rx="10"/><text class="ts" x="400" y="346">0<tspan class="w">6</tspan>6</text>
+<rect class="ok" x="444" y="314" width="72" height="64" rx="10"/><text class="ts" x="480" y="346">1<tspan class="w">7</tspan>0</text>
+<rect class="ok" x="524" y="314" width="72" height="64" rx="10"/><text class="ts" x="560" y="346">0<tspan class="w">7</tspan>5</text>
+<rect class="box" x="604" y="314" width="72" height="64" rx="10"/><text class="ts" x="640" y="346">0<tspan class="w">9</tspan>0</text>
+<text class="l" x="40" y="428" style="font-weight:700">④ 100의 자리로 정렬한 뒤 (완료)</text>
+<rect class="res" x="44" y="444" width="72" height="64" rx="10"/><text class="ts" x="80" y="476"><tspan class="w">0</tspan>02</text>
+<rect class="res" x="124" y="444" width="72" height="64" rx="10"/><text class="ts" x="160" y="476"><tspan class="w">0</tspan>24</text>
+<rect class="res" x="204" y="444" width="72" height="64" rx="10"/><text class="ts" x="240" y="476"><tspan class="w">0</tspan>45</text>
+<rect class="res" x="284" y="444" width="72" height="64" rx="10"/><text class="ts" x="320" y="476"><tspan class="w">0</tspan>66</text>
+<rect class="res" x="364" y="444" width="72" height="64" rx="10"/><text class="ts" x="400" y="476"><tspan class="w">0</tspan>75</text>
+<rect class="res" x="444" y="444" width="72" height="64" rx="10"/><text class="ts" x="480" y="476"><tspan class="w">0</tspan>90</text>
+<rect class="res" x="524" y="444" width="72" height="64" rx="10"/><text class="ts" x="560" y="476"><tspan class="w">1</tspan>70</text>
+<rect class="res" x="604" y="444" width="72" height="64" rx="10"/><text class="ts" x="640" y="476"><tspan class="w">8</tspan>02</text>
+<text class="cap" x="360" y="556">보라 숫자만 보고 정렬, 초록 칸은 앞 순서 유지</text>
+</svg>

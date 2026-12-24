@@ -1,0 +1,12 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="140" y="20" width="440" height="70" rx="14"/><text class="t" x="360" y="55">EntityManagerFactory</text>
+<line class="solid" x1="360" y1="92" x2="360" y2="138" marker-end="url(#k)"/><text class="l" x="378" y="122">트랜잭션마다 생성</text>
+<rect class="box" x="140" y="142" width="440" height="70" rx="14"/><text class="t" x="360" y="177">EntityManager</text>
+<line class="solid" x1="360" y1="214" x2="360" y2="258" marker-end="url(#k)"/><text class="l" x="378" y="242">접근·관리</text>
+<rect class="ghost" x="40" y="262" width="640" height="200" rx="14"/><text class="t" x="360" y="294">영속성 컨텍스트</text>
+<rect class="res" x="60" y="324" width="290" height="116" rx="14"/><text class="t" x="205" y="360">1차 캐시</text><text class="ts" x="205" y="402">id → 엔티티 + 스냅샷</text>
+<rect class="res" x="370" y="324" width="290" height="116" rx="14"/><text class="t" x="515" y="360">쓰기 지연 저장소</text><text class="ts" x="515" y="402">쌓아 둔 SQL</text>
+<line class="flow" x1="515" y1="464" x2="515" y2="516" marker-end="url(#p)"/><text class="w" x="533" y="496">flush</text>
+<rect class="res" x="140" y="520" width="440" height="70" rx="14"/><text class="t" x="360" y="555">Database</text>
+<text class="cap" x="360" y="636">컨텍스트가 SQL을 모았다가 flush 때 보낸다</text>
+</svg>

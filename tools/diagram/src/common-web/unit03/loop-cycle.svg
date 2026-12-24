@@ -1,0 +1,9 @@
+<svg width="720" height="548" viewBox="0 0 720 548" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="560" height="110" rx="14"/><text class="t" x="320" y="66">① 태스크 1개 실행</text><text class="ts" x="320" y="108">콜 스택이 빌 때까지</text>
+<path class="flow" d="M320,144 L320,188" marker-end="url(#p)"/>
+<rect class="box" x="40" y="194" width="560" height="110" rx="14"/><text class="t" x="320" y="230">② 마이크로태스크 전부 실행</text><text class="ts" x="320" y="272">도중에 추가된 것까지</text>
+<path class="flow" d="M320,308 L320,352" marker-end="url(#p)"/>
+<rect class="ghost" x="40" y="358" width="560" height="110" rx="14"/><text class="t" x="320" y="394">③ 렌더링 (기회가 있을 때만)</text><text class="ts" x="320" y="436">rAF → 스타일 → 레이아웃 → 페인트</text>
+<path class="flow" d="M604,413 C700,413 700,85 610,85" marker-end="url(#p)"/>
+<text class="cap" x="360" y="520">태스크는 하나씩, 마이크로태스크는 빌 때까지</text>
+</svg>

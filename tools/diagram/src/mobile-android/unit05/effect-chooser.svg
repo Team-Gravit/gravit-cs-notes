@@ -1,0 +1,20 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="300" height="84" rx="14"/><text class="ts" x="180" y="45">클릭 같은 사용자</text><text class="ts" x="180" y="79">이벤트에서 시작?</text>
+<line class="solid" x1="334" y1="62" x2="384" y2="62" marker-end="url(#k)"/><text class="g" x="338" y="38">예</text>
+<rect class="ok" x="390" y="20" width="300" height="84" rx="14"/><text class="ts" x="540" y="45">rememberCoroutine</text><text class="ts" x="540" y="79">Scope</text>
+<line class="flow" x1="180" y1="106" x2="180" y2="144" marker-end="url(#p)"/><text class="w" x="196" y="134">아니오</text>
+<rect class="box" x="30" y="150" width="300" height="84" rx="14"/><text class="ts" x="180" y="175">등록·해제 짝이</text><text class="ts" x="180" y="209">있는 작업?</text>
+<line class="solid" x1="334" y1="192" x2="384" y2="192" marker-end="url(#k)"/><text class="g" x="338" y="168">예</text>
+<rect class="ok" x="390" y="150" width="300" height="84" rx="14"/><text class="ts" x="540" y="175">Disposable</text><text class="ts" x="540" y="209">Effect</text>
+<line class="flow" x1="180" y1="236" x2="180" y2="274" marker-end="url(#p)"/><text class="w" x="196" y="264">아니오</text>
+<rect class="box" x="30" y="280" width="300" height="84" rx="14"/><text class="ts" x="180" y="305">suspend 호출이</text><text class="ts" x="180" y="339">필요한 작업?</text>
+<line class="solid" x1="334" y1="322" x2="384" y2="322" marker-end="url(#k)"/><text class="g" x="338" y="298">예</text>
+<rect class="ok" x="390" y="280" width="300" height="84" rx="14"/><text class="ts" x="540" y="305">LaunchedEffect</text><text class="ts" x="540" y="339">(key)</text>
+<line class="flow" x1="180" y1="366" x2="180" y2="404" marker-end="url(#p)"/><text class="w" x="196" y="394">아니오</text>
+<rect class="box" x="30" y="410" width="300" height="84" rx="14"/><text class="ts" x="180" y="435">매 재구성 후 외부에</text><text class="ts" x="180" y="469">상태를 반영?</text>
+<line class="solid" x1="334" y1="452" x2="384" y2="452" marker-end="url(#k)"/><text class="g" x="338" y="428">예</text>
+<rect class="ok" x="390" y="410" width="300" height="84" rx="14"/><text class="ts" x="540" y="452">SideEffect</text>
+<line class="flow" x1="180" y1="496" x2="180" y2="534" marker-end="url(#p)"/><text class="w" x="196" y="524">아니오</text>
+<rect class="ghost" x="30" y="540" width="300" height="84" rx="14"/><text class="ts" x="180" y="565">효과가 아닐 수 있다</text><text class="ts" x="180" y="599" style="fill:#666">ViewModel 처리 검토</text>
+<text class="cap" x="360" y="664">위에서부터 질문해 처음 "예"인 API를 쓴다</text>
+</svg>

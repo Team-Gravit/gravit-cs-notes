@@ -1,0 +1,18 @@
+<svg width="720" height="572" viewBox="0 0 720 572" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="48" style="font-weight:700">setInterval(fn, 100) — Node.js</text>
+<rect class="bad" x="120" y="72" width="128" height="80" rx="14"/><text class="ts" x="184" y="112">실행 1</text>
+<rect class="bad" x="252" y="72" width="128" height="80" rx="14"/><text class="ts" x="316" y="112">실행 2</text>
+<rect class="bad" x="384" y="72" width="128" height="80" rx="14"/><text class="ts" x="448" y="112">실행 3</text>
+<rect class="bad" x="516" y="72" width="128" height="80" rx="14"/><text class="ts" x="580" y="112">실행 4</text>
+<text class="r" x="120" y="194">쉬는 틈 없이 이어짐</text>
+<text class="l" x="30" y="266" style="font-weight:700">재귀 setTimeout(fn, 100)</text>
+<rect class="ok" x="120" y="290" width="128" height="80" rx="14"/><text class="ts" x="184" y="330">실행 1</text>
+<rect class="ok" x="340" y="290" width="128" height="80" rx="14"/><text class="ts" x="404" y="330">실행 2</text>
+<rect class="ok" x="560" y="290" width="128" height="80" rx="14"/><text class="ts" x="624" y="330">실행 3</text>
+<text class="g" x="294" y="412" text-anchor="middle">100 쉼</text>
+<text class="g" x="514" y="412" text-anchor="middle">100 쉼</text>
+<line class="solid" x1="30" y1="450" x2="690" y2="450"/>
+<line class="solid" x1="30" y1="440" x2="30" y2="460"/><line class="solid" x1="250" y1="440" x2="250" y2="460"/><line class="solid" x1="470" y1="440" x2="470" y2="460"/><line class="solid" x1="690" y1="440" x2="690" y2="460"/>
+<text class="m" x="30" y="494">0</text><text class="m" x="250" y="494" text-anchor="middle">250</text><text class="m" x="470" y="494" text-anchor="middle">500</text><text class="m" x="690" y="494" text-anchor="end">750ms</text>
+<text class="cap" x="360" y="544">콜백이 150ms 걸릴 때: 간격을 지키는 것은 아래뿐</text>
+</svg>

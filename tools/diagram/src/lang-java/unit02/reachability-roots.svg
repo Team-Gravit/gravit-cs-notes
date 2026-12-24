@@ -1,0 +1,16 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">GC 루트 (스택 변수 · static 필드)</text>
+<line class="solid" x1="130" y1="112" x2="130" y2="172" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="180" width="180" height="80" rx="14"/><text class="t" x="130" y="220">A</text>
+<rect class="ok" x="270" y="180" width="180" height="80" rx="14"/><text class="t" x="360" y="220">B</text>
+<rect class="ok" x="500" y="180" width="180" height="80" rx="14"/><text class="t" x="590" y="220">C</text>
+<line class="solid" x1="222" y1="220" x2="262" y2="220" marker-end="url(#k)"/>
+<line class="solid" x1="452" y1="220" x2="492" y2="220" marker-end="url(#k)"/>
+<text class="g" x="40" y="298">루트에서 따라가면 닿는다 → 생존</text>
+<rect class="bad" x="40" y="340" width="180" height="80" rx="14"/><text class="t" x="130" y="380">E</text>
+<rect class="bad" x="270" y="340" width="180" height="80" rx="14"/><text class="t" x="360" y="380">F</text>
+<line class="solid" x1="222" y1="368" x2="262" y2="368" marker-end="url(#k)"/>
+<line class="solid" x1="268" y1="394" x2="228" y2="394" marker-end="url(#k)"/>
+<text class="r" x="480" y="372">서로 참조해도</text><text class="r" x="480" y="406">루트와 끊김</text>
+<text class="cap" x="360" y="455">참조 개수가 아니라 루트에서 닿는지가 생존 기준</text>
+</svg>

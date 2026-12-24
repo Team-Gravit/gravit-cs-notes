@@ -1,0 +1,26 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40">DFS: 깊이 먼저 (숫자 = 방문 순서)</text>
+<line x1="327" y1="123" x2="433" y2="177" stroke="#BBB" stroke-width="3" stroke-dasharray="8 6"/>
+<line class="solid" x1="270" y1="125" x2="174" y2="173" marker-end="url(#k)"/>
+<line class="solid" x1="170" y1="205" x2="266" y2="253" marker-end="url(#k)"/>
+<line class="solid" x1="330" y1="255" x2="426" y2="207" marker-end="url(#k)"/>
+<line class="solid" x1="334" y1="270" x2="552" y2="270" marker-end="url(#k)"/>
+<circle class="box" cx="300" cy="110" r="30"/><text class="t" x="300" y="110">A</text><text class="w" x="336" y="92">1</text>
+<circle class="box" cx="140" cy="190" r="30"/><text class="t" x="140" y="190">B</text><text class="w" x="90" y="172">2</text>
+<circle class="box" cx="460" cy="190" r="30"/><text class="t" x="460" y="190">C</text><text class="w" x="496" y="172">4</text>
+<circle class="box" cx="300" cy="270" r="30"/><text class="t" x="300" y="270">D</text><text class="w" x="246" y="308">3</text>
+<circle class="box" cx="590" cy="270" r="30"/><text class="t" x="590" y="270">E</text><text class="w" x="626" y="252">5</text>
+<line x1="30" y1="335" x2="690" y2="335" stroke="#BBB" stroke-width="2"/>
+<text class="l" x="30" y="385">BFS: 가까운 것부터 (숫자 = 거리)</text>
+<line x1="433" y1="548" x2="327" y2="602" stroke="#BBB" stroke-width="3" stroke-dasharray="8 6"/>
+<line class="solid" x1="270" y1="470" x2="174" y2="518" marker-end="url(#k)"/>
+<line class="solid" x1="330" y1="470" x2="426" y2="518" marker-end="url(#k)"/>
+<line class="solid" x1="170" y1="550" x2="266" y2="598" marker-end="url(#k)"/>
+<line class="solid" x1="334" y1="615" x2="552" y2="615" marker-end="url(#k)"/>
+<circle class="res" cx="300" cy="455" r="30"/><text class="t" x="300" y="455">A</text><text class="w" x="336" y="437">0</text>
+<circle class="res" cx="140" cy="535" r="30"/><text class="t" x="140" y="535">B</text><text class="w" x="90" y="517">1</text>
+<circle class="res" cx="460" cy="535" r="30"/><text class="t" x="460" y="535">C</text><text class="w" x="496" y="517">1</text>
+<circle class="res" cx="300" cy="615" r="30"/><text class="t" x="300" y="615">D</text><text class="w" x="246" y="653">2</text>
+<circle class="res" cx="590" cy="615" r="30"/><text class="t" x="590" y="615">E</text><text class="w" x="626" y="597">3</text>
+<text class="cap" x="360" y="700">같은 그래프. 회색 점선 간선은 탐색에 쓰이지 않는다</text>
+</svg>

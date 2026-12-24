@@ -10,6 +10,12 @@ Read this file completely before creating, editing, or reviewing any unit file.
 Team-Gravit CS educational notes repository. All content is written in **Korean**
 (variable names and language keywords in code blocks are the only exception).
 Pure documentation repo — no build tools, linters, or test frameworks.
+Measurement and bulk-improvement tooling (the harness) also lives in this repo.
+Start from `.claude/skills/improve-notes/SKILL.md`: it shows the flow and holds the code;
+the four agents it runs (`.claude/agents/`) are the source of truth for their prompts, models and tools.
+`eval/` holds data only (hidden questions, golden labels, work logs, results); it is local-only and git-ignored — never commit it. Diagram tools are in `tools/diagram/`.
+Notes live under `notes/` (moved from the root on 2026-12-23). Note paths in this file such as
+`algorithm/unit18.md` are relative to `notes/`; images live in `images/<subject>/unit{NN}/` (§7).
 
 **Subjects and their current unit status:**
 
@@ -55,8 +61,8 @@ CS 기초 6과목:
 ## 2. File Naming Rules
 
 - Pattern: `unit{NN}.md` — always two-digit zero-padded number
-- Location: directly inside the subject directory — `<subject>/unit{NN}.md`
-- Examples: `algorithm/unit18.md`, `database/unit15.md`
+- Location: directly inside the subject directory under `notes/` — `notes/<subject>/unit{NN}.md`
+- Examples: `notes/algorithm/unit18.md`, `notes/database/unit15.md`
 - Never create subdirectories for units
 
 ---
@@ -128,7 +134,8 @@ Use tables for comparisons, classifications, and complexity summaries.
 ## 6. Code Block Format
 
 Always specify the language identifier. Use plain blocks (no language) only for
-ASCII diagrams and step-by-step process illustrations.
+short step-by-step value traces (e.g., array state after each step).
+Do NOT draw diagrams as ASCII art — use real diagram images (§7-1).
 
 ````markdown
 ```python
@@ -142,7 +149,7 @@ int[] arr = new int[5];
 ```
 
 ```
-[A] → [B] → [C]   # ASCII diagram — no language tag
+[3, 1, 2] → [1, 3, 2] → [1, 2, 3]   # value trace — no language tag
 ```
 ````
 
@@ -150,23 +157,43 @@ int[] arr = new int[5];
 
 ## 7. Image Format
 
-Images are stored in the companion repo `Team-Gravit/gravit-images`.
+Images are stored in this repo under `images/` (merged from `Team-Gravit/gravit-images` on 2026-12-25).
+Commit images together with the note that uses them. Do not use the old `gravit-images` URLs.
 Always use absolute raw GitHub URLs. Relative paths are forbidden.
 
 ```markdown
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-images/main/<subject>/unit{NN}/<filename>.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<subject>/unit{NN}/<filename>.png" width="100%">
 ```
 
 - `width="100%"` is mandatory on every image tag
-- Path structure: `<subject>/unit{NN}/<filename>`
+- Path structure: `images/<subject>/unit{NN}/<filename>`
 - Examples:
-  - `data-structure/unit01/image.png`
-  - `algorithm/unit11/image1.png`
-  - `database/unit01/image2.png`
+  - `images/data-structure/unit01/image.png`
+  - `images/algorithm/unit11/image1.png`
+  - `images/database/unit01/image2.png`
 - When writing a new unit and image filenames are not yet confirmed, insert a placeholder:
   ```markdown
-  <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-images/main/<subject>/unit{NN}/image1.png" width="100%">
+  <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<subject>/unit{NN}/image1.png" width="100%">
   ```
+
+### 7-1. Diagrams (2026-12-11)
+
+Blind comparisons showed ASCII diagrams hurt readability, and the pilot notes with real
+diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
+`tools/diagram/STYLE.md` (그래빗 다이어그램 규격).
+
+- **When required**: any concept where several actors interact, order in time matters,
+  or a structure changes state step by step (deadlock, transaction anomalies, TCP
+  retransmission, connection pool, hash collision, ...)
+- **How**: write SVG → `python3 tools/diagram/render.py <file>.svg` → PNG (1440px wide)
+  - Two actors over time: use `tools/diagram/seq.py`
+  - Canvas width 720, minimum font size 28 (readable on a 360px phone screen)
+- **Where**:
+  - SVG source: `tools/diagram/src/<subject>/unit{NN}/<name>.svg` (this repo)
+  - PNG: `images/<subject>/unit{NN}/<name>.png` (this repo, written by `render.py`)
+- **Names**: descriptive (`deadlock-cycle.png`), not `image1.png`
+- **Body text**: do not re-explain the diagram; tell the reader what to look at in it
+- Reference: `operating-system/unit09.md`, `common-server/unit01.md` §2-1, `common-server/unit10.md` §2
 
 ---
 
@@ -176,22 +203,25 @@ Always use absolute raw GitHub URLs. Relative paths are forbidden.
 
 | Check                    | Minimum                               |
 | ------------------------ | ------------------------------------- |
-| Line count               | ≥ 80 lines                            |
+| Line count               | ≥ 60 lines                            |
 | Sections (`###`)         | ≥ 4 distinct `###` sections           |
 | Callouts                 | ≥ 2 callout blocks (`> 💡` or `> ⚠️`) |
-| Code example             | ≥ 1 fenced code block                 |
+| Code example or diagram  | ≥ 1 fenced code block if the topic has code/config/queries; otherwise ≥ 1 diagram image |
 | `<br>` spacing           | Present between every section         |
 | Language                 | 100% Korean (code keywords excepted)  |
 
-### Target Quality (reference: `data-structure/unit01.md`, `algorithm/unit11.md`)
+### Target Quality (reference: `operating-system/unit09.md`, `common-server/unit10.md`)
 
-- 120–200+ lines
-- 6–10 sections
-- At least one comparison table
-- At least one code block showing implementation or usage
-- At least one diagram (image placeholder or ASCII art)
+- 80–200 lines. Go past 200 only when each extra part answers a likely follow-up question
+- 4–10 sections
+- **Structure first**: show the frame (conditions, steps, categories) as a short table or
+  numbered list before details and examples. Avoid long bullet lists of unrelated facts
+- **Real diagram images** for interaction, time order, or state change (§7-1). No ASCII art
+- At least one comparison table (3 columns or fewer — wider tables scroll on mobile)
+- At least one code block showing implementation or usage, where the topic has code
 - 2–4 callout blocks distributed throughout
 - Complexity analysis table where applicable
+- Short paragraphs: one idea per paragraph
 
 ### Known Underperforming Files (priority targets for `/improve-unit`)
 
@@ -211,6 +241,16 @@ Exclude topics outside CS fundamentals scope:
 - Advanced ML/AI topics (e.g., reinforcement learning algorithms)
 - Framework-specific APIs
 - Topics not relevant to the core five subjects
+
+
+### 9-1. 유닛 간 중복과 참조 (2026-12-12)
+
+학습자는 앱에서 모든 챕터의 노트를 오가며 볼 수 있다. 그래서 한 개념은 **담당 유닛 한 곳**에서만 설명하고, 다른 노트는 참조로 넘긴다.
+
+- 담당 유닛: §10·§11 주제표에서 그 개념이 주제인 유닛. 같은 챕터든 다른 챕터든 같다
+- 다른 유닛의 개념이 이 노트의 흐름에 필요하면 **한두 문장 + 참조**로 끝낸다: 같은 과목은 `(unit05 참고)`, 다른 과목은 `(operating-system unit08 참고)`
+- 그 개념만을 위한 문단·표·코드·그림·절은 만들지 않는다
+- 담당 유닛에 아직 그 내용이 없으면 지우지 말고 짧게 두고, 담당 유닛을 개선할 때 옮긴다
 
 ---
 
@@ -355,7 +395,7 @@ Exclude topics outside CS fundamentals scope:
 
 ## 11. New Chapter Unit Topic Map (2026-09-08)
 
-개편안 문서(`docs/curriculum.md` 및 신규 챕터-유닛 표) 기반으로 추가된 챕터. 이미지 대신 ASCII 다이어그램을 사용한다.
+개편안 문서(`docs/curriculum.md` 및 신규 챕터-유닛 표) 기반으로 추가된 챕터. 그림은 §7-1 규격의 실제 이미지를 사용한다. (2026-12-11 변경: 이전에는 ASCII 다이어그램을 썼으며, 기존 노트의 ASCII 다이어그램은 순차적으로 교체한다.)
 
 ### common-server (unit01–12) — Common · Server
 

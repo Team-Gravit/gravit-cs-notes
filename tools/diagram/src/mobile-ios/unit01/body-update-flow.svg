@@ -1,0 +1,12 @@
+<svg width="720" height="730" viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="60" y="30" width="600" height="80" rx="14"/><text class="t" x="360" y="70">상태 변경: count += 1</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="154" marker-end="url(#p)"/>
+<rect class="box" x="60" y="160" width="600" height="80" rx="14"/><text class="t" x="360" y="200">그 상태를 읽은 뷰만 무효화</text>
+<line class="flow" x1="360" y1="244" x2="360" y2="284" marker-end="url(#p)"/>
+<rect class="box" x="60" y="290" width="600" height="80" rx="14"/><text class="t" x="360" y="330">body 재평가 → 새 뷰 값 생성</text>
+<line class="flow" x1="360" y1="374" x2="360" y2="414" marker-end="url(#p)"/>
+<rect class="box" x="60" y="420" width="600" height="80" rx="14"/><text class="t" x="360" y="460">이전 뷰 값과 비교(diff)</text>
+<line class="flow" x1="360" y1="504" x2="360" y2="544" marker-end="url(#p)"/>
+<rect class="ok" x="60" y="550" width="600" height="80" rx="14"/><text class="t" x="360" y="590">달라진 부분만 렌더 트리 갱신</text>
+<text class="cap" x="360" y="688">body를 다시 불러도 화면이 전부 다시 그려지지는 않는다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="40" width="220" height="90" rx="14"/><text class="t" x="170" y="85">dp[i-1][j-1]</text>
+<rect class="box" x="440" y="40" width="220" height="90" rx="14"/><text class="t" x="550" y="85">dp[i-1][j]</text>
+<rect class="box" x="60" y="250" width="220" height="90" rx="14"/><text class="t" x="170" y="295">dp[i][j-1]</text>
+<rect class="ok" x="440" y="250" width="220" height="90" rx="14"/><text class="t" x="550" y="295">dp[i][j]</text>
+<line class="solid" x1="284" y1="134" x2="436" y2="246" marker-end="url(#k)"/>
+<line class="solid" x1="550" y1="134" x2="550" y2="244" marker-end="url(#k)"/>
+<line class="solid" x1="284" y1="295" x2="434" y2="295" marker-end="url(#k)"/>
+<text class="w" x="318" y="180" text-anchor="end">교체 +1</text>
+<text class="g" x="318" y="214" text-anchor="end">일치 +0</text>
+<text class="w" x="570" y="196">삭제 +1</text>
+<text class="w" x="359" y="266" text-anchor="middle">삽입 +1</text>
+<text class="cap" x="360" y="394">마지막 글자 처리 방식이 값이 오는 칸을 정한다</text>
+</svg>

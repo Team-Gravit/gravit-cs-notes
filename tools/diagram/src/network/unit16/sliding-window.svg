@@ -1,0 +1,29 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="46" style="font-weight:700">시점 1</text>
+<rect class="res" x="42" y="60" width="76" height="70" rx="10"/><text class="t" x="80" y="95">1</text>
+<rect class="res" x="122" y="60" width="76" height="70" rx="10"/><text class="t" x="160" y="95">2</text>
+<rect class="res" x="202" y="60" width="76" height="70" rx="10"/><text class="t" x="240" y="95">3</text>
+<rect class="res" x="282" y="60" width="76" height="70" rx="10"/><text class="t" x="320" y="95">4</text>
+<rect class="ghost" x="362" y="60" width="76" height="70" rx="10"/><text class="t" x="400" y="95">5</text>
+<rect class="ghost" x="442" y="60" width="76" height="70" rx="10"/><text class="t" x="480" y="95">6</text>
+<rect class="ghost" x="522" y="60" width="76" height="70" rx="10"/><text class="t" x="560" y="95">7</text>
+<rect class="ghost" x="602" y="60" width="76" height="70" rx="10"/><text class="t" x="640" y="95">8</text>
+<path class="solid" d="M42,140 L42,152 L358,152 L358,140"/>
+<text class="w" x="42" y="196">윈도우 = 4 → 1~4 연속 전송</text>
+<text class="l" x="40" y="256" style="font-weight:700">시점 2 (1·2의 ACK 수신)</text>
+<rect class="ok" x="42" y="270" width="76" height="70" rx="10"/><text class="t" x="80" y="305">1</text>
+<rect class="ok" x="122" y="270" width="76" height="70" rx="10"/><text class="t" x="160" y="305">2</text>
+<rect class="res" x="202" y="270" width="76" height="70" rx="10"/><text class="t" x="240" y="305">3</text>
+<rect class="res" x="282" y="270" width="76" height="70" rx="10"/><text class="t" x="320" y="305">4</text>
+<rect class="box" x="362" y="270" width="76" height="70" rx="10"/><text class="t" x="400" y="305">5</text>
+<rect class="box" x="442" y="270" width="76" height="70" rx="10"/><text class="t" x="480" y="305">6</text>
+<rect class="ghost" x="522" y="270" width="76" height="70" rx="10"/><text class="t" x="560" y="305">7</text>
+<rect class="ghost" x="602" y="270" width="76" height="70" rx="10"/><text class="t" x="640" y="305">8</text>
+<path class="solid" d="M202,350 L202,362 L518,362 L518,350"/>
+<text class="w" x="42" y="406">윈도우가 2칸 이동 → 5·6 전송 가능</text>
+<rect class="ok" x="40" y="455" width="36" height="36" rx="8"/><text class="l" x="90" y="482">ACK 받음</text>
+<rect class="res" x="380" y="455" width="36" height="36" rx="8"/><text class="l" x="430" y="482">전송함·ACK 대기</text>
+<rect class="box" x="40" y="505" width="36" height="36" rx="8"/><text class="l" x="90" y="532">전송 가능</text>
+<rect class="ghost" x="380" y="505" width="36" height="36" rx="8"/><text class="l" x="430" y="532">윈도우 밖</text>
+<text class="cap" x="360" y="574">ACK가 오면 윈도우가 오른쪽으로 미끄러진다</text>
+</svg>

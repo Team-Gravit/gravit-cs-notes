@@ -1,0 +1,11 @@
+<svg width="720" height="790" viewBox="0 0 720 790" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="r" x="30" y="40">클린업 없음</text><text class="m" x="690" y="40" text-anchor="end">열린 연결</text>
+<text class="l" style="dominant-baseline:central" x="30" y="112">① 마운트 (A)</text><rect class="res" x="300" y="72" width="390" height="80" rx="14"/><text class="ts" x="495" y="112">A</text>
+<text class="l" style="dominant-baseline:central" x="30" y="208">② B로 변경</text><rect class="bad" x="300" y="168" width="390" height="80" rx="14"/><text class="ts" x="495" y="208">A, B (A가 남음)</text>
+<text class="l" style="dominant-baseline:central" x="30" y="304">③ 언마운트</text><rect class="bad" x="300" y="264" width="390" height="80" rx="14"/><text class="ts" x="495" y="304">A, B (둘 다 남음)</text>
+<text class="g" x="30" y="404">클린업 있음</text><text class="m" x="690" y="404" text-anchor="end">열린 연결</text>
+<text class="l" style="dominant-baseline:central" x="30" y="476">① 마운트 (A)</text><rect class="res" x="300" y="436" width="390" height="80" rx="14"/><text class="ts" x="495" y="476">A</text>
+<text class="l" style="dominant-baseline:central" x="30" y="572">② B로 변경</text><rect class="ok" x="300" y="532" width="390" height="80" rx="14"/><text class="ts" x="495" y="572">B (A 해제 후 연결)</text>
+<text class="l" style="dominant-baseline:central" x="30" y="668">③ 언마운트</text><rect class="ok" x="300" y="628" width="390" height="80" rx="14"/><text class="ts" x="495" y="668">없음</text>
+<text class="cap" x="360" y="765">클린업이 없으면 ②에선 연결이 쌓이고 ③에선 남는다</text>
+</svg>

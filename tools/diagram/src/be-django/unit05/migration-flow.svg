@@ -1,0 +1,8 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="110" y="30" width="500" height="90" rx="14"/><text class="t" x="360" y="62">models.py</text><text class="ts" x="360" y="96">현재 모델 정의</text>
+<line class="flow" x1="360" y1="124" x2="360" y2="208" marker-end="url(#p)"/><text class="w" x="384" y="152">makemigrations</text><text class="m" x="384" y="186">이력과 비교해 기록</text>
+<rect class="box" x="110" y="214" width="500" height="100" rx="14"/><text class="t" x="360" y="248">0007_add_phone.py</text><text class="ts" x="360" y="284">dependencies + operations</text>
+<line class="flow" x1="360" y1="318" x2="360" y2="402" marker-end="url(#p)"/><text class="w" x="384" y="346">migrate</text><text class="m" x="384" y="380">미적용분만 순서대로</text>
+<rect class="res" x="110" y="408" width="500" height="110" rx="14"/><text class="t" x="360" y="444">DB 스키마 변경</text><text class="ts" x="360" y="484">django_migrations에 행 추가</text>
+<text class="cap" x="360" y="566">적용 기록은 DB 테이블에 남는다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="340" height="100" rx="14"/><text class="t" x="190" y="64">목록에 있는 경로</text><text class="ts" x="190" y="100" style="font-weight:500;fill:#555">빌드 때 생성</text>
+<line class="solid" x1="364" y1="80" x2="412" y2="80" marker-end="url(#k)"/>
+<rect class="ok" x="420" y="30" width="280" height="100" rx="14"/><text class="t" x="560" y="64">캐시 HIT</text><text class="ts" x="560" y="100" style="font-weight:500;fill:#555">즉시 응답</text>
+<rect class="box" x="20" y="190" width="340" height="100" rx="14"/><text class="t" x="190" y="224">목록에 없는 경로</text><text class="ts" x="190" y="260" style="font-weight:500;fill:#555">dynamicParams true</text>
+<line class="solid" x1="364" y1="240" x2="412" y2="240" marker-end="url(#k)"/>
+<rect class="res" x="420" y="190" width="280" height="100" rx="14"/><text class="t" x="560" y="224">첫 요청이 렌더링</text><text class="ts" x="560" y="260" style="font-weight:500;fill:#555">이후는 캐시 HIT</text>
+<rect class="box" x="20" y="350" width="340" height="100" rx="14"/><text class="t" x="190" y="384">목록에 없는 경로</text><text class="ts" x="190" y="420" style="font-weight:500;fill:#555">dynamicParams false</text>
+<line class="solid" x1="364" y1="400" x2="412" y2="400" marker-end="url(#k)"/>
+<rect class="bad" x="420" y="350" width="280" height="100" rx="14"/><text class="t" x="560" y="384">404</text><text class="ts" x="560" y="420" style="font-weight:500;fill:#555">생성하지 않는다</text>
+<text class="cap" x="360" y="516">목록에 없는 경로의 운명은 dynamicParams가 정한다</text>
+</svg>

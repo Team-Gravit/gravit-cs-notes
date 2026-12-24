@@ -1,0 +1,15 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="240" y="30" width="240" height="70" rx="14"/><text class="t" x="360" y="65">try 본문 실행</text>
+<rect class="ok" x="40" y="180" width="220" height="70" rx="14"/><text class="t" x="150" y="215">else 블록</text>
+<rect class="box" x="400" y="180" width="290" height="70" rx="14"/><text class="t" x="545" y="215">첫 일치 except</text>
+<line class="flow" x1="305" y1="104" x2="165" y2="174" marker-end="url(#p)"/><text class="w" x="222" y="132" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">예외 없음</text>
+<line class="flow" x1="415" y1="104" x2="525" y2="174" marker-end="url(#p)"/><text class="w" x="498" y="132" style="paint-order:stroke;stroke:#fff;stroke-width:8px">예외 발생</text>
+<rect class="res" x="200" y="330" width="320" height="70" rx="14"/><text class="t" x="360" y="365">finally (항상 실행)</text>
+<line class="flow" x1="170" y1="254" x2="280" y2="324" marker-end="url(#p)"/>
+<line class="flow" x1="540" y1="254" x2="440" y2="324" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="470" width="300" height="100" rx="14"/><text class="t" x="190" y="504">다음 문장 계속</text><text class="ts" x="190" y="540" style="font-weight:500;fill:#555">(예외 없음·처리됨)</text>
+<rect class="bad" x="380" y="470" width="300" height="100" rx="14"/><text class="t" x="530" y="504">예외 계속 전파</text><text class="ts" x="530" y="540" style="font-weight:500;fill:#555">(일치하는 except 없음)</text>
+<line class="flow" x1="310" y1="404" x2="215" y2="464" marker-end="url(#p)"/>
+<line class="flow" x1="410" y1="404" x2="505" y2="464" marker-end="url(#p)"/>
+<text class="cap" x="360" y="618">예외가 어떻게 끝나든 finally는 한 번 거친다</text>
+</svg>

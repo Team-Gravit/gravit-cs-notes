@@ -1,0 +1,30 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 얕은 복사 — 안쪽 리스트를 공유</text>
+<rect class="box" x="40" y="62" width="130" height="56" rx="14"/><text class="t" x="105" y="90">a</text>
+<rect class="box" x="40" y="146" width="130" height="56" rx="14"/><text class="t" x="105" y="174">b</text>
+<rect class="res" x="270" y="62" width="150" height="56" rx="14"/><text class="ts" x="345" y="90">a의 바깥</text>
+<rect class="res" x="270" y="146" width="150" height="56" rx="14"/><text class="ts" x="345" y="174">b의 바깥</text>
+<rect class="bad" x="520" y="104" width="160" height="56" rx="14"/><text class="ts" x="600" y="132">[1, 2]</text>
+<line class="solid" x1="172" y1="90" x2="264" y2="90" marker-end="url(#k)"/>
+<line class="solid" x1="172" y1="174" x2="264" y2="174" marker-end="url(#k)"/>
+<line class="solid" x1="422" y1="90" x2="514" y2="124" marker-end="url(#k)"/>
+<line class="solid" x1="422" y1="174" x2="514" y2="142" marker-end="url(#k)"/>
+<text class="l" x="40" y="276" style="font-weight:700">② 깊은 복사 — 안쪽까지 새로 만듦</text>
+<rect class="box" x="40" y="298" width="130" height="56" rx="14"/><text class="t" x="105" y="326">a</text>
+<rect class="box" x="40" y="382" width="130" height="56" rx="14"/><text class="t" x="105" y="410">c</text>
+<rect class="res" x="270" y="298" width="150" height="56" rx="14"/><text class="ts" x="345" y="326">a의 바깥</text>
+<rect class="res" x="270" y="382" width="150" height="56" rx="14"/><text class="ts" x="345" y="410">c의 바깥</text>
+<rect class="ok" x="520" y="298" width="160" height="56" rx="14"/><text class="ts" x="600" y="326">[1, 2]</text>
+<rect class="ok" x="520" y="382" width="160" height="56" rx="14"/><text class="ts" x="600" y="410">[1, 2]</text>
+<line class="solid" x1="172" y1="326" x2="264" y2="326" marker-end="url(#k)"/>
+<line class="solid" x1="172" y1="410" x2="264" y2="410" marker-end="url(#k)"/>
+<line class="solid" x1="422" y1="326" x2="514" y2="326" marker-end="url(#k)"/>
+<line class="solid" x1="422" y1="410" x2="514" y2="410" marker-end="url(#k)"/>
+<text class="l" x="40" y="512" style="font-weight:700">③ 할당 b = a — 복사가 아님</text>
+<rect class="box" x="40" y="534" width="130" height="56" rx="14"/><text class="t" x="105" y="562">a</text>
+<rect class="box" x="40" y="618" width="130" height="56" rx="14"/><text class="t" x="105" y="646">b</text>
+<rect class="res" x="400" y="560" width="280" height="86" rx="14"/><text class="t" x="540" y="603">바깥 리스트 1개</text>
+<line class="solid" x1="172" y1="562" x2="394" y2="590" marker-end="url(#k)"/>
+<line class="solid" x1="172" y1="646" x2="394" y2="616" marker-end="url(#k)"/>
+<text class="cap" x="360" y="724">얕은 복사는 바깥만 새로, 안쪽은 공유</text>
+</svg>

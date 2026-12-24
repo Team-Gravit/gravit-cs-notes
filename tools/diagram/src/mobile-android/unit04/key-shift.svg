@@ -1,0 +1,18 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">삽입 전 (A만 펼침)</text>
+<rect class="box" x="30" y="56" width="150" height="92" rx="14"/><text class="t" x="105" y="88">A</text><text class="ts" x="105" y="122" style="font-weight:500;fill:#555">펼침</text>
+<rect class="box" x="200" y="56" width="150" height="92" rx="14"/><text class="t" x="275" y="88">B</text><text class="ts" x="275" y="122" style="font-weight:500;fill:#555">접힘</text>
+<rect class="box" x="370" y="56" width="150" height="92" rx="14"/><text class="t" x="445" y="88">C</text><text class="ts" x="445" y="122" style="font-weight:500;fill:#555">접힘</text>
+<rect class="ghost" x="540" y="56" width="150" height="92" rx="14"/>
+<text class="l" x="40" y="206" style="font-weight:700">index key — 맨 앞에 X 삽입</text>
+<rect class="bad" x="30" y="222" width="150" height="92" rx="14"/><text class="t" x="105" y="254">X</text><text class="ts" x="105" y="288" style="font-weight:500;fill:#555">펼침 ✘</text>
+<rect class="bad" x="200" y="222" width="150" height="92" rx="14"/><text class="t" x="275" y="254">A</text><text class="ts" x="275" y="288" style="font-weight:500;fill:#555">접힘 ✘</text>
+<rect class="bad" x="370" y="222" width="150" height="92" rx="14"/><text class="t" x="445" y="254">B</text><text class="ts" x="445" y="288" style="font-weight:500;fill:#555">접힘</text>
+<rect class="bad" x="540" y="222" width="150" height="92" rx="14"/><text class="t" x="615" y="254">C</text><text class="ts" x="615" y="288" style="font-weight:500;fill:#555">새로 생성</text>
+<text class="l" x="40" y="372" style="font-weight:700">id key — 같은 삽입</text>
+<rect class="res" x="30" y="388" width="150" height="92" rx="14"/><text class="t" x="105" y="420">X</text><text class="ts" x="105" y="454" style="font-weight:500;fill:#555">새로 생성</text>
+<rect class="ok" x="200" y="388" width="150" height="92" rx="14"/><text class="t" x="275" y="420">A</text><text class="ts" x="275" y="454" style="font-weight:500;fill:#555">펼침 유지</text>
+<rect class="ok" x="370" y="388" width="150" height="92" rx="14"/><text class="t" x="445" y="420">B</text><text class="ts" x="445" y="454" style="font-weight:500;fill:#555">그대로</text>
+<rect class="ok" x="540" y="388" width="150" height="92" rx="14"/><text class="t" x="615" y="420">C</text><text class="ts" x="615" y="454" style="font-weight:500;fill:#555">그대로</text>
+<text class="cap" x="360" y="546">key가 있어야 상태가 항목을 따라 이동한다</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="190" height="90" rx="14"/><text class="t" x="125" y="75">emit(100)</text>
+<rect class="bad" x="265" y="30" width="190" height="90" rx="14"/><text class="t" x="360" y="75">filter</text>
+<rect class="ghost" x="500" y="30" width="190" height="90" rx="14"/><text class="m" text-anchor="middle" x="595" y="83">버려짐</text>
+<line class="solid" x1="222" y1="75" x2="260" y2="75" marker-end="url(#k)"/>
+<line class="flow" x1="125" y1="122" x2="125" y2="186" marker-end="url(#p)"/><text class="w" x="145" y="163">끝난 뒤 다음 값</text>
+<rect class="res" x="30" y="190" width="190" height="90" rx="14"/><text class="t" x="125" y="235">emit(200)</text>
+<rect class="box" x="265" y="190" width="190" height="90" rx="14"/><text class="t" x="360" y="235">filter → map</text>
+<rect class="ok" x="500" y="190" width="190" height="90" rx="14"/><text class="t" x="595" y="220">collect</text><text class="ts" x="595" y="254">₩200</text>
+<line class="solid" x1="222" y1="235" x2="260" y2="235" marker-end="url(#k)"/>
+<line class="solid" x1="457" y1="235" x2="495" y2="235" marker-end="url(#k)"/>
+<line class="flow" x1="125" y1="282" x2="125" y2="346" marker-end="url(#p)"/><text class="w" x="145" y="323">끝난 뒤 다음 값</text>
+<rect class="res" x="30" y="350" width="190" height="90" rx="14"/><text class="t" x="125" y="395">emit(300)</text>
+<rect class="box" x="265" y="350" width="190" height="90" rx="14"/><text class="t" x="360" y="395">filter → map</text>
+<rect class="ok" x="500" y="350" width="190" height="90" rx="14"/><text class="t" x="595" y="380">collect</text><text class="ts" x="595" y="414">₩300</text>
+<line class="solid" x1="222" y1="395" x2="260" y2="395" marker-end="url(#k)"/>
+<line class="solid" x1="457" y1="395" x2="495" y2="395" marker-end="url(#k)"/>
+<text class="cap" x="360" y="500">값 하나씩 끝까지 지난 뒤 다음 값 시작</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="110" y="30" width="500" height="80" rx="14"/><text class="t" x="360" y="70">DELETE 카테고리 '전자' (1행)</text>
+<line class="solid" x1="360" y1="112" x2="360" y2="168" marker-end="url(#k)"/><text class="w" x="380" y="145">CASCADE</text>
+<rect class="bad" x="110" y="176" width="500" height="80" rx="14"/><text class="t" x="360" y="216">하위 카테고리 전부 삭제</text>
+<line class="solid" x1="360" y1="258" x2="360" y2="314" marker-end="url(#k)"/><text class="w" x="380" y="291">CASCADE</text>
+<rect class="bad" x="110" y="322" width="500" height="80" rx="14"/><text class="t" x="360" y="362">그 카테고리의 상품 전부 삭제</text>
+<line class="solid" x1="360" y1="404" x2="360" y2="460" marker-end="url(#k)"/><text class="w" x="380" y="437">CASCADE</text>
+<rect class="bad" x="110" y="468" width="500" height="80" rx="14"/><text class="t" x="360" y="508">상품을 참조하는 행까지 삭제</text>
+<text class="cap" x="360" y="592">DELETE 한 번이 트리 전체로 번진다</text>
+</svg>

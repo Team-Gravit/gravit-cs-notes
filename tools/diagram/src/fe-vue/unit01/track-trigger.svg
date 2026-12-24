@@ -1,0 +1,9 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="75">이펙트 (렌더 함수 · computed · watch)</text>
+<rect class="res" x="40" y="400" width="640" height="90" rx="14"/><text class="t" x="360" y="445">상태 (reactive · ref)</text>
+<path class="flow" d="M150,124 L150,394" marker-end="url(#p)"/>
+<text class="w" x="175" y="200">① 읽기(get)</text><text class="l" x="175" y="244">→ track: 구독자로 기록</text>
+<path class="flow" d="M610,396 L610,126" marker-end="url(#p)"/>
+<text class="w" x="585" y="300" text-anchor="end">② 쓰기(set)</text><text class="l" x="585" y="344" text-anchor="end">→ trigger: 재실행</text>
+<text class="cap" x="360" y="545">읽을 때 기록하고, 쓸 때 기록된 이펙트를 다시 실행한다</text>
+</svg>

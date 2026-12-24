@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="150" y="30" width="420" height="90" rx="14"/><text class="t" x="360" y="68">{ title, colour } 리터럴</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">만들어진 순간 fresh</text>
+<rect class="box" x="30" y="200" width="320" height="90" rx="14"/><text class="t" x="190" y="245">타입 자리에 바로 대입</text>
+<rect class="box" x="370" y="200" width="320" height="90" rx="14"/><text class="t" x="530" y="245">변수 tmp에 담음</text>
+<path class="flow" d="M290,124 C190,150 190,170 190,196" marker-end="url(#p)"/>
+<path class="flow" d="M430,124 C530,150 530,170 530,196" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="380" width="320" height="110" rx="14"/><text class="t" x="190" y="418">초과 프로퍼티 검사</text><text class="ts" x="190" y="458">'colour' 오류</text>
+<rect class="ok" x="370" y="380" width="320" height="110" rx="14"/><text class="t" x="530" y="418">fresh 소멸</text><text class="ts" x="530" y="458">구조만 비교 → 통과</text>
+<line class="flowr" x1="190" y1="294" x2="190" y2="372" marker-end="url(#rd)"/>
+<line class="flow" x1="530" y1="294" x2="530" y2="372" marker-end="url(#p)"/>
+<text class="cap" x="360" y="532">검사는 리터럴을 직접 쓴 자리에서만 한다</text>
+</svg>

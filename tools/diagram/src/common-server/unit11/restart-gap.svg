@@ -1,0 +1,10 @@
+<svg width="720" height="630" viewBox="0 0 720 630" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="100" y="24" width="520" height="102" rx="14"/><text class="t" x="360" y="56">① 구버전을 내린다</text><text class="ts" x="360" y="96">처리 중이던 요청이 끊긴다</text>
+<line class="solid" x1="360" y1="128" x2="360" y2="156" marker-end="url(#k)"/>
+<rect class="bad" x="100" y="164" width="520" height="102" rx="14"/><text class="t" x="360" y="196">② 서버가 없다</text><text class="ts" x="360" y="236">새 요청은 연결 실패</text>
+<line class="solid" x1="360" y1="268" x2="360" y2="296" marker-end="url(#k)"/>
+<rect class="bad" x="100" y="304" width="520" height="102" rx="14"/><text class="t" x="360" y="336">③ 신버전이 부팅 중</text><text class="ts" x="360" y="376">준비 전에 받은 요청은 에러</text>
+<line class="solid" x1="360" y1="408" x2="360" y2="436" marker-end="url(#k)"/>
+<rect class="ok" x="100" y="444" width="520" height="102" rx="14"/><text class="t" x="360" y="476">④ 준비 완료</text><text class="ts" x="360" y="516">다시 정상 응답</text>
+<text class="cap" x="360" y="596">그냥 내리고 올리면 ①~③에서 요청이 실패한다</text>
+</svg>

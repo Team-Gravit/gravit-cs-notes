@@ -1,0 +1,17 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="20" width="300" height="100" rx="14"/><text class="t" x="170" y="54">내 앱·익스텐션·워치</text><text class="ts" x="170" y="88">데이터를 함께 씀</text>
+<line class="flow" x1="324" y1="70" x2="396" y2="70" marker-end="url(#p)"/>
+<rect class="res" x="400" y="20" width="300" height="100" rx="14"/><text class="t" x="550" y="54">App Group</text><text class="ts" x="550" y="88" style="font-size:24px">민감하면 Keychain 그룹</text>
+<rect class="box" x="20" y="150" width="300" height="100" rx="14"/><text class="t" x="170" y="184">웹·메일·SNS에서</text><text class="ts" x="170" y="218">앱의 화면 열기</text>
+<line class="flow" x1="324" y1="200" x2="396" y2="200" marker-end="url(#p)"/>
+<rect class="res" x="400" y="150" width="300" height="100" rx="14"/><text class="t" x="550" y="184">Universal Link</text><text class="ts" x="550" y="218" style="font-size:28px">앱 없으면 웹으로</text>
+<rect class="box" x="20" y="280" width="300" height="100" rx="14"/><text class="t" x="170" y="314">앱 설치가 전제</text><text class="ts" x="170" y="348">가볍게 앱 호출</text>
+<line class="flow" x1="324" y1="330" x2="396" y2="330" marker-end="url(#p)"/>
+<rect class="res" x="400" y="280" width="300" height="100" rx="14"/><text class="t" x="550" y="314">URL Scheme</text><text class="ts" x="550" y="348" style="font-size:28px">민감 값 전달 금지</text>
+<rect class="box" x="20" y="410" width="300" height="100" rx="14"/><text class="t" x="170" y="444">사용자가 파일을</text><text class="ts" x="170" y="478">다른 앱에 넘기기</text>
+<line class="flow" x1="324" y1="460" x2="396" y2="460" marker-end="url(#p)"/>
+<rect class="res" x="400" y="410" width="300" height="100" rx="14"/><text class="t" x="550" y="444">공유 시트</text><text class="ts" x="550" y="478" style="font-size:24px">UIActivityViewController</text>
+<rect class="box" x="20" y="540" width="300" height="100" rx="14"/><text class="t" x="170" y="574">외부 파일을</text><text class="ts" x="170" y="608">내 앱에서 열기</text>
+<line class="flow" x1="324" y1="590" x2="396" y2="590" marker-end="url(#p)"/>
+<rect class="res" x="400" y="540" width="300" height="100" rx="14"/><text class="t" x="550" y="574">문서 선택기</text><text class="ts" x="550" y="608" style="font-size:24px">UIDocumentPicker</text>
+</svg>

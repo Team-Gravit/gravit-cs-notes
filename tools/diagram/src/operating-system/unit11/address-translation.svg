@@ -1,0 +1,13 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">논리 주소</text>
+<rect class="box" x="40" y="56" width="300" height="80" rx="14"/><text class="t" x="190" y="96">페이지 번호 2</text>
+<rect class="box" x="380" y="56" width="300" height="80" rx="14"/><text class="t" x="530" y="96">오프셋 0xA7C</text>
+<line class="flow" x1="190" y1="140" x2="190" y2="204" marker-end="url(#p)"/>
+<rect class="res" x="40" y="210" width="300" height="110" rx="14"/><text class="t" x="190" y="248">페이지 테이블</text><text class="ts" x="190" y="288">2 → 7 (유효 1)</text>
+<line class="solid" x1="530" y1="140" x2="530" y2="424" marker-end="url(#k)"/><text class="l" x="546" y="290">그대로</text>
+<line class="flow" x1="300" y1="324" x2="300" y2="424" marker-end="url(#p)"/>
+<text class="l" x="40" y="384" style="font-weight:700">물리 주소</text>
+<rect class="ok" x="40" y="430" width="300" height="80" rx="14"/><text class="t" x="190" y="470">프레임 번호 7</text>
+<rect class="ok" x="380" y="430" width="300" height="80" rx="14"/><text class="t" x="530" y="470">오프셋 0xA7C</text>
+<text class="cap" x="360" y="560">페이지 번호만 프레임 번호로 바뀌고 오프셋은 그대로다</text>
+</svg>

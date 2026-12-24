@@ -1,0 +1,28 @@
+<svg width="720" height="550" viewBox="0 0 720 550" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="45" y="30">텍스트</text>
+<rect class="box" x="45" y="44" width="86" height="64" rx="10"/><text class="t" x="88" y="76">A</text>
+<rect class="box" x="135" y="44" width="86" height="64" rx="10"/><text class="t" x="178" y="76">B</text>
+<rect class="box" x="225" y="44" width="86" height="64" rx="10"/><text class="t" x="268" y="76">A</text>
+<rect class="box" x="315" y="44" width="86" height="64" rx="10"/><text class="t" x="358" y="76">B</text>
+<rect class="box" x="405" y="44" width="86" height="64" rx="10"/><text class="t" x="448" y="76">A</text>
+<rect class="box" x="495" y="44" width="86" height="64" rx="10"/><text class="t" x="538" y="76">B</text>
+<rect class="box" x="585" y="44" width="86" height="64" rx="10"/><text class="t" x="628" y="76">C</text>
+
+<text class="l" x="45" y="160">① 4글자 일치 뒤 A ≠ C</text>
+<rect class="ok" x="45" y="174" width="86" height="64" rx="10"/><text class="t" x="88" y="206">A</text>
+<rect class="ok" x="135" y="174" width="86" height="64" rx="10"/><text class="t" x="178" y="206">B</text>
+<rect class="ok" x="225" y="174" width="86" height="64" rx="10"/><text class="t" x="268" y="206">A</text>
+<rect class="ok" x="315" y="174" width="86" height="64" rx="10"/><text class="t" x="358" y="206">B</text>
+<rect class="bad" x="405" y="174" width="86" height="64" rx="10"/><text class="t" x="448" y="206">C</text>
+<text class="w" x="45" y="280">j=4 → failure[3]=2로 후퇴</text>
+
+<text class="l" x="45" y="340">② 패턴을 2칸 밀고 j=2부터 비교</text>
+<rect class="ghost" x="225" y="354" width="86" height="64" rx="10"/><text class="m" x="268" y="386" style="text-anchor:middle;dominant-baseline:central">A</text>
+<rect class="ghost" x="315" y="354" width="86" height="64" rx="10"/><text class="m" x="358" y="386" style="text-anchor:middle;dominant-baseline:central">B</text>
+<rect class="ok" x="405" y="354" width="86" height="64" rx="10"/><text class="t" x="448" y="386">A</text>
+<rect class="ok" x="495" y="354" width="86" height="64" rx="10"/><text class="t" x="538" y="386">B</text>
+<rect class="ok" x="585" y="354" width="86" height="64" rx="10"/><text class="t" x="628" y="386">C</text>
+<text class="m" x="45" y="460">점선: 이미 일치해 다시 비교하지 않는 글자</text>
+
+<text class="cap" x="360" y="522">텍스트 포인터는 그대로, 패턴만 이동한다</text>
+</svg>

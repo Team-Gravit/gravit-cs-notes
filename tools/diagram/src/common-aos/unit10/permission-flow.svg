@@ -1,0 +1,21 @@
+<svg width="720" height="750" viewBox="0 0 720 750" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="340" height="70" rx="14"/><text class="t" x="210" y="55">기능 진입 (촬영 버튼)</text>
+<line class="flow" x1="210" y1="92" x2="210" y2="128" marker-end="url(#p)"/>
+<rect class="box" x="40" y="130" width="340" height="90" rx="14"/><text class="t" x="210" y="160">이미 허용됐나?</text><text class="ts" x="210" y="196" style="font-weight:500;fill:#555">checkSelfPermission</text>
+<line class="solid" x1="382" y1="175" x2="468" y2="175" marker-end="url(#k)"/><text class="l" x="425" y="152" text-anchor="middle">예</text>
+<rect class="ok" x="470" y="130" width="210" height="90" rx="14"/><text class="t" x="575" y="175">기능 실행</text>
+<line class="flow" x1="210" y1="222" x2="210" y2="268" marker-end="url(#p)"/><text class="w" x="226" y="252">아니오</text>
+<rect class="box" x="40" y="270" width="340" height="90" rx="14"/><text class="t" x="210" y="300">설명이 필요한가?</text><text class="ts" x="210" y="336" style="font-weight:500;fill:#555">shouldShowRationale</text>
+<line class="flow" x1="382" y1="315" x2="468" y2="315" marker-end="url(#p)"/><text class="w" x="425" y="292" text-anchor="middle">true</text>
+<rect class="box" x="470" y="270" width="210" height="90" rx="14"/><text class="t" x="575" y="315">설명 UI 표시</text>
+<line class="flow" x1="210" y1="362" x2="210" y2="408" marker-end="url(#p)"/><text class="w" x="226" y="392">false</text>
+<line class="flow" x1="575" y1="362" x2="575" y2="408" marker-end="url(#p)"/>
+<rect class="res" x="40" y="410" width="640" height="80" rx="14"/><text class="t" x="360" y="450">시스템 권한 대화상자 (launch)</text>
+<line class="flow" x1="140" y1="492" x2="140" y2="538" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="492" x2="360" y2="538" marker-end="url(#p)"/>
+<line class="flowr" x1="580" y1="492" x2="580" y2="538" marker-end="url(#rd)"/>
+<rect class="ok" x="40" y="540" width="200" height="130" rx="14"/><text class="t" x="140" y="575">허용</text><text class="ts" x="140" y="625" style="font-weight:500;fill:#555">기능 실행</text>
+<rect class="ok" x="260" y="540" width="200" height="130" rx="14"/><text class="t" x="360" y="575">한 번만</text><text class="ts" x="360" y="625" style="font-weight:500;fill:#555">이번만 실행</text>
+<rect class="bad" x="480" y="540" width="200" height="130" rx="14"/><text class="t" x="580" y="575">거부</text><text class="ts" x="580" y="615" style="font-weight:500;fill:#555">대체 경로</text><text class="ts" x="580" y="647" style="font-weight:500;fill:#555">제공</text>
+<text class="cap" x="360" y="718">두 번 거부하면 대화상자가 뜨지 않는다</text>
+</svg>

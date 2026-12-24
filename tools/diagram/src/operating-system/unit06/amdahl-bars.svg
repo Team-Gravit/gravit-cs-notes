@@ -1,0 +1,16 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="40" y="20" width="28" height="28" rx="4"/><text class="l" x="78" y="44">순차 5%</text>
+<rect class="res" x="260" y="20" width="28" height="28" rx="4"/><text class="l" x="298" y="44">병렬 가능 95%</text>
+<text class="l" x="40" y="100">코어 1개 · 1배</text>
+<rect class="bad" x="40" y="114" width="32" height="48" rx="6"/>
+<rect class="res" x="72" y="114" width="608" height="48" rx="6"/>
+<text class="l" x="40" y="212">코어 4개 · 3.5배</text>
+<rect class="bad" x="40" y="226" width="32" height="48" rx="6"/>
+<rect class="res" x="72" y="226" width="152" height="48" rx="6"/>
+<text class="l" x="40" y="324">코어 8개 · 5.9배</text>
+<rect class="bad" x="40" y="338" width="32" height="48" rx="6"/>
+<rect class="res" x="72" y="338" width="76" height="48" rx="6"/>
+<text class="l" x="40" y="436">코어 무한 · 20배</text>
+<rect class="bad" x="40" y="450" width="32" height="48" rx="6"/>
+<text class="cap" x="360" y="560">순차 5%가 남아 20배를 못 넘는다</text>
+</svg>

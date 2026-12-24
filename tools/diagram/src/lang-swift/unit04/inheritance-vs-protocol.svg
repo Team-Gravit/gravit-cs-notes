@@ -1,0 +1,19 @@
+<svg width="720" height="770" viewBox="0 0 720 770" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 클래스 상속: 부모는 하나뿐</text>
+<rect class="box" x="260" y="62" width="200" height="64" rx="14"/><text class="t" x="360" y="94">Animal</text>
+<rect class="box" x="100" y="172" width="200" height="64" rx="14"/><text class="t" x="200" y="204">Bird</text>
+<rect class="box" x="420" y="172" width="200" height="64" rx="14"/><text class="t" x="520" y="204">Fish</text>
+<line class="solid" x1="330" y1="128" x2="222" y2="166" marker-end="url(#k)"/>
+<line class="solid" x1="390" y1="128" x2="498" y2="166" marker-end="url(#k)"/>
+<line class="solid" x1="200" y1="238" x2="200" y2="266" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="270" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="304">Duck: 날기와 수영이 모두 필요</text>
+<text class="ts" x="360" y="342" style="font-weight:500">부모는 Bird 하나만 고를 수 있다</text>
+<text class="l" x="40" y="436" style="font-weight:700">② 프로토콜 조합: 필요한 능력만 채택</text>
+<rect class="res" x="40" y="460" width="200" height="64" rx="14"/><text class="t" x="140" y="492">Flyable</text>
+<rect class="res" x="260" y="460" width="200" height="64" rx="14"/><text class="t" x="360" y="492">Swimmable</text>
+<rect class="res" x="480" y="460" width="200" height="64" rx="14"/><text class="t" x="580" y="492">Walkable</text>
+<rect class="ok" x="40" y="560" width="640" height="64" rx="14"/><text class="t" x="360" y="592">Duck = 셋 모두 채택</text>
+<rect class="ok" x="40" y="644" width="640" height="64" rx="14"/><text class="t" x="360" y="676">Penguin = Swimmable + Walkable</text>
+<text class="cap" x="360" y="748">상속은 부모 하나, 프로토콜은 능력을 골라 조합한다</text>
+</svg>

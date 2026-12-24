@@ -1,0 +1,14 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">HTTP/2 — TCP 연결 하나</text>
+<rect class="ok" x="40" y="62" width="200" height="100" rx="14"/><text class="ts" x="140" y="94">① 패킷 A</text><text class="ts" x="140" y="130">전달 완료</text>
+<rect class="bad" x="260" y="62" width="200" height="100" rx="14"/><text class="ts" x="360" y="94">② 패킷 B</text><text class="ts" x="360" y="130">유실</text>
+<rect class="bad" x="480" y="62" width="200" height="100" rx="14"/><text class="ts" x="580" y="94">③ 패킷 C</text><text class="ts" x="580" y="130">순서 대기</text>
+<text class="m" x="40" y="202">B 재전송이 올 때까지</text>
+<text class="m" x="40" y="238">C도 애플리케이션에 못 넘긴다</text>
+<text class="l" x="40" y="284" style="font-weight:700">HTTP/3 — QUIC 스트림 독립</text>
+<rect class="ok" x="40" y="302" width="200" height="100" rx="14"/><text class="ts" x="140" y="334">① 패킷 A</text><text class="ts" x="140" y="370">전달 완료</text>
+<rect class="bad" x="260" y="302" width="200" height="100" rx="14"/><text class="ts" x="360" y="334">② 패킷 B</text><text class="ts" x="360" y="370">유실</text>
+<rect class="ok" x="480" y="302" width="200" height="100" rx="14"/><text class="ts" x="580" y="334">③ 패킷 C</text><text class="ts" x="580" y="370">전달 완료</text>
+<text class="m" x="40" y="442">스트림 B만 재전송을 기다린다</text>
+<text class="cap" x="360" y="500">유실의 영향: 연결 전체 → 스트림 하나</text>
+</svg>

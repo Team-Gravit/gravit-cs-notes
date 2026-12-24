@@ -1,0 +1,12 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="46" style="font-weight:700">Doze 진입 후: 창 간격이 점점 벌어진다</text>
+<line class="lane" x1="30" y1="140" x2="690" y2="140"/>
+<rect class="ok" x="40" y="108" width="70" height="64" rx="12"/><text class="t" x="75" y="140">창1</text>
+<rect class="ok" x="160" y="108" width="70" height="64" rx="12"/><text class="t" x="195" y="140">창2</text>
+<rect class="ok" x="340" y="108" width="70" height="64" rx="12"/><text class="t" x="375" y="140">창3</text>
+<rect class="ok" x="590" y="108" width="70" height="64" rx="12"/><text class="t" x="625" y="140">창4</text>
+<rect class="box" x="130" y="230" width="260" height="96" rx="14"/><text class="t" x="260" y="263">작업 도착</text><text class="ts" x="260" y="298">창2 직후</text>
+<path class="flow" d="M392,262 C450,262 378,220 376,180" marker-end="url(#p)"/>
+<text class="w" x="418" y="306">창3까지 대기</text>
+<text class="cap" x="360" y="376">작업은 다음 유지 관리 창까지 밀린다</text>
+</svg>

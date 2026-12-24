@@ -1,0 +1,14 @@
+<svg width="720" height="902" viewBox="0 0 720 902" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">Fragment</text><line class="tick" x1="190" y1="94" x2="190" y2="822"/>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">수집 코루틴</text><line class="tick" x1="530" y1="94" x2="530" y2="822"/>
+<rect class="box" x="35" y="113" width="310" height="96" rx="14"/><text class="t" x="190" y="143">① onViewCreated</text><text class="ts" x="190" y="179" style="font-weight:500;fill:#555">뷰 ① 생성</text>
+<rect class="ok" x="375" y="235" width="310" height="96" rx="14"/><text class="t" x="530" y="265">수집 ① 시작</text><text class="ts" x="530" y="301" style="font-weight:500;fill:#555">뷰 ①을 캡처</text>
+<rect class="box" x="35" y="357" width="310" height="96" rx="14"/><text class="t" x="190" y="387">② 백스택 이동</text><text class="ts" x="190" y="423" style="font-weight:500;fill:#555">뷰 ① 파괴</text>
+<rect class="bad" x="375" y="479" width="310" height="96" rx="14"/><text class="t" x="530" y="509">수집 ① 계속 실행</text><text class="ts" x="530" y="545" style="font-weight:500;fill:#555">죽은 뷰 ① 참조</text>
+<rect class="box" x="35" y="601" width="310" height="96" rx="14"/><text class="t" x="190" y="631">③ 복귀</text><text class="ts" x="190" y="667" style="font-weight:500;fill:#555">뷰 ② 생성</text>
+<rect class="bad" x="375" y="723" width="310" height="96" rx="14"/><text class="t" x="530" y="753">수집 ② 추가</text><text class="ts" x="530" y="789" style="font-weight:500;fill:#555">①·② 중복 수집</text>
+<path class="flow" d="M349,161 C359,161 359,283 369,283" marker-end="url(#p)"/>
+<path class="flowr" d="M349,405 C359,405 359,527 369,527" marker-end="url(#rd)"/>
+<path class="flowr" d="M349,649 C359,649 359,771 369,771" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="874">수집이 뷰 수명에 묶이지 않아 ①이 남는다</text>
+</svg>

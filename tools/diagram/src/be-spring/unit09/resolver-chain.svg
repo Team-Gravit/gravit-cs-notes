@@ -1,0 +1,12 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="60" y="20" width="600" height="70" rx="14"/><text class="t" x="360" y="55">컨트롤러에서 예외 발생</text>
+<line class="flow" x1="360" y1="92" x2="360" y2="128" marker-end="url(#p)"/>
+<rect class="box" x="60" y="130" width="600" height="100" rx="14"/><text class="t" x="360" y="165">① ExceptionHandler 리졸버</text><text class="ts" x="360" y="204" style="font-weight:500">@ExceptionHandler 메서드 탐색</text>
+<line class="flow" x1="360" y1="232" x2="360" y2="278" marker-end="url(#p)"/><text class="w" x="380" y="262">못 찾으면</text>
+<rect class="box" x="60" y="280" width="600" height="100" rx="14"/><text class="t" x="360" y="315">② ResponseStatus 리졸버</text><text class="ts" x="360" y="354" style="font-weight:500">@ResponseStatus, ResponseStatusException</text>
+<line class="flow" x1="360" y1="382" x2="360" y2="428" marker-end="url(#p)"/><text class="w" x="380" y="412">해당 없으면</text>
+<rect class="box" x="60" y="430" width="600" height="100" rx="14"/><text class="t" x="360" y="465">③ DefaultHandler 리졸버</text><text class="ts" x="360" y="504" style="font-weight:500">스프링 내부 예외 → 400·405·415…</text>
+<line class="flow" x1="360" y1="532" x2="360" y2="578" marker-end="url(#p)"/><text class="w" x="380" y="562">해당 없으면</text>
+<rect class="res" x="60" y="580" width="600" height="70" rx="14"/><text class="t" x="360" y="615">/error 재요청 → BasicErrorController</text>
+<text class="cap" x="360" y="700">앞 리졸버가 처리하면 뒤는 실행되지 않는다</text>
+</svg>

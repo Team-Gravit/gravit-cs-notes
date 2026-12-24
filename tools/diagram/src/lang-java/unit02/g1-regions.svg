@@ -1,0 +1,12 @@
+<svg width="720" height="380" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="150" height="80" rx="12"/><text class="ts" x="115" y="70">Eden</text>
+<rect class="ok" x="203" y="30" width="150" height="80" rx="12"/><text class="ts" x="278" y="70">Old</text>
+<rect class="res" x="366" y="30" width="150" height="80" rx="12"/><text class="ts" x="441" y="70">Eden</text>
+<rect class="box" x="529" y="30" width="150" height="80" rx="12"/><text class="ts" x="604" y="70">Survivor</text>
+<rect class="ok" x="40" y="123" width="150" height="80" rx="12"/><text class="ts" x="115" y="163">Old</text>
+<rect class="bad" x="203" y="123" width="313" height="80" rx="12"/><text class="ts" x="360" y="163">Humongous (거대 객체)</text>
+<rect class="res" x="529" y="123" width="150" height="80" rx="12"/><text class="ts" x="604" y="163">Eden</text>
+<text class="l" x="40" y="262">• 같은 크기 리전으로 나눈 힙, 역할은 고정이 아님</text>
+<text class="l" x="40" y="306">• 거대 객체는 연속된 리전을 차지</text>
+<text class="cap" x="360" y="356">Garbage First: 가비지가 많은 리전부터 수집</text>
+</svg>

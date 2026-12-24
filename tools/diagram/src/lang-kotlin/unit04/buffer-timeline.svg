@@ -1,0 +1,18 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① buffer 없음 — 한 코루틴이 순서대로</text>
+<rect class="res" x="40" y="56" width="80" height="60" rx="10"/><text class="ts" x="80" y="86">생산</text>
+<rect class="box" x="120" y="56" width="240" height="60" rx="10"/><text class="ts" x="240" y="86">소비</text>
+<rect class="res" x="360" y="56" width="80" height="60" rx="10"/><text class="ts" x="400" y="86">생산</text>
+<rect class="box" x="440" y="56" width="240" height="60" rx="10"/><text class="ts" x="560" y="86">소비</text>
+<text class="r" x="40" y="160">총 800ms (2개)</text>
+<text class="l" x="40" y="215" style="font-weight:700">② buffer(64) — 생산자·소비자 분리</text>
+<rect class="res" x="40" y="235" width="80" height="60" rx="10"/><text class="ts" x="80" y="265">생산</text>
+<rect class="res" x="120" y="235" width="80" height="60" rx="10"/><text class="ts" x="160" y="265">생산</text>
+<text class="m" x="215" y="272">생산자</text>
+<line class="flow" x1="100" y1="299" x2="135" y2="350" marker-end="url(#p)"/><text class="w" x="160" y="335">버퍼</text>
+<rect class="box" x="120" y="355" width="240" height="60" rx="10"/><text class="ts" x="240" y="385">소비</text>
+<rect class="box" x="360" y="355" width="240" height="60" rx="10"/><text class="ts" x="480" y="385">소비</text>
+<text class="m" x="612" y="392">소비자</text>
+<text class="g" x="40" y="460">총 700ms (2개)</text>
+<text class="cap" x="360" y="505">생산과 소비가 겹쳐 100ms 줄어든다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">세컨더리 인덱스 (user_id)</text>
+<rect class="res" x="30" y="62" width="660" height="80" rx="14"/><text class="t" x="360" y="102">user_id 7  →  PK 42</text>
+<line class="flow" x1="535" y1="144" x2="535" y2="236" marker-end="url(#p)"/>
+<text class="w" x="515" y="180" text-anchor="end">PK 42로 다시 탐색</text>
+<text class="l" x="30" y="228" style="font-weight:700">클러스터드 인덱스</text>
+<rect class="res" x="30" y="246" width="310" height="130" rx="14"/>
+<text class="ts" x="185" y="282">페이지 A</text>
+<rect class="ghost" x="55" y="308" width="260" height="50" rx="10"/><text class="ts" x="185" y="333" style="fill:#888">42번 행 (이동 전)</text>
+<rect class="res" x="380" y="246" width="310" height="130" rx="14"/>
+<text class="ts" x="535" y="282">페이지 B</text>
+<rect class="ok" x="405" y="308" width="260" height="50" rx="10"/><text class="ts" x="535" y="333">42번 행 전체</text>
+<path class="solid" d="M185,378 C185,430 535,430 535,384" marker-end="url(#k)"/>
+<text class="l" x="360" y="452" text-anchor="middle">페이지 분할로 행이 옮겨 감</text>
+<text class="cap" x="360" y="526">행이 옮겨 가도 “PK 42”는 그대로 유효하다</text>
+</svg>

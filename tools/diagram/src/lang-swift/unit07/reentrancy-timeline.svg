@@ -1,0 +1,13 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">호출 1</text>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">호출 2</text>
+<line class="tick" x1="190" y1="94" x2="190" y2="690"/><line class="tick" x1="530" y1="94" x2="530" y2="690"/>
+<rect class="box" x="35" y="120" width="310" height="90" rx="14"/><text class="t" x="190" y="152">호출 1 시작</text><text class="ts" x="190" y="186" style="font-weight:500;fill:#555">cache 없음 → await</text>
+<rect class="bad" x="375" y="270" width="310" height="90" rx="14"/><text class="t" x="530" y="302">호출 2 끼어듦</text><text class="ts" x="530" y="336" style="font-weight:500;fill:#555">또 다운로드 시작</text>
+<rect class="box" x="35" y="420" width="310" height="90" rx="14"/><text class="t" x="190" y="452">호출 1 재개</text><text class="ts" x="190" y="486" style="font-weight:500;fill:#555">cache[url] = data</text>
+<rect class="bad" x="375" y="570" width="310" height="90" rx="14"/><text class="t" x="530" y="602">호출 2 재개</text><text class="ts" x="530" y="636" style="font-weight:500;fill:#555">같은 값을 덮어씀</text>
+<path class="flow" d="M190,214 C190,250 530,230 530,264" marker-end="url(#p)"/><text class="w" x="360" y="250" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">await 중단</text>
+<path class="flow" d="M530,364 C530,400 190,380 190,414" marker-end="url(#p)"/><text class="w" x="360" y="400" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">1번 다운로드 끝</text>
+<path class="flow" d="M190,514 C190,550 530,530 530,564" marker-end="url(#p)"/><text class="w" x="360" y="550" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">2번 다운로드 끝</text>
+<text class="cap" x="360" y="725">await 전후로 상태가 같다고 믿으면 중복 작업이 생긴다</text>
+</svg>

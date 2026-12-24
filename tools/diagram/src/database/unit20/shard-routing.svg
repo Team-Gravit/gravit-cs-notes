@@ -1,0 +1,10 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="150" y="30" width="420" height="104" rx="14"/><text class="t" x="360" y="64">애플리케이션</text><text class="ts" x="360" y="100">샤드 키 user_id로 라우팅</text>
+<line class="flow" x1="283" y1="138" x2="140" y2="262" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="138" x2="360" y2="262" marker-end="url(#p)"/>
+<line class="flow" x1="437" y1="138" x2="580" y2="262" marker-end="url(#p)"/>
+<rect class="res" x="40" y="270" width="200" height="140" rx="14"/><text class="t" x="140" y="304">샤드 1</text><text class="ts" x="140" y="340">서버 A</text><text class="ts" x="140" y="376">id 1~100</text>
+<rect class="res" x="260" y="270" width="200" height="140" rx="14"/><text class="t" x="360" y="304">샤드 2</text><text class="ts" x="360" y="340">서버 B</text><text class="ts" x="360" y="376">id 101~200</text>
+<rect class="res" x="480" y="270" width="200" height="140" rx="14"/><text class="t" x="580" y="304">샤드 3</text><text class="ts" x="580" y="340">서버 C</text><text class="ts" x="580" y="376">id 201~300</text>
+<text class="cap" x="360" y="470">같은 샤드 키의 쿼리는 한 샤드만 읽는다</text>
+</svg>

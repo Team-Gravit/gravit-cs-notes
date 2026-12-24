@@ -1,0 +1,11 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="240" height="70" rx="14"/><text class="t" x="150" y="65">외부 호출자</text>
+<line class="flow" x1="150" y1="102" x2="150" y2="178" marker-end="url(#p)"/><text class="w" x="170" y="142">placeOrder()</text>
+<rect class="ok" x="30" y="180" width="240" height="100" rx="14"/><text class="t" x="150" y="215">프록시</text><text class="ts" x="150" y="255">Advice 적용</text>
+<line class="solid" x1="150" y1="282" x2="150" y2="378" marker-end="url(#k)"/><text class="l" x="170" y="332">위임</text>
+<rect class="box" x="30" y="380" width="240" height="100" rx="14"/><text class="t" x="150" y="415">원본</text><text class="ts" x="150" y="455">placeOrder()</text>
+<line class="flowr" x1="272" y1="430" x2="448" y2="430" marker-end="url(#rd)"/><text class="r" x="360" y="400" text-anchor="middle">this 호출</text>
+<rect class="bad" x="450" y="380" width="240" height="100" rx="14"/><text class="t" x="570" y="415">원본</text><text class="ts" x="570" y="455">saveHistory()</text>
+<text class="r" x="570" y="520" text-anchor="middle">프록시를 거치지 않음</text>
+<text class="cap" x="360" y="565">내부 호출에는 Advice가 붙지 않는다</text>
+</svg>

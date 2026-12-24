@@ -1,0 +1,8 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40">p = nil, apt = nil 로 바깥 참조를 끊은 뒤</text>
+<rect class="bad" x="210" y="70" width="300" height="90" rx="14"/><text class="t" x="360" y="102">Person</text><text class="ts" x="360" y="138">rc = 1</text>
+<rect class="bad" x="210" y="330" width="300" height="90" rx="14"/><text class="t" x="360" y="362">Apartment</text><text class="ts" x="360" y="398">rc = 1</text>
+<line class="solid" x1="300" y1="166" x2="300" y2="322" marker-end="url(#k)"/><text class="l" x="282" y="246" text-anchor="end">apartment</text>
+<line class="solid" x1="420" y1="324" x2="420" y2="168" marker-end="url(#k)"/><text class="l" x="438" y="246">tenant</text>
+<text class="cap" x="360" y="468">서로를 쥐고 있어 카운트가 0이 되지 않는다</text>
+</svg>

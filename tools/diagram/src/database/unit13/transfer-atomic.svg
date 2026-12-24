@@ -1,0 +1,20 @@
+<svg width="720" height="902" viewBox="0 0 720 902" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">이체 트랜잭션</text><line class="tick" x1="190" y1="94" x2="190" y2="822"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">DB 잔액</text><line class="tick" x1="530" y1="94" x2="530" y2="822"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="161.0">① A에서 1만원 차감</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="283.0">A: 5만 → 4만</text>
+<rect class="bad" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="405.0">② 서버 장애로 중단</text>
+<rect class="bad" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="527.0">B는 그대로, 증발</text>
+<rect class="ok" x="35.0" y="601.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="649.0">③ 롤백 (묶었을 때)</text>
+<rect class="ok" x="375.0" y="723.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="771.0">undo로 5만 복구</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flowr" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#rd)"/>
+<path class="flow" d="M349.0,649.0 C359.0,649.0 359.0,771.0 369.0,771.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="874">묶으면 둘 다 반영되거나, 둘 다 취소된다</text>
+</svg>

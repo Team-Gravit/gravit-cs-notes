@@ -1,0 +1,21 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="250" y="20" width="220" height="60" rx="14"/><text class="t" x="360" y="50">Iterable</text>
+<rect class="box" x="250" y="110" width="220" height="60" rx="14"/><text class="t" x="360" y="140">Collection</text>
+<line class="solid" x1="360" y1="82" x2="360" y2="106" marker-end="url(#k)"/>
+<line class="solid" x1="320" y1="172" x2="170" y2="210" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="172" x2="360" y2="210" marker-end="url(#k)"/>
+<line class="solid" x1="400" y1="172" x2="550" y2="210" marker-end="url(#k)"/>
+<rect class="box" x="30" y="215" width="210" height="60" rx="14"/><text class="t" x="135" y="245">List</text>
+<rect class="box" x="255" y="215" width="210" height="60" rx="14"/><text class="t" x="360" y="245">Set</text>
+<rect class="box" x="480" y="215" width="210" height="60" rx="14"/><text class="t" x="585" y="245">Queue</text>
+<line class="solid" x1="135" y1="277" x2="135" y2="296" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="277" x2="360" y2="296" marker-end="url(#k)"/>
+<line class="solid" x1="585" y1="277" x2="585" y2="296" marker-end="url(#k)"/>
+<rect class="res" x="30" y="300" width="210" height="140" rx="14"/><text class="ts" x="135" y="335">ArrayList</text><text class="ts" x="135" y="375">LinkedList</text>
+<rect class="res" x="255" y="300" width="210" height="140" rx="14"/><text class="ts" x="360" y="335">HashSet</text><text class="ts" x="360" y="375">LinkedHashSet</text><text class="ts" x="360" y="415">TreeSet</text>
+<rect class="res" x="480" y="300" width="210" height="140" rx="14"/><text class="ts" x="585" y="335">PriorityQueue</text><text class="ts" x="585" y="375">ArrayDeque</text><text class="ts" x="585" y="415">LinkedList</text>
+<rect class="box" x="30" y="480" width="660" height="60" rx="14"/><text class="t" x="360" y="510">Map — Collection과 별개 계층</text>
+<line class="solid" x1="360" y1="542" x2="360" y2="566" marker-end="url(#k)"/>
+<rect class="res" x="30" y="570" width="660" height="60" rx="14"/><text class="ts" x="360" y="600">HashMap · LinkedHashMap · TreeMap</text>
+<text class="cap" x="360" y="675">Set 구현체는 같은 이름의 Map을 안에 둔다</text>
+</svg>

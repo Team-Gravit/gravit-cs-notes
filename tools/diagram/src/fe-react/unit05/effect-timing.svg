@@ -1,0 +1,12 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="84" rx="14"/><text class="t" x="360" y="44">① 렌더</text><text class="m" x="360" y="80" text-anchor="middle" style="dominant-baseline:central">컴포넌트 함수 실행 (순수 계산)</text>
+<line class="solid" x1="360" y1="106" x2="360" y2="146" marker-end="url(#k)"/>
+<rect class="box" x="40" y="150" width="640" height="84" rx="14"/><text class="t" x="360" y="174">② 커밋</text><text class="m" x="360" y="210" text-anchor="middle" style="dominant-baseline:central">DOM 변경 반영</text>
+<line class="solid" x1="360" y1="236" x2="360" y2="276" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="280" width="640" height="84" rx="14"/><text class="t" x="360" y="304">③ useLayoutEffect</text><text class="m" x="360" y="340" text-anchor="middle" style="dominant-baseline:central">동기 실행 · 페인트를 막음</text>
+<line class="solid" x1="360" y1="366" x2="360" y2="406" marker-end="url(#k)"/>
+<rect class="res" x="40" y="410" width="640" height="84" rx="14"/><text class="t" x="360" y="434">④ 브라우저 페인트</text><text class="m" x="360" y="470" text-anchor="middle" style="dominant-baseline:central">사용자가 화면을 본다</text>
+<line class="solid" x1="360" y1="496" x2="360" y2="536" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="540" width="640" height="84" rx="14"/><text class="t" x="360" y="564">⑤ useEffect</text><text class="m" x="360" y="600" text-anchor="middle" style="dominant-baseline:central">보통 페인트 뒤 · 화면을 막지 않음</text>
+<text class="cap" x="360" y="664">DOM을 측정해 보정하려면 ④ 앞(③)에서 해야 깜빡이지 않는다</text>
+</svg>

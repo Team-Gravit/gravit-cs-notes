@@ -1,0 +1,22 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">서명자</text><line class="tick" x1="190" y1="94" x2="190" y2="700"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">검증자</text><line class="tick" x1="530" y1="94" x2="530" y2="700"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① 문서를 해시</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">→ 다이제스트</text>
+<rect class="res" x="35.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="265.0">② 개인키로 서명</text>
+<text class="ts" x="190" y="301.0" style="font-weight:500;fill:#555">→ 서명</text>
+<rect class="box" x="375.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="387.0">③ 문서를 해시</text>
+<text class="ts" x="530" y="423.0" style="font-weight:500;fill:#555">→ 값 A</text>
+<rect class="box" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ 공개키로 검증</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">→ 값 B</text>
+<rect class="ok" x="375.0" y="601.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="631.0">⑤ A와 B가 일치</text>
+<text class="ts" x="530" y="667.0" style="font-weight:500;fill:#555">→ 진본</text>
+<path class="flow" d="M349.0,283.0 C359.0,283.0 359.0,405.0 369.0,405.0" marker-end="url(#p)"/>
+<text class="w" x="385" y="334" style="paint-order:stroke;stroke:#fff;stroke-width:8px">문서 + 서명</text>
+<text class="cap" x="360.0" y="752">개인키 소유자만 서명을 만들고 누구나 검증한다</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">① 쿼리 수 측정 → N+1 발견</text>
+<line class="solid" x1="360" y1="114" x2="360" y2="146" marker-end="url(#k)"/>
+<rect class="box" x="40" y="152" width="290" height="84" rx="14"/><text class="ts" x="185" y="194">정참조 FK·OneToOne</text>
+<line class="flow" x1="334" y1="194" x2="386" y2="194" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="152" width="290" height="84" rx="14"/><text class="ts" x="535" y="194">select_related</text>
+<rect class="box" x="40" y="254" width="290" height="84" rx="14"/><text class="ts" x="185" y="296">역참조 FK·M2M</text>
+<line class="flow" x1="334" y1="296" x2="386" y2="296" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="254" width="290" height="84" rx="14"/><text class="ts" x="535" y="296">prefetch_related</text>
+<rect class="box" x="40" y="356" width="290" height="84" rx="14"/><text class="ts" x="185" y="398">개수·존재만 필요</text>
+<line class="flow" x1="334" y1="398" x2="386" y2="398" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="356" width="290" height="84" rx="14"/><text class="ts" x="535" y="398">annotate</text>
+<rect class="box" x="40" y="458" width="290" height="84" rx="14"/><text class="ts" x="185" y="500">행이 너무 넓다</text>
+<line class="flow" x1="334" y1="500" x2="386" y2="500" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="458" width="290" height="84" rx="14"/><text class="ts" x="535" y="500">defer·only·values</text>
+<text class="cap" x="360" y="590">② 관계 종류를 보고 도구를 고른다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 세션을 서버 메모리에 둔 경우</text>
+<rect class="ok" x="40" y="56" width="300" height="110" rx="14"/><text class="t" x="190" y="92">서버 1</text><text class="ts" x="190" y="132">abc123 → kim</text>
+<rect class="bad" x="380" y="56" width="300" height="110" rx="14"/><text class="t" x="530" y="92">서버 2</text><text class="ts" x="530" y="132">abc123 없음 ✗</text>
+<rect class="box" x="220" y="270" width="280" height="70" rx="14"/><text class="t" x="360" y="305">브라우저</text>
+<line class="flow" x1="300" y1="266" x2="196" y2="174" marker-end="url(#p)"/><text class="w" x="222" y="236" text-anchor="end">로그인</text>
+<line class="flowr" x1="420" y1="266" x2="524" y2="174" marker-end="url(#rd)"/><text class="r" x="498" y="236">같은 쿠키</text>
+<text class="l" x="40" y="376" style="font-weight:700">② 세션을 외부 저장소에 모은 경우</text>
+<rect class="box" x="40" y="396" width="300" height="80" rx="14"/><text class="t" x="190" y="436">서버 1</text>
+<rect class="box" x="380" y="396" width="300" height="80" rx="14"/><text class="t" x="530" y="436">서버 2</text>
+<line class="flow" x1="190" y1="480" x2="290" y2="534" marker-end="url(#p)"/><line class="flow" x1="530" y1="480" x2="430" y2="534" marker-end="url(#p)"/>
+<rect class="res" x="170" y="540" width="380" height="100" rx="14"/><text class="t" x="360" y="575">Redis</text><text class="ts" x="360" y="613">abc123 → kim</text>
+<text class="cap" x="360" y="680">어느 서버로 가도 같은 세션을 읽는다</text>
+</svg>

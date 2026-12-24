@@ -1,0 +1,13 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="110" y="30" width="500" height="80" rx="14"/><text class="t" x="360" y="70">뷰에서 예외 발생</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="164" marker-end="url(#p)"/>
+<rect class="box" x="60" y="170" width="600" height="110" rx="14"/><text class="t" x="360" y="205">process_exception 호출</text><text class="ts" x="360" y="246">안쪽 미들웨어 → 바깥쪽 순서</text>
+<line class="flow" x1="250" y1="284" x2="190" y2="344" marker-end="url(#p)"/>
+<line class="flow" x1="470" y1="284" x2="530" y2="344" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="350" width="300" height="110" rx="14"/><text class="ts" x="190" y="385">누군가 응답 반환</text><text class="ts" x="190" y="425">→ 그 응답 사용</text>
+<rect class="box" x="380" y="350" width="300" height="110" rx="14"/><text class="ts" x="530" y="385">모두 None 반환</text><text class="ts" x="530" y="425">→ 500 등으로 변환</text>
+<line class="flow" x1="190" y1="464" x2="260" y2="524" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="464" x2="460" y2="524" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="530" width="640" height="80" rx="14"/><text class="t" x="360" y="570">바깥 미들웨어는 항상 응답 객체를 받는다</text>
+<text class="cap" x="360" y="650">뷰의 예외는 get_response 밖으로 새지 않는다</text>
+</svg>

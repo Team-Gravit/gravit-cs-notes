@@ -1,0 +1,15 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① Domain=example.com 으로 설정</text>
+<rect class="res" x="40" y="56" width="640" height="70" rx="14"/><text class="ts" x="360" y="91">Set-Cookie: a=1; Domain=example.com</text>
+<line class="flow" x1="135" y1="128" x2="135" y2="166" marker-end="url(#p)"/><line class="flow" x1="360" y1="128" x2="360" y2="166" marker-end="url(#p)"/><line class="flow" x1="585" y1="128" x2="585" y2="166" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="172" width="190" height="80" rx="14"/><text class="t" x="135" y="212">www ✓</text>
+<rect class="ok" x="265" y="172" width="190" height="80" rx="14"/><text class="t" x="360" y="212">api ✓</text>
+<rect class="ok" x="490" y="172" width="190" height="80" rx="14"/><text class="t" x="585" y="212">shop ✓</text>
+<text class="l" x="40" y="318" style="font-weight:700">② Domain 없이 api 가 설정 (host-only)</text>
+<rect class="res" x="40" y="338" width="640" height="70" rx="14"/><text class="ts" x="360" y="373">Set-Cookie: b=2</text>
+<line class="flowr" x1="135" y1="410" x2="135" y2="448" marker-end="url(#rd)"/><line class="flow" x1="360" y1="410" x2="360" y2="448" marker-end="url(#p)"/><line class="flowr" x1="585" y1="410" x2="585" y2="448" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="454" width="190" height="80" rx="14"/><text class="t" x="135" y="494">www ✗</text>
+<rect class="ok" x="265" y="454" width="190" height="80" rx="14"/><text class="t" x="360" y="494">api ✓</text>
+<rect class="bad" x="490" y="454" width="190" height="80" rx="14"/><text class="t" x="585" y="494">shop ✗</text>
+<text class="cap" x="360" y="600">Domain을 쓰면 서브도메인까지 퍼진다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="130" y="30" width="460" height="76" rx="14"/><text class="t" x="360" y="68">링크 수신 (콜드·웜 모두)</text>
+<rect class="res" x="130" y="160" width="460" height="76" rx="14"/><text class="t" x="360" y="198">URL → [Route] 변환·검증</text>
+<rect class="ok" x="30" y="300" width="310" height="96" rx="14"/><text class="t" x="185" y="332">준비됨</text><text class="ts" x="185" y="368">path = routes</text>
+<rect class="bad" x="380" y="300" width="310" height="96" rx="14"/><text class="t" x="535" y="332">로그인 필요</text><text class="ts" x="535" y="368">pending에 보관</text>
+<rect class="box" x="130" y="470" width="460" height="96" rx="14"/><text class="t" x="360" y="502">로그인 완료 후 꺼내서</text><text class="ts" x="360" y="538">1회 실행, 오래되면 버림</text>
+<line class="flow" x1="360" y1="108" x2="360" y2="152" marker-end="url(#p)"/>
+<line class="flow" x1="300" y1="238" x2="200" y2="292" marker-end="url(#p)"/>
+<line class="flow" x1="420" y1="238" x2="520" y2="292" marker-end="url(#p)"/>
+<line class="flow" x1="535" y1="398" x2="440" y2="462" marker-end="url(#p)"/>
+<text class="cap" x="360" y="624">보관한 링크는 만료·중복·계정 불일치를 점검한 뒤 실행</text>
+</svg>

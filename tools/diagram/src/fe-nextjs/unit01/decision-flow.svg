@@ -1,0 +1,15 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="120" y="20" width="480" height="84" rx="14"/><text class="t" x="360" y="62">① 사용자마다 내용이 다른가?</text>
+<path class="flow" d="M250,106 C250,140 190,140 190,184" marker-end="url(#p)"/><text class="w" x="40" y="150" style="paint-order:stroke;stroke:#fff;stroke-width:8px">아니오</text>
+<path class="flow" d="M470,106 C470,140 530,140 530,184" marker-end="url(#p)"/><text class="w" x="590" y="150" style="paint-order:stroke;stroke:#fff;stroke-width:8px">예</text>
+<rect class="box" x="30" y="190" width="320" height="104" rx="14"/><text class="ts" x="190" y="226">② 데이터가</text><text class="ts" x="190" y="262">얼마나 자주 바뀌나?</text>
+<rect class="box" x="370" y="190" width="320" height="104" rx="14"/><text class="ts" x="530" y="226">③ SEO·첫 화면이</text><text class="ts" x="530" y="262">중요한가?</text>
+<line class="solid" x1="190" y1="296" x2="190" y2="342" marker-end="url(#k)"/>
+<line class="solid" x1="530" y1="296" x2="530" y2="342" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="348" width="320" height="76" rx="14"/><text class="ts" x="190" y="386">배포 때만 → SSG</text>
+<rect class="ok" x="30" y="440" width="320" height="76" rx="14"/><text class="ts" x="190" y="478">분·시간 단위 → ISR</text>
+<rect class="ok" x="30" y="532" width="320" height="76" rx="14"/><text class="ts" x="190" y="570">요청마다 → SSR</text>
+<rect class="ok" x="370" y="348" width="320" height="76" rx="14"/><text class="ts" x="530" y="386">중요함 → SSR</text>
+<rect class="ok" x="370" y="440" width="320" height="76" rx="14"/><text class="ts" x="530" y="478">아님 → CSR</text>
+<text class="cap" x="360" y="664">개인화 → 변경 빈도 → SEO 순서로 좁힌다</text>
+</svg>

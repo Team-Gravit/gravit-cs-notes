@@ -1,0 +1,17 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="36" style="font-weight:700">요청</text><text class="l" x="215" y="36" style="font-weight:700">응답</text><text class="l" x="550" y="36" style="font-weight:700">캐시</text>
+<text class="m" x="20" y="66">/blog/9999 · revalidate = 60</text>
+<rect class="box" x="20" y="84" width="180" height="96" rx="14"/><text class="ts" x="110" y="115">t=0초</text><text class="ts" x="110" y="151">첫 방문자</text>
+<rect class="bad" x="215" y="84" width="320" height="96" rx="14"/><text class="ts" x="375" y="115">MISS · 느림</text><text class="ts" x="375" y="151">요청 시 렌더링</text>
+<rect class="res" x="550" y="84" width="150" height="96" rx="14"/><text class="ts" x="625" y="132">v1 저장</text>
+<rect class="box" x="20" y="214" width="180" height="96" rx="14"/><text class="ts" x="110" y="245">t=30초</text><text class="ts" x="110" y="281">다음 방문자</text>
+<rect class="ok" x="215" y="214" width="320" height="96" rx="14"/><text class="ts" x="375" y="245">HIT · 즉시</text><text class="ts" x="375" y="281">v1 그대로</text>
+<rect class="res" x="550" y="214" width="150" height="96" rx="14"/><text class="ts" x="625" y="262">v1</text>
+<rect class="box" x="20" y="344" width="180" height="96" rx="14"/><text class="ts" x="110" y="375">t=90초</text><text class="ts" x="110" y="411">60초 경과</text>
+<rect class="ok" x="215" y="344" width="320" height="96" rx="14"/><text class="ts" x="375" y="375">STALE · 즉시</text><text class="ts" x="375" y="411">v1 응답</text>
+<rect class="res" x="550" y="344" width="150" height="96" rx="14"/><text class="ts" x="625" y="368">v1</text><text class="w" x="625" y="414" text-anchor="middle" style="dominant-baseline:central">v2 생성 중</text>
+<rect class="box" x="20" y="474" width="180" height="96" rx="14"/><text class="ts" x="110" y="505">t=100초</text><text class="ts" x="110" y="541">다음 방문자</text>
+<rect class="ok" x="215" y="474" width="320" height="96" rx="14"/><text class="ts" x="375" y="505">HIT · 즉시</text><text class="ts" x="375" y="541">v2 응답</text>
+<rect class="res" x="550" y="474" width="150" height="96" rx="14"/><text class="ts" x="625" y="522">v2 교체</text>
+<text class="cap" x="360" y="614">오래된 값을 먼저 주고, 새 값은 뒤에서 만든다</text>
+</svg>

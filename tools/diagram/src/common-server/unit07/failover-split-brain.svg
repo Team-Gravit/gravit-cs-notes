@@ -1,0 +1,12 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="220" y="20" width="280" height="76" rx="14"/><text class="t" x="360" y="58">감시 도구</text>
+<path class="flowr" d="M280,100 L200,232" marker-end="url(#rd)"/><text class="r" x="40" y="160">① 연결 끊김</text>
+<path class="flow" d="M440,100 L520,232" marker-end="url(#p)"/><text class="w" x="510" y="160">② 승격</text>
+<rect class="bad" x="30" y="240" width="310" height="104" rx="14"/><text class="t" x="185" y="274">옛 프라이머리</text><text class="ts" x="185" y="316">사실은 살아 있음</text>
+<rect class="bad" x="380" y="240" width="310" height="104" rx="14"/><text class="t" x="535" y="274">새 프라이머리</text><text class="ts" x="535" y="316">원래 레플리카</text>
+<path class="flow" d="M185,426 L185,352" marker-end="url(#p)"/><text class="w" x="201" y="396">③ 쓰기</text>
+<path class="flow" d="M535,426 L535,352" marker-end="url(#p)"/><text class="w" x="551" y="396">③ 쓰기</text>
+<rect class="box" x="45" y="434" width="280" height="72" rx="14"/><text class="t" x="185" y="470">앱 서버 A</text>
+<rect class="box" x="395" y="434" width="280" height="72" rx="14"/><text class="t" x="535" y="470">앱 서버 B</text>
+<text class="cap" x="360" y="556">프라이머리가 둘이 되어 데이터가 갈라진다</text>
+</svg>

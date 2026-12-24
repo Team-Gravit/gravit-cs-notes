@@ -1,0 +1,15 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="52" style="font-weight:700">TCP (바이트 스트림)</text>
+<rect class="box" x="40" y="68" width="300" height="84" rx="12"/><text class="t" x="190" y="93">send ① 100B</text><text class="ts" x="190" y="127" style="font-weight:500;fill:#555">메시지 A</text>
+<rect class="box" x="360" y="68" width="200" height="84" rx="12"/><text class="t" x="460" y="93">send ② 50B</text><text class="ts" x="460" y="127" style="font-weight:500;fill:#555">메시지 B</text>
+<line class="flow" x1="360" y1="156" x2="360" y2="206" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="212" width="290" height="84" rx="12"/><text class="t" x="185" y="237">recv ① 70B</text><text class="ts" x="185" y="271" style="font-weight:500;fill:#555">A의 일부</text>
+<rect class="bad" x="350" y="212" width="330" height="84" rx="12"/><text class="t" x="515" y="237">recv ② 80B</text><text class="ts" x="515" y="271" style="font-weight:500;fill:#555">A의 나머지 + B</text>
+<text class="l" x="40" y="352" style="font-weight:700">UDP (데이터그램)</text>
+<rect class="box" x="40" y="368" width="300" height="84" rx="12"/><text class="t" x="190" y="393">send ① 100B</text><text class="ts" x="190" y="427" style="font-weight:500;fill:#555">메시지 A</text>
+<rect class="box" x="360" y="368" width="200" height="84" rx="12"/><text class="t" x="460" y="393">send ② 50B</text><text class="ts" x="460" y="427" style="font-weight:500;fill:#555">메시지 B</text>
+<line class="flow" x1="360" y1="456" x2="360" y2="506" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="512" width="300" height="84" rx="12"/><text class="t" x="190" y="537">recv ① 100B</text><text class="ts" x="190" y="571" style="font-weight:500;fill:#555">A 전체</text>
+<rect class="ok" x="360" y="512" width="200" height="84" rx="12"/><text class="t" x="460" y="537">recv ② 50B</text><text class="ts" x="460" y="571" style="font-weight:500;fill:#555">B 전체</text>
+<text class="cap" x="360" y="646">TCP는 경계가 사라지고 UDP는 보낸 단위로 도착한다</text>
+</svg>

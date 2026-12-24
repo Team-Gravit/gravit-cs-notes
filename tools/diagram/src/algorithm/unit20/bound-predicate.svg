@@ -1,0 +1,31 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="90" y="30" text-anchor="middle">0</text><text class="m" x="180" y="30" text-anchor="middle">1</text><text class="m" x="270" y="30" text-anchor="middle">2</text><text class="m" x="360" y="30" text-anchor="middle">3</text><text class="m" x="450" y="30" text-anchor="middle">4</text><text class="m" x="540" y="30" text-anchor="middle">5</text><text class="m" x="630" y="30" text-anchor="middle">6</text>
+<rect class="box" x="45" y="48" width="90" height="60" rx="8"/><text class="t" x="90" y="78">1</text>
+<rect class="box" x="135" y="48" width="90" height="60" rx="8"/><text class="t" x="180" y="78">2</text>
+<rect class="res" x="225" y="48" width="90" height="60" rx="8"/><text class="t" x="270" y="78">4</text>
+<rect class="res" x="315" y="48" width="90" height="60" rx="8"/><text class="t" x="360" y="78">4</text>
+<rect class="res" x="405" y="48" width="90" height="60" rx="8"/><text class="t" x="450" y="78">4</text>
+<rect class="box" x="495" y="48" width="90" height="60" rx="8"/><text class="t" x="540" y="78">7</text>
+<rect class="box" x="585" y="48" width="90" height="60" rx="8"/><text class="t" x="630" y="78">9</text>
+<text class="l" x="45" y="158">arr[i] ≥ 4 ?</text>
+<rect class="ghost" x="45" y="178" width="90" height="60" rx="8"/><text class="ts" x="90" y="208">거짓</text>
+<rect class="ghost" x="135" y="178" width="90" height="60" rx="8"/><text class="ts" x="180" y="208">거짓</text>
+<rect class="ok" x="225" y="178" width="90" height="60" rx="8"/><text class="ts" x="270" y="208">참</text>
+<rect class="ok" x="315" y="178" width="90" height="60" rx="8"/><text class="ts" x="360" y="208">참</text>
+<rect class="ok" x="405" y="178" width="90" height="60" rx="8"/><text class="ts" x="450" y="208">참</text>
+<rect class="ok" x="495" y="178" width="90" height="60" rx="8"/><text class="ts" x="540" y="208">참</text>
+<rect class="ok" x="585" y="178" width="90" height="60" rx="8"/><text class="ts" x="630" y="208">참</text>
+<line class="flow" x1="270" y1="290" x2="270" y2="246" marker-end="url(#p)"/>
+<text class="w" x="270" y="322" text-anchor="middle">lower_bound = 2</text>
+<text class="l" x="45" y="388">arr[i] &gt; 4 ?</text>
+<rect class="ghost" x="45" y="408" width="90" height="60" rx="8"/><text class="ts" x="90" y="438">거짓</text>
+<rect class="ghost" x="135" y="408" width="90" height="60" rx="8"/><text class="ts" x="180" y="438">거짓</text>
+<rect class="ghost" x="225" y="408" width="90" height="60" rx="8"/><text class="ts" x="270" y="438">거짓</text>
+<rect class="ghost" x="315" y="408" width="90" height="60" rx="8"/><text class="ts" x="360" y="438">거짓</text>
+<rect class="ghost" x="405" y="408" width="90" height="60" rx="8"/><text class="ts" x="450" y="438">거짓</text>
+<rect class="ok" x="495" y="408" width="90" height="60" rx="8"/><text class="ts" x="540" y="438">참</text>
+<rect class="ok" x="585" y="408" width="90" height="60" rx="8"/><text class="ts" x="630" y="438">참</text>
+<line class="flow" x1="540" y1="520" x2="540" y2="476" marker-end="url(#p)"/>
+<text class="w" x="540" y="552" text-anchor="middle">upper_bound = 5</text>
+<text class="cap" x="360" y="614">둘 다 "처음으로 참이 되는 위치"</text>
+</svg>

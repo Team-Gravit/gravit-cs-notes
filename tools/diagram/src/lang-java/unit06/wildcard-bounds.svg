@@ -1,0 +1,15 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="34" style="font-weight:700">List&lt;? extends Number&gt; · 생산자</text>
+<rect class="res" x="26" y="54" width="212" height="70" rx="14"/><text class="ts" x="132" y="89">Number</text>
+<rect class="res" x="254" y="54" width="212" height="70" rx="14"/><text class="ts" x="360" y="89">Integer</text>
+<rect class="res" x="482" y="54" width="212" height="70" rx="14"/><text class="ts" x="588" y="89">Double</text>
+<rect class="ok" x="26" y="148" width="326" height="92" rx="14"/><text class="t" x="189" y="180">읽기 가능</text><text class="ts" x="189" y="216" style="font-weight:500;fill:#555">Number로 받는다</text>
+<rect class="bad" x="368" y="148" width="326" height="92" rx="14"/><text class="t" x="531" y="180">쓰기 불가</text><text class="ts" x="531" y="216" style="font-weight:500;fill:#555">실제 타입을 모른다</text>
+<text class="l" x="30" y="302" style="font-weight:700">List&lt;? super Integer&gt; · 소비자</text>
+<rect class="res" x="26" y="322" width="212" height="70" rx="14"/><text class="ts" x="132" y="357">Integer</text>
+<rect class="res" x="254" y="322" width="212" height="70" rx="14"/><text class="ts" x="360" y="357">Number</text>
+<rect class="res" x="482" y="322" width="212" height="70" rx="14"/><text class="ts" x="588" y="357">Object</text>
+<rect class="ok" x="26" y="416" width="326" height="92" rx="14"/><text class="t" x="189" y="448">쓰기 가능</text><text class="ts" x="189" y="484" style="font-weight:500;fill:#555">Integer를 넣는다</text>
+<rect class="bad" x="368" y="416" width="326" height="92" rx="14"/><text class="t" x="531" y="448">읽기 제한</text><text class="ts" x="531" y="484" style="font-weight:500;fill:#555">Object로만 받는다</text>
+<text class="cap" x="360" y="574">위쪽 리스트는 꺼내기만, 아래쪽 리스트는 넣기만</text>
+</svg>

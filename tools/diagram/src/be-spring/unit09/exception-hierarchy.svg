@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="170" y="20" width="380" height="64" rx="14"/><text class="t" x="360" y="52">RuntimeException</text>
+<line class="solid" x1="360" y1="86" x2="360" y2="126" marker-end="url(#k)"/>
+<rect class="res" x="110" y="130" width="500" height="100" rx="14"/><text class="t" x="360" y="165">BusinessException</text><text class="ts" x="360" y="204" style="font-weight:500">ErrorCode(상태·코드·메시지) 보유</text>
+<line class="solid" x1="200" y1="232" x2="130" y2="298" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="232" x2="360" y2="298" marker-end="url(#k)"/>
+<line class="solid" x1="520" y1="232" x2="590" y2="298" marker-end="url(#k)"/>
+<rect class="box" x="20" y="302" width="210" height="100" rx="14"/><text class="t" x="125" y="335">NotFound</text><text class="ts" x="125" y="372">→ 404</text>
+<rect class="box" x="255" y="302" width="210" height="100" rx="14"/><text class="t" x="360" y="335">InvalidValue</text><text class="ts" x="360" y="372">→ 400</text>
+<rect class="box" x="490" y="302" width="210" height="100" rx="14"/><text class="t" x="595" y="335">도메인 예외</text><text class="ts" x="595" y="372">→ 409 등</text>
+<rect class="bad" x="60" y="440" width="600" height="64" rx="14"/><text class="t" x="360" y="472">그 외 Exception → 500 (최후 방어선)</text>
+<text class="cap" x="360" y="540">상태 코드는 클래스가 아니라 ErrorCode가 정한다</text>
+</svg>

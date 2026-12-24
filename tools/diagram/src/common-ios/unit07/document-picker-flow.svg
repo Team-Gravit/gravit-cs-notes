@@ -1,0 +1,10 @@
+<svg width="720" height="710" viewBox="0 0 720 710" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="64">내 앱</text><text class="ts" x="360" y="98">present(picker)로 선택기를 띄움</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="188" marker-end="url(#p)"/><text class="w" x="380" y="168">요청</text>
+<rect class="res" x="40" y="190" width="640" height="100" rx="14"/><text class="t" x="360" y="224">시스템 파일 UI</text><text class="ts" x="360" y="258">사용자가 파일을 고름</text>
+<line class="flow" x1="360" y1="292" x2="360" y2="348" marker-end="url(#p)"/><text class="w" x="380" y="328">URL 반환</text>
+<rect class="box" x="40" y="350" width="640" height="100" rx="14"/><text class="t" x="360" y="384">내 앱</text><text class="ts" x="360" y="418">didPickDocumentsAt으로 URL 수신</text>
+<line class="flow" x1="360" y1="452" x2="360" y2="508" marker-end="url(#p)"/><text class="w" x="380" y="488">접근 시작</text>
+<rect class="ok" x="40" y="510" width="640" height="100" rx="14"/><text class="t" x="360" y="544">내 앱</text><text class="ts" x="360" y="578">start → 읽기 → stop</text>
+<text class="cap" x="360" y="690">파일은 시스템이 열어 주고 앱은 URL만 받는다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="130" y="30" width="460" height="80" rx="14"/><text class="t" x="360" y="70">클라이언트 여러 명</text>
+<line class="solid" x1="360" y1="112" x2="360" y2="168" marker-end="url(#k)"/><text class="l" x="378" y="146">하나의 주소로 접속</text>
+<rect class="res" x="130" y="172" width="460" height="90" rx="14"/><text class="t" x="360" y="202">로드밸런서</text><text class="ts" x="360" y="241" style="font-weight:500;fill:#555">규칙에 따라 분산</text>
+<line class="flow" x1="200" y1="264" x2="130" y2="338" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="264" x2="360" y2="338" marker-end="url(#p)"/>
+<line class="flow" x1="520" y1="264" x2="590" y2="338" marker-end="url(#p)"/>
+<rect class="box" x="20" y="342" width="220" height="110" rx="14"/><text class="t" x="130" y="382">서버 1</text><text class="ts" x="130" y="424">요청 ①④</text>
+<rect class="box" x="250" y="342" width="220" height="110" rx="14"/><text class="t" x="360" y="382">서버 2</text><text class="ts" x="360" y="424">요청 ②⑤</text>
+<rect class="box" x="480" y="342" width="220" height="110" rx="14"/><text class="t" x="590" y="382">서버 3</text><text class="ts" x="590" y="424">요청 ③⑥</text>
+<text class="cap" x="360" y="494">라운드 로빈이면 요청 ①~⑥이 순서대로 돈다</text>
+</svg>

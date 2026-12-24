@@ -1,0 +1,10 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="100" y="30" width="520" height="100" rx="14"/><text class="t" x="360" y="62">① 공격자</text><text class="ts" x="360" y="100">댓글에 악성 스크립트를 등록</text>
+<line class="flow" x1="360" y1="134" x2="360" y2="180" marker-end="url(#p)"/>
+<rect class="res" x="100" y="188" width="520" height="100" rx="14"/><text class="t" x="360" y="220">② 서버·DB</text><text class="ts" x="360" y="258">댓글을 그대로 저장</text>
+<line class="flow" x1="360" y1="292" x2="360" y2="338" marker-end="url(#p)"/><text class="w" x="380" y="325">피해자가 조회</text>
+<rect class="bad" x="100" y="346" width="520" height="100" rx="14"/><text class="t" x="360" y="378">③ 피해자 브라우저</text><text class="ts" x="360" y="416">사이트의 코드인 것처럼 실행</text>
+<line class="flowr" x1="360" y1="450" x2="360" y2="496" marker-end="url(#rd)"/>
+<rect class="bad" x="100" y="504" width="520" height="100" rx="14"/><text class="t" x="360" y="536">④ 피해 발생</text><text class="ts" x="360" y="574">데이터 탈취, 피해자 이름으로 요청</text>
+<text class="cap" x="360" y="668">주입된 스크립트는 그 사이트의 권한을 갖는다</text>
+</svg>

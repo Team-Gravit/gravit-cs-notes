@@ -1,0 +1,11 @@
+<svg width="720" height="490" viewBox="0 0 720 490" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="220" y="30" width="280" height="90" rx="14"/><text class="t" x="360" y="62">Controller</text><text class="ts" x="360" y="94" style="font-weight:500;fill:#555">= UIViewController</text>
+<rect class="box" x="40" y="280" width="220" height="90" rx="14"/><text class="t" x="150" y="325">View</text>
+<rect class="res" x="460" y="280" width="220" height="90" rx="14"/><text class="t" x="570" y="325">Model</text>
+<line class="flow" x1="100" y1="276" x2="236" y2="126" marker-end="url(#p)"/><text class="w" x="40" y="196">입력</text>
+<line class="solid" x1="290" y1="126" x2="214" y2="274" marker-end="url(#k)"/><text class="l" x="258" y="226">갱신</text>
+<line class="solid" x1="430" y1="126" x2="506" y2="274" marker-end="url(#k)"/><text class="l" x="350" y="226">변경</text>
+<line class="flow" x1="630" y1="276" x2="484" y2="126" marker-end="url(#p)"/><text class="w" x="590" y="196">알림</text>
+<line class="flowr" x1="266" y1="325" x2="454" y2="325"/><text class="r" x="360" y="410" text-anchor="middle">View ↔ Model 직접 통신 없음</text>
+<text class="cap" x="360" y="465">Controller가 양쪽을 중재해 모든 코드가 모인다</text>
+</svg>

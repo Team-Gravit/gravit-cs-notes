@@ -1,0 +1,28 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="212.0" y="40">1</text>
+<line class="tick" x1="180" y1="64" x2="180" y2="350"/>
+<text class="t" x="276.0" y="40">0</text>
+<line class="tick" x1="244" y1="64" x2="244" y2="350"/>
+<text class="t" x="340.0" y="40">0</text>
+<line class="tick" x1="308" y1="64" x2="308" y2="350"/>
+<text class="t" x="404.0" y="40">0</text>
+<line class="tick" x1="372" y1="64" x2="372" y2="350"/>
+<text class="t" x="468.0" y="40">0</text>
+<line class="tick" x1="436" y1="64" x2="436" y2="350"/>
+<text class="t" x="532.0" y="40">0</text>
+<line class="tick" x1="500" y1="64" x2="500" y2="350"/>
+<text class="t" x="596.0" y="40">1</text>
+<line class="tick" x1="564" y1="64" x2="564" y2="350"/>
+<text class="t" x="660.0" y="40">1</text>
+<line class="tick" x1="628" y1="64" x2="628" y2="350"/>
+<line class="tick" x1="692" y1="64" x2="692" y2="350"/>
+<text class="l" x="20" y="50">비트</text>
+<rect class="bad" x="244" y="80" width="320" height="110" rx="10"/>
+<text class="l" x="20" y="145.0">NRZ</text>
+<path class="solid" d="M180,100 H244 V170 H308 H372 H436 H500 H564 V100 H628 H692" stroke-linejoin="round"/>
+<text class="r" x="404.0" y="220" text-anchor="middle">전이 없음</text>
+<text class="l" x="20" y="315.0">맨체스터</text>
+<path class="solid" d="M180,340 H212.0 V270 H244 H276.0 V340 H308 V270 H340.0 V340 H372 V270 H404.0 V340 H436 V270 H468.0 V340 H500 V270 H532.0 V340 H564 H596.0 V270 H628 V340 H660.0 V270 H692" stroke-linejoin="round"/>
+<text class="g" x="436" y="385" text-anchor="middle">비트마다 가운데서 전이</text>
+<text class="cap" x="360" y="440">0이 길게 이어지면 NRZ는 박자 기준이 사라진다</text>
+</svg>

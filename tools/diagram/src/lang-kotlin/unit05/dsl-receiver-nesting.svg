@@ -1,0 +1,9 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="20" width="660" height="430" rx="14"/>
+<text class="l" x="60" y="62" style="font-weight:700">html { }  — this = Html</text>
+<rect class="box" x="70" y="90" width="580" height="340" rx="14"/>
+<text class="l" x="100" y="132" style="font-weight:700">body { }  — this = Body</text>
+<rect class="ok" x="110" y="160" width="500" height="96" rx="14"/><text class="t" x="360" y="192">p("hi")</text><text class="ts" x="360" y="228" style="font-weight:500;fill:#555">가장 가까운 Body.p 호출</text>
+<rect class="bad" x="110" y="276" width="500" height="130" rx="14"/><text class="t" x="360" y="308">body { } 를 다시 호출</text><text class="ts" x="360" y="346" style="font-weight:500;fill:#555">바깥 Html.body 접근</text><text class="r" x="360" y="382" text-anchor="middle">@DslMarker → 컴파일 오류</text>
+<text class="cap" x="360" y="490">DslMarker는 바깥 수신 객체의 멤버를 암묵 호출에서 숨긴다</text>
+</svg>

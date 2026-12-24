@@ -1,0 +1,21 @@
+<svg width="720" height="680" viewBox="0 0 720 680" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 허브: 받은 신호를 모든 포트로 복제</text>
+<rect class="box" x="40" y="62" width="200" height="70" rx="14"/><text class="t" x="140" y="97">PC A</text>
+<rect class="res" x="460" y="62" width="220" height="70" rx="14"/><text class="t" x="570" y="97">허브</text>
+<line class="flow" x1="244" y1="97" x2="452" y2="97" marker-end="url(#p)"/><text class="w" x="348" y="80" text-anchor="middle">A→C</text>
+<line class="flow" x1="490" y1="136" x2="150" y2="186" marker-end="url(#p)"/>
+<line class="flow" x1="540" y1="136" x2="370" y2="186" marker-end="url(#p)"/>
+<line class="flow" x1="620" y1="136" x2="590" y2="186" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="192" width="200" height="96" rx="14"/><text class="t" x="140" y="224">PC B</text><text class="ts" x="140" y="260" style="font-weight:500;fill:#555">받고 버림</text>
+<rect class="ok" x="260" y="192" width="200" height="96" rx="14"/><text class="t" x="360" y="224">PC C</text><text class="ts" x="360" y="260" style="font-weight:500;fill:#555">목적지</text>
+<rect class="bad" x="480" y="192" width="200" height="96" rx="14"/><text class="t" x="580" y="224">PC D</text><text class="ts" x="580" y="260" style="font-weight:500;fill:#555">받고 버림</text>
+<text class="l" x="40" y="354" style="font-weight:700">② 스위치: 목적지 포트로만 전달</text>
+<rect class="box" x="40" y="372" width="200" height="70" rx="14"/><text class="t" x="140" y="407">PC A</text>
+<rect class="res" x="460" y="372" width="220" height="70" rx="14"/><text class="t" x="570" y="407">스위치</text>
+<line class="flow" x1="244" y1="407" x2="452" y2="407" marker-end="url(#p)"/><text class="w" x="348" y="390" text-anchor="middle">A→C</text>
+<line class="flow" x1="565" y1="446" x2="360" y2="496" marker-end="url(#p)"/>
+<rect class="ghost" x="40" y="502" width="200" height="96" rx="14"/><text class="t" x="140" y="534">PC B</text><text class="ts" x="140" y="570" style="font-weight:500;fill:#555">전달 안 됨</text>
+<rect class="ok" x="260" y="502" width="200" height="96" rx="14"/><text class="t" x="360" y="534">PC C</text><text class="ts" x="360" y="570" style="font-weight:500;fill:#555">목적지</text>
+<rect class="ghost" x="480" y="502" width="200" height="96" rx="14"/><text class="t" x="580" y="534">PC D</text><text class="ts" x="580" y="570" style="font-weight:500;fill:#555">전달 안 됨</text>
+<text class="cap" x="360" y="646">허브는 모두에게 보내고, 스위치는 목적지에만 보낸다</text>
+</svg>

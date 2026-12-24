@@ -1,0 +1,15 @@
+<svg width="720" height="562" viewBox="0 0 720 562" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① 일반 재검증: 확인이 끝나야 응답</text>
+<rect class="box" x="30" y="66" width="180" height="96" rx="14"/><text class="ts" x="120" y="96">만료 후</text><text class="ts" x="120" y="132">요청</text>
+<rect class="bad" x="270" y="66" width="200" height="96" rx="14"/><text class="ts" x="370" y="96">원본에 확인</text><text class="ts" x="370" y="132">(사용자 대기)</text>
+<rect class="box" x="530" y="66" width="160" height="96" rx="14"/><text class="ts" x="610" y="96">응답</text><text class="ts" x="610" y="132">(최신)</text>
+<path class="flow" d="M214,114 L262,114" marker-end="url(#p)"/>
+<path class="flow" d="M474,114 L522,114" marker-end="url(#p)"/>
+<text class="l" x="30" y="230" style="font-weight:700">② stale-while-revalidate: 응답 먼저</text>
+<rect class="box" x="30" y="252" width="180" height="96" rx="14"/><text class="ts" x="120" y="282">만료 후</text><text class="ts" x="120" y="318">요청</text>
+<rect class="ok" x="270" y="252" width="420" height="96" rx="14"/><text class="ts" x="480" y="282">옛 응답을 바로 반환</text><text class="ts" x="480" y="318">(대기 없음, 최신 아닐 수 있음)</text>
+<path class="flow" d="M214,300 L262,300" marker-end="url(#p)"/>
+<path class="flow" d="M120,352 C120,420 170,438 262,438" marker-end="url(#p)"/>
+<rect class="res" x="270" y="390" width="420" height="96" rx="14"/><text class="ts" x="480" y="420">동시에 뒤에서 원본에 확인</text><text class="ts" x="480" y="456">→ 이후 요청은 새 응답</text>
+<text class="cap" x="360" y="536">대기를 없애는 대신 한 번은 옛 값을 보여 준다</text>
+</svg>

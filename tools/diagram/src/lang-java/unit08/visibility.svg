@@ -1,0 +1,8 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="40" y="30" width="300" height="110" rx="14"/><text class="t" x="190" y="68">스레드 A</text><text class="ts" x="190" y="108" style="font-weight:500;fill:#555">running=false</text>
+<rect class="bad" x="380" y="30" width="300" height="110" rx="14"/><text class="t" x="530" y="68">스레드 B</text><text class="ts" x="530" y="108" style="font-weight:500;fill:#555">캐시: running=true</text>
+<rect class="res" x="40" y="260" width="640" height="100" rx="14"/><text class="t" x="360" y="296">메인 메모리</text><text class="ts" x="360" y="336" style="font-weight:500;fill:#555">running=false</text>
+<line class="flow" x1="190" y1="144" x2="190" y2="252" marker-end="url(#p)"/><text class="w" x="208" y="200">쓰기, 시점 불명</text>
+<line class="flowr" x1="530" y1="144" x2="530" y2="252" marker-end="url(#rd)"/><text class="r" x="512" y="200" text-anchor="end">읽기 생략</text>
+<text class="cap" x="360" y="424">volatile이 없으면 갱신이 안 보일 수 있다</text>
+</svg>

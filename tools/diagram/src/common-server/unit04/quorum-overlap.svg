@@ -1,0 +1,13 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="230" y="40" text-anchor="middle">쓰기 W = 3 (노드 1·2·3)</text>
+<path class="flow" d="M40,90 L40,64 L420,64 L420,90"/>
+<rect class="ok" x="40" y="110" width="120" height="110" rx="14"/><text class="t" x="100" y="145">1</text><text class="ts" x="100" y="188">v2</text>
+<rect class="ok" x="170" y="110" width="120" height="110" rx="14"/><text class="t" x="230" y="145">2</text><text class="ts" x="230" y="188">v2</text>
+<rect class="ok" x="300" y="110" width="120" height="110" rx="14" style="stroke-width:7"/><text class="t" x="360" y="145">3</text><text class="ts" x="360" y="188">v2</text>
+<rect class="box" x="430" y="110" width="120" height="110" rx="14"/><text class="t" x="490" y="145">4</text><text class="ts" x="490" y="188">v1</text>
+<rect class="box" x="560" y="110" width="120" height="110" rx="14"/><text class="t" x="620" y="145">5</text><text class="ts" x="620" y="188">v1</text>
+<path class="solid" d="M300,240 L300,266 L680,266 L680,240"/>
+<text class="l" x="490" y="308" text-anchor="middle">읽기 R = 3 (노드 3·4·5)</text>
+<text class="cap" x="360" y="370">3 + 3 &gt; 5 이므로 적어도 한 노드가 겹친다</text>
+<text class="cap" x="360" y="410">겹친 노드 3에서 최신 값 v2를 얻는다</text>
+</svg>

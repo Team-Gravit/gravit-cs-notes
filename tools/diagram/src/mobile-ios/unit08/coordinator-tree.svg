@@ -1,0 +1,12 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="76" rx="14"/><text class="t" x="360" y="68">AppCoordinator</text>
+<rect class="box" x="30" y="190" width="310" height="76" rx="14"/><text class="t" x="185" y="228">AuthCoordinator</text>
+<rect class="box" x="380" y="190" width="310" height="76" rx="14"/><text class="t" x="535" y="228">MainCoordinator</text>
+<rect class="box" x="30" y="350" width="330" height="76" rx="14"/><text class="t" x="195" y="388">OrderCoordinator</text>
+<rect class="box" x="380" y="350" width="310" height="76" rx="14"/><text class="t" x="535" y="388" style="font-size:28px">ProfileCoordinator</text>
+<line class="solid" x1="300" y1="108" x2="215" y2="182" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="108" x2="505" y2="182" marker-end="url(#k)"/>
+<line class="solid" x1="470" y1="268" x2="300" y2="342" marker-end="url(#k)"/>
+<line class="solid" x1="560" y1="268" x2="560" y2="342" marker-end="url(#k)"/>
+<text class="cap" x="360" y="470">검은 화살표 = 자식을 쥐고 있음 (끝나면 놓아야 한다)</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="115" y="30">Eden</text><text class="t" x="278" y="30">S0</text><text class="t" x="441" y="30">S1</text><text class="t" x="604" y="30">Old</text>
+<text class="l" x="40" y="86" style="font-weight:700">① 새 객체는 Eden에 할당</text>
+<rect class="res" x="40" y="104" width="150" height="70" rx="12"/><text class="ts" x="115" y="139">A B C D E</text>
+<rect class="ghost" x="203" y="104" width="150" height="70" rx="12"/><rect class="ghost" x="366" y="104" width="150" height="70" rx="12"/><rect class="ghost" x="529" y="104" width="150" height="70" rx="12"/>
+<text class="l" x="40" y="236" style="font-weight:700">② Eden 가득 → Minor GC</text>
+<rect class="ghost" x="40" y="254" width="150" height="70" rx="12"/>
+<rect class="res" x="203" y="254" width="150" height="70" rx="12"/><text class="ts" x="278" y="289">B¹ D¹</text>
+<rect class="ghost" x="366" y="254" width="150" height="70" rx="12"/><rect class="ghost" x="529" y="254" width="150" height="70" rx="12"/>
+<text class="m" x="680" y="236" text-anchor="end">위 첨자 = 나이</text>
+<text class="l" x="40" y="386" style="font-weight:700">③ 다음 Minor GC: S0 → S1</text>
+<rect class="ghost" x="40" y="404" width="150" height="70" rx="12"/><rect class="ghost" x="203" y="404" width="150" height="70" rx="12"/>
+<rect class="res" x="366" y="404" width="150" height="70" rx="12"/><text class="ts" x="441" y="439">B² D² F¹</text>
+<rect class="ghost" x="529" y="404" width="150" height="70" rx="12"/>
+<text class="l" x="40" y="536" style="font-weight:700">④ 나이가 임계값에 도달 → 승격</text>
+<rect class="ghost" x="40" y="554" width="150" height="70" rx="12"/><rect class="ghost" x="203" y="554" width="150" height="70" rx="12"/>
+<rect class="res" x="366" y="554" width="150" height="70" rx="12"/><text class="ts" x="441" y="589">F</text>
+<rect class="ok" x="529" y="554" width="150" height="70" rx="12"/><text class="ts" x="604" y="589">B D</text>
+<text class="cap" x="360" y="690">S0·S1 중 하나는 항상 비어 있다 (복사 대상)</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="62">① shutdown()</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">새 작업 거부, 대기 작업까지 모두 실행</text>
+<line class="flow" x1="360" y1="122" x2="360" y2="168" marker-end="url(#p)"/><text class="w" x="380" y="152">기다림</text>
+<rect class="box" x="40" y="170" width="640" height="90" rx="14"/><text class="t" x="360" y="202">② awaitTermination(60초)</text><text class="ts" x="360" y="238" style="font-weight:500;fill:#555">true를 돌려주면 종료 완료</text>
+<line class="flowr" x1="360" y1="262" x2="360" y2="308" marker-end="url(#rd)"/><text class="r" x="380" y="292">false (시간 초과)</text>
+<rect class="bad" x="40" y="310" width="640" height="90" rx="14"/><text class="t" x="360" y="342">③ shutdownNow()</text><text class="ts" x="360" y="378" style="font-weight:500;fill:#555">대기 작업 반환 · 실행 중 작업에 interrupt</text>
+<line class="flow" x1="360" y1="402" x2="360" y2="448" marker-end="url(#p)"/><text class="w" x="380" y="432">다시 기다림</text>
+<rect class="ok" x="40" y="450" width="640" height="90" rx="14"/><text class="t" x="360" y="482">④ awaitTermination(60초)</text><text class="ts" x="360" y="518" style="font-weight:500;fill:#555">interrupt에 반응한 작업만 끝난다</text>
+<text class="cap" x="360" y="584">shutdownNow는 중단 요청일 뿐, 종료는 작업이 정한다</text>
+</svg>

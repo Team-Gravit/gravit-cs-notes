@@ -1,0 +1,14 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="80" rx="14"/><text class="t" x="360" y="70">새 항목이 필요</text>
+<path class="flow" d="M300,114 C250,140 200,150 190,178" marker-end="url(#p)"/>
+<path class="flow" d="M420,114 C470,140 520,150 530,178" marker-end="url(#p)"/>
+<rect class="box" x="20" y="184" width="335" height="96" rx="14"/><text class="t" x="187" y="214">풀에 있음</text><text class="ts" x="187" y="250">같은 viewType</text>
+<rect class="box" x="365" y="184" width="335" height="96" rx="14"/><text class="t" x="532" y="214">풀에 없음</text><text class="ts" x="532" y="250">같은 viewType 없음</text>
+<line class="flow" x1="190" y1="284" x2="190" y2="336" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="284" x2="530" y2="336" marker-end="url(#p)"/>
+<rect class="ok" x="20" y="342" width="335" height="96" rx="14"/><text class="t" x="187" y="372" style="font-size:28px">onBindViewHolder()</text><text class="ts" x="187" y="408">데이터만 교체</text>
+<rect class="bad" x="365" y="342" width="335" height="96" rx="14"/><text class="t" x="532" y="372" style="font-size:28px">onCreateViewHolder()</text><text class="ts" x="532" y="408">inflate — 비쌈</text>
+<line class="flow" x1="532" y1="442" x2="532" y2="494" marker-end="url(#p)"/>
+<rect class="box" x="365" y="500" width="335" height="96" rx="14"/><text class="t" x="532" y="530" style="font-size:28px">onBindViewHolder()</text><text class="ts" x="532" y="566">데이터 채우기</text>
+<text class="cap" x="360" y="630">비싼 inflate는 풀이 비었을 때만 일어난다</text>
+</svg>

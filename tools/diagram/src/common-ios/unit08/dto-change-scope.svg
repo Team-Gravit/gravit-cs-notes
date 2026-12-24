@@ -1,0 +1,23 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① DTO 없이 응답 모델을 그대로 사용</text>
+<rect class="bad" x="210" y="62" width="300" height="70" rx="14"/><text class="t" x="360" y="97">서버 응답 변경</text>
+<line class="flowr" x1="320" y1="136" x2="150" y2="182" marker-end="url(#rd)"/>
+<line class="flowr" x1="360" y1="136" x2="360" y2="182" marker-end="url(#rd)"/>
+<line class="flowr" x1="400" y1="136" x2="570" y2="182" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="188" width="200" height="70" rx="14"/><text class="ts" x="140" y="223">목록 VM</text>
+<rect class="bad" x="260" y="188" width="200" height="70" rx="14"/><text class="ts" x="360" y="223">상세 VM</text>
+<rect class="bad" x="480" y="188" width="200" height="70" rx="14"/><text class="ts" x="580" y="223">테스트</text>
+<text class="l" x="40" y="320" style="font-weight:700">② DTO·매퍼를 분리</text>
+<rect class="bad" x="40" y="342" width="260" height="70" rx="14"/><text class="t" x="170" y="377">서버 응답 변경</text>
+<rect class="bad" x="420" y="342" width="260" height="70" rx="14"/><text class="t" x="550" y="377">DTO + 매퍼</text>
+<line class="flowr" x1="304" y1="377" x2="414" y2="377" marker-end="url(#rd)"/>
+<line class="solid" x1="550" y1="416" x2="550" y2="446"/>
+<line class="solid" x1="140" y1="446" x2="580" y2="446"/>
+<line class="solid" x1="140" y1="446" x2="140" y2="486" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="446" x2="360" y2="486" marker-end="url(#k)"/>
+<line class="solid" x1="580" y1="446" x2="580" y2="486" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="492" width="200" height="70" rx="14"/><text class="ts" x="140" y="527">목록 VM</text>
+<rect class="ok" x="260" y="492" width="200" height="70" rx="14"/><text class="ts" x="360" y="527">상세 VM</text>
+<rect class="ok" x="480" y="492" width="200" height="70" rx="14"/><text class="ts" x="580" y="527">테스트</text>
+<text class="cap" x="360" y="616">서버 변경이 DTO 한 곳에서 멈춘다</text>
+</svg>

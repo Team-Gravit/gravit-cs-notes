@@ -1,0 +1,22 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="340" y1="76" x2="222" y2="134"/>
+<line class="solid" x1="380" y1="76" x2="498" y2="134"/>
+<line class="solid" x1="200" y1="190" x2="200" y2="240"/>
+<line class="solid" x1="520" y1="190" x2="520" y2="240"/>
+<line class="solid" x1="186" y1="297" x2="124" y2="352"/>
+<line class="solid" x1="214" y1="297" x2="276" y2="352"/>
+<line class="solid" x1="520" y1="300" x2="520" y2="350"/>
+<rect class="res" x="300" y="22" width="120" height="56" rx="14"/><text class="ts" x="360" y="50">루트</text>
+<circle class="box" cx="200" cy="160" r="30"/><text class="t" x="200" y="160">c</text>
+<circle class="box" cx="520" cy="160" r="30"/><text class="t" x="520" y="160">d</text>
+<circle class="box" cx="200" cy="270" r="30"/><text class="t" x="200" y="270">a</text>
+<circle class="ok" cx="520" cy="270" r="30"/><text class="t" x="520" y="270">o</text>
+<circle class="ok" cx="110" cy="380" r="30"/><text class="t" x="110" y="380">t</text>
+<circle class="ok" cx="290" cy="380" r="30"/><text class="t" x="290" y="380">r</text>
+<circle class="ok" cx="520" cy="380" r="30"/><text class="t" x="520" y="380">g</text>
+<text class="m" x="560" y="276">do</text>
+<text class="m" x="560" y="386">dog</text>
+<text class="m" x="110" y="440" text-anchor="middle">cat</text>
+<text class="m" x="290" y="440" text-anchor="middle">car</text>
+<circle class="ok" cx="50" cy="486" r="14"/><text class="l" x="76" y="494">= 여기서 끝나는 단어가 있다</text>
+</svg>

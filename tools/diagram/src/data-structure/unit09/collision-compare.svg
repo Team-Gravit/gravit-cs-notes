@@ -1,0 +1,29 @@
+<svg width="720" height="800" viewBox="0 0 720 800" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+
+<text class="l" x="30" y="40" style="font-weight:700">키 12, 7, 15, 22 · index = 키 % 5</text>
+<text class="w" x="30" y="92">① 체이닝: 같은 칸에 줄줄이 연결</text>
+<rect class="box" x="30" y="106" width="60" height="50" rx="8"/><text class="t" x="60" y="131">0</text>
+<rect class="box" x="30" y="164" width="60" height="50" rx="8"/><text class="t" x="60" y="189">1</text>
+<rect class="box" x="30" y="222" width="60" height="50" rx="8"/><text class="t" x="60" y="247">2</text>
+<rect class="box" x="30" y="280" width="60" height="50" rx="8"/><text class="t" x="60" y="305">3</text>
+<rect class="box" x="30" y="338" width="60" height="50" rx="8"/><text class="t" x="60" y="363">4</text>
+<rect class="res" x="120" y="106" width="90" height="50" rx="8"/><text class="t" x="165" y="131">15</text>
+<rect class="res" x="120" y="222" width="90" height="50" rx="8"/><text class="t" x="165" y="247">12</text>
+<line class="solid" x1="212" y1="247" x2="268" y2="247" marker-end="url(#k)"/>
+<rect class="bad" x="270" y="222" width="90" height="50" rx="8"/><text class="t" x="315" y="247">7</text>
+<line class="solid" x1="362" y1="247" x2="418" y2="247" marker-end="url(#k)"/>
+<rect class="bad" x="420" y="222" width="90" height="50" rx="8"/><text class="t" x="465" y="247">22</text>
+<text class="w" x="30" y="422">② 선형 탐사: 빈 칸을 찾아 한 칸씩 이동</text>
+<rect class="box" x="30" y="436" width="60" height="50" rx="8"/><text class="t" x="60" y="461">0</text>
+<rect class="box" x="30" y="494" width="60" height="50" rx="8"/><text class="t" x="60" y="519">1</text>
+<rect class="box" x="30" y="552" width="60" height="50" rx="8"/><text class="t" x="60" y="577">2</text>
+<rect class="box" x="30" y="610" width="60" height="50" rx="8"/><text class="t" x="60" y="635">3</text>
+<rect class="box" x="30" y="668" width="60" height="50" rx="8"/><text class="t" x="60" y="693">4</text>
+<rect class="res" x="120" y="436" width="90" height="50" rx="8"/><text class="t" x="165" y="461">15</text>
+<rect class="res" x="120" y="552" width="90" height="50" rx="8"/><text class="t" x="165" y="577">12</text>
+<rect class="bad" x="120" y="610" width="90" height="50" rx="8"/><text class="t" x="165" y="635">7</text>
+<text class="r" x="230" y="635" dominant-baseline="central">2 사용 중 → 3</text>
+<rect class="bad" x="120" y="668" width="90" height="50" rx="8"/><text class="t" x="165" y="693">22</text>
+<text class="r" x="230" y="693" dominant-baseline="central">2, 3 사용 중 → 4</text>
+<text class="cap" x="360" y="778">충돌한 키(빨강)를 체이닝은 뒤에 잇고, 탐사는 다른 칸에 넣는다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">요청 처리 구간</text>
+<rect class="box" x="40" y="58" width="170" height="80" rx="14"/><text class="ts" x="125" y="98">컨트롤러</text>
+<rect class="box" x="210" y="58" width="300" height="80" rx="14"/><text class="ts" x="360" y="98">서비스 트랜잭션</text>
+<rect class="box" x="510" y="58" width="170" height="80" rx="14"/><text class="ts" x="595" y="98">응답</text>
+<text class="l" x="40" y="196" style="font-weight:700">OSIV = true (기본)</text>
+<rect class="ok" x="40" y="214" width="640" height="80" rx="14"/><text class="ts" x="360" y="254">요청 내내 컨텍스트 유지</text>
+<text class="l" x="40" y="352" style="font-weight:700">OSIV = false</text>
+<rect class="ghost" x="40" y="370" width="170" height="100" rx="14"/><text class="ts" x="125" y="420">없음</text>
+<rect class="ok" x="210" y="370" width="300" height="100" rx="14"/><text class="ts" x="360" y="420">영속성 컨텍스트</text>
+<rect class="bad" x="510" y="370" width="170" height="100" rx="14"/><text class="ts" x="595" y="400">지연 로딩</text><text class="ts" x="595" y="440">예외</text>
+</svg>

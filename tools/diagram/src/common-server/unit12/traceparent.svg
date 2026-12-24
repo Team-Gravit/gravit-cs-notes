@@ -1,0 +1,8 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="360" y="36">traceparent 헤더의 네 칸</text>
+<rect class="res" x="40" y="72" width="640" height="120" rx="14"/><text class="ts" x="360" y="108">00</text><text class="w" x="360" y="160" text-anchor="middle">① 버전</text>
+<rect class="res" x="40" y="208" width="640" height="120" rx="14"/><text class="ts" x="360" y="244">4bf92f3577b34da6a3ce929d0e0e4736</text><text class="w" x="360" y="296" text-anchor="middle">② trace_id (16바이트): 끝까지 같음</text>
+<rect class="res" x="40" y="344" width="640" height="120" rx="14"/><text class="ts" x="360" y="380">00f067aa0ba902b7</text><text class="w" x="360" y="432" text-anchor="middle">③ 호출한 쪽의 span_id (8바이트)</text>
+<rect class="res" x="40" y="480" width="640" height="120" rx="14"/><text class="ts" x="360" y="516">01</text><text class="w" x="360" y="568" text-anchor="middle">④ 플래그: 01이면 샘플링 표시</text>
+<text class="cap" x="360" y="662">실제 헤더는 네 값을 -로 이은 한 줄이다</text>
+</svg>

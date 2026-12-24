@@ -1,0 +1,15 @@
+<svg width="720" height="1024" viewBox="0 0 720 1024" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">컨슈머</text>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">주문 DB</text>
+<line class="tick" x1="190" y1="94" x2="190" y2="944"/><line class="tick" x1="530" y1="94" x2="530" y2="944"/>
+<rect class="res" x="375" y="113" width="310" height="96" rx="14"/><text class="t" x="530" y="143">상태: 생성</text><text class="ts" x="530" y="179">version 1</text>
+<rect class="bad" x="35" y="235" width="310" height="96" rx="14"/><text class="t" x="190" y="265">① 결제(v2) 실패</text><text class="ts" x="190" y="301">재시도 토픽으로</text>
+<rect class="bad" x="35" y="357" width="310" height="96" rx="14"/><text class="t" x="190" y="387">② 취소(v3) 도착</text><text class="ts" x="190" y="423">v2가 없어 보류</text>
+<rect class="ok" x="35" y="479" width="310" height="96" rx="14"/><text class="t" x="190" y="509">③ 결제(v2) 재시도</text><text class="ts" x="190" y="545">1 다음이라 적용</text>
+<rect class="res" x="375" y="601" width="310" height="96" rx="14"/><text class="t" x="530" y="631">상태: 결제됨</text><text class="ts" x="530" y="667">version 2</text>
+<rect class="ok" x="35" y="723" width="310" height="96" rx="14"/><text class="t" x="190" y="753">④ 취소(v3) 재시도</text><text class="ts" x="190" y="789">2 다음이라 적용</text>
+<rect class="res" x="375" y="845" width="310" height="96" rx="14"/><text class="t" x="530" y="875">상태: 취소됨</text><text class="ts" x="530" y="911">version 3</text>
+<path class="flow" d="M349,527 C420,527 300,649 369,649" marker-end="url(#p)"/>
+<path class="flow" d="M349,771 C420,771 300,893 369,893" marker-end="url(#p)"/>
+<text class="cap" x="360" y="992">번호가 건너뛰면 앞 이벤트가 아직 처리 전이다</text>
+</svg>

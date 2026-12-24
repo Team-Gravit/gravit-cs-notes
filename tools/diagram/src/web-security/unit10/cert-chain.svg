@@ -1,0 +1,8 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="64">ROOT CA 인증서</text><text class="ts" x="360" y="102" style="font-weight:500;fill:#555">자체 서명 · 신뢰 저장소에 내장</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="208" marker-end="url(#k)"/><text class="l" x="382" y="176">ROOT의 개인키로 서명</text>
+<rect class="box" x="40" y="210" width="640" height="100" rx="14"/><text class="t" x="360" y="244">중간 CA 인증서</text><text class="ts" x="360" y="282" style="font-weight:500;fill:#555">ROOT CA가 신원을 보증</text>
+<line class="solid" x1="360" y1="312" x2="360" y2="388" marker-end="url(#k)"/><text class="l" x="382" y="356">중간 CA의 개인키로 서명</text>
+<rect class="ok" x="40" y="390" width="640" height="100" rx="14"/><text class="t" x="360" y="424">서버(Leaf) 인증서</text><text class="ts" x="360" y="462" style="font-weight:500;fill:#555">중간 CA가 example.com을 보증</text>
+<text class="cap" x="360" y="545">위 인증서가 아래 인증서의 서명을 보증한다</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 정의 시점 (import 시 1회)</text>
+<rect class="box" x="40" y="60" width="180" height="80" rx="14"/><text class="t" x="130" y="100">원본 add</text>
+<rect class="box" x="270" y="60" width="180" height="80" rx="14"/><text class="t" x="360" y="100">log_call</text>
+<rect class="box" x="500" y="60" width="180" height="80" rx="14"/><text class="t" x="590" y="100">wrapper</text>
+<line class="flow" x1="224" y1="100" x2="264" y2="100" marker-end="url(#p)"/>
+<line class="flow" x1="454" y1="100" x2="494" y2="100" marker-end="url(#p)"/>
+<rect class="res" x="440" y="190" width="240" height="96" rx="14"/><text class="t" x="560" y="224">클로저 셀</text><text class="ts" x="560" y="258" style="font-weight:500">func = 원본 add</text>
+<line class="solid" x1="620" y1="144" x2="620" y2="184" marker-end="url(#k)"/><text class="l" x="590" y="172" text-anchor="end">쥐고 있음</text>
+<rect class="ok" x="40" y="190" width="360" height="96" rx="14"/><text class="t" x="220" y="238">이름 add → wrapper</text>
+<line class="tick" x1="40" y1="316" x2="680" y2="316"/>
+<text class="l" x="40" y="362" style="font-weight:700">② 호출 시점 (호출할 때마다)</text>
+<rect class="box" x="40" y="382" width="180" height="80" rx="14"/><text class="t" x="130" y="422">add(2, 3)</text>
+<rect class="box" x="270" y="382" width="180" height="80" rx="14"/><text class="t" x="360" y="422">wrapper</text>
+<rect class="box" x="500" y="382" width="180" height="80" rx="14"/><text class="t" x="590" y="422">원본 add</text>
+<line class="flow" x1="224" y1="422" x2="264" y2="422" marker-end="url(#p)"/>
+<line class="flow" x1="454" y1="422" x2="494" y2="422" marker-end="url(#p)"/>
+<text class="m" x="360" y="500" text-anchor="middle">전처리 → 원본 호출 → 후처리</text>
+<text class="cap" x="360" y="552">정의 때 한 번 교체, 호출 때마다 wrapper 경유</text>
+</svg>

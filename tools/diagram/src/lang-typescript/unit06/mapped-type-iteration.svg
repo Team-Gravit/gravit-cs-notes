@@ -1,0 +1,15 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="140" y="30" width="440" height="90" rx="14"/><text class="t" x="360" y="62">keyof T</text><text class="ts" x="360" y="98">"id" | "name" | "age"</text>
+<path class="flow" d="M360,120 V178 H130 V210" marker-end="url(#p)"/>
+<path class="flow" d="M360,120 V210" marker-end="url(#p)"/>
+<path class="flow" d="M360,120 V178 H590 V210" marker-end="url(#p)"/>
+<text class="w" x="30" y="162">키마다 한 번씩</text>
+<rect class="box" x="30" y="210" width="200" height="100" rx="14"/><text class="t" x="130" y="246">P = "id"</text><text class="ts" x="130" y="282">T["id"]</text>
+<rect class="box" x="260" y="210" width="200" height="100" rx="14"/><text class="t" x="360" y="246">P = "name"</text><text class="ts" x="360" y="282">T["name"]</text>
+<rect class="box" x="490" y="210" width="200" height="100" rx="14"/><text class="t" x="590" y="246">P = "age"</text><text class="ts" x="590" y="282">T["age"]</text>
+<path class="flow" d="M130,310 V350 H360 V386" marker-end="url(#p)"/>
+<path class="flow" d="M360,310 V386" marker-end="url(#p)"/>
+<path class="flow" d="M590,310 V350 H360 V386" marker-end="url(#p)"/>
+<rect class="ok" x="110" y="390" width="500" height="96" rx="14"/><text class="t" x="360" y="424">새 객체 타입</text><text class="ts" x="360" y="460">{ id: …; name: …; age: … }</text>
+<text class="cap" x="360" y="536">키 하나당 프로퍼티 하나를 만든다</text>
+</svg>

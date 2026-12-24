@@ -1,0 +1,16 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 비상관: 안쪽이 혼자 완결된다</text>
+<rect class="box" x="30" y="62" width="300" height="76" rx="14"/><text class="ts" x="180" y="100">서브쿼리 1회 실행</text>
+<line class="flow" x1="334" y1="100" x2="386" y2="100" marker-end="url(#p)"/>
+<rect class="res" x="390" y="62" width="300" height="76" rx="14"/><text class="ts" x="540" y="100">결과 집합 {20}</text>
+<line class="solid" x1="540" y1="140" x2="540" y2="170" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="174" width="660" height="76" rx="14"/><text class="ts" x="360" y="212">바깥 모든 행이 같은 결과와 비교</text>
+<text class="l" x="30" y="304" style="font-weight:700">② 상관: 바깥 행 값이 안쪽으로 들어간다</text>
+<rect class="box" x="30" y="326" width="300" height="76" rx="14"/><text class="ts" x="180" y="364">바깥 행 (부서 10)</text>
+<line class="flow" x1="334" y1="364" x2="386" y2="364" marker-end="url(#p)"/>
+<rect class="res" x="390" y="326" width="300" height="76" rx="14"/><text class="ts" x="540" y="364">부서 10 평균 계산</text>
+<rect class="box" x="30" y="426" width="300" height="76" rx="14"/><text class="ts" x="180" y="464">바깥 행 (부서 20)</text>
+<line class="flow" x1="334" y1="464" x2="386" y2="464" marker-end="url(#p)"/>
+<rect class="res" x="390" y="426" width="300" height="76" rx="14"/><text class="ts" x="540" y="464">부서 20 평균 계산</text>
+<text class="cap" x="360" y="544">위는 논리 모델, 실제 실행은 옵티마이저 몫</text>
+</svg>

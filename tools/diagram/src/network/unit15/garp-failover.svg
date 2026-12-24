@@ -1,0 +1,14 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="48">① GARP 없이 전환 직후</text>
+<rect class="res" x="40" y="75" width="300" height="90" rx="14"/><text class="t" x="190" y="108">클라이언트 캐시</text><text class="ts" x="190" y="142">VIP → MAC-A</text>
+<rect class="bad" x="460" y="75" width="220" height="90" rx="14"/><text class="t" x="570" y="108">서버 A</text><text class="ts" x="570" y="142">장애</text>
+<line class="flowr" x1="342" y1="120" x2="452" y2="120" marker-end="url(#rd)"/>
+<line class="flow" x1="190" y1="185" x2="190" y2="262" marker-end="url(#p)"/>
+<text class="w" x="210" y="232">GARP 수신</text>
+<text class="l" x="40" y="298">② 서버 B가 VIP를 넘겨받아 GARP 전송</text>
+<rect class="res" x="40" y="325" width="300" height="90" rx="14"/><text class="t" x="190" y="358">클라이언트 캐시</text><text class="ts" x="190" y="392">VIP → MAC-B</text>
+<rect class="ok" x="460" y="325" width="220" height="90" rx="14"/><text class="t" x="570" y="358">서버 B</text><text class="ts" x="570" y="392">활성</text>
+<line class="solid" x1="342" y1="370" x2="452" y2="370" marker-end="url(#k)"/>
+<text class="cap" x="360" y="470">옛 MAC이 남으면 캐시가 만료될 때까지</text>
+<text class="cap" x="360" y="504">트래픽이 죽은 장비로 간다</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg width="720" height="810" viewBox="0 0 720 810" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="36" style="font-weight:700">① 변경 전</text>
+<rect class="box" x="30" y="56" width="660" height="260" rx="14"/><text class="l" x="52" y="96">main</text>
+<rect class="res" x="52" y="116" width="616" height="70" rx="14"/><text class="ts" x="360" y="151">article</text>
+<rect class="box" x="52" y="202" width="616" height="96" rx="14"/><text class="l" x="76" y="260">aside</text>
+<rect class="box" x="200" y="218" width="444" height="64" rx="14"/><text class="ts" x="422" y="250">aside의 자식</text>
+
+<text class="l" x="30" y="374" style="font-weight:700">② article의 height를 키우면</text>
+<rect class="box" x="30" y="394" width="660" height="320" rx="14"/><text class="l" x="52" y="434">main</text>
+<rect class="bad" x="52" y="454" width="616" height="130" rx="14"/><text class="ts" x="360" y="519">article (높이 커짐)</text>
+<rect class="bad" x="52" y="600" width="616" height="96" rx="14"/><text class="l" x="76" y="658">aside ↓</text>
+<rect class="box" x="200" y="616" width="444" height="64" rx="14"/><text class="ts" x="422" y="648">자식도 함께 ↓</text>
+
+<text class="cap" x="360" y="772">한 요소의 크기 변화가 주변의 위치까지 바꾼다</text>
+</svg>

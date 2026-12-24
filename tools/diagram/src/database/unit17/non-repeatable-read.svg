@@ -1,0 +1,14 @@
+<svg width="720" height="536" viewBox="0 0 720 536" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">트랜잭션 A</text><line class="tick" x1="190" y1="94" x2="190" y2="456"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">트랜잭션 B</text><line class="tick" x1="530" y1="94" x2="530" y2="456"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① SELECT x</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">→ 100</text>
+<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② UPDATE x=200</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">COMMIT</text>
+<rect class="bad" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">③ SELECT x</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">→ 200 (값이 바뀜)</text>
+<text class="cap" x="360.0" y="508">같은 행을 두 번 읽었는데 값이 다르다</text>
+</svg>

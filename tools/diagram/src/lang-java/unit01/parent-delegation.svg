@@ -1,0 +1,10 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="150" y="30" width="420" height="90" rx="14"/><text class="t" x="360" y="60">애플리케이션 로더</text><text class="m" x="360" y="98" text-anchor="middle">클래스패스의 사용자 클래스</text>
+<rect class="box" x="150" y="200" width="420" height="90" rx="14"/><text class="t" x="360" y="230">플랫폼 로더</text><text class="m" x="360" y="268" text-anchor="middle">java.sql 등</text>
+<rect class="box" x="150" y="370" width="420" height="90" rx="14"/><text class="t" x="360" y="400">부트스트랩 로더</text><text class="m" x="360" y="438" text-anchor="middle">java.lang 등 핵심 클래스</text>
+<line class="flow" x1="230" y1="124" x2="230" y2="194" marker-end="url(#p)"/><text class="w" x="246" y="166">① 위임</text>
+<line class="flow" x1="230" y1="294" x2="230" y2="364" marker-end="url(#p)"/><text class="w" x="246" y="336">② 위임</text>
+<line class="flowr" x1="490" y1="364" x2="490" y2="296" marker-end="url(#rd)"/><text class="r" x="474" y="336" text-anchor="end">③ 없음</text>
+<line class="flowr" x1="490" y1="194" x2="490" y2="126" marker-end="url(#rd)"/><text class="r" x="474" y="166" text-anchor="end">④ 없음</text>
+<text class="cap" x="360" y="508">부모에게 먼저 맡기고, 전부 없으면 요청받은 로더가 로드</text>
+</svg>

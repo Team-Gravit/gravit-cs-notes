@@ -1,0 +1,20 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="tick" x1="170" y1="94" x2="170" y2="700"/>
+<line class="tick" x1="550" y1="94" x2="550" y2="700"/>
+<rect class="res" x="40" y="30" width="260" height="64" rx="32"/><text class="t" x="170" y="62">생산자 (파일)</text>
+<rect class="res" x="420" y="30" width="260" height="64" rx="32"/><text class="t" x="550" y="62">소비자 (res)</text>
+<rect class="box" x="40" y="113" width="260" height="96" rx="14"/><text class="t" x="170" y="143">① 청크 쓰기</text><text class="ts" x="170" y="179" style="font-weight:500;fill:#555">write(chunk)</text>
+<rect class="bad" x="420" y="235" width="260" height="96" rx="14"/><text class="t" x="550" y="265">② 버퍼 가득</text><text class="ts" x="550" y="301" style="font-weight:500;fill:#555">≥ highWaterMark</text>
+<rect class="bad" x="40" y="357" width="260" height="96" rx="14"/><text class="t" x="170" y="387">③ false 받음</text><text class="ts" x="170" y="423" style="font-weight:500;fill:#555">pause()</text>
+<rect class="ok" x="420" y="479" width="260" height="96" rx="14"/><text class="t" x="550" y="509">④ 버퍼 비움</text><text class="ts" x="550" y="545" style="font-weight:500;fill:#555">'drain' 발생</text>
+<rect class="ok" x="40" y="601" width="260" height="96" rx="14"/><text class="t" x="170" y="631">⑤ 쓰기 재개</text><text class="ts" x="170" y="667" style="font-weight:500;fill:#555">resume()</text>
+<line class="flow" x1="304" y1="161" x2="414" y2="281" marker-end="url(#p)"/>
+<line class="flowr" x1="416" y1="283" x2="306" y2="403" marker-end="url(#rd)"/>
+<line class="flow" x1="304" y1="405" x2="414" y2="525" marker-end="url(#p)"/>
+<line class="flow" x1="416" y1="527" x2="306" y2="647" marker-end="url(#p)"/>
+<text class="w" x="360" y="232" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">청크</text>
+<text class="r" x="360" y="354" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">false</text>
+<text class="w" x="360" y="476" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">기다림</text>
+<text class="w" x="360" y="598" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">drain</text>
+<text class="cap" x="360" y="752">소비자가 따라오지 못하면 생산자가 쓰기를 멈춘다</text>
+</svg>

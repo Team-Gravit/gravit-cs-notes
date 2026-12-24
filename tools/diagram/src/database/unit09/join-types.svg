@@ -1,0 +1,14 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="20" width="290" height="76" rx="14"/><text class="t" x="185" y="58">A의 id: 1 · 2 · 3</text>
+<rect class="res" x="390" y="20" width="290" height="76" rx="14"/><text class="t" x="535" y="58">B의 id: 1 · 3 · 4</text>
+<text class="m" x="360" y="140" text-anchor="middle">조인 결과에 남는 id</text>
+<rect class="box" x="30" y="164" width="200" height="76" rx="14"/><text class="t" x="130" y="202">INNER</text>
+<rect class="box" x="245" y="164" width="445" height="76" rx="14"/><text class="ts" x="467" y="202">1 · 3</text>
+<rect class="box" x="30" y="256" width="200" height="76" rx="14"/><text class="t" x="130" y="294">LEFT</text>
+<rect class="box" x="245" y="256" width="445" height="76" rx="14"/><text class="ts" x="467" y="294"><tspan>1 · 2</tspan><tspan class="r">(B=NULL)</tspan><tspan> · 3</tspan></text>
+<rect class="box" x="30" y="348" width="200" height="76" rx="14"/><text class="t" x="130" y="386">RIGHT</text>
+<rect class="box" x="245" y="348" width="445" height="76" rx="14"/><text class="ts" x="467" y="386"><tspan>1 · 3 · 4</tspan><tspan class="r">(A=NULL)</tspan></text>
+<rect class="box" x="30" y="440" width="200" height="76" rx="14"/><text class="t" x="130" y="478">FULL OUTER</text>
+<rect class="box" x="245" y="440" width="445" height="76" rx="14"/><text class="ts" x="467" y="478"><tspan>1 · 2</tspan><tspan class="r">(B)</tspan><tspan> · 3 · 4</tspan><tspan class="r">(A)</tspan></text>
+<text class="cap" x="360" y="554">빨간 표시는 짝이 없어 NULL로 채워진 쪽</text>
+</svg>

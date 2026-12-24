@@ -1,0 +1,9 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① await로 기다릴 때 (4코어 → 스레드 4개)</text>
+<rect class="res" x="40" y="62" width="640" height="100" rx="14"/><circle cx="140" cy="112" r="28" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="280" cy="112" r="28" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="420" cy="112" r="28" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="560" cy="112" r="28" fill="#fff" stroke="#B43FD3" stroke-width="4"/>
+<rect class="ok" x="40" y="182" width="640" height="80" rx="14"/><text class="ts" x="360" y="222">스레드 반납 → 대기 작업이 이어서 실행</text>
+<text class="l" x="40" y="324" style="font-weight:700">② 4개 모두 semaphore.wait()에 막혔을 때</text>
+<rect class="res" x="40" y="342" width="640" height="100" rx="14"/><circle cx="140" cy="392" r="28" fill="#D33" stroke="#D33" stroke-width="4"/><circle cx="280" cy="392" r="28" fill="#D33" stroke="#D33" stroke-width="4"/><circle cx="420" cy="392" r="28" fill="#D33" stroke="#D33" stroke-width="4"/><circle cx="560" cy="392" r="28" fill="#D33" stroke="#D33" stroke-width="4"/>
+<rect class="bad" x="40" y="462" width="640" height="80" rx="14"/><text class="ts" x="360" y="502">깨울 작업이 쓸 스레드가 없다 → 영구 정지</text>
+<text class="cap" x="360" y="590">막힌 스레드는 대체되지 않는다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="200" height="80" rx="14"/><text class="t" x="130" y="70">P1</text>
+<rect class="res" x="430" y="30" width="260" height="150" rx="14"/><text class="t" x="560" y="62">R1 (2개)</text>
+<rect class="box" x="455" y="100" width="90" height="60" rx="10"/><text class="t" x="500" y="130">①</text>
+<rect class="box" x="585" y="100" width="90" height="60" rx="10"/><text class="t" x="630" y="130">②</text>
+<rect class="box" x="430" y="260" width="140" height="80" rx="14"/><text class="t" x="500" y="300">P2</text>
+<rect class="ok" x="580" y="260" width="110" height="80" rx="14"/><text class="t" x="635" y="300">P3</text>
+<rect class="res" x="30" y="260" width="200" height="80" rx="14"/><text class="t" x="130" y="300">R2</text>
+<line class="flow" x1="234" y1="70" x2="424" y2="70" marker-end="url(#p)"/><text class="w" x="329" y="52" text-anchor="middle">요청</text>
+<line class="solid" x1="500" y1="162" x2="500" y2="254" marker-end="url(#k)"/><text class="l" x="512" y="218">할당</text>
+<line class="solid" x1="630" y1="162" x2="630" y2="254" marker-end="url(#k)"/><text class="l" x="642" y="218">할당</text>
+<line class="flow" x1="426" y1="300" x2="236" y2="300" marker-end="url(#p)"/><text class="w" x="331" y="282" text-anchor="middle">요청</text>
+<line class="solid" x1="130" y1="258" x2="130" y2="116" marker-end="url(#k)"/><text class="l" x="146" y="192">할당</text>
+<text class="cap" x="360" y="395">P1→R1→P2→R2→P1 사이클이 있어도</text>
+<text class="cap" x="360" y="433">P3이 R1을 반납하면 P1이 풀린다</text>
+</svg>

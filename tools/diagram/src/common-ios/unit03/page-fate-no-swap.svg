@@ -1,0 +1,13 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="36" style="font-weight:700">메모리가 부족해지면 (스왑 없음)</text>
+<rect class="res" x="20" y="60" width="250" height="100" rx="14"/><text class="t" x="145" y="97">Clean</text><text class="ts" x="145" y="132" style="font-weight:500;fill:#555">읽기만 한 페이지</text>
+<rect class="ok" x="320" y="60" width="380" height="100" rx="14"/><text class="t" x="510" y="97">버리고 필요하면</text><text class="ts" x="510" y="132" style="font-weight:500;fill:#555">디스크에서 다시 읽음</text>
+<rect class="res" x="20" y="190" width="250" height="100" rx="14"/><text class="t" x="145" y="227">Dirty</text><text class="ts" x="145" y="262" style="font-weight:500;fill:#555">앱이 쓴 페이지</text>
+<rect class="bad" x="320" y="190" width="380" height="100" rx="14"/><text class="t" x="510" y="227">내보낼 곳이 없음</text><text class="ts" x="510" y="262" style="font-weight:500;fill:#555">앱이 해제하거나 종료</text>
+<rect class="res" x="20" y="320" width="250" height="100" rx="14"/><text class="t" x="145" y="357">Compressed</text><text class="ts" x="145" y="392" style="font-weight:500;fill:#555">압축된 Dirty</text>
+<rect class="box" x="320" y="320" width="380" height="100" rx="14"/><text class="t" x="510" y="357">압축 상태로 유지</text><text class="ts" x="510" y="392" style="font-weight:500;fill:#555">접근하면 CPU로 해제</text>
+<line class="solid" x1="274" y1="110" x2="312" y2="110" marker-end="url(#k)"/>
+<line class="solid" x1="274" y1="240" x2="312" y2="240" marker-end="url(#k)"/>
+<line class="solid" x1="274" y1="370" x2="312" y2="370" marker-end="url(#k)"/>
+<text class="cap" x="360" y="458">버릴 수 있는 것은 Clean뿐이다</text>
+</svg>

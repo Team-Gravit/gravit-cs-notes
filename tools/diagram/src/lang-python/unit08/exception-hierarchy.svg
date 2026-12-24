@@ -1,0 +1,23 @@
+<svg width="720" height="860" viewBox="0 0 720 860" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="70" rx="14"/><text class="t" x="360" y="65">BaseException</text>
+<line class="solid" x1="300" y1="102" x2="190" y2="146" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="102" x2="530" y2="146" marker-end="url(#k)"/>
+<rect class="bad" x="30" y="150" width="320" height="130" rx="14"/>
+<text class="ts" x="190" y="180">SystemExit</text><text class="ts" x="190" y="215">KeyboardInterrupt</text><text class="ts" x="190" y="250">GeneratorExit</text>
+<text class="r" x="190" y="322" text-anchor="middle">종료·중단 신호</text>
+<rect class="ok" x="390" y="150" width="300" height="130" rx="14"/>
+<text class="t" x="540" y="198">Exception</text><text class="ts" x="540" y="238" style="font-weight:500;fill:#555">일반 오류의 뿌리</text>
+<line class="solid" x1="540" y1="282" x2="540" y2="356" marker-end="url(#k)"/>
+<rect class="ghost" x="15" y="360" width="690" height="440" rx="14"/>
+<rect class="res" x="30" y="378" width="260" height="64" rx="12"/><text class="ts" x="160" y="410">ArithmeticError</text>
+<rect class="box" x="300" y="378" width="390" height="64" rx="12"/><text class="ts" x="495" y="410">ZeroDivisionError</text>
+<rect class="res" x="30" y="454" width="260" height="64" rx="12"/><text class="ts" x="160" y="486">LookupError</text>
+<rect class="box" x="300" y="454" width="390" height="64" rx="12"/><text class="ts" x="495" y="486">IndexError, KeyError</text>
+<rect class="res" x="30" y="530" width="260" height="96" rx="12"/><text class="ts" x="160" y="578">OSError</text>
+<rect class="box" x="300" y="530" width="390" height="96" rx="12"/><text class="ts" x="495" y="561">FileNotFoundError</text><text class="ts" x="495" y="597">PermissionError</text>
+<rect class="res" x="30" y="638" width="260" height="64" rx="12"/><text class="ts" x="160" y="670">RuntimeError</text>
+<rect class="box" x="300" y="638" width="390" height="64" rx="12"/><text class="ts" x="495" y="670">RecursionError …</text>
+<rect class="res" x="30" y="714" width="260" height="70" rx="12"/><text class="ts" x="160" y="749">그 외 (직접 하위)</text>
+<rect class="box" x="300" y="714" width="390" height="70" rx="12"/><text class="ts" x="495" y="749">ValueError, TypeError …</text>
+<text class="cap" x="360" y="838">종료 신호는 Exception 바깥에 있다</text>
+</svg>

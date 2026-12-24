@@ -1,0 +1,20 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="115" y="36" text-anchor="middle">라인 0</text><text class="m" x="278" y="36" text-anchor="middle">라인 1</text><text class="m" x="441" y="36" text-anchor="middle">라인 2</text><text class="m" x="604" y="36" text-anchor="middle">라인 3</text>
+<text class="l" x="40" y="96" style="font-weight:700">① 블록 1 읽기 → 미스</text>
+<rect class="ghost" x="40" y="114" width="150" height="60" rx="12"/><text class="ts" x="115" y="144">—</text>
+<rect class="res" x="203" y="114" width="150" height="60" rx="12"/><text class="ts" x="278" y="144">블록 1</text>
+<rect class="ghost" x="366" y="114" width="150" height="60" rx="12"/><text class="ts" x="441" y="144">—</text>
+<rect class="ghost" x="529" y="114" width="150" height="60" rx="12"/><text class="ts" x="604" y="144">—</text>
+<text class="l" x="40" y="222" style="font-weight:700">② 블록 5 읽기 → 미스</text>
+<rect class="ghost" x="40" y="240" width="150" height="60" rx="12"/><text class="ts" x="115" y="270">—</text>
+<rect class="bad" x="203" y="240" width="150" height="60" rx="12"/><text class="ts" x="278" y="270">블록 5</text>
+<rect class="ghost" x="366" y="240" width="150" height="60" rx="12"/><text class="ts" x="441" y="270">—</text>
+<rect class="ghost" x="529" y="240" width="150" height="60" rx="12"/><text class="ts" x="604" y="270">—</text>
+<text class="r" x="40" y="338">블록 1이 쫓겨남</text>
+<text class="l" x="40" y="392" style="font-weight:700">③ 블록 1 다시 읽기 → 또 미스</text>
+<rect class="ghost" x="40" y="410" width="150" height="60" rx="12"/><text class="ts" x="115" y="440">—</text>
+<rect class="bad" x="203" y="410" width="150" height="60" rx="12"/><text class="ts" x="278" y="440">블록 1</text>
+<rect class="ghost" x="366" y="410" width="150" height="60" rx="12"/><text class="ts" x="441" y="440">—</text>
+<rect class="ghost" x="529" y="410" width="150" height="60" rx="12"/><text class="ts" x="604" y="440">—</text>
+<text class="cap" x="360" y="510">빈 라인이 셋이나 남아도 두 블록은 라인 1만 쓴다</text>
+</svg>

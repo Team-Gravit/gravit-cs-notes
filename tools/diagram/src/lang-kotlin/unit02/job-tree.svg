@@ -1,0 +1,9 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="20" width="660" height="370" rx="16"/><text class="t" x="360" y="58">스코프 Job A</text>
+<rect class="box" x="60" y="92" width="600" height="280" rx="14"/><text class="t" x="360" y="130">launch → Job B</text>
+<rect class="box" x="85" y="180" width="260" height="170" rx="14"/><text class="t" x="215" y="250">Job C</text><text class="ts" x="215" y="292" style="font-weight:500;fill:#555">launch</text>
+<rect class="box" x="375" y="180" width="260" height="170" rx="14"/><text class="t" x="505" y="250">Job D</text><text class="ts" x="505" y="292" style="font-weight:500;fill:#555">async</text>
+<text class="w" x="30" y="446">↓ A.cancel() → B·C·D 모두 취소</text>
+<text class="r" x="30" y="496">↑ C 예외 → B 취소 → A 취소</text>
+<text class="l" x="30" y="546">부모는 C·D가 끝나야 완료</text>
+</svg>

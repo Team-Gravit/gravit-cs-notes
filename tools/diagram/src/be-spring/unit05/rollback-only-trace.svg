@@ -1,0 +1,20 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">outer()와 inner() 모두 REQUIRED</text>
+<text class="m" x="460" y="82">rollback-only</text>
+<rect class="box" x="30" y="100" width="400" height="92" rx="14"/><text class="t" x="230" y="130">① outer() 진입</text><text class="ts" x="230" y="166">트랜잭션 새로 시작</text>
+<rect class="ok" x="460" y="100" width="230" height="92" rx="14"/><text class="t" x="575" y="146">false</text>
+<rect class="box" x="30" y="228" width="400" height="92" rx="14"/><text class="t" x="230" y="258">② inner() 진입</text><text class="ts" x="230" y="294">같은 트랜잭션에 참여</text>
+<rect class="ok" x="460" y="228" width="230" height="92" rx="14"/><text class="t" x="575" y="274">false</text>
+<rect class="bad" x="30" y="356" width="400" height="92" rx="14"/><text class="t" x="230" y="386">③ inner()에서 예외</text><text class="ts" x="230" y="422">프록시가 롤백 표시</text>
+<rect class="bad" x="460" y="356" width="230" height="92" rx="14"/><text class="t" x="575" y="402">true</text>
+<rect class="box" x="30" y="484" width="400" height="92" rx="14"/><text class="t" x="230" y="514">④ outer()가 catch</text><text class="ts" x="230" y="550">예외를 삼키고 정상 종료</text>
+<rect class="bad" x="460" y="484" width="230" height="92" rx="14"/><text class="t" x="575" y="530">true</text>
+<rect class="box" x="30" y="612" width="400" height="92" rx="14"/><text class="t" x="230" y="642">⑤ outer 프록시</text><text class="ts" x="230" y="678">commit 시도 → 표시 확인</text>
+<rect class="bad" x="460" y="612" width="230" height="92" rx="14"/><text class="t" x="575" y="658">rollback</text>
+<line class="flow" x1="230" y1="194" x2="230" y2="224" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="322" x2="230" y2="352" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="450" x2="230" y2="480" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="578" x2="230" y2="608" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="740" width="660" height="60" rx="14"/><text class="t" x="360" y="770">→ UnexpectedRollbackException</text>
+<text class="cap" x="360" y="850">내부의 롤백 표시는 바깥 commit까지 막는다</text>
+</svg>

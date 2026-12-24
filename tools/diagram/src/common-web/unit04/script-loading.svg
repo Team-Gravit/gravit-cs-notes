@@ -1,0 +1,27 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="36" style="font-weight:700">① 동기 — 받고 실행할 때까지 멈춤</text>
+<text class="m" x="20" y="94">파서</text><text class="m" x="20" y="158">스크립트</text>
+<rect class="ok" x="160" y="56" width="110" height="56" rx="10"/><text class="ts" x="215" y="84">파싱</text>
+<rect class="bad" x="270" y="56" width="270" height="56" rx="10"/><text class="ts" x="405" y="84">멈춤</text>
+<rect class="ok" x="540" y="56" width="150" height="56" rx="10"/><text class="ts" x="615" y="84">파싱</text>
+<rect class="res" x="270" y="120" width="170" height="56" rx="10"/><text class="ts" x="355" y="148">다운로드</text>
+<rect class="box" x="440" y="120" width="100" height="56" rx="10"/><text class="ts" x="490" y="148">실행</text>
+
+<text class="l" x="20" y="236" style="font-weight:700">② async — 도착하는 즉시 실행</text>
+<text class="m" x="20" y="294">파서</text><text class="m" x="20" y="358">스크립트</text>
+<rect class="ok" x="160" y="256" width="280" height="56" rx="10"/><text class="ts" x="300" y="284">파싱</text>
+<rect class="bad" x="440" y="256" width="100" height="56" rx="10"/><text class="ts" x="490" y="284">멈춤</text>
+<rect class="ok" x="540" y="256" width="150" height="56" rx="10"/><text class="ts" x="615" y="284">파싱</text>
+<rect class="res" x="270" y="320" width="170" height="56" rx="10"/><text class="ts" x="355" y="348">다운로드</text>
+<rect class="box" x="440" y="320" width="100" height="56" rx="10"/><text class="ts" x="490" y="348">실행</text>
+
+<text class="l" x="20" y="436" style="font-weight:700">③ defer — 파싱이 끝난 뒤 실행</text>
+<text class="m" x="20" y="494">파서</text><text class="m" x="20" y="558">스크립트</text>
+<rect class="ok" x="160" y="456" width="420" height="56" rx="10"/><text class="ts" x="370" y="484">파싱</text>
+<rect class="res" x="270" y="520" width="170" height="56" rx="10"/><text class="ts" x="355" y="548">다운로드</text>
+<rect class="box" x="580" y="520" width="110" height="56" rx="10"/><text class="ts" x="635" y="548">실행</text>
+<line class="flow" x1="580" y1="452" x2="580" y2="590"/>
+<text class="w" x="580" y="620" text-anchor="middle">파싱 완료</text>
+
+<text class="cap" x="360" y="674">빨간 구간(파서 멈춤)의 길이와 위치를 비교한다</text>
+</svg>
