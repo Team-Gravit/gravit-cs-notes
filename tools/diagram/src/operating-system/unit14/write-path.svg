@@ -1,0 +1,24 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">응용 프로그램</text><line class="tick" x1="190" y1="94" x2="190" y2="700"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">디스크</text><line class="tick" x1="530" y1="94" x2="530" y2="700"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① write()</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">페이지 캐시에만 기록</text>
+<rect class="bad" x="35.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="265.0">② write() 반환</text>
+<text class="ts" x="190" y="301.0" style="font-weight:500;fill:#555">아직 dirty 상태</text>
+<rect class="box" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">③ fsync() 호출</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">반환까지 대기</text>
+<rect class="ok" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ 디스크에 기록</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">장치가 완료 보고</text>
+<rect class="ok" x="35.0" y="601.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="631.0">⑤ fsync() 반환</text>
+<text class="ts" x="190" y="667.0" style="font-weight:500;fill:#555">전원이 꺼져도 유지</text>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<text class="w" x="388" y="440" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">기록 요청</text>
+<path class="solid" d="M371.0,527.0 C361.0,527.0 361.0,649.0 351.0,649.0" marker-end="url(#k)"/>
+<text class="l" x="328" y="548" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">완료</text>
+<text class="cap" x="360.0" y="752">write()는 캐시까지, 디스크 반영은 fsync()가 보장</text>
+</svg>

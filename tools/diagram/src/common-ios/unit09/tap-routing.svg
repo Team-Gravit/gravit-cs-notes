@@ -1,0 +1,14 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="70" rx="14"/><text class="t" x="360" y="65">알림 탭 → didReceive</text>
+<line class="solid" x1="360" y1="102" x2="360" y2="136" marker-end="url(#k)"/>
+<rect class="res" x="40" y="140" width="640" height="70" rx="14"/><text class="t" x="360" y="175">userInfo → DeepLink 모델</text>
+<line class="solid" x1="360" y1="212" x2="360" y2="246" marker-end="url(#k)"/>
+<rect class="box" x="40" y="250" width="640" height="70" rx="14"/><text class="t" x="360" y="285">라우터: 화면이 준비됐나?</text>
+<line class="flow" x1="165" y1="322" x2="165" y2="366" marker-end="url(#p)"/><text class="w" x="182" y="352">예</text>
+<line class="flow" x1="505" y1="322" x2="505" y2="366" marker-end="url(#p)"/><text class="w" x="522" y="352">아니오</text>
+<rect class="ok" x="40" y="370" width="250" height="96" rx="14"/><text class="t" x="165" y="403">즉시 이동</text><text class="ts" x="165" y="439">navigate(to:)</text>
+<rect class="res" x="330" y="370" width="350" height="96" rx="14"/><text class="t" x="505" y="403">pending에 보관</text><text class="ts" x="505" y="439">화면 구성 전</text>
+<line class="flow" x1="505" y1="468" x2="505" y2="522" marker-end="url(#p)"/><text class="w" x="522" y="502">준비 완료</text>
+<rect class="ok" x="330" y="526" width="350" height="96" rx="14"/><text class="t" x="505" y="559">flushIfNeeded()</text><text class="ts" x="505" y="595">보관한 링크로 이동</text>
+<text class="cap" x="360" y="664">종료 상태에서 탭하면 오른쪽 길을 탄다</text>
+</svg>

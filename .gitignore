@@ -19,5 +19,13 @@ out/*
 # claude code local settings
 .claude/settings.local.json
 
-# docs (local reference only)
-docs/
+# docs (local reference only) — 단, README가 쓰는 아키텍처 그림은 커밋한다
+docs/*
+!docs/architecture/
+
+# 노트가 쓰는 그림 PNG는 images/에 둔다. tools/diagram/src에는 SVG 원본만 커밋한다
+tools/diagram/src/**/*.png
+
+# 하네스 데이터(숨긴 질문·채점 결과·작업 기록·문제 점검 결과)는 공개하지 않는다. 로컬에만 둔다
+eval/
+__pycache__/

@@ -1,0 +1,21 @@
+<svg width="720" height="770" viewBox="0 0 720 770" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="52">① 장치 A: 매체 확인</text>
+<text class="ts" x="360" y="90" style="font-weight:500;fill:#555">비어 있음 → 전송 시작</text>
+<rect class="bad" x="40" y="210" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="242">② 장치 B도 전송 시작</text>
+<text class="ts" x="360" y="280" style="font-weight:500;fill:#555">충돌 → Jam 신호 전송, 중단</text>
+<rect class="bad" x="40" y="400" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="432">③ 장치 A도 충돌 감지</text>
+<text class="ts" x="360" y="470" style="font-weight:500;fill:#555">Jam 후 전송 중단</text>
+<rect class="ok" x="40" y="590" width="640" height="100" rx="14"/>
+<text class="t" x="360" y="622">④ 추첨: A=0, B=1</text>
+<text class="ts" x="360" y="660" style="font-weight:500;fill:#555">A가 먼저 재전송</text>
+<line class="flowr" x1="300" y1="124" x2="300" y2="202" marker-end="url(#rd)"/>
+<text class="r" x="330" y="163" dominant-baseline="central">전송이 겹침</text>
+<line class="flowr" x1="300" y1="314" x2="300" y2="392" marker-end="url(#rd)"/>
+<text class="r" x="330" y="353" dominant-baseline="central">Jam 신호</text>
+<line class="flow" x1="300" y1="504" x2="300" y2="582" marker-end="url(#p)"/>
+<text class="w" x="330" y="543" dominant-baseline="central">백오프 대기</text>
+<text class="cap" x="360" y="740">충돌하면 무작위로 기다린 뒤 재시도</text>
+</svg>

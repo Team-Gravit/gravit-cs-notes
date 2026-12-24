@@ -1,0 +1,18 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="200" height="96" rx="14"/><text class="t" x="130" y="64">kind</text><text class="ts" x="130" y="100">값: string</text>
+<rect class="box" x="260" y="30" width="200" height="96" rx="14"/><text class="t" x="360" y="64">radius</text><text class="ts" x="360" y="100">값: number</text>
+<rect class="box" x="490" y="30" width="200" height="96" rx="14"/><text class="t" x="590" y="64">area</text><text class="ts" x="590" y="100">값: 함수</text>
+<path class="flow" d="M130,126 V166" marker-end="url(#p)"/>
+<path class="flow" d="M360,126 V166" marker-end="url(#p)"/>
+<path class="flow" d="M590,126 V166" marker-end="url(#p)"/>
+<rect class="res" x="30" y="170" width="660" height="70" rx="14"/><text class="t" x="360" y="205">T[P] extends Function ? P : never</text>
+<path class="flowr" d="M130,240 V280" marker-end="url(#rd)"/>
+<path class="flowr" d="M360,240 V280" marker-end="url(#rd)"/>
+<path class="flow" d="M590,240 V280" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="284" width="200" height="96" rx="14"/><text class="t" x="130" y="318">never</text><text class="ts" x="130" y="354">키 제거</text>
+<rect class="bad" x="260" y="284" width="200" height="96" rx="14"/><text class="t" x="360" y="318">never</text><text class="ts" x="360" y="354">키 제거</text>
+<rect class="ok" x="490" y="284" width="200" height="96" rx="14"/><text class="t" x="590" y="318">"area"</text><text class="ts" x="590" y="354">키 유지</text>
+<path class="flow" d="M590,380 V420" marker-end="url(#p)"/>
+<rect class="ok" x="350" y="424" width="340" height="80" rx="14"/><text class="t" x="520" y="464">{ area(): number }</text>
+<text class="cap" x="360" y="552">as가 never를 내놓은 키는 결과에서 빠진다</text>
+</svg>

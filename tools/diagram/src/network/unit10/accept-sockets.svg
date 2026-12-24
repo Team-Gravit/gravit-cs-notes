@@ -1,0 +1,8 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="62">리스닝 소켓 *:443</text><text class="ts" x="360" y="102">연결 요청만 받는다</text>
+<line class="flow" x1="90" y1="134" x2="90" y2="196" marker-end="url(#p)"/><text class="w" x="120" y="172">accept() 마다 하나씩 생성</text>
+<rect class="ok" x="40" y="200" width="640" height="80" rx="14"/><text class="ts" x="360" y="240">연결 소켓 ① 1.1.1.1:50000 → :443</text>
+<rect class="ok" x="40" y="300" width="640" height="80" rx="14"/><text class="ts" x="360" y="340">연결 소켓 ② 1.1.1.1:50001 → :443</text>
+<rect class="ok" x="40" y="400" width="640" height="80" rx="14"/><text class="ts" x="360" y="440">연결 소켓 ③ 2.2.2.2:50000 → :443</text>
+<text class="cap" x="360" y="526">서버 포트는 같고 클라이언트 쪽 값이 다르다</text>
+</svg>

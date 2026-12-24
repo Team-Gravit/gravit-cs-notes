@@ -1,0 +1,15 @@
+<svg width="720" height="444" viewBox="0 0 720 444" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="40" style="font-weight:700">① redirect — 주소가 바뀐다 (왕복 2번)</text>
+<rect class="box" x="20" y="62" width="205" height="100" rx="14"/><text class="t" x="122.5" y="94">브라우저</text><text class="ts" x="122.5" y="132">/dashboard</text>
+<rect class="res" x="265" y="62" width="205" height="100" rx="14"/><text class="t" x="367.5" y="94">미들웨어</text><text class="ts" x="367.5" y="132">307 → /login</text>
+<rect class="ok" x="510" y="62" width="205" height="100" rx="14"/><text class="t" x="612.5" y="94">브라우저</text><text class="ts" x="612.5" y="132">/login 재요청</text>
+<line class="flow" x1="228" y1="112" x2="262" y2="112" marker-end="url(#p)"/>
+<line class="flow" x1="473" y1="112" x2="507" y2="112" marker-end="url(#p)"/>
+<text class="l" x="20" y="232" style="font-weight:700">② rewrite — 주소는 그대로 (왕복 1번)</text>
+<rect class="box" x="20" y="254" width="205" height="100" rx="14"/><text class="t" x="122.5" y="286">브라우저</text><text class="ts" x="122.5" y="324">/pricing</text>
+<rect class="res" x="265" y="254" width="205" height="100" rx="14"/><text class="t" x="367.5" y="286">미들웨어</text><text class="ts" x="367.5" y="324">내부 /pricing-b</text>
+<rect class="ok" x="510" y="254" width="205" height="100" rx="14"/><text class="t" x="612.5" y="286">브라우저</text><text class="ts" x="612.5" y="324">/pricing 유지</text>
+<line class="flow" x1="228" y1="304" x2="262" y2="304" marker-end="url(#p)"/>
+<line class="flow" x1="473" y1="304" x2="507" y2="304" marker-end="url(#p)"/>
+<text class="cap" x="360" y="414">redirect는 브라우저가, rewrite는 서버가 바꾼다</text>
+</svg>

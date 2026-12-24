@@ -1,0 +1,9 @@
+<svg width="720" height="630" viewBox="0 0 720 630" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">d.bark 를 읽을 때 (위에서 아래로)</text>
+<rect class="box" x="40" y="62" width="640" height="84" rx="14"/><text class="t" x="360" y="92">① 클래스 MRO의 데이터 디스크립터</text><text class="ts" x="360" y="124" style="font-weight:500;fill:#555">__set__ 또는 __delete__ 가 있는 것</text>
+<rect class="box" x="40" y="176" width="640" height="84" rx="14"/><text class="t" x="360" y="206">② 인스턴스 d.__dict__</text><text class="ts" x="360" y="238" style="font-weight:500;fill:#555">없음 (메서드는 여기 저장되지 않는다)</text>
+<rect class="ok" x="40" y="290" width="640" height="124" rx="14"/><text class="t" x="360" y="320">③ 비데이터 디스크립터·클래스 속성</text><text class="ts" x="360" y="358" style="font-weight:500;fill:#555">Dog.__dict__['bark'] → 함수.__get__(d, Dog)</text><text class="ts" x="360" y="390" style="font-weight:500;fill:#555">→ self 가 묶인 바운드 메서드 반환</text>
+<rect class="bad" x="40" y="444" width="640" height="84" rx="14"/><text class="t" x="360" y="474">④ __getattr__ 호출</text><text class="ts" x="360" y="506" style="font-weight:500;fill:#555">③까지 실패했을 때만, 없으면 AttributeError</text>
+<line class="flow" x1="360" y1="148" x2="360" y2="172" marker-end="url(#p)"/><line class="flow" x1="360" y1="262" x2="360" y2="286" marker-end="url(#p)"/><line class="flow" x1="360" y1="416" x2="360" y2="440" marker-end="url(#p)"/>
+<text class="cap" x="360" y="580">먼저 찾은 단계에서 멈춘다. 함수는 ③에서 바운드 메서드가 된다</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg width="720" height="496" viewBox="0 0 720 496" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="40" y="38">폰트 도착 전</text><text class="m" x="680" y="38" text-anchor="end">폰트 도착 후</text>
+
+<text class="l" x="40" y="100" style="font-weight:700">① block — FOIT</text>
+<rect class="bad" x="40" y="122" width="380" height="76" rx="12"/><text class="ts" x="230" y="160">글자가 안 보임</text>
+<rect class="ok" x="420" y="122" width="260" height="76" rx="12"/><text class="ts" x="550" y="160">웹 폰트</text>
+
+<text class="l" x="40" y="260" style="font-weight:700">② swap — FOUT</text>
+<rect class="box" x="40" y="282" width="380" height="76" rx="12"/><text class="ts" x="230" y="320">대체 폰트로 읽힘</text>
+<rect class="ok" x="420" y="282" width="260" height="76" rx="12"/><text class="ts" x="550" y="320">웹 폰트로 교체</text>
+
+<line class="flow" x1="420" y1="54" x2="420" y2="378"/>
+<text class="w" x="420" y="408" text-anchor="middle">폰트 도착</text>
+<text class="cap" x="360" y="464">block도 너무 늦으면 대체 폰트를 먼저 보여 준다</text>
+</svg>

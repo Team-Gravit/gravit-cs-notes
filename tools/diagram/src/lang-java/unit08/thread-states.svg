@@ -1,0 +1,14 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="220" height="80" rx="14"/><text class="t" x="150" y="70">NEW</text>
+<rect class="ok" x="40" y="220" width="220" height="110" rx="14"/><text class="t" x="150" y="275">RUNNABLE</text>
+<rect class="box" x="40" y="440" width="220" height="80" rx="14"/><text class="t" x="150" y="480">TERMINATED</text>
+<line class="solid" x1="150" y1="112" x2="150" y2="214" marker-end="url(#k)"/><text class="w" x="168" y="165">start()</text>
+<line class="solid" x1="150" y1="332" x2="150" y2="434" marker-end="url(#k)"/><text class="l" x="168" y="385">run() 종료</text>
+<rect class="box" x="400" y="110" width="280" height="100" rx="14"/><text class="t" x="540" y="148">BLOCKED</text><text class="ts" x="540" y="188" style="font-weight:500;fill:#555">락 얻으려 대기</text>
+<rect class="box" x="400" y="230" width="280" height="100" rx="14"/><text class="t" x="540" y="268">WAITING</text><text class="ts" x="540" y="308" style="font-weight:500;fill:#555">신호를 기다림</text>
+<rect class="box" x="400" y="350" width="280" height="100" rx="14"/><text class="t" x="540" y="388">TIMED_WAITING</text><text class="ts" x="540" y="428" style="font-weight:500;fill:#555">시간 제한 대기</text>
+<path class="flow" d="M266,262 L394,170" marker-start="url(#p)" marker-end="url(#p)"/>
+<path class="flow" d="M266,275 L394,280" marker-start="url(#p)" marker-end="url(#p)"/>
+<path class="flow" d="M266,290 L394,385" marker-start="url(#p)" marker-end="url(#p)"/>
+<text class="cap" x="360" y="580">BLOCKED는 락을, WAITING은 신호를 기다린다</text>
+</svg>

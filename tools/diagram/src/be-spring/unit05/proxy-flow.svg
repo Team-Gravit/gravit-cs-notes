@@ -1,0 +1,17 @@
+<svg width="720" height="750" viewBox="0 0 720 750" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="400" height="96" rx="14"/><text class="t" x="230" y="60">호출자 → 프록시</text><text class="ts" x="230" y="96">인터셉터가 호출을 가로챔</text>
+<rect class="box" x="30" y="166" width="400" height="96" rx="14"/><text class="t" x="230" y="196">① 시작 또는 참여</text><text class="ts" x="230" y="232">전파 속성이 결정</text>
+<rect class="box" x="30" y="302" width="400" height="96" rx="14"/><text class="t" x="230" y="332">② 커넥션 획득 · 보관</text><text class="ts" x="230" y="368">autoCommit=false</text>
+<rect class="box" x="30" y="438" width="400" height="96" rx="14"/><text class="t" x="230" y="468">③ 원본 메서드 실행</text><text class="ts" x="230" y="504">같은 커넥션을 꺼내 사용</text>
+<line class="flow" x1="230" y1="130" x2="230" y2="162" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="266" x2="230" y2="298" marker-end="url(#p)"/>
+<line class="flow" x1="230" y1="402" x2="230" y2="434" marker-end="url(#p)"/>
+<rect class="res" x="470" y="302" width="220" height="232" rx="14"/><text class="t" x="580" y="400">ThreadLocal</text><text class="ts" x="580" y="436">커넥션</text>
+<line class="solid" x1="434" y1="350" x2="466" y2="350" marker-end="url(#k)"/>
+<line class="solid" x1="466" y1="486" x2="434" y2="486" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="574" width="320" height="96" rx="14"/><text class="t" x="190" y="604">정상 종료</text><text class="ts" x="190" y="640">④ commit</text>
+<rect class="bad" x="370" y="574" width="320" height="96" rx="14"/><text class="t" x="530" y="604">롤백 대상 예외</text><text class="ts" x="530" y="640">④ rollback</text>
+<line class="flow" x1="190" y1="538" x2="190" y2="570" marker-end="url(#p)"/>
+<line class="flow" x1="400" y1="538" x2="520" y2="570" marker-end="url(#p)"/>
+<text class="cap" x="360" y="720">시작·종료는 프록시가, 커넥션은 ThreadLocal이 쥔다</text>
+</svg>

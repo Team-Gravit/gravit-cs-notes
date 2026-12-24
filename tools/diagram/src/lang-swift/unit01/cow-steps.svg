@@ -1,0 +1,17 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① var b = a  →  복사 없이 공유</text>
+<rect class="box" x="190" y="64" width="140" height="56" rx="14"/><text class="t" x="260" y="92">a</text>
+<rect class="box" x="390" y="64" width="140" height="56" rx="14"/><text class="t" x="460" y="92">b</text>
+<rect class="res" x="210" y="172" width="300" height="64" rx="14"/><text class="t" x="360" y="204">버퍼 [1, 2, 3]</text>
+<line class="solid" x1="272" y1="124" x2="324" y2="166" marker-end="url(#k)"/>
+<line class="solid" x1="448" y1="124" x2="396" y2="166" marker-end="url(#k)"/>
+<text class="l" x="40" y="314" style="font-weight:700">② b.append(4)  →  쓰는 순간 복사</text>
+<rect class="box" x="100" y="338" width="140" height="56" rx="14"/><text class="t" x="170" y="366">a</text>
+<rect class="box" x="480" y="338" width="140" height="56" rx="14"/><text class="t" x="550" y="366">b</text>
+<rect class="res" x="40" y="450" width="260" height="64" rx="14"/><text class="t" x="170" y="482">[1, 2, 3]</text>
+<rect class="ok" x="420" y="450" width="260" height="64" rx="14"/><text class="t" x="550" y="482">[1, 2, 3, 4]</text>
+<line class="solid" x1="170" y1="398" x2="170" y2="444" marker-end="url(#k)"/>
+<line class="solid" x1="550" y1="398" x2="550" y2="444" marker-end="url(#k)"/>
+<line class="flow" x1="304" y1="482" x2="414" y2="482" marker-end="url(#p)"/><text class="w" x="359" y="438" text-anchor="middle">복사</text>
+<text class="cap" x="360" y="562">쓰기 전까지는 버퍼 하나를 같이 쓴다</text>
+</svg>

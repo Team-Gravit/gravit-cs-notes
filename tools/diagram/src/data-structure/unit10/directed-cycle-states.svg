@@ -1,0 +1,25 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="200" height="50" rx="10"/><text class="ts" x="130" y="45">미방문</text>
+<rect class="res" x="250" y="20" width="200" height="50" rx="10"/><text class="ts" x="350" y="45">방문 중</text>
+<rect class="ok" x="470" y="20" width="200" height="50" rx="10"/><text class="ts" x="570" y="45">완료</text>
+<text class="l" x="30" y="125">① 사이클 없음</text>
+<line class="solid" x1="332.4" y1="216.2" x2="222.8" y2="280.7" marker-end="url(#k)"/>
+<line class="solid" x1="387.6" y1="216.2" x2="497.2" y2="280.7" marker-end="url(#k)"/>
+<line class="solid" x1="217.6" y1="316.2" x2="327.2" y2="380.7" marker-end="url(#k)"/>
+<line class="flow" x1="502.4" y1="316.2" x2="392.8" y2="380.7" marker-end="url(#p)"/>
+<circle class="res" cx="360" cy="200" r="30"/><text class="t" x="360" y="200">A</text>
+<circle class="ok" cx="190" cy="300" r="30"/><text class="t" x="190" y="300">B</text>
+<circle class="res" cx="530" cy="300" r="30"/><text class="t" x="530" y="300">C</text>
+<circle class="ok" cx="360" cy="400" r="30"/><text class="t" x="360" y="400">D</text>
+<text class="g" x="360" y="485" text-anchor="middle">C→D: D는 완료 → 사이클 아님</text>
+<line class="tick" x1="30" y1="520" x2="690" y2="520"/>
+<text class="l" x="30" y="565">② 사이클 있음</text>
+<line class="solid" x1="332.4" y1="656.2" x2="222.8" y2="720.7" marker-end="url(#k)"/>
+<line class="solid" x1="222.0" y1="740.0" x2="492.0" y2="740.0" marker-end="url(#k)"/>
+<line class="flowr" x1="502.4" y1="723.8" x2="392.8" y2="659.3" marker-end="url(#rd)"/>
+<circle class="res" cx="360" cy="640" r="30"/><text class="t" x="360" y="640">A</text>
+<circle class="res" cx="190" cy="740" r="30"/><text class="t" x="190" y="740">B</text>
+<circle class="res" cx="530" cy="740" r="30"/><text class="t" x="530" y="740">C</text>
+<text class="r" x="360" y="825" text-anchor="middle">C→A: A는 방문 중 → 사이클</text>
+<text class="cap" x="360" y="868">방문 중인 정점을 다시 만나면 사이클</text>
+</svg>

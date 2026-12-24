@@ -1,0 +1,18 @@
+<svg width="720" height="930" viewBox="0 0 720 930" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="20" y="20" width="290" height="64" rx="32"/><text class="t" x="165" y="52">로드밸런서</text><line class="tick" x1="165" y1="84" x2="165" y2="840"/>
+<rect class="res" x="410" y="20" width="290" height="64" rx="32"/><text class="t" x="555" y="52">서버 2</text><line class="tick" x1="555" y1="84" x2="555" y2="840"/>
+<rect class="box" x="20" y="120" width="290" height="90" rx="14"/><text class="t" x="165" y="165">30초마다 확인</text>
+<rect class="bad" x="410" y="120" width="290" height="90" rx="14"/><text class="t" x="555" y="165">응답 없음 (1회)</text>
+<path class="flow" d="M314,165 L402,165" marker-end="url(#p)"/><text class="w" x="360" y="147" text-anchor="middle">확인</text>
+<rect class="box" x="20" y="270" width="290" height="90" rx="14"/><text class="t" x="165" y="315">30초 뒤 다시 확인</text>
+<rect class="bad" x="410" y="270" width="290" height="90" rx="14"/><text class="t" x="555" y="315">응답 없음 (2회)</text>
+<path class="flow" d="M314,315 L402,315" marker-end="url(#p)"/><text class="w" x="360" y="297" text-anchor="middle">확인</text>
+<rect class="res" x="20" y="420" width="290" height="90" rx="14"/><text class="t" x="165" y="450">서버 2 제외</text><text class="ts" x="165" y="484" style="font-weight:500;fill:#555">2회 연속 실패</text>
+<path class="flowr" d="M165,364 L165,412" marker-end="url(#rd)"/>
+<rect class="box" x="20" y="570" width="290" height="90" rx="14"/><text class="t" x="165" y="615">제외 중에도 계속 확인</text>
+<rect class="ok" x="410" y="570" width="290" height="90" rx="14"/><text class="t" x="555" y="615">복구 후 응답 정상</text>
+<path class="flow" d="M314,615 L402,615" marker-end="url(#p)"/><text class="w" x="360" y="597" text-anchor="middle">확인</text>
+<rect class="ok" x="20" y="720" width="290" height="90" rx="14"/><text class="t" x="165" y="750">서버 2 다시 편입</text><text class="ts" x="165" y="784" style="font-weight:500;fill:#555">연속 5회 성공</text>
+<path class="solid" d="M165,664 L165,712" marker-end="url(#k)"/>
+<text class="cap" x="360" y="896">연속 실패는 제외, 연속 성공은 복귀 조건</text>
+</svg>

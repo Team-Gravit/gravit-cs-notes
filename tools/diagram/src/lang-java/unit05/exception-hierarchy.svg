@@ -1,0 +1,12 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="220" y="20" width="280" height="70" rx="14"/><text class="t" x="360" y="55">Throwable</text>
+<line class="solid" x1="300" y1="92" x2="190" y2="162" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="92" x2="530" y2="162" marker-end="url(#k)"/>
+<rect class="bad" x="30" y="170" width="320" height="130" rx="14"/><text class="t" x="190" y="205">Error</text><text class="ts" x="190" y="248">JVM 수준의 문제</text><text class="ts" x="190" y="282">복구 대상 아님</text>
+<rect class="box" x="390" y="170" width="300" height="130" rx="14"/><text class="t" x="540" y="205">Exception</text><text class="ts" x="540" y="248">애플리케이션이</text><text class="ts" x="540" y="282">처리할 수 있는 문제</text>
+<line class="solid" x1="480" y1="302" x2="190" y2="372" marker-end="url(#k)"/>
+<line class="solid" x1="600" y1="302" x2="530" y2="372" marker-end="url(#k)"/>
+<rect class="res" x="20" y="380" width="340" height="140" rx="14"/><text class="t" x="190" y="415">Checked 예외</text><text class="ts" x="190" y="459">IOException</text><text class="ts" x="190" y="495">SQLException</text>
+<rect class="ok" x="380" y="380" width="320" height="140" rx="14"/><text class="t" x="540" y="415">RuntimeException</text><text class="ts" x="540" y="459">= Unchecked 예외</text><text class="ts" x="540" y="495">하위 클래스 전부</text>
+<text class="cap" x="360" y="560">RuntimeException 아래만 Unchecked</text>
+</svg>

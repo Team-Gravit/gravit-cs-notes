@@ -1,0 +1,23 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 크기를 보지 않고 붙이면</text>
+<rect class="bad" x="20" y="56" width="680" height="170" rx="14"/>
+<line class="solid" x1="128" y1="116" x2="228" y2="116" marker-end="url(#k)"/>
+<line class="solid" x1="288" y1="116" x2="388" y2="116" marker-end="url(#k)"/>
+<line class="solid" x1="448" y1="116" x2="548" y2="116" marker-end="url(#k)"/>
+<circle class="box" cx="100" cy="116" r="26"/><text class="t" x="100" y="116">1</text>
+<circle class="box" cx="260" cy="116" r="26"/><text class="t" x="260" y="116">2</text>
+<circle class="box" cx="420" cy="116" r="26"/><text class="t" x="420" y="116">3</text>
+<circle class="res" cx="580" cy="116" r="26"/><text class="t" x="580" y="116">4</text>
+<text class="r" x="360" y="190" text-anchor="middle">Find(1)은 3칸을 올라간다</text>
+<text class="l" x="40" y="266" style="font-weight:700">② 작은 쪽을 큰 쪽 밑에 붙이면</text>
+<rect class="ok" x="20" y="286" width="680" height="250" rx="14"/>
+<line class="solid" x1="165" y1="443" x2="331" y2="360" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="428" x2="360" y2="378" marker-end="url(#k)"/>
+<line class="solid" x1="555" y1="443" x2="389" y2="360" marker-end="url(#k)"/>
+<circle class="res" cx="360" cy="346" r="26"/><text class="t" x="360" y="346">2</text>
+<circle class="box" cx="140" cy="456" r="26"/><text class="t" x="140" y="456">1</text>
+<circle class="box" cx="360" cy="456" r="26"/><text class="t" x="360" y="456">3</text>
+<circle class="box" cx="580" cy="456" r="26"/><text class="t" x="580" y="456">4</text>
+<text class="g" x="360" y="512" text-anchor="middle">Find는 모두 1칸</text>
+<text class="cap" x="360" y="584">같은 Union 3번도 붙이는 규칙에 따라 높이가 갈린다</text>
+</svg>

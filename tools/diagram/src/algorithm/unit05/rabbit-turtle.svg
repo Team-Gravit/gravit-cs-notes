@@ -1,0 +1,47 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="g" x="24" y="40">큰 값 5: 한 패스에 끝까지</text>
+<text class="l" x="24" y="111">초기</text>
+<rect class="ok" x="230" y="56" width="84" height="70" rx="10"/><text class="t" x="272" y="91">5</text>
+<rect class="box" x="318" y="56" width="84" height="70" rx="10"/><text class="t" x="360" y="91">1</text>
+<rect class="box" x="406" y="56" width="84" height="70" rx="10"/><text class="t" x="448" y="91">2</text>
+<rect class="box" x="494" y="56" width="84" height="70" rx="10"/><text class="t" x="536" y="91">3</text>
+<rect class="box" x="582" y="56" width="84" height="70" rx="10"/><text class="t" x="624" y="91">4</text>
+<text class="l" x="24" y="195">1회전 후</text>
+<rect class="box" x="230" y="140" width="84" height="70" rx="10"/><text class="t" x="272" y="175">1</text>
+<rect class="box" x="318" y="140" width="84" height="70" rx="10"/><text class="t" x="360" y="175">2</text>
+<rect class="box" x="406" y="140" width="84" height="70" rx="10"/><text class="t" x="448" y="175">3</text>
+<rect class="box" x="494" y="140" width="84" height="70" rx="10"/><text class="t" x="536" y="175">4</text>
+<rect class="ok" x="582" y="140" width="84" height="70" rx="10"/><text class="t" x="624" y="175">5</text>
+<text class="r" x="24" y="260">작은 값 1: 한 패스에 한 칸</text>
+<text class="l" x="24" y="331">초기</text>
+<rect class="box" x="230" y="276" width="84" height="70" rx="10"/><text class="t" x="272" y="311">2</text>
+<rect class="box" x="318" y="276" width="84" height="70" rx="10"/><text class="t" x="360" y="311">3</text>
+<rect class="box" x="406" y="276" width="84" height="70" rx="10"/><text class="t" x="448" y="311">4</text>
+<rect class="box" x="494" y="276" width="84" height="70" rx="10"/><text class="t" x="536" y="311">5</text>
+<rect class="bad" x="582" y="276" width="84" height="70" rx="10"/><text class="t" x="624" y="311">1</text>
+<text class="l" x="24" y="415">1회전 후</text>
+<rect class="box" x="230" y="360" width="84" height="70" rx="10"/><text class="t" x="272" y="395">2</text>
+<rect class="box" x="318" y="360" width="84" height="70" rx="10"/><text class="t" x="360" y="395">3</text>
+<rect class="box" x="406" y="360" width="84" height="70" rx="10"/><text class="t" x="448" y="395">4</text>
+<rect class="bad" x="494" y="360" width="84" height="70" rx="10"/><text class="t" x="536" y="395">1</text>
+<rect class="box" x="582" y="360" width="84" height="70" rx="10"/><text class="t" x="624" y="395">5</text>
+<text class="l" x="24" y="499">2회전 후</text>
+<rect class="box" x="230" y="444" width="84" height="70" rx="10"/><text class="t" x="272" y="479">2</text>
+<rect class="box" x="318" y="444" width="84" height="70" rx="10"/><text class="t" x="360" y="479">3</text>
+<rect class="bad" x="406" y="444" width="84" height="70" rx="10"/><text class="t" x="448" y="479">1</text>
+<rect class="box" x="494" y="444" width="84" height="70" rx="10"/><text class="t" x="536" y="479">4</text>
+<rect class="box" x="582" y="444" width="84" height="70" rx="10"/><text class="t" x="624" y="479">5</text>
+<text class="l" x="24" y="583">3회전 후</text>
+<rect class="box" x="230" y="528" width="84" height="70" rx="10"/><text class="t" x="272" y="563">2</text>
+<rect class="bad" x="318" y="528" width="84" height="70" rx="10"/><text class="t" x="360" y="563">1</text>
+<rect class="box" x="406" y="528" width="84" height="70" rx="10"/><text class="t" x="448" y="563">3</text>
+<rect class="box" x="494" y="528" width="84" height="70" rx="10"/><text class="t" x="536" y="563">4</text>
+<rect class="box" x="582" y="528" width="84" height="70" rx="10"/><text class="t" x="624" y="563">5</text>
+<text class="l" x="24" y="667">4회전 후</text>
+<rect class="bad" x="230" y="612" width="84" height="70" rx="10"/><text class="t" x="272" y="647">1</text>
+<rect class="box" x="318" y="612" width="84" height="70" rx="10"/><text class="t" x="360" y="647">2</text>
+<rect class="box" x="406" y="612" width="84" height="70" rx="10"/><text class="t" x="448" y="647">3</text>
+<rect class="box" x="494" y="612" width="84" height="70" rx="10"/><text class="t" x="536" y="647">4</text>
+<rect class="box" x="582" y="612" width="84" height="70" rx="10"/><text class="t" x="624" y="647">5</text>
+<text class="cap" x="360" y="732">패스는 오른쪽으로만 흘러서 생기는 차이</text>
+</svg>

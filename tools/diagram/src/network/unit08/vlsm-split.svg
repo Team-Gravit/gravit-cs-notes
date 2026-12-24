@@ -1,0 +1,14 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">192.168.0.0/24 (주소 256개)</text>
+<rect class="res" x="40" y="58" width="320" height="44"/>
+<rect class="box" x="360" y="58" width="160" height="44"/>
+<rect class="res" x="520" y="58" width="40" height="44"/>
+<rect class="box" x="560" y="58" width="10" height="44"/>
+<rect class="ghost" x="570" y="58" width="110" height="44"/>
+<rect class="box" x="40" y="128" width="640" height="66" rx="14"/><text class="t" x="360" y="161">100대 → /25 · .0~.127</text>
+<rect class="box" x="40" y="208" width="640" height="66" rx="14"/><text class="t" x="360" y="241">50대 → /26 · .128~.191</text>
+<rect class="box" x="40" y="288" width="640" height="66" rx="14"/><text class="t" x="360" y="321">10대 → /28 · .192~.207</text>
+<rect class="box" x="40" y="368" width="640" height="66" rx="14"/><text class="t" x="360" y="401">링크 → /30 · .208~.211</text>
+<rect class="ghost" x="40" y="448" width="640" height="66" rx="14"/><text class="t" x="360" y="481">남은 주소 · .212~.255</text>
+<text class="cap" x="360" y="566">큰 블록부터 차례로 맞춰 앞에서 배치한다</text>
+</svg>

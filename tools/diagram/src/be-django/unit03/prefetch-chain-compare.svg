@@ -1,0 +1,11 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① Prefetch 안에 select_related 없음</text>
+<rect class="box" x="40" y="62" width="300" height="90" rx="14"/><text class="t" x="190" y="107">post 1회</text>
+<rect class="box" x="380" y="62" width="300" height="90" rx="14"/><text class="t" x="530" y="107">comment 1회</text>
+<rect class="bad" x="40" y="172" width="640" height="100" rx="14"/><text class="t" x="360" y="204">c.writer 접근마다 user 쿼리</text><text class="ts" x="360" y="242" style="font-weight:500;fill:#555">총 2 + 댓글 수(C)회</text>
+<text class="l" x="40" y="330" style="font-weight:700">② select_related("writer") 포함</text>
+<rect class="box" x="40" y="348" width="300" height="90" rx="14"/><text class="t" x="190" y="393">post 1회</text>
+<rect class="res" x="380" y="348" width="300" height="90" rx="14"/><text class="t" x="530" y="380">comment</text><text class="t" x="530" y="414">JOIN user 1회</text>
+<rect class="ok" x="40" y="458" width="640" height="80" rx="14"/><text class="t" x="360" y="498">총 2회 (댓글 수와 무관)</text>
+<text class="cap" x="360" y="590">중간 단계 쿼리셋에 select_related를 건다</text>
+</svg>

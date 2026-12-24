@@ -1,0 +1,11 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="48" style="font-weight:700">① try 안에서 타이머 예약</text>
+<rect class="box" x="40" y="68" width="640" height="80" rx="14"/><text class="ts" x="360" y="108">콜 스택: try { setTimeout(…) }</text>
+<path class="flow" d="M360,152 L360,184" marker-end="url(#p)"/>
+<text class="l" x="40" y="228" style="font-weight:700">② try를 빠져나와 스택이 빔</text>
+<rect class="ghost" x="40" y="248" width="640" height="80" rx="14"/><text class="ts" x="360" y="288">콜 스택: (비어 있음)</text>
+<path class="flow" d="M360,332 L360,364" marker-end="url(#p)"/>
+<text class="l" x="40" y="408" style="font-weight:700">③ 나중에 콜백이 새 태스크로 실행</text>
+<rect class="bad" x="40" y="428" width="640" height="80" rx="14"/><text class="ts" x="360" y="468">콜 스택: 콜백 → throw (catch 없음)</text>
+<text class="cap" x="360" y="562">③의 스택에는 ①의 try-catch가 없다</text>
+</svg>

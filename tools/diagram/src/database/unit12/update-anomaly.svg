@@ -1,0 +1,17 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40">① 처음 상태 (수강 테이블)</text>
+<rect class="res" x="30" y="60" width="660" height="150" rx="14"/>
+<text class="ts" x="360" y="97">1 │ DB │ 홍길동</text>
+<text class="ts" x="360" y="135">1 │ OS │ 홍길동</text>
+<text class="ts" x="360" y="173">2 │ DB │ 이순신</text>
+<line class="flow" x1="360" y1="216" x2="360" y2="276" marker-end="url(#p)"/>
+<text class="w" x="385" y="253">한 행만 수정</text>
+<text class="l" x="30" y="312">② 학생 1의 이름 수정 뒤</text>
+<rect class="bad" x="30" y="332" width="660" height="150" rx="14"/>
+<text class="ts" x="360" y="369">1 │ DB │ 홍길둥</text>
+<text class="ts" x="360" y="407">1 │ OS │ 홍길동</text>
+<text class="ts" x="360" y="445">2 │ DB │ 이순신</text>
+<rect class="bad" x="30" y="496" width="660" height="70" rx="14"/>
+<text class="t" x="360" y="531" style="fill:#D33">같은 학생 1인데 이름이 둘</text>
+<text class="cap" x="360" y="610">같은 사실이 여러 행에 있으면 어긋날 수 있다</text>
+</svg>

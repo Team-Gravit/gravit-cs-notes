@@ -1,0 +1,22 @@
+<svg width="720" height="625" viewBox="0 0 720 625" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 동기 렌더 (React 17)</text>
+<rect class="box" x="40" y="65" width="170" height="100" rx="14"/><text class="t" x="125" y="115">키 입력</text>
+<rect class="bad" x="255" y="65" width="200" height="100" rx="14"/><text class="t" x="355" y="97">목록 렌더</text><text class="ts" x="355" y="133" style="font-weight:500;fill:#555">300ms 점유</text>
+<rect class="box" x="510" y="65" width="170" height="100" rx="14"/><text class="t" x="595" y="97">입력창</text><text class="ts" x="595" y="133" style="font-weight:500;fill:#555">갱신</text>
+<line class="flow" x1="212" y1="115" x2="252" y2="115" marker-end="url(#p)"/>
+<line class="flow" x1="457" y1="115" x2="507" y2="115" marker-end="url(#p)"/>
+<text class="r" x="40" y="205">렌더가 끝날 때까지 타이핑이 안 보인다</text>
+<text class="l" x="40" y="265" style="font-weight:700">② 동시성 렌더 (React 18, transition)</text>
+<rect class="box" x="40" y="290" width="170" height="100" rx="14"/><text class="t" x="125" y="340">키 입력</text>
+<rect class="ok" x="255" y="290" width="200" height="100" rx="14"/><text class="t" x="355" y="322">입력창 갱신</text><text class="ts" x="355" y="358" style="font-weight:500;fill:#555">(긴급, 먼저)</text>
+<rect class="res" x="510" y="290" width="170" height="100" rx="14"/><text class="t" x="595" y="322">목록 렌더</text><text class="ts" x="595" y="358" style="font-weight:500;fill:#555">(양보하며)</text>
+<line class="flow" x1="212" y1="340" x2="252" y2="340" marker-end="url(#p)"/>
+<line class="flow" x1="457" y1="340" x2="507" y2="340" marker-end="url(#p)"/>
+<text class="w" x="40" y="428">목록 렌더 도중 다음 키 입력이 오면</text>
+<rect class="box" x="40" y="445" width="170" height="100" rx="14"/><text class="t" x="125" y="477">다음</text><text class="ts" x="125" y="513" style="font-weight:500;fill:#555">키 입력</text>
+<rect class="bad" x="255" y="445" width="200" height="100" rx="14"/><text class="t" x="355" y="477">진행 중이던</text><text class="ts" x="355" y="513" style="font-weight:500;fill:#555">목록 렌더 폐기</text>
+<rect class="ok" x="510" y="445" width="170" height="100" rx="14"/><text class="t" x="595" y="477">입력 먼저</text><text class="ts" x="595" y="513" style="font-weight:500;fill:#555">목록 재시작</text>
+<line class="flow" x1="212" y1="495" x2="252" y2="495" marker-end="url(#p)"/>
+<line class="flow" x1="457" y1="495" x2="507" y2="495" marker-end="url(#p)"/>
+<text class="cap" x="360" y="592">급한 입력이 오면 느린 렌더는 양보하고 버려진다</text>
+</svg>

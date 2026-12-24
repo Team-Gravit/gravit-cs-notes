@@ -1,0 +1,17 @@
+<svg width="720" height="548" viewBox="0 0 720 548" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① 서버 세션: 상태를 서버가 보관</text>
+<rect class="box" x="30" y="66" width="190" height="100" rx="14"/><text class="ts" x="125" y="98">브라우저</text><text class="ts" x="125" y="134">쿠키 sid</text>
+<path class="flow" d="M224,116 L282,116" marker-end="url(#p)"/>
+<rect class="box" x="290" y="66" width="140" height="100" rx="14"/><text class="ts" x="360" y="116">서버</text>
+<path class="flow" d="M434,116 L492,116" marker-end="url(#p)"/>
+<rect class="res" x="500" y="66" width="190" height="100" rx="14"/><text class="ts" x="595" y="98">세션 저장소</text><text class="ts" x="595" y="134">sid 조회</text>
+<text class="m" x="30" y="208">sid는 브라우저가 자동으로 첨부</text>
+<text class="l" x="30" y="288" style="font-weight:700">② 토큰(JWT): 서명만 검증</text>
+<rect class="box" x="30" y="310" width="190" height="100" rx="14"/><text class="ts" x="125" y="342">브라우저</text><text class="ts" x="125" y="378">토큰 보관</text>
+<path class="flow" d="M224,360 L282,360" marker-end="url(#p)"/>
+<rect class="box" x="290" y="310" width="140" height="100" rx="14"/><text class="ts" x="360" y="360">서버</text>
+<path class="flow" d="M434,360 L492,360" marker-end="url(#p)"/>
+<rect class="ok" x="500" y="310" width="190" height="100" rx="14"/><text class="ts" x="595" y="342">서명 검증</text><text class="ts" x="595" y="378">저장소 없음</text>
+<text class="m" x="30" y="452">Web Storage에 두면 JS가 헤더에 첨부</text>
+<text class="cap" x="360" y="520">①은 저장소에서 sid를 지우면 바로 끊긴다</text>
+</svg>

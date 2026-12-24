@@ -1,0 +1,27 @@
+<svg width="720" height="930" viewBox="0 0 720 930" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30" style="font-weight:700">① 3계층 트리</text>
+<rect class="res" x="260" y="50" width="200" height="60" rx="14"/><text class="t" x="360" y="80">코어</text>
+<rect class="res" x="40" y="150" width="200" height="60" rx="14"/><text class="t" x="140" y="180">집선 1</text>
+<rect class="res" x="480" y="150" width="200" height="60" rx="14"/><text class="t" x="580" y="180">집선 2</text>
+<rect class="box" x="40" y="260" width="200" height="60" rx="14"/><text class="t" x="140" y="290">접속 1</text>
+<rect class="box" x="480" y="260" width="200" height="60" rx="14"/><text class="t" x="580" y="290">접속 2</text>
+<line class="flow" x1="140" y1="256" x2="140" y2="214" marker-end="url(#p)"/>
+<line class="flow" x1="160" y1="146" x2="290" y2="114" marker-end="url(#p)"/>
+<line class="flow" x1="430" y1="114" x2="560" y2="146" marker-end="url(#p)"/>
+<line class="flow" x1="580" y1="214" x2="580" y2="256" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="345" width="640" height="90" rx="14"/><text class="t" x="360" y="381">접속 1 → 접속 2 : 4홉</text><text class="ts" x="360" y="417">가지가 다르면 코어까지 올라간다</text>
+<text class="l" x="40" y="490" style="font-weight:700">② 스파인-리프</text>
+<rect class="res" x="100" y="520" width="200" height="60" rx="14"/><text class="t" x="200" y="550">스파인 1</text>
+<rect class="res" x="420" y="520" width="200" height="60" rx="14"/><text class="t" x="520" y="550">스파인 2</text>
+<line class="solid" x1="130" y1="676" x2="500" y2="584" style="stroke-width:3"/>
+<line class="solid" x1="360" y1="676" x2="215" y2="584" style="stroke-width:3"/>
+<line class="solid" x1="360" y1="676" x2="505" y2="584" style="stroke-width:3"/>
+<line class="solid" x1="590" y1="676" x2="540" y2="584" style="stroke-width:3"/>
+<line class="flow" x1="130" y1="676" x2="190" y2="586" marker-end="url(#p)"/>
+<line class="flow" x1="212" y1="586" x2="580" y2="676" marker-end="url(#p)"/>
+<rect class="box" x="30" y="680" width="200" height="60" rx="14"/><text class="t" x="130" y="710">리프 1</text>
+<rect class="box" x="260" y="680" width="200" height="60" rx="14"/><text class="t" x="360" y="710">리프 2</text>
+<rect class="box" x="490" y="680" width="200" height="60" rx="14"/><text class="t" x="590" y="710">리프 3</text>
+<rect class="ok" x="40" y="775" width="640" height="90" rx="14"/><text class="t" x="360" y="811">리프 1 → 리프 3 : 2홉</text><text class="ts" x="360" y="847">어느 리프 사이든 홉 수가 같다</text>
+<text class="cap" x="360" y="905">모든 리프가 모든 스파인에 연결된다</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="80" y="30" width="560" height="100" rx="14"/><text class="t" x="360" y="62">응답 헤더의 정책</text><text class="ts" x="360" y="100">script-src 'nonce-r4nd0m'</text>
+<line class="flow" x1="150" y1="134" x2="150" y2="192" marker-end="url(#p)"/>
+<line class="flow" x1="570" y1="134" x2="570" y2="192" marker-end="url(#p)"/>
+<text class="w" x="360" y="174" text-anchor="middle">브라우저가 검사</text>
+<rect class="box" x="40" y="200" width="310" height="140" rx="14"/><text class="t" x="195" y="232">서버가 넣은 것</text><text class="ts" x="195" y="274">&lt;script</text><text class="ts" x="195" y="312">nonce="r4nd0m"&gt;</text>
+<rect class="box" x="370" y="200" width="310" height="140" rx="14"/><text class="t" x="525" y="232">공격자가 주입</text><text class="ts" x="525" y="274">&lt;script&gt;</text><text class="ts" x="525" y="312">nonce 없음</text>
+<line class="flow" x1="195" y1="344" x2="195" y2="412" marker-end="url(#p)"/><text class="g" x="213" y="388">일치</text>
+<line class="flowr" x1="525" y1="344" x2="525" y2="412" marker-end="url(#rd)"/><text class="r" x="543" y="388">불일치</text>
+<rect class="ok" x="40" y="420" width="310" height="80" rx="14"/><text class="t" x="195" y="460">실행</text>
+<rect class="bad" x="370" y="420" width="310" height="80" rx="14"/><text class="t" x="525" y="460">차단</text>
+<text class="cap" x="360" y="574">주입에 성공해도 nonce를 모르면 실행되지 않는다</text>
+</svg>

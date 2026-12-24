@@ -1,0 +1,14 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="200" height="90" rx="14"/><text class="t" x="140" y="75">New</text>
+<rect class="box" x="480" y="30" width="200" height="90" rx="14"/><text class="t" x="580" y="75">Terminated</text>
+<rect class="box" x="40" y="190" width="200" height="110" rx="14"/><text class="t" x="140" y="245">Ready</text>
+<rect class="ok" x="480" y="190" width="200" height="110" rx="14"/><text class="t" x="580" y="245">Running</text>
+<rect class="res" x="260" y="370" width="200" height="90" rx="14"/><text class="t" x="360" y="415">Waiting</text>
+<line class="flow" x1="140" y1="122" x2="140" y2="186" marker-end="url(#p)"/><text class="w" x="158" y="156">승인</text>
+<line class="flow" x1="244" y1="222" x2="476" y2="222" marker-end="url(#p)"/><text class="w" x="360" y="205" text-anchor="middle">디스패치</text>
+<line class="flow" x1="476" y1="268" x2="244" y2="268" marker-end="url(#p)"/><text class="w" x="360" y="304" text-anchor="middle">시간 만료</text>
+<line class="flow" x1="580" y1="186" x2="580" y2="124" marker-end="url(#p)"/><text class="w" x="598" y="156">종료</text>
+<path class="flow" d="M580,304 C580,380 530,415 464,415" marker-end="url(#p)"/><text class="w" x="592" y="372">I/O 요청</text>
+<path class="flow" d="M256,415 C190,415 140,380 140,304" marker-end="url(#p)"/><text class="w" x="24" y="440">I/O 완료</text>
+<text class="cap" x="360" y="508">CPU를 쓰는 상태는 Running 하나뿐이다</text>
+</svg>

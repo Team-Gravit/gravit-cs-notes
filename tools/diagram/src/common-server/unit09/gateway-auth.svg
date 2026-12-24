@@ -1,0 +1,13 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="20" width="300" height="70" rx="14"/><text class="t" x="360" y="55">클라이언트</text>
+<line class="flow" x1="360" y1="92" x2="360" y2="142" marker-end="url(#p)"/><text class="w" x="378" y="126">요청 + 토큰</text>
+<rect class="box" x="110" y="150" width="500" height="110" rx="14"/><text class="t" x="360" y="185">API Gateway</text><text class="ts" x="360" y="225">토큰 검증, 무효 요청 차단</text>
+<line class="flow" x1="220" y1="262" x2="190" y2="352" marker-end="url(#p)"/>
+<line class="flow" x1="500" y1="262" x2="530" y2="352" marker-end="url(#p)"/>
+<text class="w" x="360" y="315" text-anchor="middle">토큰 전달</text>
+<rect class="box" x="30" y="360" width="300" height="130" rx="14"/><text class="t" x="180" y="395">주문 서비스</text><text class="ts" x="180" y="435">토큰 재검증</text><text class="ts" x="180" y="467">+ 소유권 검사</text>
+<rect class="box" x="390" y="360" width="300" height="130" rx="14"/><text class="t" x="540" y="395">결제 서비스</text><text class="ts" x="540" y="435">토큰 재검증</text><text class="ts" x="540" y="467">+ 권한 검사</text>
+<line class="solid" x1="334" y1="425" x2="386" y2="425"/><text class="l" x="360" y="535" text-anchor="middle">서비스끼리는 mTLS로 상대를 확인</text>
+<line class="tick" x1="360" y1="432" x2="360" y2="505"/>
+<text class="cap" x="360" y="585">내부에서 온 요청이라는 이유로 믿지 않는다</text>
+</svg>

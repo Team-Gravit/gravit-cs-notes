@@ -1,0 +1,16 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="300" height="80" rx="14"/><text class="t" x="180" y="70">주 토픽</text>
+<rect class="box" x="30" y="180" width="300" height="80" rx="14"/><text class="t" x="180" y="220">컨슈머</text>
+<rect class="ok" x="450" y="180" width="240" height="80" rx="14"/><text class="t" x="570" y="220">오프셋 커밋</text>
+<line class="flow" x1="180" y1="114" x2="180" y2="172" marker-end="url(#p)"/>
+<line class="solid" x1="334" y1="220" x2="442" y2="220" marker-end="url(#k)"/><text class="g" x="388" y="202" text-anchor="middle">성공</text>
+<rect class="res" x="30" y="350" width="300" height="80" rx="14"/><text class="t" x="180" y="390">재시도 토픽</text>
+<rect class="bad" x="30" y="540" width="300" height="80" rx="14"/><text class="t" x="180" y="580">DLQ</text>
+<rect class="box" x="450" y="540" width="240" height="80" rx="14"/><text class="t" x="570" y="580">알림·분석</text>
+<line class="flowr" x1="180" y1="264" x2="180" y2="342" marker-end="url(#rd)"/><text class="r" x="162" y="312" text-anchor="end">일시 오류</text>
+<line class="flowr" x1="180" y1="434" x2="180" y2="532" marker-end="url(#rd)"/><text class="r" x="162" y="492" text-anchor="end">상한 초과</text>
+<path class="flowr" d="M290,264 C470,330 470,480 292,534" marker-end="url(#rd)"/>
+<text class="r" x="450" y="376">재시도해도</text><text class="r" x="450" y="412">안 되는 오류</text>
+<line class="solid" x1="334" y1="580" x2="442" y2="580" marker-end="url(#k)"/>
+<text class="cap" x="360" y="670">실패한 메시지를 옮겨 뒤의 처리를 막지 않는다</text>
+</svg>

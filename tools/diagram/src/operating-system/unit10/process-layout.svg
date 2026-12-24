@@ -1,0 +1,10 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="360" y="34" text-anchor="middle">높은 주소</text>
+<rect class="res" x="40" y="52" width="640" height="92" rx="14"/><text class="t" x="360" y="82">스택 ↓</text><text class="ts" x="360" y="118" style="font-weight:500;fill:#555">지역 변수·매개변수·복귀 주소</text>
+<rect class="ghost" x="40" y="164" width="640" height="92" rx="14"/><text class="ts" x="360" y="210" style="fill:#666">빈 공간 (서로를 향해 자란다)</text>
+<rect class="res" x="40" y="276" width="640" height="92" rx="14"/><text class="t" x="360" y="306">힙 ↑</text><text class="ts" x="360" y="342" style="font-weight:500;fill:#555">malloc·new로 만든 객체</text>
+<rect class="box" x="40" y="388" width="640" height="92" rx="14"/><text class="t" x="360" y="418">데이터</text><text class="ts" x="360" y="454" style="font-weight:500;fill:#555">전역 변수·정적 변수</text>
+<rect class="box" x="40" y="500" width="640" height="92" rx="14"/><text class="t" x="360" y="530">코드</text><text class="ts" x="360" y="566" style="font-weight:500;fill:#555">기계어 명령어</text>
+<text class="m" x="360" y="626" text-anchor="middle">낮은 주소</text>
+<text class="cap" x="360" y="668">스택과 힙은 빈 공간을 사이에 두고 마주 자란다</text>
+</svg>

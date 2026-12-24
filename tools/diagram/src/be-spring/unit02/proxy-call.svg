@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="190" y="30" width="340" height="70" rx="14"/><text class="t" x="360" y="65">클라이언트 (다른 빈)</text>
+<line class="flow" x1="360" y1="102" x2="360" y2="178" marker-end="url(#p)"/><text class="w" x="380" y="142">createOrder() 호출</text>
+<rect class="res" x="90" y="180" width="540" height="180" rx="14"/>
+<text class="t" x="360" y="212">프록시 (OrderService$$SpringCGLIB)</text>
+<text class="ts" x="360" y="256">① Advice 전처리 (트랜잭션 시작)</text>
+<text class="ts" x="360" y="296">② 원본에 위임</text>
+<text class="ts" x="360" y="336">③ Advice 후처리 (커밋·롤백)</text>
+<line class="solid" x1="360" y1="362" x2="360" y2="418" marker-end="url(#k)"/><text class="l" x="380" y="392">위임</text>
+<rect class="box" x="190" y="420" width="340" height="70" rx="14"/><text class="t" x="360" y="455">원본 OrderService</text>
+<text class="cap" x="360" y="535">주입되는 것은 원본이 아니라 프록시다</text>
+</svg>

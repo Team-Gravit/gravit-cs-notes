@@ -1,0 +1,20 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="40" y="30" width="220" height="76" rx="14"/><text class="t" x="150" y="68">Active</text>
+<rect class="box" x="40" y="206" width="220" height="76" rx="14"/><text class="t" x="150" y="244">Inactive</text>
+<rect class="box" x="40" y="382" width="220" height="76" rx="14"/><text class="t" x="150" y="420">Background</text>
+<rect class="res" x="40" y="558" width="220" height="76" rx="14"/><text class="t" x="150" y="596">Suspended</text>
+<rect class="ghost" x="460" y="558" width="220" height="76" rx="14"/><text class="t" x="570" y="596">Not Running</text>
+<line class="flow" x1="100" y1="110" x2="100" y2="200" marker-end="url(#p)"/>
+<line class="flow" x1="200" y1="202" x2="200" y2="112" marker-end="url(#p)"/>
+<text class="l" x="275" y="138">↓ 홈·전화 수신</text><text class="l" x="275" y="176">↑ 준비 완료</text>
+<line class="flow" x1="100" y1="286" x2="100" y2="376" marker-end="url(#p)"/>
+<line class="flow" x1="200" y1="378" x2="200" y2="288" marker-end="url(#p)"/>
+<text class="l" x="275" y="314">↓ 화면에서 사라짐</text><text class="l" x="275" y="352">↑ 앱으로 복귀</text>
+<line class="flow" x1="100" y1="462" x2="100" y2="552" marker-end="url(#p)"/>
+<text class="l" x="275" y="508">↓ 유예 시간 종료</text>
+<line class="flowr" x1="264" y1="596" x2="452" y2="596" marker-end="url(#rd)"/>
+<text class="r" x="358" y="570" text-anchor="middle">메모리 부족</text><text class="r" x="358" y="626" text-anchor="middle">조용히 종료</text>
+<path class="flow" d="M640,554 L640,244 L270,244" marker-end="url(#p)"/>
+<text class="w" x="455" y="222" text-anchor="middle">실행</text>
+<text class="cap" x="360" y="690">Suspended에서는 코드가 멈춘다</text>
+</svg>

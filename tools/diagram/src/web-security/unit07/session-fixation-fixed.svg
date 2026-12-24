@@ -1,0 +1,8 @@
+<svg width="720" height="510" viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="64">① 피해자가 evil99로 로그인</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">공격자가 심어 둔 ID</text>
+<line class="flow" x1="360" y1="134" x2="360" y2="168" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="174" width="640" height="100" rx="14"/><text class="t" x="360" y="208">② 서버가 새 ID xk29fj 발급</text><text class="ts" x="360" y="244" style="font-weight:500;fill:#555">evil99는 폐기, 인증은 새 ID에 기록</text>
+<line class="flow" x1="360" y1="278" x2="360" y2="312" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="318" width="640" height="100" rx="14"/><text class="t" x="360" y="352">③ 공격자의 evil99 요청</text><text class="ts" x="360" y="388" style="font-weight:500;fill:#555">인증되지 않은 ID라 거부</text>
+<text class="cap" x="360" y="472">로그인 순간 ID가 바뀌면 심어 둔 값은 쓸모없다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="460" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① VPN만 쓸 때 (서버와는 HTTP)</text>
+<rect class="box" x="30" y="60" width="170" height="80" rx="14"/><text class="t" x="115" y="86">재택</text><text class="ts" x="115" y="118" style="font-weight:500;fill:#555">노트북</text>
+<rect class="res" x="275" y="60" width="170" height="80" rx="14"/><text class="t" x="360" y="86">VPN</text><text class="ts" x="360" y="118" style="font-weight:500;fill:#555">게이트웨이</text>
+<rect class="box" x="520" y="60" width="170" height="80" rx="14"/><text class="t" x="605" y="86">사내</text><text class="ts" x="605" y="118" style="font-weight:500;fill:#555">서버</text>
+<line class="solid" x1="204" y1="100" x2="271" y2="100" marker-end="url(#k)"/><text class="l" x="238" y="180" text-anchor="middle">터널 암호화</text>
+<line class="flowr" x1="449" y1="100" x2="516" y2="100" marker-end="url(#rd)"/><text class="r" x="483" y="180" text-anchor="middle">평문 구간</text>
+<text class="l" x="40" y="266" style="font-weight:700">② 서버와도 HTTPS(TLS)일 때</text>
+<rect class="box" x="30" y="290" width="170" height="80" rx="14"/><text class="t" x="115" y="316">재택</text><text class="ts" x="115" y="348" style="font-weight:500;fill:#555">노트북</text>
+<rect class="res" x="275" y="290" width="170" height="80" rx="14"/><text class="t" x="360" y="316">VPN</text><text class="ts" x="360" y="348" style="font-weight:500;fill:#555">게이트웨이</text>
+<rect class="box" x="520" y="290" width="170" height="80" rx="14"/><text class="t" x="605" y="316">사내</text><text class="ts" x="605" y="348" style="font-weight:500;fill:#555">서버</text>
+<line class="solid" x1="204" y1="330" x2="271" y2="330" marker-end="url(#k)"/>
+<line class="solid" x1="449" y1="330" x2="516" y2="330" marker-end="url(#k)"/>
+<text class="l" x="360" y="410" text-anchor="middle">끝에서 끝까지 TLS 암호화</text>
+<text class="cap" x="360" y="446">VPN은 게이트웨이까지만, TLS는 서버 끝까지 감싼다</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">FTP 클라이언트</text>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">FTP 서버</text>
+<line class="tick" x1="190" y1="94" x2="190" y2="500"/>
+<line class="tick" x1="530" y1="94" x2="530" y2="500"/>
+<line class="flow" x1="194" y1="170" x2="522" y2="170" marker-end="url(#p)"/><text class="w" x="360" y="140" text-anchor="middle">① 제어 연결 21번</text>
+<line class="flow" x1="194" y1="270" x2="522" y2="270" marker-end="url(#p)"/><text class="w" x="360" y="240" text-anchor="middle">② RETR a.zip</text>
+<line class="solid" x1="526" y1="370" x2="198" y2="370" marker-end="url(#k)"/><text class="l" x="360" y="340" text-anchor="middle">③ 파일 내용 전송</text>
+<rect class="ok" x="150" y="425" width="420" height="70" rx="14"/><text class="t" x="360" y="460">④ 데이터 연결 닫힘 = 끝</text>
+<text class="cap" x="360" y="545">제어는 유지, 데이터는 전송마다 닫힌다</text>
+</svg>

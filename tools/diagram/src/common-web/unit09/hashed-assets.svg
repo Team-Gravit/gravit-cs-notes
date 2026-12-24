@@ -1,0 +1,13 @@
+<svg width="720" height="586" viewBox="0 0 720 586" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① 고정 URL: app.js + max-age=86400</text>
+<rect class="box" x="30" y="66" width="270" height="96" rx="14"/><text class="ts" x="165" y="96">새 HTML</text><text class="ts" x="165" y="132">app.js를 참조</text>
+<rect class="bad" x="420" y="66" width="270" height="96" rx="14"/><text class="ts" x="555" y="96">캐시의 옛 app.js</text><text class="ts" x="555" y="132">아직 신선함</text>
+<path class="flowr" d="M304,114 L412,114" marker-end="url(#rd)"/>
+<text class="r" x="360" y="208" text-anchor="middle">새 HTML + 옛 JS → 화면 오류 위험</text>
+<text class="l" x="30" y="286" style="font-weight:700">② 해시 URL: app.[해시].js</text>
+<rect class="box" x="30" y="308" width="270" height="96" rx="14"/><text class="ts" x="165" y="338">새 HTML</text><text class="ts" x="165" y="374">(no-cache)</text>
+<rect class="ok" x="420" y="308" width="270" height="96" rx="14"/><text class="ts" x="555" y="338">app.b82d10.js</text><text class="ts" x="555" y="374">새 URL → 새로 받음</text>
+<path class="flow" d="M304,356 L412,356" marker-end="url(#p)"/>
+<rect class="ghost" x="420" y="420" width="270" height="96" rx="14"/><text class="ts" x="555" y="450">app.3f9a2c.js</text><text class="ts" x="555" y="486">옛 캐시는 안 쓰임</text>
+<text class="cap" x="360" y="560">내용이 바뀌면 URL이 바뀌어 옛 캐시와 안 섞인다</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">엣지 서버</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">오리진 서버</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="bad" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① 요청 도착</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">캐시 없음 (미스)</text>
+<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="283.0">② 원본 응답</text>
+<rect class="ok" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="405.0">③ 사본 저장 후 응답</text>
+<rect class="ok" x="35.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="509.0">④ 같은 요청</text>
+<text class="ts" x="190" y="545.0" style="font-weight:500;fill:#555">캐시 있음 (히트)</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<text class="w" x="360.0" y="232.0" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">원본 요청</text>
+<path class="solid" d="M371.0,283.0 C361.0,283.0 361.0,405.0 351.0,405.0" marker-end="url(#k)"/>
+<text class="l" x="360.0" y="354.0" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">원본 전달</text>
+<text class="cap" x="360.0" y="630">히트면 오리진까지 가지 않는다</text>
+</svg>

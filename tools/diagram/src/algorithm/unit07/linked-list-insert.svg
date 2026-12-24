@@ -1,0 +1,20 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 위치 찾기: 앞에서부터 비교</text>
+<rect class="res" x="40" y="60" width="130" height="70" rx="14"/><text class="t" x="105" y="95">12</text>
+<rect class="res" x="295" y="60" width="130" height="70" rx="14"/><text class="t" x="360" y="95">25</text>
+<rect class="ghost" x="550" y="60" width="130" height="70" rx="14"/><text class="t" x="615" y="95">64</text>
+<line class="solid" x1="174" y1="95" x2="291" y2="95" marker-end="url(#k)"/>
+<line class="solid" x1="429" y1="95" x2="546" y2="95" marker-end="url(#k)"/>
+<text class="g" x="105" y="170" text-anchor="middle">22 &gt; 12 계속</text>
+<text class="r" x="360" y="170" text-anchor="middle">22 &lt; 25 멈춤</text>
+<text class="l" x="40" y="240" style="font-weight:700">② 연결 바꾸기: 링크 두 개</text>
+<rect class="res" x="40" y="260" width="130" height="70" rx="14"/><text class="t" x="105" y="295">12</text>
+<rect class="ok" x="295" y="260" width="130" height="70" rx="14"/><text class="t" x="360" y="295">22</text>
+<rect class="res" x="550" y="260" width="130" height="70" rx="14"/><text class="t" x="615" y="295">25</text>
+<line class="solid" x1="174" y1="295" x2="291" y2="295" marker-end="url(#k)"/>
+<line class="solid" x1="429" y1="295" x2="546" y2="295" marker-end="url(#k)"/>
+<text class="w" x="232" y="268" text-anchor="middle">링크①</text>
+<text class="w" x="488" y="268" text-anchor="middle">링크②</text>
+<rect class="bad" x="40" y="380" width="640" height="80" rx="14"/><text class="ts" x="360" y="420">탐색은 순차 비교 그대로 → 전체 O(n²)</text>
+<text class="cap" x="360" y="510">이동은 O(1)로 줄지만 위치 찾기는 줄지 않는다</text>
+</svg>

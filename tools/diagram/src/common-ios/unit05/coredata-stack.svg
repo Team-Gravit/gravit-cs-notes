@@ -1,0 +1,17 @@
+<svg width="720" height="625" viewBox="0 0 720 625" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="10" y="20" width="700" height="530" rx="20"/>
+<text class="l" x="30" y="58" style="font-weight:700">NSPersistentContainer</text>
+<rect class="box" x="30" y="85" width="315" height="100" rx="14"/><text class="t" x="187" y="120">viewContext</text><text class="ts" x="187" y="156" style="font-weight:500;fill:#555">메인 큐</text>
+<rect class="box" x="375" y="85" width="315" height="100" rx="14"/><text class="t" x="532" y="120">background</text><text class="ts" x="532" y="156" style="font-weight:500;fill:#555">private 큐</text>
+<line class="flow" x1="187" y1="187" x2="187" y2="258" marker-end="url(#p)"/>
+<line class="flow" x1="532" y1="187" x2="532" y2="258" marker-end="url(#p)"/>
+<text class="w" x="360" y="232" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">fetch · save()</text>
+<rect class="box" x="30" y="260" width="660" height="100" rx="14"/><text class="t" x="360" y="295">NSPersistentStoreCoordinator</text><text class="ts" x="360" y="331" style="font-weight:500;fill:#555">저장소와의 연결</text>
+<rect class="box" x="30" y="435" width="395" height="100" rx="14"/><text class="t" x="227" y="470">NSManagedObjectModel</text><text class="ts" x="227" y="506" style="font-weight:500;fill:#555">엔티티·속성·관계 정의</text>
+<rect class="res" x="450" y="435" width="240" height="100" rx="14"/><text class="t" x="570" y="470">SQLite 파일</text><text class="ts" x="570" y="506" style="font-weight:500;fill:#555">저장소</text>
+<line class="solid" x1="227" y1="433" x2="227" y2="368" marker-end="url(#k)"/>
+<text class="l" x="243" y="404">구조 정의</text>
+<line class="flow" x1="570" y1="362" x2="570" y2="427" marker-end="url(#p)"/>
+<text class="w" x="548" y="404" text-anchor="end">읽기·쓰기</text>
+<text class="cap" x="360" y="590">컨텍스트에서 저장하면 코디네이터가 파일에 쓴다</text>
+</svg>

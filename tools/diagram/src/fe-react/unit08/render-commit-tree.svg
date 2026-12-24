@@ -1,0 +1,10 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="62">current 트리</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">지금 화면에 보이는 결과</text>
+<line class="flow" x1="360" y1="124" x2="360" y2="172" marker-end="url(#p)"/><text class="w" x="380" y="154">복사해서 시작</text>
+<rect class="box" x="40" y="178" width="640" height="110" rx="14"/><text class="t" x="360" y="214">work-in-progress 트리</text><text class="ts" x="360" y="252" style="font-weight:500;fill:#555">렌더 단계: 새 결과 계산 (DOM 그대로)</text>
+<line class="flow" x1="190" y1="292" x2="190" y2="340" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="292" x2="530" y2="340" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="346" width="300" height="140" rx="14"/><text class="t" x="190" y="380">끝까지 완료</text><text class="ts" x="190" y="416" style="font-weight:500;fill:#555">커밋: DOM에</text><text class="ts" x="190" y="452" style="font-weight:500;fill:#555">한 번에 반영</text>
+<rect class="bad" x="380" y="346" width="300" height="140" rx="14"/><text class="t" x="530" y="380">급한 갱신 도착</text><text class="ts" x="530" y="416" style="font-weight:500;fill:#555">트리를 버림</text><text class="ts" x="530" y="452" style="font-weight:500;fill:#555">DOM은 그대로</text>
+<text class="cap" x="360" y="535">커밋 전에는 화면에 닿지 않아 버려도 안전하다</text>
+</svg>

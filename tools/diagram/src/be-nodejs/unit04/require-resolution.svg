@@ -1,0 +1,14 @@
+<svg width="720" height="880" viewBox="0 0 720 880"xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="l" x="64" y="70" style="font-weight:700">① 코어 모듈인가? (fs, path)</text><text class="m" x="64" y="108">맞으면 여기서 끝 (같은 이름보다 우선)</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="188" marker-end="url(#p)"/><text class="w" x="380" y="168">아니면</text>
+<rect class="box" x="40" y="196" width="640" height="100" rx="14"/><text class="l" x="64" y="236" style="font-weight:700">② ./  ../  / 로 시작하는가?</text><text class="m" x="64" y="274">그 경로를 파일 → 폴더(index) 순으로</text>
+<line class="flow" x1="360" y1="298" x2="360" y2="354" marker-end="url(#p)"/><text class="w" x="380" y="334">아니면</text>
+<rect class="box" x="40" y="362" width="640" height="100" rx="14"/><text class="l" x="64" y="402" style="font-weight:700">③ 그 외 (lodash 같은 패키지 이름)</text><text class="m" x="64" y="440">위 폴더로 올라가며 node_modules 확인</text>
+<line class="solid" x1="360" y1="464" x2="360" y2="518" marker-end="url(#k)"/>
+<rect class="res" x="100" y="526" width="520" height="64" rx="14"/><text class="ts" x="360" y="558">/app/src/node_modules/lodash</text>
+<line class="flow" x1="360" y1="592" x2="360" y2="630" marker-end="url(#p)"/><text class="w" x="380" y="618">없으면</text>
+<rect class="res" x="100" y="638" width="520" height="64" rx="14"/><text class="ts" x="360" y="670">/app/node_modules/lodash</text>
+<line class="flow" x1="360" y1="704" x2="360" y2="742" marker-end="url(#p)"/><text class="w" x="380" y="730">없으면</text>
+<rect class="res" x="100" y="750" width="520" height="64" rx="14"/><text class="ts" x="360" y="782">/node_modules/lodash</text>
+<text class="cap" x="360" y="866">처음 찾은 곳에서 멈춘다 — 가까운 쪽이 이긴다</text>
+</svg>

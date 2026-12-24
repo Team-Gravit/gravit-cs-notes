@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 스크롤 전: 화면에 View 3개</text>
+<rect class="box" x="40" y="60" width="200" height="96" rx="14"/><text class="t" x="140" y="90">View A</text><text class="ts" x="140" y="126">item 20</text>
+<rect class="box" x="260" y="60" width="200" height="96" rx="14"/><text class="t" x="360" y="90">View B</text><text class="ts" x="360" y="126">item 21</text>
+<rect class="box" x="480" y="60" width="200" height="96" rx="14"/><text class="t" x="580" y="90">View C</text><text class="ts" x="580" y="126">item 22</text>
+<line class="flow" x1="360" y1="170" x2="360" y2="238" marker-end="url(#p)"/><text class="w" x="380" y="208">한 칸 스크롤</text>
+<text class="l" x="40" y="280" style="font-weight:700">② 스크롤 후: item 20이 화면 밖으로</text>
+<rect class="box" x="40" y="300" width="200" height="96" rx="14"/><text class="t" x="140" y="330">View B</text><text class="ts" x="140" y="366">item 21</text>
+<rect class="box" x="260" y="300" width="200" height="96" rx="14"/><text class="t" x="360" y="330">View C</text><text class="ts" x="360" y="366">item 22</text>
+<rect class="ok" x="480" y="300" width="200" height="96" rx="14"/><text class="t" x="580" y="330">View A</text><text class="ts" x="580" y="366">item 23</text>
+<rect class="res" x="40" y="430" width="640" height="76" rx="14"/><text class="ts" x="360" y="468">데이터 1,000개는 값으로만 존재</text>
+<text class="cap" x="360" y="542">새로 만들지 않고 View A에 item 23을 다시 바인딩한다</text>
+</svg>

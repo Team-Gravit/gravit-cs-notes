@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">Stack: Equatable where Element: Equatable</text>
+<text class="l" x="40" y="94" style="font-weight:700">① Element가 조건을 만족</text>
+<rect class="box" x="40" y="114" width="220" height="100" rx="14"/><text class="t" x="150" y="150">Stack&lt;Int&gt;</text><text class="ts" x="150" y="188" style="font-weight:500;fill:#555">Int: Equatable</text>
+<line class="solid" x1="266" y1="164" x2="404" y2="164" marker-end="url(#k)"/>
+<rect class="ok" x="410" y="114" width="270" height="100" rx="14"/><text class="t" x="545" y="150">Equatable 채택</text><text class="ts" x="545" y="188" style="font-weight:500;fill:#555">a == b 사용 가능</text>
+<text class="l" x="40" y="290" style="font-weight:700">② Element가 조건을 못 만족</text>
+<rect class="box" x="40" y="310" width="220" height="100" rx="14"/><text class="t" x="150" y="346">Stack&lt;Cat&gt;</text><text class="ts" x="150" y="384" style="font-weight:500;fill:#555">Equatable 아님</text>
+<line class="flowr" x1="266" y1="360" x2="404" y2="360" marker-end="url(#rd)"/>
+<rect class="bad" x="410" y="310" width="270" height="100" rx="14"/><text class="t" x="545" y="346">채택 안 됨</text><text class="ts" x="545" y="384" style="font-weight:500;fill:#555">a == b 컴파일 오류</text>
+<text class="cap" x="360" y="480">Stack 자체는 항상 쓸 수 있고, ==만 조건부로 열린다</text>
+<text class="cap" x="360" y="520">조건은 타입 인자마다 따로 판정된다</text>
+</svg>

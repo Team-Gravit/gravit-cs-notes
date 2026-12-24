@@ -1,0 +1,11 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34" style="font-weight:700">① 기본 상태 — 클래스가 final</text>
+<rect class="bad" x="110" y="54" width="500" height="96" rx="14"/><text class="t" x="360" y="86">UserService</text><text class="ts" x="360" y="122" style="font-weight:500;fill:#555">final class (Kotlin 기본값)</text>
+<line class="flowr" x1="360" y1="226" x2="360" y2="156" marker-end="url(#rd)"/><text class="r" x="378" y="190" style="paint-order:stroke;stroke:#fff;stroke-width:8px">✕ 상속 불가</text>
+<rect class="ghost" x="110" y="230" width="500" height="96" rx="14"/><text class="t" x="360" y="262">프록시 (하위 클래스)</text><text class="ts" x="360" y="298" style="font-weight:500;fill:#555">생성 실패</text>
+<text class="l" x="40" y="388" style="font-weight:700">② all-open 적용 — 컴파일 때 open</text>
+<rect class="ok" x="110" y="408" width="500" height="96" rx="14"/><text class="t" x="360" y="440">UserService</text><text class="ts" x="360" y="476" style="font-weight:500;fill:#555">open class (final 제거됨)</text>
+<line class="flow" x1="360" y1="580" x2="360" y2="510" marker-end="url(#p)"/><text class="w" x="378" y="544" style="paint-order:stroke;stroke:#fff;stroke-width:8px">상속(extends)</text>
+<rect class="ok" x="110" y="584" width="500" height="96" rx="14"/><text class="t" x="360" y="616">프록시 (하위 클래스)</text><text class="ts" x="360" y="652" style="font-weight:500;fill:#555">메서드 호출을 가로채 부가 기능 실행</text>
+<text class="cap" x="360" y="730">프록시는 대상 클래스를 상속해 만들므로 final이면 만들 수 없다</text>
+</svg>

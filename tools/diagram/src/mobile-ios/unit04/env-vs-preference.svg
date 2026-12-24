@@ -1,0 +1,9 @@
+<svg width="720" height="490" viewBox="0 0 720 490" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="80" rx="14"/><text class="t" x="360" y="70">부모 뷰</text>
+<rect class="box" x="210" y="330" width="300" height="80" rx="14"/><text class="t" x="360" y="370">자식 뷰</text>
+<line class="flow" x1="70" y1="125" x2="70" y2="315" marker-end="url(#p)"/>
+<text class="w" x="96" y="190">Environment</text><text class="l" x="96" y="232">부모 → 자손</text><text class="m" x="96" y="274">값을 내려보냄</text>
+<line class="flow" x1="650" y1="315" x2="650" y2="125" marker-end="url(#p)"/>
+<text class="w" x="624" y="190" text-anchor="end">PreferenceKey</text><text class="l" x="624" y="232" text-anchor="end">자식 → 조상</text><text class="m" x="624" y="274" text-anchor="end">값을 올려보냄</text>
+<text class="cap" x="360" y="462">환경은 아래로 흐르고, 선호값은 위로 모인다</text>
+</svg>

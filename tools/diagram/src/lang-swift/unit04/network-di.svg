@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="80" rx="14"/><text class="t" x="360" y="70">ProfileViewModel</text>
+<line class="solid" x1="360" y1="112" x2="360" y2="176" marker-end="url(#k)"/>
+<text class="l" x="376" y="152">프로토콜에만 의존</text>
+<rect class="res" x="140" y="180" width="440" height="80" rx="14"/><text class="t" x="360" y="220">UserFetching (프로토콜)</text>
+<line class="flow" x1="180" y1="336" x2="258" y2="268" marker-end="url(#p)"/>
+<line class="flow" x1="540" y1="336" x2="462" y2="268" marker-end="url(#p)"/>
+<text class="w" x="200" y="302" text-anchor="end">채택</text>
+<text class="w" x="520" y="302">채택</text>
+<rect class="ok" x="40" y="340" width="280" height="100" rx="14"/><text class="t" x="180" y="376">APIClient</text><text class="ts" x="180" y="412" style="font-weight:500;fill:#555">앱 실행 시 주입</text>
+<rect class="box" x="400" y="340" width="280" height="100" rx="14"/><text class="t" x="540" y="376">MockFetcher</text><text class="ts" x="540" y="412" style="font-weight:500;fill:#555">테스트에서 주입</text>
+<text class="cap" x="360" y="508">호출하는 쪽은 그대로, 구현만 바꿔 끼운다</text>
+</svg>

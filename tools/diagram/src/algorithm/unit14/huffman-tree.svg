@@ -1,0 +1,28 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<g class="solid">
+<line x1="230" y1="80" x2="100" y2="140"/><line x1="230" y1="80" x2="355" y2="140"/>
+<line x1="355" y1="200" x2="180" y2="260"/><line x1="355" y1="200" x2="530" y2="260"/>
+<line x1="180" y1="320" x2="100" y2="380"/><line x1="180" y1="320" x2="260" y2="380"/>
+<line x1="530" y1="320" x2="440" y2="380"/><line x1="530" y1="320" x2="620" y2="380"/>
+<line x1="440" y1="440" x2="370" y2="500"/><line x1="440" y1="440" x2="510" y2="500"/>
+</g>
+<g class="w" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">
+<text x="145" y="118">0</text><text x="322" y="118">1</text>
+<text x="240" y="238">0</text><text x="468" y="238">1</text>
+<text x="120" y="358">0</text><text x="240" y="358">1</text>
+<text x="470" y="358">0</text><text x="590" y="358">1</text>
+<text x="390" y="478">0</text><text x="490" y="478">1</text>
+</g>
+<rect class="res" x="190" y="20" width="80" height="60" rx="14"/><text class="t" x="230" y="50">100</text>
+<rect class="box" x="50" y="140" width="100" height="60" rx="14"/><text class="t" x="100" y="170">a 45</text>
+<rect class="res" x="315" y="140" width="80" height="60" rx="14"/><text class="t" x="355" y="170">55</text>
+<rect class="res" x="140" y="260" width="80" height="60" rx="14"/><text class="t" x="180" y="290">25</text>
+<rect class="res" x="490" y="260" width="80" height="60" rx="14"/><text class="t" x="530" y="290">30</text>
+<rect class="box" x="50" y="380" width="100" height="60" rx="14"/><text class="t" x="100" y="410">c 12</text>
+<rect class="box" x="210" y="380" width="100" height="60" rx="14"/><text class="t" x="260" y="410">b 13</text>
+<rect class="res" x="400" y="380" width="80" height="60" rx="14"/><text class="t" x="440" y="410">14</text>
+<rect class="box" x="570" y="380" width="100" height="60" rx="14"/><text class="t" x="620" y="410">d 16</text>
+<rect class="box" x="320" y="500" width="100" height="60" rx="14"/><text class="t" x="370" y="530">f 5</text>
+<rect class="box" x="460" y="500" width="100" height="60" rx="14"/><text class="t" x="510" y="530">e 9</text>
+<text class="cap" x="360" y="612">빈도가 낮을수록 깊은 곳, 긴 코드에 놓인다</text>
+</svg>

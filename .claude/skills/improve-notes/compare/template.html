@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념노트 블라인드 비교 5</title>
+<meta name="claude:search" content="CS 개념노트 구간의 원래 버전과, 내용은 그대로 두고 실제 그림을 넣고 구조를 앞에 두고 문장을 줄인 버전을 블라인드로 비교하는 도구. 데드락, 트랜잭션 격리 수준 이상 현상, 커넥션 풀 노트 5개 구간을 다루며, 고른 뒤 어느 쪽이 원래 노트였는지 공개되고 결과를 마크다운으로 복사할 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a judging sheet for a team decision, calm and precise
+   IDEA a metro line map: each comparison is a station, the line fills as you judge
+   PICTURE the two notes side by side, read as real documents, with the station line above
+   COLOUR white ground, black line, A = signal blue, B = amber, grey for "비슷"
+   TYPE Figtree 800 for figures and labels + Noto Sans KR for Korean text
+   LAYOUT laptop: title, line, then A|B columns and a decision bar; phone: stacked A, B, decision */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8eaee);--mute:light-dark(#5b6270,#9aa3b2);--rule:light-dark(#e3e6eb,#262b34);--panel:light-dark(#f6f7f9,#161a21);--a:#0a5cff;--b:#ffb400;--same:light-dark(#9aa3b2,#5b6270);--code:light-dark(#f1f3f6,#1b2029)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font:800 clamp(30px,4vw,44px)/1.1 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.line{position:relative;overflow-x:auto;padding:22px 4px 6px}
+.track{display:flex;align-items:flex-start;min-width:760px;position:relative}
+.track::before{content:"";position:absolute;left:18px;right:18px;top:15px;height:8px;border-radius:4px;background:var(--ink)}
+.stn{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0 2px;position:relative;min-height:44px}
+.dot{width:38px;height:38px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);display:grid;place-items:center;font:800 14px "Figtree",sans-serif;transition:transform .15s}
+.stn.cur .dot{transform:scale(1.18);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}
+.stn.ca .dot{background:var(--a);color:#fff;border-color:var(--a)}
+.stn.cb .dot{background:var(--b);color:#111;border-color:var(--b)}
+.stn.cs .dot{background:var(--same);color:#111;border-color:var(--same)}
+.stn small{font-size:13px;line-height:1.3;color:var(--mute);text-align:center;max-width:9em}
+.stn.cur small{color:var(--ink);font-weight:700}
+.stn:focus-visible .dot{outline:3px solid var(--a);outline-offset:3px}
+.ctx{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:6px 0 16px}
+.ctx h2{font:800 24px/1.2 "Figtree","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+.ctx span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.side{border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.side.pick-a.A,.side.pick-b.B{box-shadow:0 0 0 3px var(--sel)}
+.side.A{--sel:var(--a)}.side.B{--sel:var(--b)}
+.tag{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.tag b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 15px "Figtree",sans-serif}
+.A .tag b{background:var(--a);color:#fff}.B .tag b{background:var(--b);color:#111}
+.tag em{font-style:normal;font-size:14px;color:var(--mute)}
+.tag em.rv{color:var(--ink);font-weight:700}
+.note{padding:6px 20px 18px;font-size:15.5px}
+.note h3{font:800 18px/1.35 "Noto Sans KR",sans-serif;margin:18px 0 8px}
+.note h4{font:800 21px/1.3 "Noto Sans KR",sans-serif;margin:16px 0 8px}
+.note p{margin:8px 0}
+.note ul,.note ol{padding-left:1.3em;margin:8px 0}
+.note li{margin:4px 0}
+.note code{font:13.5px "JetBrains Mono",monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note pre{font:13px/1.55 "JetBrains Mono",monospace;background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;margin:10px 0}
+.note pre code{background:none;padding:0}
+.note .tb{overflow-x:auto;margin:10px 0}
+.note table{border-collapse:collapse;width:100%;font-size:14px}
+.note th,.note td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+.note th{font-weight:700;border-bottom:2px solid var(--ink)}
+.note blockquote{margin:12px 0;padding:10px 14px;border-radius:8px;background:var(--panel);border-left:4px solid var(--mute)}
+.note .qa{border-left:4px solid var(--ink);padding:2px 0 2px 14px;margin:10px 0}
+.note .qa.f{margin-left:18px;border-left-color:var(--mute)}
+.note .qa p{margin:2px 0}
+.decide{margin-top:20px;border-top:8px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.btn.on.va{background:var(--a);border-color:var(--a);color:#fff}
+.btn.on.vb{background:var(--b);border-color:var(--b);color:#111}
+.btn.on.vs{background:var(--same);border-color:var(--same);color:#111}
+.lbl{font-weight:700;font-size:14px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:72px;font:16px/1.5 "Noto Sans KR",sans-serif;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.reveal{grid-column:1/-1;background:var(--panel);border-radius:10px;padding:14px 18px;display:none}
+.reveal.show{display:block}
+.reveal h3{margin:0 0 6px;font:800 17px/1.4 "Noto Sans KR",sans-serif}
+.reveal p{margin:6px 0}
+.nav{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:14px;align-self:center}
+#res{display:none}
+#res h2{font:800 28px/1.2 "Figtree","Noto Sans KR",sans-serif;margin:0 0 6px}
+.tally{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0 24px}
+.tally div{border-top:8px solid var(--c);padding-top:8px}
+.tally strong{font:800 clamp(30px,5vw,44px)/1 "Figtree",sans-serif;display:block}
+.tally span{color:var(--mute);font-size:14px}
+.bars{display:grid;gap:8px;margin:10px 0 24px;max-width:760px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--a)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.rtab{overflow-x:auto}
+.rtab table{border-collapse:collapse;width:100%;font-size:14px}
+.rtab th,.rtab td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+.rtab th{border-bottom:2px solid var(--ink)}
+.pill{display:inline-block;padding:1px 9px;border-radius:10px;font-weight:700;font-size:13px;white-space:nowrap}
+.p-cur{background:var(--panel);border:1px solid var(--mute)}
+.p-new{background:var(--a);color:#fff}
+.p-same{background:var(--same);color:#111}
+.copied{color:var(--mute);font-size:14px;margin-left:10px}
+@media(max-width:760px){.cols,.decide{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:8em minmax(0,1fr) 2.2em}}
+@media(max-width:600px){.tally{grid-template-columns:minmax(0,1fr)}.note{padding:4px 14px 14px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:4px"><div class="wrap">
+<h1>개념노트 블라인드 비교 — 원본과 개선본</h1>
+<p>각 쌍은 같은 노트의 <b>원본과 개선본</b>입니다. 어느 쪽인지와 줄 수는 고른 뒤에 공개됩니다. 개선본이 길어서 지치는지, 그림이 도움이 되는지도 메모에 적어 주세요.</p>
+<div class="line"><div class="track" id="track"></div></div>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap">
+<section id="pair">
+<div class="ctx"><h2 id="ttl"></h2><span id="src"></span></div>
+<div class="cols">
+<article class="side A" id="sA"><div class="tag"><b>A</b><em id="labA">버전 A</em></div><div class="note" id="nA"></div></article>
+<article class="side B" id="sB"><div class="tag"><b>B</b><em id="labB">버전 B</em></div><div class="note" id="nB"></div></article>
+</div>
+<div class="decide">
+<div>
+<p class="lbl">어느 쪽이 더 좋은 개념노트인가요?</p>
+<div class="btns">
+<button class="btn va" id="vA" type="button">A가 낫다</button>
+<button class="btn vs" id="vS" type="button">비슷하다</button>
+<button class="btn vb" id="vB" type="button">B가 낫다</button>
+</div>
+<p class="lbl" style="margin-top:16px">그렇게 느낀 이유 (여러 개 선택)</p>
+<div class="chips" id="chips"></div>
+</div>
+<div>
+<label class="lbl" for="memo" style="display:block">메모 (말로 설명하기 어려운 느낌도 그대로)</label>
+<textarea id="memo" placeholder="예: B가 길긴 한데 끝까지 읽게 된다"></textarea>
+</div>
+<div class="reveal" id="rev"></div>
+<div class="nav">
+<button class="btn" id="prev" type="button">이전</button>
+<span class="hint" id="hint">선택하면 정답 공개</span>
+<button class="btn" id="next" type="button">다음</button>
+</div>
+</div>
+</section>
+
+<section id="res">
+<h2>비교 결과</h2>
+<p style="color:var(--mute);margin:0">아래 내용을 복사해 대화에 붙여 주시면, 분량 규칙을 정하겠습니다.</p>
+<div class="tally" id="tally"></div>
+<p class="lbl">가장 많이 고른 이유</p>
+<div class="bars" id="bars"></div>
+<div class="rtab"><table><thead><tr><th>쌍</th><th>선택</th><th>보려던 기준</th><th>이유 · 메모</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:20px"><button class="btn" id="copy" type="button">결과를 마크다운으로 복사</button><span class="copied" id="cmsg"></span></p>
+<textarea id="mdout" readonly style="min-height:160px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:13px"></textarea>
+</section>
+</div></main>
+
+<script>
+{
+const TAGS=["왜 필요한지 보인다","원리와 연결된다","구체적인 예시","꼬리질문까지 대비","오해를 짚어 준다","정확하고 근거가 있다","간결하다","읽기 편하다","문제로 만들기 좋다","실무 감각","외우기 쉽다","범위가 적절하다","그림이 도움 된다","그림이 방해된다","너무 길다"];
+
+const P=[];
+
+const KEY="note-compare-5-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=i=>S[i]||(S[i]={v:null,t:[],m:""});
+let cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const verdict=(p,v)=>!v?null:v==="S"?"비슷":p.n[v];
+const VL=new Proxy({},{get:(o,k)=>k});
+
+function drawTrack(){
+  const items=P.map((p,i)=>{const v=S[i]&&S[i].v;const c=v==="A"?"ca":v==="B"?"cb":v==="S"?"cs":"";return `<button class="stn ${c} ${i===cur?"cur":""}" data-i="${i}" type="button" aria-label="${i+1}번 ${esc(p.st)}"><span class="dot">${i+1}</span><small>${esc(p.st)}</small></button>`});
+  items.push(`<button class="stn ${cur===P.length?"cur":""}" data-i="${P.length}" type="button" aria-label="결과"><span class="dot">✓</span><small>결과</small></button>`);
+  $("track").innerHTML=items.join("");
+}
+
+function drawPair(){
+  const p=P[cur],s=st(cur);
+  $("ttl").textContent=`${cur+1}. ${p.title}`;
+  $("src").textContent=`출처: ${p.src}`;
+  $("nA").innerHTML=p.A;$("nB").innerHTML=p.B;
+  const rv=!!s.v;
+  const lab=side=>`${p.n[side]} · ${p.lines[side]}줄`;
+  $("labA").textContent=rv?lab("A"):"버전 A";$("labB").textContent=rv?lab("B"):"버전 B";
+  $("labA").className=rv?"rv":"";$("labB").className=rv?"rv":"";
+  $("sA").className="side A"+(s.v==="A"?" pick-a":"");
+  $("sB").className="side B"+(s.v==="B"?" pick-b":"");
+  for(const [id,v] of [["vA","A"],["vS","S"],["vB","B"]])$(id).classList.toggle("on",s.v===v);
+  $("chips").innerHTML=TAGS.map(t=>`<button type="button" class="chip ${s.t.includes(t)?"on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("memo").value=s.m;
+  const r=$("rev");
+  if(rv){const vd=verdict(p,s.v);r.innerHTML=`<h3>이 쌍이 보려던 것: ${esc(p.dim)}</h3><p>A = <b>${esc(p.n.A)}</b> (${p.lines.A}줄), B = <b>${esc(p.n.B)}</b> (${p.lines.B}줄). 내 선택: <b>${esc(vd)}</b></p>`;r.classList.add("show")}else{r.innerHTML="";r.classList.remove("show")}
+  $("hint").textContent=rv?`${Object.values(S).filter(x=>x&&x.v).length} / ${P.length} 완료`:"선택하면 어느 버전인지 공개됩니다";
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===P.length-1?"결과 보기":"다음";
+}
+
+function md(){
+  let o="## 개념노트 블라인드 비교 결과\n\n| 쌍 | 선택 | 보려던 기준 | 이유 | 메모 |\n| --- | --- | --- | --- | --- |\n";
+  P.forEach((p,i)=>{const s=S[i]||{};const vd=verdict(p,s.v);o+=`| ${i+1}. ${p.title} | ${vd?VL[vd]:"미선택"} | ${p.dim} | ${(s.t||[]).join(", ")} | ${(s.m||"").replace(/\n/g," ").replace(/\|/g,"/")} |\n`});
+  const cnt={};P.forEach((p,i)=>((S[i]||{}).t||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  o+="\n**이유 태그 집계**: "+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} ${n}`).join(", ");
+  return o;
+}
+
+function drawRes(){
+  const c={};let none=0;
+  P.forEach((p,i)=>{const vd=verdict(p,(S[i]||{}).v);if(vd)c[vd]=(c[vd]||0)+1;else none++});
+  $("tally").innerHTML=Object.entries(c).map(([k,n])=>`<div style="--c:var(--a)"><strong>${n}</strong><span>${esc(k)}</span></div>`).join("")+(none?`<div style="--c:var(--same)"><strong>${none}</strong><span>미선택</span></div>`:"");
+  const cnt={};P.forEach((p,i)=>((S[i]||{}).t||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const ent=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=ent.length?ent[0][1]:1;
+  $("bars").innerHTML=ent.length?ent.map(([t,n])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${Math.max(4,n/mx*100)}%"></i><b>${n}</b></div>`).join(""):`<p style="color:var(--mute);margin:0">아직 고른 이유가 없습니다.</p>`;
+  $("rows").innerHTML=P.map((p,i)=>{const s=S[i]||{};const vd=verdict(p,s.v);const pc=vd?`<span class="pill">${esc(vd)}</span>`:"미선택";return `<tr><td>${i+1}. ${esc(p.title)}</td><td>${pc}</td><td>${esc(p.dim)}</td><td>${esc((s.t||[]).join(", "))}${s.m?`<br><span style="color:var(--mute)">${esc(s.m)}</span>`:""}</td></tr>`}).join("");
+  $("mdout").value=md();
+}
+
+function go(i){
+  cur=Math.max(0,Math.min(P.length,i));
+  drawTrack();
+  const res=cur===P.length;
+  $("pair").style.display=res?"none":"";$("res").style.display=res?"block":"none";
+  if(res)drawRes();else drawPair();
+  window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+
+$("track").addEventListener("click",e=>{const b=e.target.closest(".stn");if(b)go(+b.dataset.i)});
+for(const [id,v] of [["vA","A"],["vS","S"],["vB","B"]])$(id).addEventListener("click",()=>{st(cur).v=v;save();drawTrack();drawPair()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const s=st(cur),t=b.dataset.t;s.t=s.t.includes(t)?s.t.filter(x=>x!==t):[...s.t,t];save();b.classList.toggle("on")});
+$("memo").addEventListener("input",e=>{st(cur).m=e.target.value;save()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur+1));
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+$("copy").addEventListener("click",async()=>{const t=md();try{await navigator.clipboard.writeText(t);$("cmsg").textContent="복사했습니다"}catch(e){$("mdout").select();$("cmsg").textContent="자동 복사가 막혀 있어요. 아래 칸을 선택해 복사해 주세요"}});
+go(0);
+}
+</script>
+</body>
+</html>

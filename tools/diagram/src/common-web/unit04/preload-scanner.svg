@@ -1,0 +1,14 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="24" width="300" height="64" rx="32"/><text class="t" x="190" y="56">메인 파서</text>
+<rect class="box" x="380" y="24" width="300" height="64" rx="32"/><text class="t" x="530" y="56">프리로드 스캐너</text>
+
+<rect class="ok" x="40" y="120" width="300" height="72" rx="14"/><text class="ts" x="190" y="156">a.js 태그 발견</text>
+<rect class="bad" x="40" y="232" width="300" height="248" rx="14"/><text class="ts" x="190" y="338">a.js를 기다리며</text><text class="ts" x="190" y="376">멈춤</text>
+
+<path class="flow" d="M344,156 C450,156 530,170 530,222" marker-end="url(#p)"/>
+<rect class="res" x="380" y="232" width="300" height="64" rx="14"/><text class="ts" x="530" y="264">b.js 받기 시작</text>
+<rect class="res" x="380" y="324" width="300" height="64" rx="14"/><text class="ts" x="530" y="356">style.css 받기 시작</text>
+<rect class="res" x="380" y="416" width="300" height="64" rx="14"/><text class="ts" x="530" y="448">hero.png 받기 시작</text>
+
+<text class="cap" x="360" y="532">파서가 멈춰도 뒤의 리소스는 먼저 받기 시작한다</text>
+</svg>

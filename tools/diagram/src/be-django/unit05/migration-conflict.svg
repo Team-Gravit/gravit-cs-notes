@@ -1,0 +1,13 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="190" y="30" width="340" height="80" rx="14"/><text class="t" x="360" y="70">0004_add_email</text>
+<rect class="bad" x="30" y="190" width="320" height="80" rx="14"/><text class="t" x="190" y="230">0005_add_phone</text>
+<rect class="bad" x="370" y="190" width="320" height="80" rx="14"/><text class="t" x="530" y="230">0005_add_nick</text>
+<line class="solid" x1="190" y1="186" x2="280" y2="116" marker-end="url(#k)"/>
+<line class="solid" x1="530" y1="186" x2="440" y2="116" marker-end="url(#k)"/>
+<text class="m" x="360" y="160" text-anchor="middle">의존</text>
+<text class="r" x="360" y="312" text-anchor="middle">리프 2개 = 충돌</text>
+<rect class="ok" x="130" y="370" width="460" height="100" rx="14"/><text class="t" x="360" y="406">0006_merge</text><text class="ts" x="360" y="442">dependencies에 둘 다</text>
+<line class="solid" x1="250" y1="366" x2="200" y2="276" marker-end="url(#k)"/>
+<line class="solid" x1="470" y1="366" x2="520" y2="276" marker-end="url(#k)"/>
+<text class="cap" x="360" y="506">병합 마이그레이션이 두 리프를 하나로 잇는다</text>
+</svg>

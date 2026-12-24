@@ -1,0 +1,102 @@
+<svg width="720" height="975" viewBox="0 0 720 975" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="119.7" y1="88.1" x2="210.3" y2="51.9"/>
+<line class="solid" x1="119.7" y1="111.9" x2="210.3" y2="148.1"/>
+<line class="solid" x1="269.7" y1="51.9" x2="360.3" y2="88.1"/>
+<line class="solid" x1="269.7" y1="148.1" x2="360.3" y2="111.9"/>
+<line class="solid" x1="422.0" y1="100.0" x2="508.0" y2="100.0"/>
+<circle class="box" cx="90" cy="100" r="30"/><text class="t" x="90" y="100">0</text>
+<circle class="box" cx="240" cy="40" r="30"/><text class="t" x="240" y="40">1</text>
+<circle class="box" cx="240" cy="160" r="30"/><text class="t" x="240" y="160">2</text>
+<circle class="box" cx="390" cy="100" r="30"/><text class="t" x="390" y="100">3</text>
+<circle class="box" cx="540" cy="100" r="30"/><text class="t" x="540" y="100">4</text>
+<text class="l" x="30" y="250">인접 리스트</text>
+<rect class="res" x="30" y="278" width="60" height="44" rx="8"/><text class="ts" x="60" y="300">0</text>
+<line class="solid" x1="92" y1="300" x2="128" y2="300" marker-end="url(#k)"/>
+<rect class="box" x="130" y="278" width="60" height="44" rx="8"/><text class="ts" x="160" y="300">1</text>
+<line class="solid" x1="192" y1="300" x2="228" y2="300" marker-end="url(#k)"/>
+<rect class="box" x="230" y="278" width="60" height="44" rx="8"/><text class="ts" x="260" y="300">2</text>
+<rect class="res" x="30" y="334" width="60" height="44" rx="8"/><text class="ts" x="60" y="356">1</text>
+<line class="solid" x1="92" y1="356" x2="128" y2="356" marker-end="url(#k)"/>
+<rect class="box" x="130" y="334" width="60" height="44" rx="8"/><text class="ts" x="160" y="356">0</text>
+<line class="solid" x1="192" y1="356" x2="228" y2="356" marker-end="url(#k)"/>
+<rect class="box" x="230" y="334" width="60" height="44" rx="8"/><text class="ts" x="260" y="356">3</text>
+<rect class="res" x="30" y="390" width="60" height="44" rx="8"/><text class="ts" x="60" y="412">2</text>
+<line class="solid" x1="92" y1="412" x2="128" y2="412" marker-end="url(#k)"/>
+<rect class="box" x="130" y="390" width="60" height="44" rx="8"/><text class="ts" x="160" y="412">0</text>
+<line class="solid" x1="192" y1="412" x2="228" y2="412" marker-end="url(#k)"/>
+<rect class="box" x="230" y="390" width="60" height="44" rx="8"/><text class="ts" x="260" y="412">3</text>
+<rect class="res" x="30" y="446" width="60" height="44" rx="8"/><text class="ts" x="60" y="468">3</text>
+<line class="solid" x1="92" y1="468" x2="128" y2="468" marker-end="url(#k)"/>
+<rect class="box" x="130" y="446" width="60" height="44" rx="8"/><text class="ts" x="160" y="468">1</text>
+<line class="solid" x1="192" y1="468" x2="228" y2="468" marker-end="url(#k)"/>
+<rect class="box" x="230" y="446" width="60" height="44" rx="8"/><text class="ts" x="260" y="468">2</text>
+<line class="solid" x1="292" y1="468" x2="328" y2="468" marker-end="url(#k)"/>
+<rect class="box" x="330" y="446" width="60" height="44" rx="8"/><text class="ts" x="360" y="468">4</text>
+<rect class="res" x="30" y="502" width="60" height="44" rx="8"/><text class="ts" x="60" y="524">4</text>
+<line class="solid" x1="92" y1="524" x2="128" y2="524" marker-end="url(#k)"/>
+<rect class="box" x="130" y="502" width="60" height="44" rx="8"/><text class="ts" x="160" y="524">3</text>
+<text class="w" x="450" y="410">총 10칸</text><text class="w" x="450" y="446">= 2E (E=5)</text>
+<text class="l" x="30" y="610">인접 행렬</text>
+<text class="ts" x="158.0" y="638">0</text>
+<text class="ts" x="214.0" y="638">1</text>
+<text class="ts" x="270.0" y="638">2</text>
+<text class="ts" x="326.0" y="638">3</text>
+<text class="ts" x="382.0" y="638">4</text>
+<text class="ts" x="100" y="684.0">0</text>
+<rect class="box" x="130" y="660" width="56" height="48"/>
+<text class="ts" x="158.0" y="684.0" style="fill:#BBB">0</text>
+<rect class="res" x="186" y="660" width="56" height="48"/>
+<text class="ts" x="214.0" y="684.0" style="fill:#111">1</text>
+<rect class="res" x="242" y="660" width="56" height="48"/>
+<text class="ts" x="270.0" y="684.0" style="fill:#111">1</text>
+<rect class="box" x="298" y="660" width="56" height="48"/>
+<text class="ts" x="326.0" y="684.0" style="fill:#BBB">0</text>
+<rect class="box" x="354" y="660" width="56" height="48"/>
+<text class="ts" x="382.0" y="684.0" style="fill:#BBB">0</text>
+<text class="ts" x="100" y="732.0">1</text>
+<rect class="res" x="130" y="708" width="56" height="48"/>
+<text class="ts" x="158.0" y="732.0" style="fill:#111">1</text>
+<rect class="box" x="186" y="708" width="56" height="48"/>
+<text class="ts" x="214.0" y="732.0" style="fill:#BBB">0</text>
+<rect class="box" x="242" y="708" width="56" height="48"/>
+<text class="ts" x="270.0" y="732.0" style="fill:#BBB">0</text>
+<rect class="res" x="298" y="708" width="56" height="48"/>
+<text class="ts" x="326.0" y="732.0" style="fill:#111">1</text>
+<rect class="box" x="354" y="708" width="56" height="48"/>
+<text class="ts" x="382.0" y="732.0" style="fill:#BBB">0</text>
+<text class="ts" x="100" y="780.0">2</text>
+<rect class="res" x="130" y="756" width="56" height="48"/>
+<text class="ts" x="158.0" y="780.0" style="fill:#111">1</text>
+<rect class="box" x="186" y="756" width="56" height="48"/>
+<text class="ts" x="214.0" y="780.0" style="fill:#BBB">0</text>
+<rect class="box" x="242" y="756" width="56" height="48"/>
+<text class="ts" x="270.0" y="780.0" style="fill:#BBB">0</text>
+<rect class="res" x="298" y="756" width="56" height="48"/>
+<text class="ts" x="326.0" y="780.0" style="fill:#111">1</text>
+<rect class="box" x="354" y="756" width="56" height="48"/>
+<text class="ts" x="382.0" y="780.0" style="fill:#BBB">0</text>
+<text class="ts" x="100" y="828.0">3</text>
+<rect class="box" x="130" y="804" width="56" height="48"/>
+<text class="ts" x="158.0" y="828.0" style="fill:#BBB">0</text>
+<rect class="res" x="186" y="804" width="56" height="48"/>
+<text class="ts" x="214.0" y="828.0" style="fill:#111">1</text>
+<rect class="res" x="242" y="804" width="56" height="48"/>
+<text class="ts" x="270.0" y="828.0" style="fill:#111">1</text>
+<rect class="box" x="298" y="804" width="56" height="48"/>
+<text class="ts" x="326.0" y="828.0" style="fill:#BBB">0</text>
+<rect class="res" x="354" y="804" width="56" height="48"/>
+<text class="ts" x="382.0" y="828.0" style="fill:#111">1</text>
+<text class="ts" x="100" y="876.0">4</text>
+<rect class="box" x="130" y="852" width="56" height="48"/>
+<text class="ts" x="158.0" y="876.0" style="fill:#BBB">0</text>
+<rect class="box" x="186" y="852" width="56" height="48"/>
+<text class="ts" x="214.0" y="876.0" style="fill:#BBB">0</text>
+<rect class="box" x="242" y="852" width="56" height="48"/>
+<text class="ts" x="270.0" y="876.0" style="fill:#BBB">0</text>
+<rect class="res" x="298" y="852" width="56" height="48"/>
+<text class="ts" x="326.0" y="876.0" style="fill:#111">1</text>
+<rect class="box" x="354" y="852" width="56" height="48"/>
+<text class="ts" x="382.0" y="876.0" style="fill:#BBB">0</text>
+<text class="w" x="430" y="760">행렬이 대칭</text><text class="m" x="430" y="796">(무방향이라 (i,j)와</text><text class="m" x="430" y="832">(j,i)가 같다)</text>
+<text class="cap" x="360" y="946">같은 그래프: 리스트는 간선만, 행렬은 모든 쌍을 저장</text>
+</svg>

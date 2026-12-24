@@ -1,0 +1,10 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="60" y="30" width="600" height="90" rx="14"/><text class="t" x="360" y="62">GC 루트: static 필드</text><text class="ts" x="360" y="97" style="font-weight:500;fill:#555">object AnalyticsTracker</text>
+<rect class="box" x="60" y="166" width="600" height="90" rx="14"/><text class="t" x="360" y="198">Singleton</text><text class="ts" x="360" y="233" style="font-weight:500;fill:#555">context 필드에 보관</text>
+<rect class="bad" x="60" y="302" width="600" height="90" rx="14"/><text class="t" x="360" y="334">파괴된 Activity</text><text class="ts" x="360" y="369" style="font-weight:500;fill:#555">onDestroy()가 끝난 인스턴스</text>
+<rect class="bad" x="60" y="438" width="600" height="90" rx="14"/><text class="t" x="360" y="470">뷰 트리 · 어댑터 · 비트맵</text><text class="ts" x="360" y="505" style="font-weight:500;fill:#555">Activity가 쥔 모든 것</text>
+<line class="solid" x1="360" y1="122" x2="360" y2="160" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="258" x2="360" y2="296" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="394" x2="360" y2="432" marker-end="url(#k)"/>
+<text class="cap" x="360" y="584">루트에서 이어진 참조 하나가 액티비티 전체를 붙잡는다</text>
+</svg>

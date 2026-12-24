@@ -1,0 +1,12 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="40" y="30" width="640" height="84" rx="14"/><text class="t" x="360" y="58">① 렌더</text><text class="ts" x="360" y="90" style="font-weight:500;fill:#555">첫 마운트: current = null</text>
+<line class="flow" x1="360" y1="116" x2="360" y2="152" marker-end="url(#p)"/>
+<rect class="res" x="40" y="154" width="640" height="84" rx="14"/><text class="t" x="360" y="182">② 커밋 — DOM 반영</text><text class="ts" x="360" y="214" style="font-weight:500;fill:#555">current = 실제 노드</text>
+<line class="flow" x1="360" y1="240" x2="360" y2="276" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="278" width="640" height="84" rx="14"/><text class="t" x="360" y="306">③ useLayoutEffect</text><text class="ts" x="360" y="338" style="font-weight:500;fill:#555">페인트 전 · 측정 가능</text>
+<line class="flow" x1="360" y1="364" x2="360" y2="400" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="402" width="640" height="84" rx="14"/><text class="t" x="360" y="430">④ 페인트 후 useEffect</text><text class="ts" x="360" y="462" style="font-weight:500;fill:#555">노드 접근 가능</text>
+<line class="flow" x1="360" y1="488" x2="360" y2="524" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="526" width="640" height="84" rx="14"/><text class="t" x="360" y="554">⑤ 언마운트 커밋</text><text class="ts" x="360" y="586" style="font-weight:500;fill:#555">current = null</text>
+<text class="cap" x="360" y="656">노드는 커밋에서 연결되고, 렌더 중에는 읽을 수 없다</text>
+</svg>

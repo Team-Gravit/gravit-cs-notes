@@ -1,0 +1,16 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="240" height="80" rx="14"/><text class="t" x="150" y="70">New</text>
+<rect class="box" x="30" y="150" width="240" height="80" rx="14"/><text class="t" x="150" y="190">Active</text>
+<rect class="box" x="30" y="270" width="240" height="80" rx="14"/><text class="t" x="150" y="310">Completing</text>
+<rect class="ok" x="30" y="400" width="240" height="80" rx="14"/><text class="t" x="150" y="440">Completed</text>
+<rect class="bad" x="450" y="210" width="240" height="80" rx="14"/><text class="t" x="570" y="250">Cancelling</text>
+<rect class="bad" x="450" y="400" width="240" height="80" rx="14"/><text class="t" x="570" y="440">Cancelled</text>
+<line class="solid" x1="150" y1="112" x2="150" y2="142" marker-end="url(#k)"/><text class="l" x="168" y="135">start</text>
+<line class="solid" x1="150" y1="232" x2="150" y2="262" marker-end="url(#k)"/><text class="l" x="168" y="255">본문 끝</text>
+<line class="solid" x1="150" y1="352" x2="150" y2="392" marker-end="url(#k)"/><text class="l" x="168" y="379">자식 완료</text>
+<line class="flowr" x1="272" y1="190" x2="442" y2="236" marker-end="url(#rd)"/>
+<line class="flowr" x1="272" y1="310" x2="442" y2="264" marker-end="url(#rd)"/>
+<text class="r" x="338" y="250" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">취소·예외</text>
+<line class="solid" x1="570" y1="292" x2="570" y2="392" marker-end="url(#k)"/><text class="l" x="588" y="350">정리 끝</text>
+<text class="cap" x="360" y="526">취소·실패는 Cancelling을 거쳐 Cancelled로 끝난다</text>
+</svg>

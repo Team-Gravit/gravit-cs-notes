@@ -1,0 +1,17 @@
+<svg width="720" height="1166" viewBox="0 0 720 1166" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="96" rx="14"/><text class="t" x="360" y="60">① 핸들러 조회</text><text class="ts" x="360" y="96">HandlerMapping → 핸들러 + 인터셉터</text>
+<line class="solid" x1="360" y1="128" x2="360" y2="164" marker-end="url(#k)"/>
+<rect class="box" x="40" y="166" width="640" height="96" rx="14"/><text class="t" x="360" y="196">② 어댑터 선택</text><text class="ts" x="360" y="232">HandlerAdapter.supports()</text>
+<line class="solid" x1="360" y1="264" x2="360" y2="300" marker-end="url(#k)"/>
+<rect class="box" x="40" y="302" width="640" height="96" rx="14"/><text class="t" x="360" y="332">③ preHandle</text><text class="ts" x="360" y="368">false면 여기서 흐름 종료</text>
+<line class="solid" x1="360" y1="400" x2="360" y2="436" marker-end="url(#k)"/>
+<rect class="box" x="40" y="438" width="640" height="96" rx="14"/><text class="t" x="360" y="468">④ 핸들러 호출</text><text class="ts" x="360" y="504">HandlerAdapter.handle()</text>
+<line class="solid" x1="360" y1="536" x2="360" y2="572" marker-end="url(#k)"/>
+<rect class="box" x="40" y="574" width="640" height="96" rx="14"/><text class="t" x="360" y="604">⑤ postHandle</text><text class="ts" x="360" y="640">핸들러 정상 종료 후, 렌더링 전</text>
+<line class="solid" x1="360" y1="672" x2="360" y2="708" marker-end="url(#k)"/>
+<rect class="box" x="40" y="710" width="640" height="96" rx="14"/><text class="t" x="360" y="740">⑥ 응답 만들기</text><text class="ts" x="360" y="776">Converter 또는 ViewResolver → View</text>
+<line class="solid" x1="360" y1="808" x2="360" y2="844" marker-end="url(#k)"/>
+<rect class="box" x="40" y="846" width="640" height="96" rx="14"/><text class="t" x="360" y="876">⑦ afterCompletion</text><text class="ts" x="360" y="912">preHandle을 통과한 인터셉터마다</text>
+<rect class="bad" x="40" y="966" width="640" height="130" rx="14"/><text class="t" x="360" y="995">④~⑥에서 예외 발생 시</text><text class="ts" x="360" y="1031">HandlerExceptionResolver가 응답으로 변환</text><text class="ts" x="360" y="1067">⑦은 그대로 실행</text>
+<text class="cap" x="360" y="1138">모든 단계는 요청을 받은 스레드 하나에서 차례로 실행된다</text>
+</svg>

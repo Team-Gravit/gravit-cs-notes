@@ -1,0 +1,28 @@
+<svg width="720" height="850" viewBox="0 0 720 850" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="30" style="font-weight:700">① 단일 링: B–C 케이블이 끊기면</text>
+<rect class="box" x="60" y="60" width="140" height="60" rx="14"/><text class="t" x="130" y="90">A</text>
+<rect class="box" x="520" y="60" width="140" height="60" rx="14"/><text class="t" x="590" y="90">B</text>
+<rect class="box" x="520" y="200" width="140" height="60" rx="14"/><text class="t" x="590" y="230">C</text>
+<rect class="box" x="60" y="200" width="140" height="60" rx="14"/><text class="t" x="130" y="230">D</text>
+<line class="flow" x1="204" y1="90" x2="514" y2="90" marker-end="url(#p)"/>
+<line class="flow" x1="516" y1="230" x2="206" y2="230" marker-end="url(#p)"/>
+<line class="flow" x1="130" y1="196" x2="130" y2="124" marker-end="url(#p)"/>
+<line class="flowr" x1="590" y1="124" x2="590" y2="196"/>
+<text class="r" x="572" y="190" text-anchor="end">✕ 단절</text>
+<rect class="bad" x="40" y="300" width="640" height="70" rx="14"/><text class="t" x="360" y="335">신호가 순환하지 못해 전체가 멈춘다</text>
+<text class="l" x="40" y="450" style="font-weight:700">② 듀얼 링: 끊긴 곳에서 반대로 꺾음</text>
+<rect class="box" x="60" y="480" width="140" height="60" rx="14"/><text class="t" x="130" y="510">A</text>
+<rect class="box" x="520" y="480" width="140" height="60" rx="14"/><text class="t" x="590" y="510">B</text>
+<rect class="box" x="520" y="620" width="140" height="60" rx="14"/><text class="t" x="590" y="650">C</text>
+<rect class="box" x="60" y="620" width="140" height="60" rx="14"/><text class="t" x="130" y="650">D</text>
+<line class="flow" x1="204" y1="498" x2="514" y2="498" marker-end="url(#p)"/>
+<line class="solid" x1="514" y1="522" x2="204" y2="522" marker-end="url(#k)"/>
+<line class="flow" x1="516" y1="638" x2="206" y2="638" marker-end="url(#p)"/>
+<line class="solid" x1="204" y1="662" x2="514" y2="662" marker-end="url(#k)"/>
+<line class="flow" x1="118" y1="616" x2="118" y2="544" marker-end="url(#p)"/>
+<line class="solid" x1="142" y1="544" x2="142" y2="616" marker-end="url(#k)"/>
+<line class="flowr" x1="590" y1="544" x2="590" y2="616"/>
+<text class="r" x="572" y="610" text-anchor="end">✕ 단절</text>
+<rect class="ok" x="40" y="716" width="640" height="70" rx="14"/><text class="t" x="360" y="751">끊긴 구간만 빼고 고리가 유지된다</text>
+<text class="m" x="360" y="826" text-anchor="middle">보라 점선 = 기본 링 · 검정 실선 = 보조 링(반대 방향)</text>
+</svg>

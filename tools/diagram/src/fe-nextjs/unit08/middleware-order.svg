@@ -1,0 +1,12 @@
+<svg width="720" height="636" viewBox="0 0 720 636" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="20" width="680" height="70" rx="14"/><text class="t" x="360" y="55">① next.config headers → redirects</text>
+<line class="flow" x1="360" y1="94" x2="360" y2="130" marker-end="url(#p)"/>
+<rect class="res" x="20" y="134" width="680" height="70" rx="14"/><text class="t" x="360" y="169">② middleware (matcher에 걸린 요청)</text>
+<line class="flow" x1="360" y1="208" x2="360" y2="244" marker-end="url(#p)"/>
+<rect class="box" x="20" y="248" width="680" height="70" rx="14"/><text class="t" x="360" y="283">③ beforeFiles rewrites</text>
+<line class="flow" x1="360" y1="322" x2="360" y2="358" marker-end="url(#p)"/>
+<rect class="box" x="20" y="362" width="680" height="70" rx="14"/><text class="t" x="360" y="397">④ 파일시스템 라우트 (public, app/)</text>
+<line class="flow" x1="360" y1="436" x2="360" y2="472" marker-end="url(#p)"/>
+<rect class="box" x="20" y="476" width="680" height="70" rx="14"/><text class="t" x="360" y="511">⑤ afterFiles → 동적 라우트 → fallback</text>
+<text class="cap" x="360" y="606">미들웨어는 next.config 규칙 다음, 라우트 앞에서 실행된다</text>
+</svg>

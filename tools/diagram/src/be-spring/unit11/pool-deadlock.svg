@@ -1,0 +1,8 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 풀 10개를 바깥 트랜잭션 10개가 보유</text>
+<rect class="res" x="40" y="62" width="640" height="90" rx="14"/><circle cx="92" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="152" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="212" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="272" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="332" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="392" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="452" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="512" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="572" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><circle cx="632" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/>
+<line class="flow" x1="360" y1="158" x2="360" y2="212" marker-end="url(#p)"/><text class="w" x="380" y="190">안쪽 REQUIRES_NEW</text>
+<rect class="bad" x="40" y="222" width="640" height="80" rx="14"/><text class="ts" x="360" y="262">빈 커넥션 0개 → 10개 모두 대기</text>
+<rect class="bad" x="40" y="332" width="640" height="80" rx="14"/><text class="ts" x="360" y="372">서로 기다리다 30초 후 전부 타임아웃</text>
+<text class="cap" x="360" y="448">바깥이 쥔 커넥션은 안쪽이 끝나야 반납된다</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="720" height="438" viewBox="0 0 720 438" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="250" height="56" rx="28"/><text class="t" x="155" y="58">공격자</text>
+<rect class="res" x="440" y="30" width="250" height="56" rx="28"/><text class="t" x="565" y="58">대상 웹서버</text>
+<rect class="box" x="30" y="116" width="250" height="96" rx="14"/><text class="t" x="155" y="146">① 주소 입력</text><text class="ts" x="155" y="182" style="font-weight:500;fill:#555">x1.evil.test</text>
+<rect class="box" x="440" y="116" width="250" height="96" rx="14"/><text class="t" x="565" y="146">URL을 받음</text><text class="ts" x="565" y="182" style="font-weight:500;fill:#555">응답은 안 돌려줌</text>
+<line class="flow" x1="286" y1="174" x2="432" y2="174" marker-end="url(#p)"/><text class="w" x="360" y="138" text-anchor="middle">URL 전달</text>
+<line class="flow" x1="565" y1="212" x2="565" y2="256" marker-end="url(#p)"/>
+<rect class="box" x="440" y="262" width="250" height="96" rx="14"/><text class="t" x="565" y="292">② 요청 전송</text><text class="ts" x="565" y="328" style="font-weight:500;fill:#555">x1.evil.test로</text>
+<rect class="ok" x="30" y="262" width="250" height="96" rx="14"/><text class="t" x="155" y="292">③ x1 도착</text><text class="ts" x="155" y="328" style="font-weight:500;fill:#555">= 요청이 나갔다</text>
+<line class="flow" x1="434" y1="320" x2="288" y2="320" marker-end="url(#p)"/><text class="w" x="360" y="284" text-anchor="middle">조회·접속</text>
+<text class="cap" x="360" y="410">응답은 못 봐도 콜백 도착으로 확인한다</text>
+</svg>

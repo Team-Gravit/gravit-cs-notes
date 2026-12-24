@@ -1,0 +1,17 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<style>.lb{paint-order:stroke;stroke:#fff;stroke-width:8px;text-anchor:middle}</style>
+<rect class="box" x="30" y="20" width="190" height="64" rx="32"/><text class="t" x="125" y="52">브라우저</text>
+<rect class="box" x="265" y="20" width="190" height="64" rx="32"/><text class="t" x="360" y="52">우리 서버</text>
+<rect class="res" x="500" y="20" width="190" height="64" rx="32"/><text class="t" x="595" y="52">구글</text>
+<line class="tick" x1="125" y1="84" x2="125" y2="810"/><line class="tick" x1="360" y1="84" x2="360" y2="810"/><line class="tick" x1="595" y1="84" x2="595" y2="810"/>
+<line class="flow" x1="128" y1="150" x2="352" y2="150" marker-end="url(#p)"/><text class="l lb" x="242" y="132">① 로그인 클릭</text>
+<line class="flow" x1="357" y1="235" x2="133" y2="235" marker-end="url(#p)"/><text class="l lb" x="242" y="217">② 구글로 이동</text>
+<line class="flow" x1="128" y1="320" x2="587" y2="320" marker-end="url(#p)"/><text class="l lb" x="360" y="302">③ 구글에서 로그인·동의</text>
+<line class="flow" x1="592" y1="405" x2="133" y2="405" marker-end="url(#p)"/><text class="l lb" x="360" y="387">④ 인가 코드를 담아 돌려보냄</text>
+<line class="flow" x1="128" y1="490" x2="352" y2="490" marker-end="url(#p)"/><text class="l lb" x="242" y="472">⑤ 코드 전달</text>
+<rect class="ok" x="250" y="525" width="455" height="170" rx="14"/>
+<line class="flow" x1="363" y1="595" x2="587" y2="595" marker-end="url(#p)"/><text class="l" x="478" y="575" text-anchor="middle">⑥ 코드+비밀값</text>
+<line class="flow" x1="592" y1="670" x2="368" y2="670" marker-end="url(#p)"/><text class="l" x="478" y="650" text-anchor="middle">⑦ 토큰 발급</text>
+<line class="flow" x1="357" y1="770" x2="133" y2="770" marker-end="url(#p)"/><text class="l lb" x="242" y="752">⑧ 로그인 완료</text>
+<text class="cap" x="360" y="850">초록 구간: 브라우저를 거치지 않는 서버 간 통신</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">FLAG_ACTIVITY_NEW_TASK 있음</text>
+<rect class="ok" x="40" y="62" width="230" height="84" rx="14"/><text class="t" x="155" y="86">Home</text><text class="ts" x="155" y="122" style="font-weight:500;fill:#555">합성됨</text>
+<rect class="box" x="410" y="62" width="270" height="84" rx="14"/><text class="t" x="545" y="104">ProductDetail</text>
+<line class="flow" x1="402" y1="104" x2="278" y2="104" marker-end="url(#p)"/><text class="w" x="340" y="80" text-anchor="middle">Back·Up</text>
+<text class="l" x="40" y="212" style="font-weight:700">플래그 없음</text>
+<rect class="res" x="40" y="234" width="230" height="84" rx="14"/><text class="t" x="155" y="276">다른 앱</text>
+<rect class="box" x="410" y="234" width="270" height="84" rx="14"/><text class="t" x="545" y="258">ProductDetail</text><text class="ts" x="545" y="294" style="font-weight:500;fill:#555">이전 앱 task</text>
+<line class="flow" x1="402" y1="276" x2="278" y2="276" marker-end="url(#p)"/><text class="w" x="340" y="252" text-anchor="middle">Back</text>
+<line class="flow" x1="545" y1="326" x2="545" y2="384" marker-end="url(#p)"/><text class="w" x="565" y="362">Up</text>
+<rect class="ok" x="410" y="392" width="270" height="84" rx="14"/><text class="t" x="545" y="416">Home</text><text class="ts" x="545" y="452" style="font-weight:500;fill:#555">내 앱 새 task</text>
+<text class="cap" x="360" y="526">Back은 앱 밖으로, Up은 앱 안으로</text>
+</svg>

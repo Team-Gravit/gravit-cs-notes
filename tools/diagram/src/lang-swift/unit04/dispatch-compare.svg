@@ -1,0 +1,14 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① g.hello() — 프로토콜 요구사항</text>
+<rect class="box" x="30" y="70" width="230" height="100" rx="14"/><text class="t" x="145" y="106">g</text><text class="ts" x="145" y="142" style="font-weight:500;fill:#555">타입: Greeter</text>
+<line class="flow" x1="266" y1="120" x2="448" y2="120" marker-end="url(#p)"/>
+<text class="w" x="357" y="90" text-anchor="middle">테이블 조회</text>
+<rect class="ok" x="460" y="70" width="230" height="100" rx="14"/><text class="t" x="575" y="106">Korean.hello</text><text class="ts" x="575" y="142" style="font-weight:500;fill:#555">"안녕하세요"</text>
+<text class="l" x="40" y="258" style="font-weight:700">② g.bye() — 확장에만 있는 메서드</text>
+<rect class="box" x="30" y="288" width="230" height="100" rx="14"/><text class="t" x="145" y="324">g</text><text class="ts" x="145" y="360" style="font-weight:500;fill:#555">타입: Greeter</text>
+<line class="flowr" x1="266" y1="338" x2="448" y2="338" marker-end="url(#rd)"/>
+<text class="r" x="357" y="308" text-anchor="middle">컴파일 때</text><text class="r" x="357" y="378" text-anchor="middle">고정</text>
+<rect class="bad" x="460" y="288" width="230" height="100" rx="14"/><text class="t" x="575" y="324">확장의 bye</text><text class="ts" x="575" y="360" style="font-weight:500;fill:#555">"기본 bye"</text>
+<text class="cap" x="360" y="452">실제 타입이 Korean이어도 변수 타입(Greeter)이</text>
+<text class="cap" x="360" y="490">호출 대상을 정한다</text>
+</svg>

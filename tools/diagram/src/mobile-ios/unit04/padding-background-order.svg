@@ -1,0 +1,9 @@
+<svg width="720" height="480" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">A  .padding(16).background()</text>
+<rect class="res" x="40" y="60" width="270" height="130" rx="14"/><text class="t" x="175" y="125">Text 40×20</text>
+<text class="l" x="340" y="95" style="font-weight:700">배경 72×52</text><text class="l" x="340" y="135">여백까지 칠해짐</text><text class="m" x="340" y="175">전체도 72×52</text>
+<text class="l" x="40" y="250" style="font-weight:700">B  .background().padding(16)</text>
+<rect class="ghost" x="40" y="270" width="270" height="130" rx="14"/><rect class="res" x="70" y="300" width="210" height="70" rx="10"/><text class="t" x="175" y="335">Text 40×20</text>
+<text class="l" x="340" y="305" style="font-weight:700">배경 40×20</text><text class="l" x="340" y="345">여백은 투명</text><text class="m" x="340" y="385">전체는 72×52</text>
+<text class="cap" x="360" y="452">순서를 바꾸면 배경 크기가 달라진다</text>
+</svg>

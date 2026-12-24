@@ -1,0 +1,17 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="150" y="25" width="420" height="70" rx="14"/><text class="t" x="360" y="60">권한이 필요한 API 호출</text>
+<line class="solid" x1="360" y1="97" x2="360" y2="146" marker-end="url(#k)"/><text class="m" x="378" y="128">현재 상태에 따라</text>
+<rect class="box" x="25" y="160" width="290" height="80" rx="14"/><text class="ts" x="170" y="200">설명 키 없음</text>
+<line class="flow" x1="318" y1="200" x2="368" y2="200" marker-end="url(#p)"/>
+<rect class="bad" x="372" y="160" width="323" height="80" rx="14"/><text class="ts" x="533" y="200">앱 즉시 종료</text>
+<rect class="box" x="25" y="260" width="290" height="80" rx="14"/><text class="ts" x="170" y="300">notDetermined</text>
+<line class="flow" x1="318" y1="300" x2="368" y2="300" marker-end="url(#p)"/>
+<rect class="box" x="372" y="260" width="323" height="80" rx="14"/><text class="ts" x="533" y="300">대화상자 1회 표시</text>
+<rect class="ok" x="25" y="360" width="290" height="80" rx="14"/><text class="ts" x="170" y="400">authorized</text>
+<line class="flow" x1="318" y1="400" x2="368" y2="400" marker-end="url(#p)"/>
+<rect class="ok" x="372" y="360" width="323" height="80" rx="14"/><text class="ts" x="533" y="400">즉시 동작</text>
+<rect class="bad" x="25" y="460" width="290" height="80" rx="14"/><text class="ts" x="170" y="500">denied·restricted</text>
+<line class="flowr" x1="318" y1="500" x2="368" y2="500" marker-end="url(#rd)"/>
+<rect class="bad" x="372" y="460" width="323" height="80" rx="14"/><text class="ts" x="533" y="500">대화상자 없이 실패</text>
+<text class="cap" x="360" y="585">대화상자는 notDetermined일 때 한 번만 뜬다</text>
+</svg>

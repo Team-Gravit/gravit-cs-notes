@@ -1,0 +1,25 @@
+<svg width="720" height="860" viewBox="0 0 720 860" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="180" height="64" rx="32"/><text class="t" x="120" y="62">사용자</text>
+<rect class="box" x="270" y="30" width="180" height="64" rx="32"/><text class="t" x="360" y="62">우리 서비스</text>
+<rect class="res" x="510" y="30" width="180" height="64" rx="32"/><text class="t" x="600" y="62">인증 서버</text>
+<line class="tick" x1="120" y1="94" x2="120" y2="750"/><line class="tick" x1="360" y1="94" x2="360" y2="750"/><line class="tick" x1="600" y1="94" x2="600" y2="750"/>
+<text class="l" x="240" y="155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">① 로그인 클릭</text>
+<line class="flow" x1="124" y1="170" x2="352" y2="170" marker-end="url(#p)"/>
+<text class="l" x="240" y="235" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">② 리다이렉트</text>
+<line class="flow" x1="356" y1="250" x2="128" y2="250" marker-end="url(#p)"/>
+<text class="l" x="360" y="315" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">③ 로그인 + 동의</text>
+<line class="flow" x1="124" y1="330" x2="592" y2="330" marker-end="url(#p)"/>
+<text class="l" x="360" y="395" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">④ 인가 코드 담아 리다이렉트</text>
+<line class="flow" x1="596" y1="410" x2="128" y2="410" marker-end="url(#p)"/>
+<text class="l" x="240" y="475" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">⑤ 코드 전달</text>
+<line class="flow" x1="124" y1="490" x2="352" y2="490" marker-end="url(#p)"/>
+<rect class="ok" x="250" y="525" width="450" height="195" rx="14"/>
+<text class="g" x="475" y="560" text-anchor="middle">브라우저를 거치지 않음</text>
+<text class="w" x="475" y="610" text-anchor="middle">⑥ 코드 + 시크릿</text>
+<line class="flow" x1="364" y1="625" x2="592" y2="625" marker-end="url(#p)"/>
+<text class="w" x="475" y="670" text-anchor="middle">⑦ Access Token</text>
+<line class="flow" x1="596" y1="685" x2="368" y2="685" marker-end="url(#p)"/>
+<text class="l" x="240" y="775" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">⑧ 로그인 완료</text>
+<line class="flow" x1="356" y1="790" x2="128" y2="790" marker-end="url(#p)"/>
+<text class="cap" x="360" y="840">비밀번호는 인증 서버에만 입력된다</text>
+</svg>

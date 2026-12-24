@@ -1,0 +1,15 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="26" style="font-weight:700">① 폼 state를 최상위 한 곳에 둘 때</text>
+<rect class="bad" x="150" y="50" width="420" height="76" rx="14"/><text class="t" x="360" y="88">Form (state 보유)</text>
+<line class="solid" x1="360" y1="128" x2="130" y2="168" marker-end="url(#k)"/><line class="solid" x1="360" y1="128" x2="360" y2="168" marker-end="url(#k)"/><line class="solid" x1="360" y1="128" x2="590" y2="168" marker-end="url(#k)"/>
+<rect class="bad" x="30" y="174" width="200" height="80" rx="14"/><text class="ts" x="130" y="200">이메일</text><text class="ts" x="130" y="232">리렌더</text>
+<rect class="bad" x="260" y="174" width="200" height="80" rx="14"/><text class="ts" x="360" y="200">닉네임</text><text class="ts" x="360" y="232">리렌더</text>
+<rect class="bad" x="490" y="174" width="200" height="80" rx="14"/><text class="ts" x="590" y="200">주소</text><text class="ts" x="590" y="232">리렌더</text>
+<text class="l" x="30" y="326" style="font-weight:700">② 필드가 자기 state를 가질 때</text>
+<rect class="box" x="150" y="350" width="420" height="76" rx="14"/><text class="t" x="360" y="388">Form (state 없음)</text>
+<line class="solid" x1="360" y1="428" x2="130" y2="468" marker-end="url(#k)"/><line class="solid" x1="360" y1="428" x2="360" y2="468" marker-end="url(#k)"/><line class="solid" x1="360" y1="428" x2="590" y2="468" marker-end="url(#k)"/>
+<rect class="ok" x="30" y="474" width="200" height="80" rx="14"/><text class="ts" x="130" y="500">이메일 입력</text><text class="ts" x="130" y="532">리렌더</text>
+<rect class="ghost" x="260" y="474" width="200" height="80" rx="14"/><text class="ts" x="360" y="500">닉네임</text><text class="ts" x="360" y="532">그대로</text>
+<rect class="ghost" x="490" y="474" width="200" height="80" rx="14"/><text class="ts" x="590" y="500">주소</text><text class="ts" x="590" y="532">그대로</text>
+<text class="cap" x="360" y="606">state 위치가 리렌더 범위를 정한다</text>
+</svg>

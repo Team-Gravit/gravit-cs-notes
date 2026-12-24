@@ -1,0 +1,13 @@
+<svg width="720" height="800" viewBox="0 0 720 800" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36">① 문자열 연결: 입력이 구조를 바꾼다</text>
+<rect class="box" x="40" y="56" width="640" height="96" rx="14"/><text class="t" x="360" y="86">id='admin' AND pw=''</text><text class="ts" x="360" y="124" style="fill:#555;font-weight:500">AND가 먼저 묶여 거짓</text>
+<line class="solid" x1="360" y1="156" x2="360" y2="196" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="200" width="640" height="96" rx="14"/><text class="t" x="360" y="230">OR '1'='1'</text><text class="ts" x="360" y="268" style="fill:#555;font-weight:500">OR 뒤가 항상 참 → 전체가 참</text>
+<line class="solid" x1="360" y1="300" x2="360" y2="340" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="344" width="640" height="80" rx="14"/><text class="t" x="360" y="384">비밀번호 없이 admin 로그인</text>
+<text class="l" x="40" y="486">② 파라미터 바인딩: 구조가 먼저 고정</text>
+<rect class="res" x="40" y="506" width="640" height="96" rx="14"/><text class="t" x="360" y="536">id = ? AND pw = ?</text><text class="ts" x="360" y="574" style="fill:#555;font-weight:500">구조를 먼저 확정</text>
+<line class="solid" x1="360" y1="606" x2="360" y2="646" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="650" width="640" height="96" rx="14"/><text class="t" x="360" y="680">pw = 문자열 ' OR '1'='1</text><text class="ts" x="360" y="718" style="fill:#555;font-weight:500">값은 데이터일 뿐 → 로그인 실패</text>
+<text class="cap" x="360" y="782">①은 입력이 구문이 되고, ②는 끝까지 값이다</text>
+</svg>

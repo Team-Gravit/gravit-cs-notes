@@ -1,0 +1,13 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="190" rx="14"/><text class="t" x="360" y="68">DB — 하나의 트랜잭션</text>
+<rect class="box" x="70" y="100" width="270" height="90" rx="14"/><text class="ts" x="205" y="145">orders에 주문</text>
+<rect class="box" x="380" y="100" width="270" height="90" rx="14"/><text class="ts" x="515" y="145">outbox에 이벤트</text>
+<line class="flow" x1="515" y1="224" x2="515" y2="292" marker-end="url(#p)"/><text class="w" x="495" y="268" text-anchor="end">① 미발행 행 읽기</text>
+<rect class="box" x="380" y="300" width="270" height="80" rx="14"/><text class="t" x="515" y="340">릴레이</text>
+<line class="flow" x1="515" y1="384" x2="515" y2="452" marker-end="url(#p)"/><text class="w" x="495" y="428" text-anchor="end">② 발행</text>
+<rect class="res" x="380" y="460" width="270" height="80" rx="14"/><text class="t" x="515" y="500">메시지 큐</text>
+<path class="flow" d="M376,320 L230,228" marker-end="url(#p)"/><text class="w" x="60" y="276">③ 발행 표시</text>
+<rect class="bad" x="40" y="344" width="300" height="130" rx="14"/><text class="ts" x="190" y="374">②와 ③ 사이에</text><text class="ts" x="190" y="410">릴레이가 죽으면</text><text class="ts" x="190" y="446">같은 행을 또 발행</text>
+<text class="cap" x="360" y="600">이벤트는 빠지지 않지만 두 번 갈 수 있다</text>
+<text class="cap" x="360" y="644">→ 소비자는 이벤트 ID로 중복을 거른다</text>
+</svg>

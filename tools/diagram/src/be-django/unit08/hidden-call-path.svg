@@ -1,0 +1,10 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="110" y="30" width="500" height="80" rx="14"/><text class="t" x="360" y="70">views.py: Order.create()</text>
+<line class="flow" x1="360" y1="112" x2="360" y2="178" marker-end="url(#p)"/>
+<rect class="res" x="110" y="180" width="500" height="80" rx="14"/><text class="t" x="360" y="220">post_save 수신자 실행</text>
+<line class="flow" x1="260" y1="262" x2="190" y2="338" marker-end="url(#p)"/>
+<line class="flow" x1="460" y1="262" x2="530" y2="338" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="340" width="320" height="110" rx="14"/><text class="t" x="190" y="378">analytics 앱</text><text class="ts" x="190" y="418" style="font-weight:500;fill:#555">통계 API 동기 호출</text>
+<rect class="box" x="370" y="340" width="320" height="110" rx="14"/><text class="t" x="530" y="378">notifications 앱</text><text class="ts" x="530" y="418" style="font-weight:500;fill:#555">푸시 발송</text>
+<text class="cap" x="360" y="500">호출부에는 두 앱이 나오지 않는데 응답은 2초 걸린다</text>
+</svg>

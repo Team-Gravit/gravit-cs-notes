@@ -1,0 +1,19 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="60" y="30" width="600" height="160" rx="14"/>
+<text class="t" x="360" y="68">active_customers 뷰</text>
+<text class="ts" x="360" y="108" style="font-weight:500">조건: status = 'active'</text>
+<text class="ts" x="360" y="148" style="font-weight:500">UPDATE id=1 → 'inactive'</text>
+<line class="flow" x1="200" y1="194" x2="180" y2="258" marker-end="url(#p)"/>
+<line class="flow" x1="520" y1="194" x2="540" y2="258" marker-end="url(#p)"/>
+<rect class="bad" x="15" y="264" width="330" height="190" rx="14"/>
+<text class="t" x="180" y="302">CHECK OPTION 없음</text>
+<text class="ts" x="180" y="352">UPDATE 성공</text>
+<text class="ts" x="180" y="392">행 1: inactive</text>
+<text class="ts" x="180" y="432">뷰에서 사라짐</text>
+<rect class="ok" x="375" y="264" width="330" height="190" rx="14"/>
+<text class="t" x="540" y="302">CHECK OPTION 있음</text>
+<text class="ts" x="540" y="352">UPDATE 거부</text>
+<text class="ts" x="540" y="392">행 1: active 유지</text>
+<text class="ts" x="540" y="432">CHECK OPTION 오류</text>
+<text class="cap" x="360" y="495">조건 밖으로 나가는 수정을 막는다</text>
+</svg>

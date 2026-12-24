@@ -1,0 +1,13 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="400" height="80" rx="14"/><text class="t" x="240" y="70">unknown (최상위)</text>
+<rect class="box" x="40" y="190" width="400" height="80" rx="14"/><text class="t" x="240" y="230">string · number · object …</text>
+<rect class="res" x="40" y="350" width="400" height="80" rx="14"/><text class="t" x="240" y="390">never (최하위)</text>
+<line class="solid" x1="240" y1="346" x2="240" y2="278" marker-end="url(#k)"/>
+<line class="solid" x1="240" y1="186" x2="240" y2="118" marker-end="url(#k)"/>
+<text class="l" x="256" y="316">대입 가능</text>
+<text class="l" x="256" y="156">대입 가능</text>
+<rect class="bad" x="490" y="190" width="190" height="80" rx="14"/><text class="t" x="585" y="230">any</text>
+<text class="m" x="585" y="300" text-anchor="middle">계층 밖</text>
+<text class="m" x="585" y="336" text-anchor="middle">검사 해제</text>
+<text class="cap" x="360" y="476">위로는 다 담고, 아래는 아무것도 없다. any는 이 선 밖</text>
+</svg>

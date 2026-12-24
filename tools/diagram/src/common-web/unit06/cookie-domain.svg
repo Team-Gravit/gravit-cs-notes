@@ -1,0 +1,17 @@
+<svg width="720" height="710" viewBox="0 0 720 710" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① Domain 생략: 설정한 호스트만</text>
+<rect class="box" x="30" y="66" width="340" height="70" rx="14"/><text class="ts" x="200" y="101">app.example.com 발급</text>
+<path class="flow" d="M135,140 L135,200" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="206" width="210" height="100" rx="14"/><text class="ts" x="135" y="238">app</text><text class="ts" x="135" y="274">쿠키 받음</text>
+<rect class="ghost" x="255" y="206" width="210" height="100" rx="14"/><text class="ts" x="360" y="238">api</text><text class="ts" x="360" y="274">못 받음</text>
+<rect class="ghost" x="480" y="206" width="210" height="100" rx="14"/><text class="ts" x="585" y="238">blog (취약)</text><text class="ts" x="585" y="274">못 받음</text>
+<text class="l" x="30" y="374" style="font-weight:700">② Domain=example.com: 서브도메인 전체</text>
+<rect class="box" x="190" y="396" width="340" height="70" rx="14"/><text class="ts" x="360" y="431">app.example.com 발급</text>
+<path class="flow" d="M270,470 L145,530" marker-end="url(#p)"/>
+<path class="flow" d="M360,470 L360,530" marker-end="url(#p)"/>
+<path class="flowr" d="M450,470 L575,530" marker-end="url(#rd)"/>
+<rect class="ok" x="30" y="536" width="210" height="100" rx="14"/><text class="ts" x="135" y="568">app</text><text class="ts" x="135" y="604">쿠키 받음</text>
+<rect class="ok" x="255" y="536" width="210" height="100" rx="14"/><text class="ts" x="360" y="568">api</text><text class="ts" x="360" y="604">쿠키 받음</text>
+<rect class="bad" x="480" y="536" width="210" height="100" rx="14"/><text class="ts" x="585" y="568">blog (취약)</text><text class="ts" x="585" y="604">세션 ID 노출</text>
+<text class="cap" x="360" y="684">범위를 넓히면 가장 약한 호스트가 약점이 된다</text>
+</svg>

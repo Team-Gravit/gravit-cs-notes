@@ -1,0 +1,17 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="300" height="80" rx="14"/><text class="ts" x="170" y="70">미처리 Promise 거부</text>
+<rect class="box" x="400" y="30" width="280" height="80" rx="14"/><text class="ts" x="540" y="70">미처리 동기 throw</text>
+<rect class="res" x="20" y="170" width="300" height="80" rx="14"/><text class="ts" x="170" y="210">unhandledRejection</text>
+<rect class="res" x="400" y="170" width="280" height="80" rx="14"/><text class="ts" x="540" y="210">uncaughtException</text>
+<line class="solid" x1="170" y1="112" x2="170" y2="162" marker-end="url(#k)"/>
+<line class="solid" x1="540" y1="112" x2="540" y2="162" marker-end="url(#k)"/>
+<line class="flowr" x1="324" y1="210" x2="392" y2="210" marker-end="url(#rd)"/>
+<text class="r" x="358" y="184" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">승격</text>
+<rect class="bad" x="20" y="330" width="300" height="110" rx="14"/><text class="t" x="170" y="368">리스너 있음</text><text class="ts" x="170" y="408" style="font-weight:500;fill:#555">리스너 실행, 계속</text>
+<rect class="ok" x="400" y="330" width="280" height="140" rx="14"/><text class="t" x="540" y="364">리스너 없음</text><text class="ts" x="540" y="404" style="font-weight:500;fill:#555">스택 출력 후</text><text class="ts" x="540" y="438" style="font-weight:500;fill:#555">종료 코드 1</text>
+<rect class="bad" x="400" y="520" width="280" height="110" rx="14"/><text class="t" x="540" y="558">리스너 있음</text><text class="ts" x="540" y="598" style="font-weight:500;fill:#555">리스너 실행, 계속</text>
+<line class="solid" x1="170" y1="252" x2="170" y2="322" marker-end="url(#k)"/>
+<line class="solid" x1="540" y1="252" x2="540" y2="322" marker-end="url(#k)"/>
+<path class="solid" d="M440,252 L440,285 Q366,285 366,345 L366,525 Q366,575 392,575" marker-end="url(#k)"/>
+<text class="cap" x="360" y="672">거부는 리스너가 없을 때만 예외로 승격된다</text>
+</svg>

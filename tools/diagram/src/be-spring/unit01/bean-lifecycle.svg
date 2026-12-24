@@ -1,0 +1,19 @@
+<svg width="720" height="898" viewBox="0 0 720 898" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="24" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="58">① 생성자 호출</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">인스턴스화: 아직 원본 객체</text>
+<line class="solid" x1="360" y1="130" x2="360" y2="158" marker-end="url(#k)"/>
+<rect class="box" x="40" y="162" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="196">② 의존성 주입</text><text class="ts" x="360" y="236" style="font-weight:500;fill:#555">세터·필드 주입, Aware 콜백</text>
+<line class="solid" x1="360" y1="268" x2="360" y2="296" marker-end="url(#k)"/>
+<rect class="box" x="40" y="300" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="334">③ BeanPostProcessor 전</text><text class="ts" x="360" y="374" style="font-weight:500;fill:#555">초기화 콜백 직전에 호출</text>
+<line class="solid" x1="360" y1="406" x2="360" y2="434" marker-end="url(#k)"/>
+<rect class="box" x="40" y="438" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="472">④ 초기화 콜백</text><text class="ts" x="360" y="512" style="font-weight:500;fill:#555">@PostConstruct → afterPropertiesSet → init</text>
+<line class="solid" x1="360" y1="544" x2="360" y2="572" marker-end="url(#k)"/>
+<rect class="res" x="40" y="576" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="610">⑤ BeanPostProcessor 후</text><text class="ts" x="360" y="650" style="font-weight:500;fill:#555">AOP 프록시가 원본을 감싸 교체</text>
+<line class="solid" x1="360" y1="682" x2="360" y2="710" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="714" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="766.0">⑥ 사용 → 종료 시 @PreDestroy</text>
+<text class="cap" x="360" y="872">프록시는 초기화가 모두 끝난 뒤에 만들어진다</text></svg>

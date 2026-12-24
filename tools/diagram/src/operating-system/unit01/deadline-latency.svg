@@ -1,0 +1,17 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="r" x="520" y="36" text-anchor="middle">데드라인</text>
+<line class="flowr" x1="520" y1="54" x2="520" y2="440"/>
+<text class="w" x="30" y="100">범용 OS</text>
+<circle class="box" cx="90" cy="150" r="13"/><circle class="box" cx="130" cy="150" r="13"/><circle class="box" cx="170" cy="150" r="13"/><circle class="box" cx="210" cy="150" r="13"/><circle class="box" cx="250" cy="150" r="13"/>
+<circle class="bad" cx="620" cy="150" r="13"/>
+<line class="solid" x1="30" y1="184" x2="690" y2="184" marker-end="url(#k)"/>
+<text class="l" x="30" y="228">평균은 빠름</text>
+<text class="r" x="690" y="228" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">가끔 데드라인 초과</text>
+<line class="tick" x1="30" y1="262" x2="690" y2="262"/>
+<text class="w" x="30" y="312">실시간 OS</text>
+<circle class="ok" cx="250" cy="362" r="13"/><circle class="ok" cx="290" cy="362" r="13"/><circle class="ok" cx="330" cy="362" r="13"/><circle class="ok" cx="370" cy="362" r="13"/><circle class="ok" cx="410" cy="362" r="13"/><circle class="ok" cx="450" cy="362" r="13"/>
+<line class="solid" x1="30" y1="396" x2="690" y2="396" marker-end="url(#k)"/>
+<text class="g" x="30" y="440">평균은 느려도 최악이 상한 안</text>
+<text class="m" x="690" y="486" text-anchor="end">응답 시간 →</text>
+<text class="cap" x="360" y="536">'빠름'이 아니라 최악 지연이 보장되는지가 기준</text>
+</svg>

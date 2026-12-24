@@ -1,0 +1,8 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="40" width="330" height="90" rx="14"/><text class="t" x="205" y="85">초기화 전</text>
+<rect class="ok" x="40" y="290" width="330" height="90" rx="14"/><text class="t" x="205" y="335">값 저장됨</text>
+<line class="flow" x1="205" y1="132" x2="205" y2="282" marker-end="url(#p)"/><text class="w" x="225" y="212">첫 접근: 람다 성공</text>
+<path class="flowr" d="M372,70 C560,40 560,130 374,104" marker-end="url(#rd)"/><text class="r" x="470" y="160" text-anchor="middle">예외: 저장 안 함</text>
+<path class="solid" d="M372,320 C560,290 560,380 374,354" marker-end="url(#k)"/><text class="l" x="470" y="410" text-anchor="middle">이후 접근: 값만 반환</text>
+<text class="cap" x="360" y="480">예외면 상태가 그대로라 다음 접근에 람다를 다시 돈다</text>
+</svg>

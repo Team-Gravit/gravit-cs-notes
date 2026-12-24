@@ -1,0 +1,10 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="160" y="30" width="400" height="80" rx="14"/><text class="t" x="360" y="70">평문 (송신자)</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="196" marker-end="url(#p)"/>
+<text class="w" x="385" y="145">암호화</text><text class="m" x="385" y="177">키 K 사용</text>
+<rect class="res" x="160" y="200" width="400" height="80" rx="14"/><text class="t" x="360" y="240">암호문</text>
+<line class="flow" x1="360" y1="284" x2="360" y2="366" marker-end="url(#p)"/>
+<text class="w" x="385" y="315">복호화</text><text class="m" x="385" y="347">같은 키 K 사용</text>
+<rect class="box" x="160" y="370" width="400" height="80" rx="14"/><text class="t" x="360" y="410">평문 (수신자)</text>
+<text class="cap" x="360" y="494">송신자와 수신자가 같은 비밀 키 K를 공유한다</text>
+</svg>

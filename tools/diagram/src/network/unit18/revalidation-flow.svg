@@ -1,0 +1,12 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="200" height="64" rx="32"/><text class="t" x="140" y="62">브라우저</text><line class="tick" x1="140" y1="94" x2="140" y2="560"/>
+<rect class="res" x="480" y="30" width="200" height="64" rx="32"/><text class="t" x="580" y="62">서버</text><line class="tick" x1="580" y1="94" x2="580" y2="560"/>
+<rect class="box" x="5" y="120" width="270" height="90" rx="14"/><text class="t" x="140" y="150">① max-age 만료</text><text class="ts" x="140" y="186" style="font-weight:500;fill:#555">ETag "abc123" 보관</text>
+<path class="flow" d="M152,262 L556,262" marker-end="url(#p)"/>
+<text class="w" x="360" y="236" text-anchor="middle">If-None-Match: "abc123"</text>
+<rect class="box" x="445" y="292" width="270" height="90" rx="14"/><text class="t" x="580" y="322">② ETag 비교</text><text class="ts" x="580" y="358" style="font-weight:500;fill:#555">서버 값도 "abc123"</text>
+<path class="flow" d="M568,432 L164,432" marker-end="url(#p)"/>
+<text class="w" x="360" y="406" text-anchor="middle">304 (본문 없음)</text>
+<rect class="ok" x="5" y="462" width="270" height="90" rx="14"/><text class="t" x="140" y="492">③ 304 수신</text><text class="ts" x="140" y="528" style="font-weight:500;fill:#555">캐시 재사용·갱신</text>
+<text class="cap" x="360" y="610">304는 본문 없이 헤더만 오간다</text>
+</svg>

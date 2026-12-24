@@ -1,0 +1,11 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="60" y="30" width="600" height="100" rx="14"/><text class="t" x="360" y="62">AuthorizationFilter가 거부</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">AccessDeniedException 발생</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="186" marker-end="url(#p)"/>
+<rect class="res" x="60" y="190" width="600" height="100" rx="14"/><text class="t" x="360" y="222">ExceptionTranslationFilter</text><text class="ts" x="360" y="258" style="font-weight:500;fill:#555">지금 Authentication은?</text>
+<line class="flow" x1="190" y1="292" x2="190" y2="346" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="292" x2="530" y2="346" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="350" width="320" height="130" rx="14"/><text class="t" x="190" y="386">익명 (토큰 없음)</text><text class="ts" x="190" y="422" style="font-weight:500;fill:#555">EntryPoint</text><text class="ts" x="190" y="458" style="font-weight:500;fill:#555">→ 401</text>
+<rect class="bad" x="370" y="350" width="320" height="130" rx="14"/><text class="t" x="530" y="386">인증된 사용자</text><text class="ts" x="530" y="422" style="font-weight:500;fill:#555">AccessDeniedHandler</text><text class="ts" x="530" y="458" style="font-weight:500;fill:#555">→ 403</text>
+<text class="cap" x="360" y="532">누구인지 모르면 401,</text>
+<text class="cap" x="360" y="568">알지만 권한이 없으면 403</text>
+</svg>

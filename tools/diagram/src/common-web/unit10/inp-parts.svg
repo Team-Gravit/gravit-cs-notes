@@ -1,0 +1,15 @@
+<svg width="720" height="466" viewBox="0 0 720 466" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">클릭</text>
+<text class="l" x="690" y="40" style="font-weight:700;text-anchor:end">다음 화면</text>
+<line class="solid" x1="34" y1="52" x2="34" y2="84" marker-end="url(#k)"/>
+<line class="solid" x1="686" y1="52" x2="686" y2="84" marker-end="url(#k)"/>
+<rect class="bad" x="30" y="90" width="220" height="84" rx="6"/><text class="t" x="140" y="132">입력 지연</text>
+<rect class="res" x="250" y="90" width="220" height="84" rx="6"/><text class="t" x="360" y="132">처리 시간</text>
+<rect class="box" x="470" y="90" width="220" height="84" rx="6"/><text class="t" x="580" y="132">표시 지연</text>
+<text class="ts" x="140" y="214" style="font-weight:500">앞선 태스크가</text><text class="ts" x="140" y="254" style="font-weight:500">끝나길 대기</text>
+<text class="ts" x="360" y="214" style="font-weight:500">이벤트</text><text class="ts" x="360" y="254" style="font-weight:500">핸들러 실행</text>
+<text class="ts" x="580" y="214" style="font-weight:500">스타일 계산</text><text class="ts" x="580" y="254" style="font-weight:500">레이아웃</text><text class="ts" x="580" y="294" style="font-weight:500">페인트</text>
+<line class="flow" x1="34" y1="336" x2="684" y2="336" marker-end="url(#p)"/>
+<text class="w" x="360" y="382" style="text-anchor:middle">한 상호작용의 지연</text>
+<text class="cap" x="360" y="440">어느 구간이 긴지에 따라 처방이 다르다</text>
+</svg>

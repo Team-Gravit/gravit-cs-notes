@@ -1,0 +1,20 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 출력 (직렬화)</text>
+<rect class="box" x="40" y="60" width="196" height="96" rx="14"/><text class="t" x="138" y="94">Model</text><text class="ts" x="138" y="128" style="font-weight:500;fill:#555">인스턴스</text>
+<rect class="box" x="272" y="60" width="196" height="96" rx="14"/><text class="t" x="370" y="94">serializer</text><text class="ts" x="370" y="128" style="font-weight:500;fill:#555">.data</text>
+<rect class="ok" x="504" y="60" width="196" height="96" rx="14"/><text class="t" x="602" y="94">JSON</text><text class="ts" x="602" y="128" style="font-weight:500;fill:#555">응답 본문</text>
+<line class="flow" x1="240" y1="108" x2="266" y2="108" marker-end="url(#p)"/>
+<line class="flow" x1="472" y1="108" x2="498" y2="108" marker-end="url(#p)"/>
+<text class="m" x="40" y="196">필드마다 to_representation() 호출</text>
+<text class="l" x="40" y="270" style="font-weight:700">② 입력 (역직렬화)</text>
+<rect class="box" x="40" y="290" width="196" height="96" rx="14"/><text class="t" x="138" y="324">JSON</text><text class="ts" x="138" y="358" style="font-weight:500;fill:#555">요청 본문</text>
+<rect class="box" x="272" y="290" width="196" height="96" rx="14"/><text class="t" x="370" y="324">is_valid()</text><text class="ts" x="370" y="358" style="font-weight:500;fill:#555">검증·변환</text>
+<rect class="ok" x="504" y="290" width="196" height="96" rx="14"/><text class="t" x="602" y="324">save()</text><text class="ts" x="602" y="358" style="font-weight:500;fill:#555">create/update</text>
+<line class="flow" x1="240" y1="338" x2="266" y2="338" marker-end="url(#p)"/>
+<line class="flow" x1="472" y1="338" x2="498" y2="338" marker-end="url(#p)"/>
+<line class="flowr" x1="370" y1="390" x2="370" y2="434" marker-end="url(#rd)"/>
+<text class="r" x="388" y="420">실패</text>
+<rect class="bad" x="272" y="440" width="196" height="76" rx="14"/><text class="t" x="370" y="478">errors</text>
+<text class="m" x="40" y="560">to_internal_value() → validated_data</text>
+<text class="cap" x="360" y="602">같은 필드 선언으로 두 방향을 모두 처리한다</text>
+</svg>

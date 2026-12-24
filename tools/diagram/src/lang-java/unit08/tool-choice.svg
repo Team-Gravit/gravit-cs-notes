@@ -1,0 +1,12 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="280" height="90" rx="14"/><text class="t" x="180" y="75">여러 스레드가 수정?</text>
+<rect class="ok" x="420" y="30" width="260" height="90" rx="14"/><text class="t" x="550" y="75">volatile</text>
+<line class="flow" x1="324" y1="75" x2="414" y2="75" marker-end="url(#p)"/><text class="w" x="372" y="52" text-anchor="middle">아니오</text>
+<line class="flow" x1="180" y1="124" x2="180" y2="184" marker-end="url(#p)"/><text class="w" x="198" y="160">예</text>
+<rect class="box" x="40" y="190" width="280" height="90" rx="14"/><text class="t" x="180" y="235">변수 하나의 증가?</text>
+<rect class="ok" x="420" y="190" width="260" height="90" rx="14"/><text class="t" x="550" y="235">Atomic*</text>
+<line class="flow" x1="324" y1="235" x2="414" y2="235" marker-end="url(#p)"/><text class="w" x="372" y="212" text-anchor="middle">예</text>
+<line class="flow" x1="180" y1="284" x2="180" y2="344" marker-end="url(#p)"/><text class="w" x="198" y="320">아니오</text>
+<rect class="ok" x="40" y="350" width="280" height="100" rx="14"/><text class="t" x="180" y="386">synchronized</text><text class="ts" x="180" y="426" style="font-weight:500;fill:#555">ReentrantLock</text>
+<text class="cap" x="360" y="500">공유 상태를 없애면 락도 필요 없다</text>
+</svg>

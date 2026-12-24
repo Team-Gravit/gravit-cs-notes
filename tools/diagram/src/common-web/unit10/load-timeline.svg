@@ -1,0 +1,14 @@
+<svg width="720" height="636" viewBox="0 0 720 636" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="24" width="440" height="72" rx="14"/><text class="ts" x="250" y="60">페이지 요청</text>
+<line class="flow" x1="250" y1="98" x2="250" y2="132" marker-end="url(#p)"/>
+<rect class="box" x="30" y="136" width="440" height="72" rx="14"/><text class="ts" x="250" y="172">TTFB · 첫 바이트 도착</text>
+<line class="flow" x1="250" y1="210" x2="250" y2="244" marker-end="url(#p)"/>
+<rect class="box" x="30" y="248" width="440" height="72" rx="14"/><text class="ts" x="250" y="284">FCP · 첫 글자·이미지</text>
+<line class="flow" x1="250" y1="322" x2="250" y2="356" marker-end="url(#p)"/>
+<rect class="res" x="30" y="360" width="440" height="72" rx="14"/><text class="ts" x="250" y="396">LCP · 가장 큰 콘텐츠</text>
+<line class="flow" x1="250" y1="434" x2="250" y2="468" marker-end="url(#p)"/>
+<rect class="res" x="30" y="472" width="440" height="72" rx="14"/><text class="ts" x="250" y="508">INP · 클릭에 반응</text>
+<rect class="bad" x="500" y="248" width="196" height="296" rx="14"/>
+<text class="t" x="598" y="350">CLS</text><text class="ts" x="598" y="406">화면이 밀린</text><text class="ts" x="598" y="446">정도를 누적</text>
+<text class="cap" x="360" y="606">위에서 아래로 시간이 흐른다</text>
+</svg>

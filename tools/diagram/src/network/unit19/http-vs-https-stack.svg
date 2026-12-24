@@ -1,0 +1,13 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① HTTP — 평문이 그대로 TCP로</text>
+<rect class="box" x="40" y="60" width="640" height="80" rx="14"/><text class="t" x="360" y="100">HTTP 요청·응답 (평문)</text>
+<line class="solid" x1="360" y1="142" x2="360" y2="178" marker-end="url(#k)"/>
+<rect class="box" x="40" y="180" width="640" height="80" rx="14"/><text class="t" x="360" y="220">TCP (포트 80)</text>
+<text class="l" x="40" y="330" style="font-weight:700">② HTTPS — HTTP와 TCP 사이에 TLS</text>
+<rect class="box" x="40" y="350" width="640" height="80" rx="14"/><text class="t" x="360" y="390">HTTP 요청·응답</text>
+<line class="solid" x1="360" y1="432" x2="360" y2="458" marker-end="url(#k)"/>
+<rect class="res" x="40" y="460" width="640" height="80" rx="14"/><text class="t" x="360" y="500">TLS: 암호화·무결성·인증</text>
+<line class="solid" x1="360" y1="542" x2="360" y2="568" marker-end="url(#k)"/>
+<rect class="box" x="40" y="570" width="640" height="80" rx="14"/><text class="t" x="360" y="610">TCP (포트 443)</text>
+<text class="cap" x="360" y="696">HTTP 메시지는 그대로, 암호화는 TLS가 맡는다</text>
+</svg>

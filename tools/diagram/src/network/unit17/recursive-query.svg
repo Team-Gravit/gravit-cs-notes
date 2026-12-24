@@ -1,0 +1,16 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="200" height="80" rx="14"/><text class="t" x="140" y="70">클라이언트</text>
+<rect class="res" x="40" y="200" width="200" height="440" rx="14"/><text class="t" x="140" y="400">리졸버</text><text class="ts" x="140" y="442" style="font-weight:500;fill:#555">캐시 보유</text>
+<line class="flow" x1="100" y1="112" x2="100" y2="196" marker-end="url(#p)"/><text class="w" x="110" y="160">①</text>
+<line class="solid" x1="180" y1="198" x2="180" y2="114" marker-end="url(#k)"/><text class="l" x="190" y="160">⑧</text>
+<rect class="box" x="340" y="170" width="340" height="110" rx="14"/><text class="t" x="510" y="208">루트 NS</text><text class="ts" x="510" y="246" style="font-weight:500;fill:#555">→ com NS 위치</text>
+<rect class="box" x="340" y="340" width="340" height="110" rx="14"/><text class="t" x="510" y="378">com TLD NS</text><text class="ts" x="510" y="416" style="font-weight:500;fill:#555">→ 권한 NS 위치</text>
+<rect class="ok" x="340" y="510" width="340" height="110" rx="14"/><text class="t" x="510" y="548">권한 NS</text><text class="ts" x="510" y="586" style="font-weight:500;fill:#555">정답 93.184.216.34</text>
+<line class="flow" x1="244" y1="205" x2="336" y2="205" marker-end="url(#p)"/><text class="w" x="290" y="190" text-anchor="middle">②</text>
+<line class="solid" x1="336" y1="245" x2="248" y2="245" marker-end="url(#k)"/><text class="l" x="290" y="276" text-anchor="middle">③</text>
+<line class="flow" x1="244" y1="375" x2="336" y2="375" marker-end="url(#p)"/><text class="w" x="290" y="360" text-anchor="middle">④</text>
+<line class="solid" x1="336" y1="415" x2="248" y2="415" marker-end="url(#k)"/><text class="l" x="290" y="446" text-anchor="middle">⑤</text>
+<line class="flow" x1="244" y1="545" x2="336" y2="545" marker-end="url(#p)"/><text class="w" x="290" y="530" text-anchor="middle">⑥</text>
+<line class="solid" x1="336" y1="585" x2="248" y2="585" marker-end="url(#k)"/><text class="l" x="290" y="616" text-anchor="middle">⑦</text>
+<text class="cap" x="360" y="676">리졸버가 루트부터 차례로 되물어 답을 만든다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 전통 SSR</text>
+<rect class="bad" x="40" y="65" width="200" height="110" rx="14"/><text class="t" x="140" y="102">A·B 모두 대기</text><text class="ts" x="140" y="138" style="font-weight:500;fill:#555">준비될 때까지</text>
+<rect class="box" x="285" y="65" width="200" height="110" rx="14"/><text class="t" x="385" y="102">전체 HTML</text><text class="ts" x="385" y="138" style="font-weight:500;fill:#555">한 번에 전송</text>
+<rect class="box" x="530" y="65" width="150" height="110" rx="14"/><text class="t" x="605" y="102">첫 화면</text><text class="ts" x="605" y="138" style="font-weight:500;fill:#555">표시</text>
+<line class="flow" x1="242" y1="120" x2="282" y2="120" marker-end="url(#p)"/>
+<line class="flow" x1="487" y1="120" x2="527" y2="120" marker-end="url(#p)"/>
+<text class="r" x="40" y="215">느린 B 하나가 첫 화면 전체를 늦춘다</text>
+<text class="l" x="40" y="275" style="font-weight:700">② 스트리밍 SSR</text>
+<rect class="ok" x="40" y="300" width="200" height="110" rx="14"/><text class="t" x="140" y="337">셸 + A를</text><text class="ts" x="140" y="373" style="font-weight:500;fill:#555">먼저 전송</text>
+<rect class="box" x="285" y="300" width="200" height="110" rx="14"/><text class="t" x="385" y="337">첫 화면 표시</text><text class="ts" x="385" y="373" style="font-weight:500;fill:#555">B는 fallback</text>
+<rect class="ok" x="530" y="300" width="150" height="110" rx="14"/><text class="t" x="605" y="337">B 도착</text><text class="ts" x="605" y="373" style="font-weight:500;fill:#555">→ 교체</text>
+<line class="flow" x1="242" y1="355" x2="282" y2="355" marker-end="url(#p)"/>
+<line class="flow" x1="487" y1="355" x2="527" y2="355" marker-end="url(#p)"/>
+<text class="cap" x="360" y="480">Suspense 경계 단위로 준비된 조각부터 보낸다</text>
+</svg>

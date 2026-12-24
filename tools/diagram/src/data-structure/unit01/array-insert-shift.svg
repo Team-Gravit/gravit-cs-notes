@@ -1,0 +1,25 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34">① 원본 (용량 6, 원소 5개)</text>
+<text class="m" x="110" y="76" text-anchor="middle">0</text><text class="m" x="210" y="76" text-anchor="middle">1</text><text class="m" x="310" y="76" text-anchor="middle">2</text><text class="m" x="410" y="76" text-anchor="middle">3</text><text class="m" x="510" y="76" text-anchor="middle">4</text><text class="m" x="610" y="76" text-anchor="middle">5</text>
+<rect class="box" x="60" y="90" width="100" height="76" rx="10"/><text class="t" x="110" y="128">1</text>
+<rect class="box" x="160" y="90" width="100" height="76" rx="10"/><text class="t" x="210" y="128">2</text>
+<rect class="box" x="260" y="90" width="100" height="76" rx="10"/><text class="t" x="310" y="128">3</text>
+<rect class="box" x="360" y="90" width="100" height="76" rx="10"/><text class="t" x="410" y="128">4</text>
+<rect class="box" x="460" y="90" width="100" height="76" rx="10"/><text class="t" x="510" y="128">5</text>
+<rect class="ghost" x="560" y="90" width="100" height="76" rx="10"/>
+<text class="l" x="40" y="218">② 5, 4, 3을 한 칸씩 오른쪽으로</text>
+<rect class="box" x="60" y="236" width="100" height="76" rx="10"/><text class="t" x="110" y="274">1</text>
+<rect class="box" x="160" y="236" width="100" height="76" rx="10"/><text class="t" x="210" y="274">2</text>
+<rect class="ghost" x="260" y="236" width="100" height="76" rx="10"/>
+<rect class="res" x="360" y="236" width="100" height="76" rx="10"/><text class="t" x="410" y="274">3</text>
+<rect class="res" x="460" y="236" width="100" height="76" rx="10"/><text class="t" x="510" y="274">4</text>
+<rect class="res" x="560" y="236" width="100" height="76" rx="10"/><text class="t" x="610" y="274">5</text>
+<text class="l" x="40" y="360">③ 빈 자리(인덱스 2)에 9 삽입</text>
+<rect class="box" x="60" y="378" width="100" height="76" rx="10"/><text class="t" x="110" y="416">1</text>
+<rect class="box" x="160" y="378" width="100" height="76" rx="10"/><text class="t" x="210" y="416">2</text>
+<rect class="ok" x="260" y="378" width="100" height="76" rx="10"/><text class="t" x="310" y="416">9</text>
+<rect class="box" x="360" y="378" width="100" height="76" rx="10"/><text class="t" x="410" y="416">3</text>
+<rect class="box" x="460" y="378" width="100" height="76" rx="10"/><text class="t" x="510" y="416">4</text>
+<rect class="box" x="560" y="378" width="100" height="76" rx="10"/><text class="t" x="610" y="416">5</text>
+<text class="cap" x="360" y="510">뒤쪽 원소부터 한 칸씩 밀고 삽입</text>
+</svg>

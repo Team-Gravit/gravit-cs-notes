@@ -1,0 +1,19 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="130" y="30" width="460" height="96" rx="14"/><text class="t" x="360" y="60">PROCESSING에서 멈춘 키</text><text class="ts" x="360" y="98">승인됐는지 우리 DB는 모른다</text>
+<line class="flow" x1="360" y1="130" x2="360" y2="180" marker-end="url(#p)"/>
+<rect class="res" x="130" y="188" width="460" height="80" rx="14"/><text class="t" x="360" y="228">결제사 조회 API로 확인</text>
+<path class="flow" d="M200,272 L130,326" />
+<line class="flow" x1="360" y1="272" x2="360" y2="302"/>
+<path class="flow" d="M520,272 L590,326" />
+<text class="l" x="130" y="356" text-anchor="middle">승인됨</text>
+<text class="l" x="360" y="336" text-anchor="middle">기록 없음</text>
+<text class="l" x="590" y="356" text-anchor="middle">거절됨</text>
+<line class="flow" x1="130" y1="368" x2="130" y2="402" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="352" x2="360" y2="402" marker-end="url(#p)"/>
+<line class="flow" x1="590" y1="368" x2="590" y2="402" marker-end="url(#p)"/>
+<rect class="ok" x="25" y="410" width="210" height="120" rx="14"/><text class="t" x="130" y="450">DB에 반영</text><text class="ts" x="130" y="492">COMPLETED</text>
+<rect class="box" x="255" y="410" width="210" height="120" rx="14"/><text class="t" x="360" y="450">같은 키로</text><text class="t" x="360" y="492">다시 요청</text>
+<rect class="bad" x="485" y="410" width="210" height="120" rx="14"/><text class="t" x="590" y="450">실패 기록</text><text class="ts" x="590" y="492">FAILED</text>
+<text class="cap" x="360" y="580">반영할 수 없는 승인(품절 등)은 취소한다</text>
+<text class="cap" x="360" y="622">조회도 실패하면 그대로 두고 나중에 다시</text>
+</svg>

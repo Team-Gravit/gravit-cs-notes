@@ -1,0 +1,14 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① New Space: 자주, 빠르게 (Scavenge)</text>
+<rect class="box" x="40" y="62" width="180" height="96" rx="14"/><text class="t" x="130" y="94">새 객체</text><text class="ts" x="130" y="128" style="font-weight:500;fill:#555">할당</text>
+<rect class="box" x="280" y="62" width="180" height="96" rx="14"/><text class="t" x="370" y="94">Scavenge</text><text class="ts" x="370" y="128" style="font-weight:500;fill:#555">1회 생존</text>
+<rect class="box" x="520" y="62" width="180" height="96" rx="14"/><text class="t" x="610" y="94">Scavenge</text><text class="ts" x="610" y="128" style="font-weight:500;fill:#555">2회 생존</text>
+<line class="solid" x1="224" y1="110" x2="272" y2="110" marker-end="url(#k)"/>
+<line class="solid" x1="464" y1="110" x2="512" y2="110" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="180" width="420" height="64" rx="14"/><text class="ts" x="250" y="212">죽은 객체는 여기서 바로 회수</text>
+<text class="l" x="40" y="300" style="font-weight:700">② Old Space: 드물게, 느리게</text>
+<line class="solid" x1="610" y1="162" x2="610" y2="338" marker-end="url(#k)"/><text class="l" x="590" y="250" text-anchor="end">승격</text>
+<rect class="res" x="40" y="342" width="640" height="110" rx="14"/><text class="t" x="360" y="378">Old Space</text><text class="ts" x="360" y="418" style="font-weight:500;fill:#555">Major GC로만 회수, 정지 시간 큼</text>
+<rect class="bad" x="40" y="478" width="640" height="64" rx="14"/><text class="ts" x="360" y="510">짧게 쓸 객체가 승격되면 Major GC까지 남음</text>
+<text class="cap" x="360" y="584">두 번 살아남은 객체는 Old Space로 옮겨진다</text>
+</svg>

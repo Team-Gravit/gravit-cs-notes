@@ -1,0 +1,18 @@
+<svg width="720" height="410" viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="tick" x1="180" y1="50" x2="180" y2="320"/><line class="tick" x1="480" y1="50" x2="480" y2="320"/><line class="tick" x1="330" y1="50" x2="330" y2="320"/><line class="tick" x1="580" y1="50" x2="580" y2="320"/>
+<text class="m" x="180" y="32" text-anchor="middle">0</text><text class="m" x="330" y="32" text-anchor="middle">300</text><text class="m" x="480" y="32" text-anchor="middle">600</text><text class="m" x="580" y="32" text-anchor="middle">800ms</text>
+
+<text class="l" x="20" y="110" style="font-weight:700">app.css</text>
+<rect class="res" x="180" y="72" width="300" height="56" rx="10"/><text class="ts" x="330" y="100">다운로드</text>
+
+<text class="l" x="20" y="200" style="font-weight:700">app.js</text>
+<rect class="res" x="180" y="162" width="150" height="56" rx="10"/><text class="ts" x="255" y="190">다운로드</text>
+<rect class="bad" x="330" y="162" width="150" height="56" rx="10"/><text class="ts" x="405" y="190">CSS 대기</text>
+<rect class="box" x="480" y="162" width="100" height="56" rx="10"/><text class="ts" x="530" y="190">실행</text>
+
+<text class="l" x="20" y="290" style="font-weight:700">HTML 파서</text>
+<rect class="bad" x="180" y="252" width="400" height="56" rx="10"/><text class="ts" x="380" y="280">멈춤</text>
+<rect class="ok" x="580" y="252" width="120" height="56" rx="10"/><text class="ts" x="640" y="280">재개</text>
+
+<text class="cap" x="360" y="376">JS는 300ms에 도착해도 600ms에야 실행된다</text>
+</svg>

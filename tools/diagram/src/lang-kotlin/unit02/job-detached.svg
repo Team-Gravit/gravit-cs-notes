@@ -1,0 +1,11 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="260" height="84" rx="14"/><text class="t" x="170" y="72">스코프 Job A</text>
+<rect class="res" x="420" y="30" width="260" height="84" rx="14"/><text class="t" x="550" y="72">새 Job()</text>
+<rect class="ok" x="40" y="230" width="260" height="84" rx="14"/><text class="t" x="170" y="272">launch { }</text>
+<rect class="bad" x="420" y="230" width="260" height="84" rx="14"/><text class="t" x="550" y="272">launch(Job())</text>
+<line class="solid" x1="170" y1="116" x2="170" y2="222" marker-end="url(#k)"/><text class="l" x="188" y="172">자식</text>
+<line class="solid" x1="550" y1="116" x2="550" y2="222" marker-end="url(#k)"/><text class="l" x="568" y="172">자식</text>
+<line class="flowr" x1="296" y1="116" x2="424" y2="224" marker-end="url(#rd)"/>
+<text class="r" x="360" y="172" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">✕ 연결 없음</text>
+<text class="cap" x="360" y="372">A를 취소해도 오른쪽 코루틴은 계속 돈다</text>
+</svg>

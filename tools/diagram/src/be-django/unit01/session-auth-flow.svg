@@ -1,0 +1,14 @@
+<svg width="720" height="810" viewBox="0 0 720 810" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">요청 쿠키: sessionid=abc…</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="164" marker-end="url(#p)"/>
+<rect class="box" x="40" y="170" width="640" height="110" rx="14"/><text class="t" x="360" y="205">SessionMiddleware</text><text class="ts" x="360" y="246">쿠키 키로 request.session 부착</text>
+<line class="flow" x1="360" y1="284" x2="360" y2="334" marker-end="url(#p)"/>
+<rect class="box" x="40" y="340" width="640" height="110" rx="14"/><text class="t" x="360" y="375">AuthenticationMiddleware</text><text class="ts" x="360" y="416">request.user = 지연 객체 (조회 X)</text>
+<line class="flow" x1="360" y1="454" x2="360" y2="504" marker-end="url(#p)"/>
+<rect class="box" x="40" y="510" width="640" height="80" rx="14"/><text class="t" x="360" y="550">뷰가 request.user에 처음 접근</text>
+<line class="flow" x1="250" y1="594" x2="190" y2="654" marker-end="url(#p)"/>
+<line class="flow" x1="470" y1="594" x2="530" y2="654" marker-end="url(#p)"/>
+<rect class="res" x="40" y="660" width="300" height="80" rx="14"/><text class="ts" x="190" y="700">세션 저장소: user id</text>
+<rect class="res" x="380" y="660" width="300" height="80" rx="14"/><text class="ts" x="530" y="700">User 테이블 조회</text>
+<text class="cap" x="360" y="780">user는 처음 쓸 때만 저장소·DB를 읽는다</text>
+</svg>

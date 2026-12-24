@@ -1,0 +1,11 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 웹 루트 안에 저장하면</text>
+<rect class="res" x="40" y="60" width="280" height="100" rx="14"/><text class="t" x="180" y="92">웹 루트 안</text><text class="ts" x="180" y="130" style="font-weight:500;fill:#555">/var/www/html</text>
+<line class="flowr" x1="326" y1="110" x2="394" y2="110" marker-end="url(#rd)"/>
+<rect class="bad" x="400" y="60" width="280" height="100" rx="14"/><text class="t" x="540" y="92">서버가 실행</text><text class="ts" x="540" y="130" style="font-weight:500;fill:#555">웹쉘 동작</text>
+<text class="l" x="40" y="236" style="font-weight:700">② 웹 루트 밖에 저장하면</text>
+<rect class="res" x="40" y="256" width="280" height="100" rx="14"/><text class="t" x="180" y="288">웹 루트 밖</text><text class="ts" x="180" y="326" style="font-weight:500;fill:#555">/data/uploads</text>
+<line class="flow" x1="326" y1="306" x2="394" y2="306" marker-end="url(#p)"/>
+<rect class="ok" x="400" y="256" width="280" height="100" rx="14"/><text class="t" x="540" y="288">실행 불가</text><text class="ts" x="540" y="326" style="font-weight:500;fill:#555">URL 경로 없음</text>
+<text class="cap" x="360" y="416">웹쉘이 올라와도 웹으로 닿지 않으면 실행되지 않는다</text>
+</svg>

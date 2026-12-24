@@ -1,0 +1,33 @@
+<svg width="720" height="830" viewBox="0 0 720 830" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">F = front(꺼낼 칸)   R = rear(넣을 칸)</text>
+<text class="m" x="155" y="84" text-anchor="middle">0</text><text class="m" x="255" y="84" text-anchor="middle">1</text><text class="m" x="355" y="84" text-anchor="middle">2</text><text class="m" x="455" y="84" text-anchor="middle">3</text><text class="m" x="555" y="84" text-anchor="middle">4</text>
+<text class="l" x="40" y="130">① A B C D 삽입 → 가득 참</text>
+<rect class="res" x="110" y="148" width="90" height="70" rx="10"/><text class="t" x="155" y="183">A</text>
+<rect class="res" x="210" y="148" width="90" height="70" rx="10"/><text class="t" x="255" y="183">B</text>
+<rect class="res" x="310" y="148" width="90" height="70" rx="10"/><text class="t" x="355" y="183">C</text>
+<rect class="res" x="410" y="148" width="90" height="70" rx="10"/><text class="t" x="455" y="183">D</text>
+<rect class="bad" x="510" y="148" width="90" height="70" rx="10"/>
+<text class="w" x="155" y="248" text-anchor="middle">F</text><text class="w" x="555" y="248" text-anchor="middle">R</text>
+<text class="l" x="40" y="290">② dequeue → A 나감</text>
+<rect class="ghost" x="110" y="308" width="90" height="70" rx="10"/>
+<rect class="res" x="210" y="308" width="90" height="70" rx="10"/><text class="t" x="255" y="343">B</text>
+<rect class="res" x="310" y="308" width="90" height="70" rx="10"/><text class="t" x="355" y="343">C</text>
+<rect class="res" x="410" y="308" width="90" height="70" rx="10"/><text class="t" x="455" y="343">D</text>
+<rect class="ghost" x="510" y="308" width="90" height="70" rx="10"/>
+<text class="w" x="255" y="408" text-anchor="middle">F</text><text class="w" x="555" y="408" text-anchor="middle">R</text>
+<text class="l" x="40" y="450">③ enqueue(E) → R이 0으로 돌아옴</text>
+<rect class="bad" x="110" y="468" width="90" height="70" rx="10"/>
+<rect class="res" x="210" y="468" width="90" height="70" rx="10"/><text class="t" x="255" y="503">B</text>
+<rect class="res" x="310" y="468" width="90" height="70" rx="10"/><text class="t" x="355" y="503">C</text>
+<rect class="res" x="410" y="468" width="90" height="70" rx="10"/><text class="t" x="455" y="503">D</text>
+<rect class="res" x="510" y="468" width="90" height="70" rx="10"/><text class="t" x="555" y="503">E</text>
+<text class="w" x="155" y="568" text-anchor="middle">R</text><text class="w" x="255" y="568" text-anchor="middle">F</text>
+<text class="l" x="40" y="610">④ dequeue → B 나감, enqueue(G)</text>
+<rect class="res" x="110" y="628" width="90" height="70" rx="10"/><text class="t" x="155" y="663">G</text>
+<rect class="bad" x="210" y="628" width="90" height="70" rx="10"/>
+<rect class="res" x="310" y="628" width="90" height="70" rx="10"/><text class="t" x="355" y="663">C</text>
+<rect class="res" x="410" y="628" width="90" height="70" rx="10"/><text class="t" x="455" y="663">D</text>
+<rect class="res" x="510" y="628" width="90" height="70" rx="10"/><text class="t" x="555" y="663">E</text>
+<text class="w" x="255" y="728" text-anchor="middle">R</text><text class="w" x="355" y="728" text-anchor="middle">F</text>
+<text class="cap" x="360" y="790">빨간 칸 = 비워 둔 칸: (R+1) % 5 == F 이면 가득 참</text>
+</svg>

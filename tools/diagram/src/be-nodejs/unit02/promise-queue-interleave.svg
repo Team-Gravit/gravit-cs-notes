@@ -1,0 +1,15 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 동기 구간 → 출력 a1, b1</text>
+<rect class="res" x="40" y="58" width="200" height="60" rx="14"/><text class="t" x="140" y="88">a 재개</text>
+<rect class="res" x="260" y="58" width="200" height="60" rx="14"/><text class="t" x="360" y="88">b 재개</text>
+<text class="m" x="480" y="88">← 앞이 먼저</text>
+<text class="l" x="40" y="180" style="font-weight:700">② a 재개 → 출력 a2, 다시 줄 섬</text>
+<rect class="res" x="40" y="198" width="200" height="60" rx="14"/><text class="t" x="140" y="228">b 재개</text>
+<rect class="res" x="260" y="198" width="200" height="60" rx="14"/><text class="t" x="360" y="228">a 재개</text>
+<text class="l" x="40" y="320" style="font-weight:700">③ b 재개 → 출력 b2, 다시 줄 섬</text>
+<rect class="res" x="40" y="338" width="200" height="60" rx="14"/><text class="t" x="140" y="368">a 재개</text>
+<rect class="res" x="260" y="338" width="200" height="60" rx="14"/><text class="t" x="360" y="368">b 재개</text>
+<text class="l" x="40" y="460" style="font-weight:700">④ a3, b3 출력 → 큐가 빔</text>
+<rect class="ok" x="40" y="478" width="420" height="60" rx="14"/><text class="t" x="250" y="508">a1 b1 a2 b2 a3 b3</text>
+<text class="cap" x="360" y="600">await마다 큐 맨 뒤에 줄을 서서 번갈아 실행된다</text>
+</svg>

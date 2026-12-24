@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="250" y="30" width="220" height="80" rx="14"/><text class="t" x="360" y="70">A  ④</text>
+<rect class="box" x="60" y="190" width="220" height="80" rx="14"/><text class="t" x="170" y="230">B  ②</text>
+<rect class="box" x="440" y="190" width="220" height="80" rx="14"/><text class="t" x="550" y="230">C  ③</text>
+<rect class="ok" x="250" y="350" width="220" height="80" rx="14"/><text class="t" x="360" y="390">D  ①</text>
+<line class="solid" x1="300" y1="348" x2="196" y2="276" marker-end="url(#k)"/>
+<line class="solid" x1="420" y1="348" x2="524" y2="276" marker-end="url(#k)"/>
+<line class="solid" x1="196" y1="188" x2="300" y2="116" marker-end="url(#k)"/>
+<line class="solid" x1="524" y1="188" x2="420" y2="116" marker-end="url(#k)"/>
+<text class="m" x="40" y="400">class D(B, C)</text>
+<text class="l" x="40" y="480" style="font-weight:700">D.__mro__ = D, B, C, A, object</text>
+<text class="cap" x="360" y="530">숫자는 탐색 순서. A는 B와 C 모두의 뒤에 온다</text>
+</svg>

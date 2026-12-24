@@ -1,0 +1,17 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="265" y="25" width="190" height="70" rx="14"/><text class="t" x="360" y="60">철학자 0</text>
+<rect class="res" x="535" y="135" width="150" height="70" rx="14"/><text class="t" x="610" y="170">🥢 0</text>
+<rect class="box" x="515" y="315" width="190" height="70" rx="14"/><text class="t" x="610" y="350">철학자 1</text>
+<rect class="res" x="285" y="415" width="150" height="70" rx="14"/><text class="t" x="360" y="450">🥢 1</text>
+<rect class="box" x="15" y="315" width="190" height="70" rx="14"/><text class="t" x="110" y="350">철학자 2</text>
+<rect class="res" x="35" y="135" width="150" height="70" rx="14"/><text class="t" x="110" y="170">🥢 2</text>
+<line class="solid" x1="457" y1="80" x2="548" y2="130" marker-end="url(#k)"/>
+<line class="flow" x1="610" y1="313" x2="610" y2="212" marker-end="url(#p)"/>
+<line class="solid" x1="545" y1="387" x2="440" y2="425" marker-end="url(#k)"/>
+<line class="flow" x1="203" y1="387" x2="280" y2="428" marker-end="url(#p)"/>
+<line class="solid" x1="110" y1="313" x2="110" y2="212" marker-end="url(#k)"/>
+<line class="flow" x1="263" y1="80" x2="178" y2="130" marker-end="url(#p)"/>
+<text class="l" x="360" y="235" text-anchor="middle">실선: 쥐고 있음</text>
+<text class="w" x="360" y="285" text-anchor="middle">점선: 기다림</text>
+<text class="cap" x="360" y="530">모두 한쪽을 쥔 채 옆 사람 것을 기다려 아무도 못 먹는다</text>
+</svg>

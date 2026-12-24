@@ -1,0 +1,16 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="660" height="76" rx="14"/><text class="ts" x="360" y="58">사용자 탭 · 시스템 이벤트 · 다른 앱</text>
+<line class="flow" x1="360" y1="100" x2="360" y2="168" marker-end="url(#p)"/><text class="w" x="380" y="136">Intent</text>
+<rect class="res" x="30" y="172" width="660" height="176" rx="14"/>
+<text class="t" x="360" y="204">안드로이드 시스템</text>
+<text class="ts" x="360" y="248">① 매니페스트에서 대상 컴포넌트 검색</text>
+<text class="ts" x="360" y="284">② 프로세스가 없으면 생성</text>
+<text class="ts" x="360" y="320">③ 컴포넌트를 만들고 콜백 호출</text>
+<line class="flow" x1="360" y1="352" x2="360" y2="394" marker-end="url(#p)"/>
+<rect class="ghost" x="30" y="398" width="660" height="136" rx="14"/>
+<rect class="box" x="50" y="412" width="300" height="50" rx="12"/><text class="ts" x="200" y="437">Activity</text>
+<rect class="box" x="370" y="412" width="300" height="50" rx="12"/><text class="ts" x="520" y="437">Service</text>
+<rect class="box" x="50" y="472" width="300" height="50" rx="12"/><text class="ts" x="200" y="497">BroadcastReceiver</text>
+<rect class="box" x="370" y="472" width="300" height="50" rx="12"/><text class="ts" x="520" y="497">ContentProvider</text>
+<text class="cap" x="360" y="578">진입점은 하나가 아니라 시스템이 깨우는 네 가지다</text>
+</svg>

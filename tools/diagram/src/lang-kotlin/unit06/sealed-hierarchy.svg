@@ -1,0 +1,10 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="150" width="200" height="96" rx="14"/><text class="t" x="130" y="184">UiState&lt;T&gt;</text><text class="ts" x="130" y="218" style="font-weight:500;fill:#555">sealed</text>
+<rect class="box" x="280" y="30" width="410" height="96" rx="14"/><text class="t" x="485" y="64">Loading</text><text class="ts" x="485" y="98" style="font-weight:500;fill:#555">data object · 데이터 없음</text>
+<rect class="ok" x="280" y="150" width="410" height="96" rx="14"/><text class="t" x="485" y="184">Success(data: T)</text><text class="ts" x="485" y="218" style="font-weight:500;fill:#555">data class · 결과 보유</text>
+<rect class="bad" x="280" y="270" width="410" height="96" rx="14"/><text class="t" x="485" y="304">Error(cause)</text><text class="ts" x="485" y="338" style="font-weight:500;fill:#555">data class · 실패 원인</text>
+<path class="solid" d="M234,198 C256,198 256,78 274,78" marker-end="url(#k)"/>
+<path class="solid" d="M234,198 L274,198" marker-end="url(#k)"/>
+<path class="solid" d="M234,198 C256,198 256,318 274,318" marker-end="url(#k)"/>
+<text class="cap" x="360" y="416">하위 타입은 이 셋뿐 — 컴파일러가 전부 안다</text>
+</svg>

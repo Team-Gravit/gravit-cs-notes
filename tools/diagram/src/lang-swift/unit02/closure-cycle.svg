@@ -1,0 +1,8 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40">start() 를 한 번 호출한 뒤</text>
+<rect class="bad" x="210" y="70" width="300" height="90" rx="14"/><text class="t" x="360" y="102">Downloader</text><text class="ts" x="360" y="138">self</text>
+<rect class="bad" x="210" y="330" width="300" height="90" rx="14"/><text class="t" x="360" y="362">클로저</text><text class="ts" x="360" y="398">캡처한 self</text>
+<line class="solid" x1="300" y1="166" x2="300" y2="322" marker-end="url(#k)"/><text class="l" x="282" y="246" text-anchor="end">onComplete</text>
+<line class="solid" x1="420" y1="324" x2="420" y2="168" marker-end="url(#k)"/><text class="l" x="438" y="246">self 캡처</text>
+<text class="cap" x="360" y="468">self → 클로저 → self 로 한 바퀴 돈다</text>
+</svg>

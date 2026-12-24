@@ -1,0 +1,20 @@
+<svg width="720" height="845" viewBox="0 0 720 845" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="20" width="320" height="76" rx="14"/><text class="ts" x="190" y="58">① 저장한 응답이 있나?</text>
+<rect class="box" x="430" y="20" width="260" height="76" rx="14"/><text class="ts" x="560" y="58">서버에 요청</text>
+<path class="flow" d="M354,58 L422,58" marker-end="url(#p)"/><text class="m" x="390" y="44" text-anchor="middle">없음</text>
+<path class="flow" d="M190,100 L190,166" marker-end="url(#p)"/><text class="m" x="206" y="142">있음</text>
+<rect class="box" x="30" y="174" width="320" height="76" rx="14"/><text class="ts" x="190" y="212">② 아직 신선한가?</text>
+<rect class="ok" x="430" y="164" width="260" height="96" rx="14"/><text class="ts" x="560" y="194">그대로 사용</text><text class="ts" x="560" y="230">(요청 없음)</text>
+<path class="flow" d="M354,212 L422,212" marker-end="url(#p)"/><text class="m" x="390" y="198" text-anchor="middle">예</text>
+<path class="flow" d="M190,254 L190,320" marker-end="url(#p)"/><text class="m" x="206" y="296">아니오 (stale)</text>
+<rect class="box" x="30" y="328" width="320" height="96" rx="14"/><text class="ts" x="190" y="358">③ SWR 허용</text><text class="ts" x="190" y="394">시간 안인가?</text>
+<rect class="ok" x="430" y="328" width="260" height="96" rx="14"/><text class="ts" x="560" y="358">옛 응답 먼저,</text><text class="ts" x="560" y="394">뒤에서 재검증</text>
+<path class="flow" d="M354,376 L422,376" marker-end="url(#p)"/><text class="m" x="390" y="362" text-anchor="middle">예</text>
+<path class="flow" d="M190,428 L190,494" marker-end="url(#p)"/><text class="m" x="206" y="470">아니오</text>
+<rect class="box" x="30" y="502" width="660" height="96" rx="14"/><text class="ts" x="360" y="532">④ 조건부 요청 "아직 같은가요?"</text><text class="ts" x="360" y="568">(ETag · Last-Modified 값을 보냄)</text>
+<path class="flow" d="M190,602 L190,668" marker-end="url(#p)"/><text class="m" x="206" y="644">같음</text>
+<path class="flow" d="M560,602 L560,668" marker-end="url(#p)"/><text class="m" x="576" y="644">바뀜</text>
+<rect class="ok" x="30" y="676" width="320" height="96" rx="14"/><text class="ts" x="190" y="706">304 (본문 없음)</text><text class="ts" x="190" y="742">캐시 재사용</text>
+<rect class="box" x="430" y="676" width="260" height="96" rx="14"/><text class="ts" x="560" y="706">200 + 새 본문</text><text class="ts" x="560" y="742">캐시 교체</text>
+<text class="cap" x="360" y="820">신선하면 묻지 않고, 오래되면 바뀌었는지 묻는다</text>
+</svg>

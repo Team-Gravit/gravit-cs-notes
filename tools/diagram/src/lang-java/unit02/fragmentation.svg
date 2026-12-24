@@ -1,0 +1,9 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① Sweep 후: 빈 칸 4개가 흩어짐</text>
+<rect class="res" x="40" y="60" width="72" height="70" rx="8"/><rect class="ghost" x="116" y="60" width="72" height="70" rx="8"/><rect class="res" x="192" y="60" width="72" height="70" rx="8"/><rect class="ghost" x="268" y="60" width="72" height="70" rx="8"/><rect class="res" x="344" y="60" width="72" height="70" rx="8"/><rect class="ghost" x="420" y="60" width="72" height="70" rx="8"/><rect class="res" x="496" y="60" width="72" height="70" rx="8"/><rect class="ghost" x="572" y="60" width="72" height="70" rx="8"/>
+<rect class="bad" x="40" y="150" width="640" height="80" rx="14"/><text class="ts" x="360" y="190">3칸짜리 객체 → 연속 공간 없음 → 실패</text>
+<text class="l" x="40" y="300" style="font-weight:700">② Compact 후: 생존 객체를 한쪽으로 밀착</text>
+<rect class="res" x="40" y="320" width="72" height="70" rx="8"/><rect class="res" x="116" y="320" width="72" height="70" rx="8"/><rect class="res" x="192" y="320" width="72" height="70" rx="8"/><rect class="res" x="268" y="320" width="72" height="70" rx="8"/><rect class="ghost" x="344" y="320" width="72" height="70" rx="8"/><rect class="ghost" x="420" y="320" width="72" height="70" rx="8"/><rect class="ghost" x="496" y="320" width="72" height="70" rx="8"/><rect class="ghost" x="572" y="320" width="72" height="70" rx="8"/>
+<rect class="ok" x="40" y="410" width="640" height="80" rx="14"/><text class="ts" x="360" y="450">3칸짜리 객체 → 연속 공간에 바로 할당</text>
+<text class="cap" x="360" y="535">총 여유가 충분해도 연속 공간이 없으면 할당할 수 없다</text>
+</svg>

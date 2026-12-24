@@ -1,0 +1,15 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① interface — 같은 이름은 하나로 합쳐진다</text>
+<rect class="box" x="40" y="64" width="300" height="96" rx="14"/><text class="t" x="190" y="94">선언 1</text><text class="ts" x="190" y="130" style="font-weight:500;fill:#555">host: string</text>
+<rect class="box" x="380" y="64" width="300" height="96" rx="14"/><text class="t" x="530" y="94">선언 2</text><text class="ts" x="530" y="130" style="font-weight:500;fill:#555">port: number</text>
+<line class="solid" x1="190" y1="164" x2="190" y2="204" marker-end="url(#k)"/>
+<line class="solid" x1="530" y1="164" x2="530" y2="204" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="208" width="640" height="100" rx="14"/><text class="t" x="360" y="240">Config</text><text class="ts" x="360" y="278" style="font-weight:500;fill:#555">host: string · port: number</text>
+<text class="l" x="40" y="380" style="font-weight:700">② type — 같은 이름을 두 번 선언하면</text>
+<rect class="box" x="40" y="400" width="300" height="96" rx="14"/><text class="t" x="190" y="430">선언 1</text><text class="ts" x="190" y="466" style="font-weight:500;fill:#555">{ a: 1 }</text>
+<rect class="box" x="380" y="400" width="300" height="96" rx="14"/><text class="t" x="530" y="430">선언 2</text><text class="ts" x="530" y="466" style="font-weight:500;fill:#555">{ b: 2 }</text>
+<line class="flowr" x1="190" y1="500" x2="190" y2="540" marker-end="url(#rd)"/>
+<line class="flowr" x1="530" y1="500" x2="530" y2="540" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="544" width="640" height="100" rx="14"/><text class="t" x="360" y="576">합쳐지지 않고 오류</text><text class="ts" x="360" y="614" style="font-weight:500;fill:#555">Duplicate identifier 'Alias'</text>
+<text class="cap" x="360" y="702">선언을 모아 하나로 합치는 쪽은 interface뿐이다</text>
+</svg>

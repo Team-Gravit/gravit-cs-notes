@@ -1,0 +1,12 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 식별 관계 (실선)</text>
+<rect class="res" x="40" y="60" width="220" height="150" rx="14"/><text class="t" x="150" y="95">orders</text><text class="ts" x="150" y="150">PK order_id</text>
+<rect class="box" x="340" y="60" width="340" height="150" rx="14"/><text class="t" x="510" y="95">order_item</text><text class="ts" x="510" y="145">PK (order_id, line_no)</text><text class="m" x="510" y="185" text-anchor="middle">order_id = PK 겸 FK</text>
+<line class="solid" x1="262" y1="135" x2="332" y2="135" marker-end="url(#k)"/>
+<text class="l" x="40" y="285" style="font-weight:700">② 비식별 관계 (점선)</text>
+<rect class="res" x="40" y="305" width="220" height="150" rx="14"/><text class="t" x="150" y="340">orders</text><text class="ts" x="150" y="395">PK order_id</text>
+<rect class="box" x="340" y="305" width="340" height="150" rx="14"/><text class="t" x="510" y="340">order_item</text><text class="ts" x="510" y="390">PK item_id</text><text class="m" x="510" y="430" text-anchor="middle">order_id = 일반 FK</text>
+<line class="flow" x1="262" y1="380" x2="332" y2="380" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="500" width="640" height="70" rx="14"/><text class="ts" x="360" y="535">실선: 부모 키가 자식 PK 안으로 들어온다</text>
+<rect class="ok" x="40" y="585" width="640" height="70" rx="14"/><text class="ts" x="360" y="620">점선: 부모 키가 자식 PK 밖의 일반 컬럼</text>
+</svg>

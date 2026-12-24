@@ -1,0 +1,17 @@
+<svg width="720" height="738" viewBox="0 0 720 738" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="150" y="34">이동 전</text><text class="t" x="480" y="34">광고 삽입 후</text>
+<rect class="box" x="40" y="64" width="220" height="80" rx="4"/><text class="ts" x="150" y="104">헤더 20</text>
+<rect class="res" x="40" y="144" width="220" height="200" rx="4"/><text class="ts" x="150" y="244">본문 50</text>
+<rect class="ghost" x="40" y="344" width="220" height="120" rx="4"/><text class="ts" x="150" y="404">빈 곳 30</text>
+<rect class="box" x="370" y="64" width="220" height="80" rx="4"/><text class="ts" x="480" y="104">헤더 20</text>
+<rect class="bad" x="370" y="144" width="220" height="120" rx="4"/><text class="ts" x="480" y="204">광고 30</text>
+<rect class="res" x="370" y="264" width="220" height="200" rx="4"/><text class="ts" x="480" y="364">본문 50</text>
+<line class="flowr" x1="315" y1="146" x2="315" y2="262" marker-end="url(#rd)"/>
+<text class="r" x="315" y="304" style="text-anchor:middle">30</text>
+<path class="solid" d="M606,144 h16 v320 h-16"/>
+<text class="l" x="636" y="296">영향</text><text class="l" x="636" y="334">80</text>
+<text class="ts" x="360" y="512">영향 비율 80 / 100 = 0.8</text>
+<text class="ts" x="360" y="556">이동 거리 비율 30 / 100 = 0.3</text>
+<rect class="res" x="120" y="592" width="480" height="72" rx="14"/><text class="t" x="360" y="628">점수 0.8 × 0.3 = 0.24</text>
+<text class="cap" x="360" y="712">숫자는 뷰포트 높이를 100으로 본 값</text>
+</svg>

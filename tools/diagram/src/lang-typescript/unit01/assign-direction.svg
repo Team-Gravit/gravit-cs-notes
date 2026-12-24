@@ -1,0 +1,10 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="340" height="100" rx="14"/><text class="t" x="210" y="65">Named</text><text class="ts" x="210" y="102">name</text>
+<rect class="box" x="40" y="190" width="340" height="100" rx="14"/><text class="t" x="210" y="225">Person</text><text class="ts" x="210" y="262">name, age</text>
+<rect class="box" x="40" y="350" width="340" height="100" rx="14"/><text class="t" x="210" y="385">Employee</text><text class="ts" x="210" y="422">name, age, company</text>
+<line class="solid" x1="210" y1="346" x2="210" y2="298" marker-end="url(#k)"/><text class="l" x="228" y="322">대입 가능</text>
+<line class="solid" x1="210" y1="186" x2="210" y2="138" marker-end="url(#k)"/><text class="l" x="228" y="162">대입 가능</text>
+<path class="flowr" d="M384,80 C570,80 570,400 388,400" marker-end="url(#rd)"/>
+<text class="r" x="548" y="225">반대 방향은</text><text class="r" x="548" y="265">프로퍼티 누락</text>
+<text class="cap" x="360" y="495">프로퍼티가 많은 쪽 → 적은 쪽으로만 대입된다</text>
+</svg>

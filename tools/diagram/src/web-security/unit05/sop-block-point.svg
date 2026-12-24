@@ -1,0 +1,8 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="75">a.com 페이지의 스크립트</text>
+<line class="flow" x1="360" y1="124" x2="360" y2="196" marker-end="url(#p)"/><text class="w" x="380" y="168">① 요청은 그대로 전송</text>
+<rect class="res" x="40" y="200" width="640" height="110" rx="14"/><text class="t" x="360" y="237">bank.com 서버</text><text class="ts" x="360" y="276">요청 처리 완료 (송금 등)</text>
+<line class="flow" x1="360" y1="314" x2="360" y2="386" marker-end="url(#p)"/><text class="w" x="380" y="358">② 응답 반환</text>
+<rect class="bad" x="40" y="390" width="640" height="110" rx="14"/><text class="t" x="360" y="427">브라우저가 응답 읽기를 차단</text><text class="ts" x="360" y="466">스크립트에는 에러만 전달</text>
+<text class="cap" x="360" y="546">SOP는 응답 읽기를 막는다. 요청 전송은 막지 않는다</text>
+</svg>

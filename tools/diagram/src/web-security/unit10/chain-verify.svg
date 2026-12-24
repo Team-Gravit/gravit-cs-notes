@@ -1,0 +1,10 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="64">① 서버 인증서</text><text class="ts" x="360" y="102" style="font-weight:500;fill:#555">서명이 중간 CA 공개키로 검증되는가?</text>
+<line class="flow" x1="360" y1="134" x2="360" y2="186" marker-end="url(#p)"/><text class="w" x="382" y="168">통과</text>
+<rect class="box" x="40" y="190" width="640" height="100" rx="14"/><text class="t" x="360" y="224">② 중간 CA 인증서</text><text class="ts" x="360" y="262" style="font-weight:500;fill:#555">서명이 ROOT 공개키로 검증되는가?</text>
+<line class="flow" x1="360" y1="294" x2="360" y2="346" marker-end="url(#p)"/><text class="w" x="382" y="328">통과</text>
+<rect class="res" x="40" y="350" width="640" height="100" rx="14"/><text class="t" x="360" y="384">③ ROOT CA 인증서</text><text class="ts" x="360" y="422" style="font-weight:500;fill:#555">신뢰 저장소에 들어 있는가?</text>
+<line class="flow" x1="360" y1="454" x2="360" y2="506" marker-end="url(#p)"/><text class="w" x="382" y="488">있다</text>
+<rect class="ok" x="40" y="510" width="640" height="100" rx="14"/><text class="t" x="360" y="544">④ 체인 전체 신뢰</text><text class="ts" x="360" y="582" style="font-weight:500;fill:#555">자물쇠 표시</text>
+<text class="cap" x="360" y="660">한 단계씩 올라가며 서명을 검증한다</text>
+</svg>

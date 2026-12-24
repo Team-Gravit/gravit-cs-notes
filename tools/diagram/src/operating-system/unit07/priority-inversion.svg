@@ -1,0 +1,12 @@
+<svg width="720" height="450" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="62" y="115">높음</text><text class="t" x="62" y="215">중간</text><text class="t" x="62" y="315">낮음</text>
+<line class="tick" x1="200" y1="70" x2="200" y2="360"/><line class="tick" x1="290" y1="70" x2="290" y2="360"/><line class="tick" x1="500" y1="70" x2="500" y2="360"/><line class="tick" x1="580" y1="70" x2="580" y2="360"/>
+<text class="w" x="200" y="45" text-anchor="middle">①</text><text class="w" x="290" y="45" text-anchor="middle">②</text><text class="w" x="500" y="45" text-anchor="middle">③</text><text class="w" x="580" y="45" text-anchor="middle">④</text>
+<rect class="bad" x="200" y="80" width="380" height="70" rx="10"/><text class="ts" x="390" y="115">락 대기</text>
+<rect class="ok" x="580" y="80" width="120" height="70" rx="10"/><text class="ts" x="640" y="115">실행</text>
+<rect class="box" x="290" y="180" width="210" height="70" rx="10"/><text class="ts" x="395" y="215">실행</text>
+<rect class="res" x="120" y="280" width="170" height="70" rx="10"/><text class="ts" x="205" y="315">🔒 락 쥠</text>
+<rect class="ghost" x="290" y="280" width="210" height="70" rx="10"/><text class="ts" x="395" y="315">밀려남</text>
+<rect class="res" x="500" y="280" width="80" height="70" rx="10"/><text class="ts" x="540" y="315">실행</text>
+<text class="cap" x="360" y="408">중간이 낮음을 밀어내는 동안 높음이 기다린다</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg width="720" height="830" viewBox="0 0 720 830" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="130" y="30" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="60.0">onAttach()</text>
+<text class="m" x="470" y="60.0" style="dominant-baseline:central">context 사용 가능</text>
+<rect class="box" x="130" y="118" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="148.0">onCreate()</text>
+<text class="m" x="470" y="148.0" style="dominant-baseline:central">초기화 (뷰 없음)</text>
+<rect class="res" x="130" y="206" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="236.0">onCreateView()</text>
+<text class="m" x="470" y="236.0" style="dominant-baseline:central">레이아웃 만들기</text>
+<rect class="res" x="130" y="294" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="324.0">onViewCreated()</text>
+<text class="m" x="470" y="324.0" style="dominant-baseline:central">바인딩·옵저버</text>
+<rect class="res" x="130" y="382" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="412.0">onStart ~ onStop</text>
+<text class="m" x="470" y="412.0" style="dominant-baseline:central">화면 표시 중</text>
+<rect class="res" x="130" y="470" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="500.0">onDestroyView()</text>
+<text class="m" x="470" y="500.0" style="dominant-baseline:central">뷰만 파괴</text>
+<rect class="box" x="130" y="558" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="588.0">onDestroy()</text>
+<text class="m" x="470" y="588.0" style="dominant-baseline:central">인스턴스 파괴</text>
+<rect class="box" x="130" y="646" width="280" height="60" rx="14"/>
+<text class="t" x="270.0" y="676.0">onDetach()</text>
+<text class="m" x="470" y="676.0" style="dominant-baseline:central">연결 해제</text>
+<line class="flow" x1="270.0" y1="92" x2="270.0" y2="114" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="180" x2="270.0" y2="202" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="268" x2="270.0" y2="290" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="356" x2="270.0" y2="378" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="444" x2="270.0" y2="466" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="532" x2="270.0" y2="554" marker-end="url(#p)"/>
+<line class="flow" x1="270.0" y1="620" x2="270.0" y2="642" marker-end="url(#p)"/>
+<path class="flow" d="M412,500.0 L446,500.0 L446,236.0 L416,236.0" marker-end="url(#p)"/>
+<path d="M56,30 L46,30 L46,706 L56,706" fill="none" stroke="#111" stroke-width="3"/>
+<text class="l" transform="translate(22,368.0) rotate(-90)" text-anchor="middle" style="dominant-baseline:central">프래그먼트 수명</text>
+<path d="M110,206 L100,206 L100,530 L110,530" fill="none" stroke="#111" stroke-width="3"/>
+<text class="l" transform="translate(76,368.0) rotate(-90)" text-anchor="middle" style="dominant-baseline:central">뷰 수명</text>
+<text class="cap" x="360" y="762">백 스택에 들어가면 onDestroyView까지만 간다</text>
+<text class="cap" x="360" y="798">돌아오면 onCreateView부터 뷰만 다시 만든다</text>
+</svg>

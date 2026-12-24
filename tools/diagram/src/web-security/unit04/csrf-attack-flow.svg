@@ -1,0 +1,17 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">피해자 브라우저</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">bank.com</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="161.0">① bank.com 로그인</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="283.0">세션 쿠키 발급</text>
+<rect class="bad" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">② evil.com 방문</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">숨은 폼이 POST 전송</text>
+<rect class="bad" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">쿠키 자동 첨부</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">→ 송금 처리</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flowr" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#rd)"/>
+<text class="cap" x="360.0" y="630">요청은 evil.com에서 시작돼도 쿠키는 bank.com 것이 붙는다</text>
+</svg>

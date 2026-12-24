@@ -1,0 +1,13 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 자식 FK 컬럼에 인덱스가 없을 때</text>
+<rect class="box" x="40" y="66" width="290" height="100" rx="14"/><text class="t" x="185" y="101">부모 DELETE</text><text class="ts" x="185" y="135">id = 20</text>
+<line class="flow" x1="334" y1="116" x2="372" y2="116" marker-end="url(#p)"/>
+<rect class="bad" x="380" y="66" width="300" height="100" rx="14"/><text class="t" x="530" y="101">자식 전체 스캔</text><text class="ts" x="530" y="135">행 수만큼 비교</text>
+<text class="r" x="40" y="214">삭제할 부모가 N행이면 스캔도 N번</text>
+<text class="l" x="40" y="294" style="font-weight:700">② 인덱스가 있을 때</text>
+<rect class="box" x="40" y="316" width="290" height="100" rx="14"/><text class="t" x="185" y="351">부모 DELETE</text><text class="ts" x="185" y="385">id = 20</text>
+<line class="flow" x1="334" y1="366" x2="372" y2="366" marker-end="url(#p)"/>
+<rect class="ok" x="380" y="316" width="300" height="100" rx="14"/><text class="t" x="530" y="351">인덱스 탐색</text><text class="ts" x="530" y="385">일치하는 행만 확인</text>
+<text class="g" x="40" y="464">자식 테이블이 커져도 확인 범위는 좁다</text>
+<text class="cap" x="360" y="530">부모를 지울 때 자식을 찾는 비용은 인덱스가 정한다</text>
+</svg>

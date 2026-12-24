@@ -1,0 +1,20 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">내 서버</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">CA</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① 인증서 주문</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">도메인: example.com</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② 챌린지 제시</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">토큰 증명 요구</text>
+<rect class="box" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">③ 제어권 증명</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">파일 또는 TXT 게시</text>
+<rect class="ok" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ 검증 통과</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">인증서 발급</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flow" d="M371.0,283.0 C361.0,283.0 361.0,405.0 351.0,405.0" marker-end="url(#p)"/>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="630">도메인 제어권을 증명하면 자동으로 발급된다</text>
+</svg>

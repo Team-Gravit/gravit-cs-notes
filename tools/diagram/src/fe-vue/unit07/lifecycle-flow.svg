@@ -1,0 +1,23 @@
+<svg width="720" height="880" viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="330" height="64" rx="14"/><text class="t" x="205" y="62">setup()</text>
+<rect class="bad" x="390" y="30" width="290" height="64" rx="14"/><text class="ts" x="535" y="62">DOM 없음</text>
+<line class="flow" x1="205" y1="96" x2="205" y2="142" marker-end="url(#p)"/><text class="w" x="230" y="120" dominant-baseline="central">마운트 시작</text>
+<rect class="box" x="40" y="146" width="330" height="64" rx="14"/><text class="t" x="205" y="178">onBeforeMount</text>
+<rect class="bad" x="390" y="146" width="290" height="64" rx="14"/><text class="ts" x="535" y="178">DOM 없음</text>
+<line class="flow" x1="205" y1="212" x2="205" y2="258" marker-end="url(#p)"/><text class="w" x="230" y="236" dominant-baseline="central">최초 렌더 · DOM 삽입</text>
+<rect class="box" x="40" y="262" width="330" height="64" rx="14"/><text class="t" x="205" y="294">onMounted</text>
+<rect class="ok" x="390" y="262" width="290" height="64" rx="14"/><text class="ts" x="535" y="294">DOM 생성됨</text>
+<line class="flow" x1="205" y1="328" x2="205" y2="374" marker-end="url(#p)"/><text class="w" x="230" y="352" dominant-baseline="central">상태 변경 (반복)</text>
+<rect class="box" x="40" y="378" width="330" height="64" rx="14"/><text class="t" x="205" y="410">onBeforeUpdate</text>
+<rect class="res" x="390" y="378" width="290" height="64" rx="14"/><text class="ts" x="535" y="410">갱신 전 DOM</text>
+<line class="flow" x1="205" y1="444" x2="205" y2="490" marker-end="url(#p)"/><text class="w" x="230" y="468" dominant-baseline="central">diff · DOM 패치</text>
+<rect class="box" x="40" y="494" width="330" height="64" rx="14"/><text class="t" x="205" y="526">onUpdated</text>
+<rect class="ok" x="390" y="494" width="290" height="64" rx="14"/><text class="ts" x="535" y="526">갱신된 DOM</text>
+<line class="flow" x1="205" y1="560" x2="205" y2="606" marker-end="url(#p)"/><text class="w" x="230" y="584" dominant-baseline="central">v-if false · key 변경 등</text>
+<rect class="box" x="40" y="610" width="330" height="64" rx="14"/><text class="t" x="205" y="642">onBeforeUnmount</text>
+<rect class="ok" x="390" y="610" width="290" height="64" rx="14"/><text class="ts" x="535" y="642">DOM 아직 존재</text>
+<line class="flow" x1="205" y1="676" x2="205" y2="722" marker-end="url(#p)"/><text class="w" x="230" y="700" dominant-baseline="central">DOM 제거 · 이펙트 해제</text>
+<rect class="box" x="40" y="726" width="330" height="64" rx="14"/><text class="t" x="205" y="758">onUnmounted</text>
+<rect class="bad" x="390" y="726" width="290" height="64" rx="14"/><text class="ts" x="535" y="758">DOM 제거됨</text>
+<text class="cap" x="360" y="840">DOM 접근은 onMounted 이후에만 안전하다</text>
+</svg>

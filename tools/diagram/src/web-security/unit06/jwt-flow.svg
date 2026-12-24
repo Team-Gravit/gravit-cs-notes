@@ -1,0 +1,20 @@
+<svg width="720" height="804" viewBox="0 0 720 804" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">클라이언트</text><line class="tick" x1="190" y1="94" x2="190" y2="694"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">서버</text><line class="tick" x1="530" y1="94" x2="530" y2="694"/>
+<rect class="box" x="35.0" y="100" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="148">① ID/PW 로그인</text>
+<rect class="ok" x="375.0" y="256" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="286">② 서명해 JWT 발급</text>
+<text class="ts" x="530" y="322" style="font-weight:500;fill:#555">서버는 저장 안 함</text>
+<rect class="box" x="35.0" y="412" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="460">③ JWT 보관</text>
+<rect class="ok" x="375.0" y="568" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="598">⑤ 서명만 검증</text>
+<text class="ts" x="530" y="634" style="font-weight:500;fill:#555">저장소 조회 없음</text>
+<path class="flow" d="M190,202 C190,225 530,225 530,248" marker-end="url(#p)"/>
+<path class="flow" d="M530,358 C530,381 190,381 190,404" marker-end="url(#p)"/>
+<text class="w" x="360" y="391" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">JWT</text>
+<path class="flow" d="M190,514 C190,537 530,537 530,560" marker-end="url(#p)"/>
+<text class="w" x="360" y="547" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">④ Bearer</text>
+<text class="cap" x="360" y="776">상태는 클라이언트가 든 토큰에 있고, 서버는 서명만 확인한다</text>
+</svg>

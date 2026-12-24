@@ -1,0 +1,10 @@
+<svg width="720" height="676" viewBox="0 0 720 676" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="104" rx="14"/><text class="t" x="360" y="63">① 피해자가 악성 URL에 접속</text><text class="ts" x="360" y="101" style="font-weight:500;fill:#555"># 뒤(hash)에 악성 값이 담겨 있다</text>
+<line class="flow" x1="360" y1="138" x2="360" y2="176" marker-end="url(#p)"/>
+<rect class="box" x="40" y="184" width="640" height="104" rx="14"/><text class="t" x="360" y="217">② 서버는 평범한 페이지만 응답</text><text class="ts" x="360" y="255" style="font-weight:500;fill:#555"># 뒤는 서버로 전송되지 않는다</text>
+<line class="flow" x1="360" y1="292" x2="360" y2="330" marker-end="url(#p)"/>
+<rect class="box" x="40" y="338" width="640" height="104" rx="14"/><text class="t" x="360" y="371">③ 브라우저 JS가 location.hash를</text><text class="ts" x="360" y="409" style="font-weight:500;fill:#555">읽어 innerHTML에 넣는다</text>
+<line class="flow" x1="360" y1="446" x2="360" y2="484" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="492" width="640" height="104" rx="14"/><text class="t" x="360" y="525">④ DOM에서 스크립트 실행</text><text class="ts" x="360" y="563" style="font-weight:500;fill:#555">서버는 공격을 보지 못한다</text>
+<text class="cap" x="360" y="652">서버를 거치지 않고 브라우저 안에서 완성된다</text>
+</svg>

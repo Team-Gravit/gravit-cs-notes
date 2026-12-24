@@ -1,0 +1,12 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 식별 관계로 이어 가면</text>
+<rect class="res" x="40" y="60" width="200" height="120" rx="14"/><text class="t" x="140" y="95">orders</text><text class="m" x="140" y="145" text-anchor="middle">PK 1개</text>
+<rect class="box" x="260" y="60" width="200" height="120" rx="14"/><text class="t" x="360" y="95">order_item</text><text class="m" x="360" y="145" text-anchor="middle">PK 2개</text>
+<rect class="bad" x="480" y="60" width="200" height="120" rx="14"/><text class="t" x="580" y="95">item_option</text><text class="r" x="580" y="145" text-anchor="middle">PK 3개</text>
+<text class="l" x="40" y="245" style="font-weight:700">② 자식만 대리키를 두면</text>
+<rect class="res" x="40" y="265" width="200" height="120" rx="14"/><text class="t" x="140" y="300">orders</text><text class="m" x="140" y="350" text-anchor="middle">PK 1개</text>
+<rect class="box" x="260" y="265" width="200" height="120" rx="14"/><text class="t" x="360" y="300">order_item</text><text class="m" x="360" y="350" text-anchor="middle">PK 1개</text>
+<rect class="ok" x="480" y="265" width="200" height="120" rx="14"/><text class="t" x="580" y="300">item_option</text><text class="g" x="580" y="350" text-anchor="middle">PK 1개</text>
+<rect class="bad" x="40" y="430" width="640" height="70" rx="14"/><text class="ts" x="360" y="465">FK도 (order_id, line_no, opt_no) 3컬럼</text>
+<rect class="ok" x="40" y="515" width="640" height="70" rx="14"/><text class="ts" x="360" y="550">FK는 item_id 1컬럼</text>
+</svg>

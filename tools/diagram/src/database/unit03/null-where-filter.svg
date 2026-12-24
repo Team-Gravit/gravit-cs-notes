@@ -1,0 +1,20 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="42" style="font-weight:700">WHERE 부서ID &lt;&gt; 10</text>
+<text class="m" x="115" y="100" text-anchor="middle">부서ID</text><text class="m" x="350" y="100" text-anchor="middle">비교 결과</text><text class="m" x="595" y="100" text-anchor="middle">행</text>
+<rect class="res" x="40" y="120" width="150" height="70" rx="14"/><text class="t" x="115" y="155">10</text>
+<path class="flow" d="M194,155 L246,155" marker-end="url(#p)"/>
+<rect class="box" x="250" y="120" width="200" height="70" rx="14"/><text class="t" x="350" y="155">FALSE</text>
+<path class="flow" d="M454,155 L506,155" marker-end="url(#p)"/>
+<rect class="box" x="510" y="120" width="170" height="70" rx="14"/><text class="t" x="595" y="155">제외</text>
+<rect class="res" x="40" y="216" width="150" height="70" rx="14"/><text class="t" x="115" y="251">NULL</text>
+<path class="flow" d="M194,251 L246,251" marker-end="url(#p)"/>
+<rect class="bad" x="250" y="216" width="200" height="70" rx="14"/><text class="t" x="350" y="251">UNKNOWN</text>
+<path class="flow" d="M454,251 L506,251" marker-end="url(#p)"/>
+<rect class="bad" x="510" y="216" width="170" height="70" rx="14"/><text class="t" x="595" y="251">제외</text>
+<rect class="res" x="40" y="312" width="150" height="70" rx="14"/><text class="t" x="115" y="347">20</text>
+<path class="flow" d="M194,347 L246,347" marker-end="url(#p)"/>
+<rect class="ok" x="250" y="312" width="200" height="70" rx="14"/><text class="t" x="350" y="347">TRUE</text>
+<path class="flow" d="M454,347 L506,347" marker-end="url(#p)"/>
+<rect class="ok" x="510" y="312" width="170" height="70" rx="14"/><text class="t" x="595" y="347">포함</text>
+<text class="cap" x="360" y="440">NULL 행은 &lt;&gt;로도 잡히지 않는다</text>
+</svg>

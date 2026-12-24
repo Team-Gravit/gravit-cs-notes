@@ -1,0 +1,12 @@
+<svg width="720" height="490" viewBox="0 0 720 490" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="250" height="100" rx="14"/><text class="t" x="165" y="80">① items 변경</text>
+<rect class="res" x="360" y="30" width="320" height="100" rx="14"/><text class="ts" x="520" y="66">dirty = true</text><text class="ts" x="520" y="98" style="fill:#555">계산은 아직 안 함</text>
+<line class="flow" x1="294" y1="80" x2="352" y2="80" marker-end="url(#p)"/>
+<rect class="box" x="40" y="170" width="250" height="100" rx="14"/><text class="t" x="165" y="220">② 첫 읽기</text>
+<rect class="res" x="360" y="170" width="320" height="100" rx="14"/><text class="ts" x="520" y="206">재계산 → 캐시 갱신</text><text class="ts" x="520" y="238" style="fill:#555">dirty = false</text>
+<line class="flow" x1="294" y1="220" x2="352" y2="220" marker-end="url(#p)"/>
+<rect class="box" x="40" y="310" width="250" height="100" rx="14"/><text class="t" x="165" y="360">③ 다시 읽기</text>
+<rect class="ok" x="360" y="310" width="320" height="100" rx="14"/><text class="ts" x="520" y="346">캐시 즉시 반환</text><text class="ts" x="520" y="378" style="fill:#555">계산 안 함</text>
+<line class="flow" x1="294" y1="360" x2="352" y2="360" marker-end="url(#p)"/>
+<text class="cap" x="360" y="456">바뀌어도 읽을 때까지 계산을 미룬다</text>
+</svg>

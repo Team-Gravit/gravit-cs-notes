@@ -1,0 +1,8 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="104" rx="14"/><text class="t" x="360" y="70">① 처음 로드</text><text class="ts" x="360" y="108" style="font-weight:500;fill:#555">추정 100pt × N행 = 전체 길이</text>
+<line class="flow" x1="360" y1="136" x2="360" y2="186" marker-end="url(#p)"/><text class="w" x="380" y="168">스크롤</text>
+<rect class="box" x="40" y="190" width="640" height="104" rx="14"/><text class="t" x="360" y="230">② 행이 화면에 진입</text><text class="ts" x="360" y="268" style="font-weight:500;fill:#555">실제 220pt 확정 → 전체 길이 재계산</text>
+<line class="flowr" x1="360" y1="296" x2="360" y2="346" marker-end="url(#rd)"/><text class="r" x="380" y="328">추정 오차가 크면</text>
+<rect class="bad" x="40" y="350" width="640" height="104" rx="14"/><text class="t" x="360" y="390">③ 스크롤바·위치 보정</text><text class="ts" x="360" y="428" style="font-weight:500;fill:#555">스크롤바가 튀고 화면이 밀린다</text>
+<text class="cap" x="360" y="510">추정이 틀린 만큼 진입할 때마다 보정이 생긴다</text>
+</svg>

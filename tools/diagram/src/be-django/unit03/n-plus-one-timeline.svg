@@ -1,0 +1,8 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="62">① 목록 조회 (1회)</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">SELECT * FROM post</text>
+<rect class="bad" x="40" y="148" width="640" height="100" rx="14"/><text class="t" x="360" y="180">② post[0].author</text><text class="ts" x="360" y="216" style="font-weight:500;fill:#555">SELECT … FROM user WHERE id = 7</text>
+<rect class="bad" x="40" y="266" width="640" height="100" rx="14"/><text class="t" x="360" y="298">③ post[1].author</text><text class="ts" x="360" y="334" style="font-weight:500;fill:#555">SELECT … FROM user WHERE id = 3</text>
+<rect class="bad" x="40" y="384" width="640" height="100" rx="14"/><text class="t" x="360" y="416">④ post[2].author</text><text class="ts" x="360" y="452" style="font-weight:500;fill:#555">SELECT … FROM user WHERE id = 7</text>
+<text class="r" x="360" y="524" text-anchor="middle">같은 사용자(id=7)도 인스턴스가 다르면 다시 조회</text>
+<text class="cap" x="360" y="570">행이 N개면 목록 1회 + 추가 쿼리 N회</text>
+</svg>

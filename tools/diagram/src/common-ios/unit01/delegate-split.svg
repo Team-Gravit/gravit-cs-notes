@@ -1,0 +1,12 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① iOS 12 이하</text>
+<rect class="box" x="130" y="64" width="460" height="96" rx="14"/><text class="t" x="360" y="96">AppDelegate</text><text class="ts" x="360" y="132" style="font-weight:500;fill:#555">프로세스 + UI 모두 담당</text>
+<text class="l" x="40" y="224" style="font-weight:700">② iOS 13 이상</text>
+<rect class="box" x="130" y="248" width="460" height="96" rx="14"/><text class="t" x="360" y="280">AppDelegate</text><text class="ts" x="360" y="316" style="font-weight:500;fill:#555">프로세스 단위 (1개)</text>
+<rect class="res" x="40" y="400" width="300" height="96" rx="14"/><text class="t" x="190" y="432">SceneDelegate</text><text class="ts" x="190" y="468" style="font-weight:500;fill:#555">씬 1 (창 A)</text>
+<rect class="res" x="380" y="400" width="300" height="96" rx="14"/><text class="t" x="530" y="432">SceneDelegate</text><text class="ts" x="530" y="468" style="font-weight:500;fill:#555">씬 2 (창 B)</text>
+<line class="solid" x1="250" y1="348" x2="196" y2="394" marker-end="url(#k)"/>
+<line class="solid" x1="470" y1="348" x2="524" y2="394" marker-end="url(#k)"/>
+<text class="l" x="360" y="378" text-anchor="middle">관리</text>
+<text class="cap" x="360" y="536">프로세스는 1개, UI(씬)는 여러 개가 된다</text>
+</svg>

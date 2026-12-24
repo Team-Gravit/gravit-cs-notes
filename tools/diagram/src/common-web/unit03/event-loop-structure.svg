@@ -1,0 +1,14 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="290" height="130" rx="14"/><text class="t" x="175" y="75">콜 스택</text><text class="ts" x="175" y="117">JS 코드를 실행</text>
+<rect class="box" x="400" y="30" width="290" height="130" rx="14"/><text class="t" x="545" y="75">Web API</text><text class="ts" x="545" y="117">타이머·네트워크 대기</text>
+<path class="flow" d="M324,95 L394,95" marker-end="url(#p)"/><text class="w" x="360" y="80" text-anchor="middle">맡김</text>
+<rect class="ghost" x="386" y="244" width="318" height="282" rx="18"/>
+<path class="flow" d="M545,164 L545,238" marker-end="url(#p)"/><text class="w" x="530" y="212" text-anchor="end">끝나면 콜백 등록</text>
+<rect class="res" x="400" y="260" width="290" height="110" rx="14"/><text class="t" x="545" y="297">마이크로태스크 큐</text><text class="ts" x="545" y="337">Promise.then</text>
+<rect class="res" x="400" y="400" width="290" height="110" rx="14"/><text class="t" x="545" y="437">태스크 큐</text><text class="ts" x="545" y="477">setTimeout·클릭</text>
+<rect class="box" x="30" y="260" width="290" height="250" rx="14"/><text class="t" x="175" y="340">이벤트 루프</text><text class="ts" x="175" y="399">스택이 비면</text><text class="ts" x="175" y="437">큐에서 꺼냄</text>
+<path class="flow" d="M396,315 L326,315" marker-end="url(#p)"/><text class="w" x="360" y="300" text-anchor="middle">먼저</text>
+<path class="flow" d="M396,455 L326,455" marker-end="url(#p)"/><text class="w" x="360" y="440" text-anchor="middle">다음</text>
+<path class="flow" d="M175,256 L175,166" marker-end="url(#p)"/><text class="w" x="192" y="220">실행</text>
+<text class="cap" x="360" y="562">기다리는 일은 브라우저, JS 실행은 한 줄기</text>
+</svg>

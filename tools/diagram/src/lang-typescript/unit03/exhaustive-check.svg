@@ -1,0 +1,8 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="80" rx="14"/><text class="t" x="360" y="70">shape: Circle | Square | Triangle</text>
+<line class="flow" x1="360" y1="114" x2="360" y2="192" marker-end="url(#p)"/><text class="w" x="376" y="160">case "circle" 처리</text>
+<rect class="box" x="40" y="200" width="640" height="80" rx="14"/><text class="t" x="360" y="240">남은 타입: Square | Triangle</text>
+<line class="flow" x1="360" y1="284" x2="360" y2="362" marker-end="url(#p)"/><text class="w" x="376" y="330">case "square" 처리</text>
+<rect class="bad" x="40" y="370" width="640" height="110" rx="14"/><text class="t" x="360" y="406">default: shape는 Triangle</text><text class="ts" x="360" y="448">never에 대입 불가 → 오류</text>
+<text class="cap" x="360" y="530">처리 안 한 멤버가 남으면 컴파일 오류</text>
+</svg>

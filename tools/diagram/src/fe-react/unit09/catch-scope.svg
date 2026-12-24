@@ -1,0 +1,16 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="20" width="660" height="520" rx="18"/><text class="l" x="54" y="56" style="font-weight:700">&lt;ErrorBoundary&gt; 아래 &lt;Child /&gt;</text>
+<rect class="box" x="50" y="76" width="290" height="96" rx="14"/><text class="t" x="195" y="110">render() 안에서</text><text class="ts" x="195" y="146">throw</text>
+<path class="flow" d="M342,124 L380,124" marker-end="url(#p)"/>
+<rect class="ok" x="386" y="76" width="284" height="96" rx="14"/><text class="t" x="528" y="110">잡힘</text><text class="ts" x="528" y="146">fallback으로 교체</text>
+<rect class="box" x="50" y="184" width="290" height="96" rx="14"/><text class="t" x="195" y="218">useEffect 본문</text><text class="ts" x="195" y="254">throw</text>
+<path class="flow" d="M342,232 L380,232" marker-end="url(#p)"/>
+<rect class="ok" x="386" y="184" width="284" height="96" rx="14"/><text class="t" x="528" y="218">잡힘</text><text class="ts" x="528" y="254">fallback으로 교체</text>
+<rect class="box" x="50" y="292" width="290" height="96" rx="14"/><text class="t" x="195" y="326">onClick 핸들러</text><text class="ts" x="195" y="362">throw</text>
+<path class="flowr" d="M342,340 L380,340" marker-end="url(#rd)"/>
+<rect class="bad" x="386" y="292" width="284" height="96" rx="14"/><text class="t" x="528" y="326">안 잡힘</text><text class="ts" x="528" y="362">window error</text>
+<rect class="box" x="50" y="400" width="290" height="96" rx="14"/><text class="t" x="195" y="434">fetch().then 안</text><text class="ts" x="195" y="470">throw</text>
+<path class="flowr" d="M342,448 L380,448" marker-end="url(#rd)"/>
+<rect class="bad" x="386" y="400" width="284" height="96" rx="14"/><text class="t" x="528" y="434">안 잡힘</text><text class="ts" x="528" y="470">unhandledrejection</text>
+<text class="cap" x="360" y="596">React가 실행하는 동안 던져진 에러만 경계로 온다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="490" viewBox="0 0 720 490" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="280" height="90" rx="14"/><text class="t" x="180" y="62">① 인증</text><text class="ts" x="180" y="96" style="font-weight:500;fill:#555">누구인가?</text>
+<rect class="bad" x="380" y="30" width="300" height="90" rx="14"/><text class="t" x="530" y="62">뚫리면</text><text class="ts" x="530" y="96" style="font-weight:500;fill:#555">비로그인 접근</text>
+<rect class="box" x="40" y="170" width="280" height="90" rx="14"/><text class="t" x="180" y="202">② 역할 검사</text><text class="ts" x="180" y="236" style="font-weight:500;fill:#555">역할이 맞는가?</text>
+<rect class="bad" x="380" y="170" width="300" height="90" rx="14"/><text class="t" x="530" y="202">뚫리면</text><text class="ts" x="530" y="236" style="font-weight:500;fill:#555">수직적 권한 상승</text>
+<rect class="box" x="40" y="310" width="280" height="90" rx="14"/><text class="t" x="180" y="342">③ 소유권 검사</text><text class="ts" x="180" y="376" style="font-weight:500;fill:#555">내 자원인가?</text>
+<rect class="bad" x="380" y="310" width="300" height="90" rx="14"/><text class="t" x="530" y="342">뚫리면</text><text class="ts" x="530" y="376" style="font-weight:500;fill:#555">수평적 권한 상승</text>
+<line class="solid" x1="180" y1="122" x2="180" y2="162" marker-end="url(#k)"/>
+<line class="solid" x1="180" y1="262" x2="180" y2="302" marker-end="url(#k)"/>
+<line class="flowr" x1="322" y1="75" x2="372" y2="75" marker-end="url(#rd)"/>
+<line class="flowr" x1="322" y1="215" x2="372" y2="215" marker-end="url(#rd)"/>
+<line class="flowr" x1="322" y1="355" x2="372" y2="355" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="450">세 관문을 모두 서버가 요청마다 거친다</text>
+</svg>

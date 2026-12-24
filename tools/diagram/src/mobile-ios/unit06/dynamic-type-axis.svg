@@ -1,0 +1,14 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="g" x="40" y="36">① 기본 글자 크기 — 가로 배치</text>
+<rect class="res" x="40" y="56" width="640" height="110" rx="14"/>
+<rect class="box" x="60" y="76" width="130" height="70" rx="10"/><text class="ts" x="125" y="111">아이콘</text>
+<rect class="ok" x="210" y="76" width="450" height="70" rx="10"/><text class="ts" x="435" y="111">제목 텍스트 (한 줄)</text>
+<text class="r" x="40" y="226">② 접근성 크기 — 가로 그대로면 부족</text>
+<rect class="res" x="40" y="246" width="640" height="110" rx="14"/>
+<rect class="box" x="60" y="266" width="130" height="70" rx="10"/><text class="ts" x="125" y="301">아이콘</text>
+<rect class="bad" x="210" y="266" width="450" height="70" rx="10"/><text class="ts" x="435" y="301">제목이 잘림…</text>
+<text class="g" x="40" y="416">③ 축을 바꾼다 — 세로 배치</text>
+<rect class="res" x="40" y="436" width="640" height="170" rx="14"/>
+<rect class="box" x="60" y="456" width="130" height="50" rx="10"/><text class="ts" x="125" y="481">아이콘</text>
+<rect class="ok" x="60" y="520" width="600" height="70" rx="10"/><text class="ts" x="360" y="555">제목 텍스트 (여러 줄 가능)</text>
+</svg>

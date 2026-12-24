@@ -1,0 +1,33 @@
+<svg width="720" height="1070" viewBox="0 0 720 1070" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="40" y="42">① 생성 — 인스턴스당 1회</text>
+<rect class="box" x="40" y="64" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="95">init(coder:) · init(nibName:bundle:)</text>
+<path class="flow" d="M360,126 L360,146" marker-end="url(#p)"/>
+<rect class="box" x="40" y="148" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="179">loadView() — view 만들기</text>
+<path class="flow" d="M360,210 L360,230" marker-end="url(#p)"/>
+<rect class="box" x="40" y="232" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="263">viewDidLoad() — 크기는 미확정</text>
+<text class="w" x="40" y="328">② 화면에 나타날 때마다</text>
+<rect class="box" x="40" y="350" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="381">viewWillAppear(_:)</text>
+<path class="flow" d="M360,412 L360,432" marker-end="url(#p)"/>
+<rect class="box" x="40" y="434" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="465">viewIsAppearing(_:) — 크기 확정</text>
+<path class="flow" d="M360,496 L360,516" marker-end="url(#p)"/>
+<rect class="box" x="40" y="518" width="640" height="96" rx="14"/>
+<text class="ts" x="360" y="548">viewWillLayoutSubviews()</text><text class="ts" x="360" y="584" style="fill:#555;font-weight:500">viewDidLayoutSubviews() — 레이아웃마다</text>
+<path class="flow" d="M360,616 L360,636" marker-end="url(#p)"/>
+<rect class="box" x="40" y="638" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="669">viewDidAppear(_:) — 전환 끝</text>
+<text class="w" x="40" y="734">③ 화면에서 사라질 때마다</text>
+<rect class="box" x="40" y="756" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="787">viewWillDisappear(_:)</text>
+<path class="flow" d="M360,818 L360,838" marker-end="url(#p)"/>
+<rect class="box" x="40" y="840" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="871">viewDidDisappear(_:)</text>
+<text class="w" x="40" y="936">④ 해제</text>
+<rect class="ok" x="40" y="958" width="640" height="60" rx="14"/>
+<text class="ts" x="360" y="989">deinit — 참조가 모두 사라졌을 때만</text>
+<text class="cap" x="360" y="1054">viewDidLoad는 한 번, 나머지는 화면이 오갈 때마다</text>
+</svg>

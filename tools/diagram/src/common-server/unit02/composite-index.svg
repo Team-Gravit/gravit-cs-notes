@@ -1,0 +1,21 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="185" y="36">user_id = 2</text>
+<text class="t" x="535" y="36">created_at ≥ 02-01</text>
+<text class="ts" x="185" y="84" style="fill:#666">(user_id, 날짜)</text>
+<text class="ts" x="535" y="84" style="fill:#666">(user_id, 날짜)</text>
+<rect class="box" x="45" y="110" width="280" height="62" rx="8"/><text class="ts" x="185" y="141">1, 01-01</text>
+<rect class="box" x="45" y="180" width="280" height="62" rx="8"/><text class="ts" x="185" y="211">1, 02-10</text>
+<rect class="ok" x="45" y="250" width="280" height="62" rx="8"/><text class="ts" x="185" y="281">2, 01-03</text>
+<rect class="ok" x="45" y="320" width="280" height="62" rx="8"/><text class="ts" x="185" y="351">2, 03-01</text>
+<rect class="box" x="45" y="390" width="280" height="62" rx="8"/><text class="ts" x="185" y="421">3, 01-01</text>
+<rect class="box" x="45" y="460" width="280" height="62" rx="8"/><text class="ts" x="185" y="491">3, 02-15</text>
+<rect class="box" x="395" y="110" width="280" height="62" rx="8"/><text class="ts" x="535" y="141">1, 01-01</text>
+<rect class="bad" x="395" y="180" width="280" height="62" rx="8"/><text class="ts" x="535" y="211">1, 02-10</text>
+<rect class="box" x="395" y="250" width="280" height="62" rx="8"/><text class="ts" x="535" y="281">2, 01-03</text>
+<rect class="bad" x="395" y="320" width="280" height="62" rx="8"/><text class="ts" x="535" y="351">2, 03-01</text>
+<rect class="box" x="395" y="390" width="280" height="62" rx="8"/><text class="ts" x="535" y="421">3, 01-01</text>
+<rect class="bad" x="395" y="460" width="280" height="62" rx="8"/><text class="ts" x="535" y="491">3, 02-15</text>
+<text class="g" x="185" y="560" text-anchor="middle">한 구간에 모여 있음</text>
+<text class="r" x="535" y="560" text-anchor="middle">여기저기 흩어짐</text>
+<text class="cap" x="360" y="615">앞 컬럼 조건이 있어야 읽을 구간이 좁아진다</text>
+</svg>

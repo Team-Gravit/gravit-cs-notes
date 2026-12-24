@@ -1,0 +1,10 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="63">① Post.objects.filter(…)</text><text class="ts" x="360" y="102" style="font-weight:500;fill:#555">QuerySet A · DB 접근 없음</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="154" marker-end="url(#k)"/>
+<rect class="box" x="40" y="160" width="640" height="100" rx="14"/><text class="t" x="360" y="193">② .order_by("-id")</text><text class="ts" x="360" y="232" style="font-weight:500;fill:#555">새 QuerySet B · DB 접근 없음</text>
+<line class="solid" x1="360" y1="262" x2="360" y2="284" marker-end="url(#k)"/>
+<rect class="box" x="40" y="290" width="640" height="100" rx="14"/><text class="t" x="360" y="323">③ [:10]</text><text class="ts" x="360" y="362" style="font-weight:500;fill:#555">새 QuerySet C (LIMIT 10) · DB 접근 없음</text>
+<line class="solid" x1="360" y1="392" x2="360" y2="414" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="420" width="640" height="100" rx="14"/><text class="t" x="360" y="453">④ list(…) / for … in</text><text class="ts" x="360" y="492" style="font-weight:500;fill:#555">평가: SELECT 1회 → 결과 캐시</text>
+<text class="cap" x="360" y="565">DB에 가는 것은 마지막 평가 한 번뿐이다</text>
+</svg>

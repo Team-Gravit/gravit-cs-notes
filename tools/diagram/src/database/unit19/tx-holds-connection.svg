@@ -1,0 +1,15 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">트랜잭션 안에서 외부 API 호출</text>
+<rect class="box" x="40" y="66" width="130" height="76" rx="12"/><text class="ts" x="105" y="104">조회</text>
+<rect class="bad" x="180" y="66" width="340" height="76" rx="12"/><text class="ts" x="350" y="104">결제 API 3초</text>
+<rect class="box" x="530" y="66" width="150" height="76" rx="12"/><text class="ts" x="605" y="104">저장</text>
+<path d="M40,158 v14 h640 v-14" stroke="#D33" stroke-width="4" fill="none"/>
+<text class="r" x="360" y="212" text-anchor="middle">시작부터 커밋까지 커넥션 점유</text>
+<text class="l" x="40" y="294" style="font-weight:700">호출을 트랜잭션 밖으로 분리</text>
+<rect class="ok" x="40" y="316" width="130" height="76" rx="12"/><text class="ts" x="105" y="354">조회</text>
+<rect class="ghost" x="180" y="316" width="340" height="76" rx="12"/><text class="ts" x="350" y="354" style="fill:#666">결제 API 3초</text>
+<rect class="ok" x="530" y="316" width="150" height="76" rx="12"/><text class="ts" x="605" y="354">저장</text>
+<path d="M40,408 v14 h130 v-14 M530,408 v14 h150 v-14" stroke="#1E8E4E" stroke-width="4" fill="none"/>
+<text class="g" x="360" y="462" text-anchor="middle">커넥션은 DB 작업 구간에만</text>
+<text class="cap" x="360" y="526">호출 시간만큼 커넥션이 묶이지 않게 한다</text>
+</svg>

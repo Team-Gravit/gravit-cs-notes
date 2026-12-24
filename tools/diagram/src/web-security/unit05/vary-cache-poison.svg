@@ -1,0 +1,8 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="67">① a.com이 /api/data 요청</text><text class="ts" x="360" y="106">응답 Allow-Origin: a.com</text>
+<line class="flow" x1="360" y1="134" x2="360" y2="196" marker-end="url(#p)"/><text class="w" x="380" y="172">캐시에 저장</text>
+<rect class="res" x="40" y="200" width="640" height="100" rx="14"/><text class="t" x="360" y="237">CDN 캐시 (Vary 없음)</text><text class="ts" x="360" y="276">/api/data → Allow-Origin: a.com</text>
+<line class="flow" x1="360" y1="304" x2="360" y2="366" marker-end="url(#p)"/><text class="w" x="380" y="342">② b.com이 같은 URL 요청</text>
+<rect class="bad" x="40" y="370" width="640" height="100" rx="14"/><text class="t" x="360" y="407">캐시 적중, a.com 값 그대로 반환</text><text class="ts" x="360" y="446">b.com 브라우저가 CORS 차단</text>
+<text class="cap" x="360" y="536">Vary: Origin이 있으면 Origin마다 따로 저장한다</text>
+</svg>

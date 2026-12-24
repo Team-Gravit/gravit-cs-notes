@@ -1,0 +1,24 @@
+<svg width="720" height="790" viewBox="0 0 720 790" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="r" x="30" y="40">손실 분해 — 공통 속성 특강이 양쪽 모두 키가 아님</text>
+<rect class="box" x="30" y="64" width="320" height="90" rx="14"/>
+<text class="t" x="190" y="93">R1</text><text class="ts" x="190" y="130" style="font-weight:500">학생번호, 특강</text>
+<rect class="box" x="370" y="64" width="320" height="90" rx="14"/>
+<text class="t" x="530" y="93">R2</text><text class="ts" x="530" y="130" style="font-weight:500">특강, 교수</text>
+<line class="flowr" x1="190" y1="160" x2="190" y2="226" marker-end="url(#rd)"/>
+<line class="flowr" x1="530" y1="160" x2="530" y2="226" marker-end="url(#rd)"/>
+<text class="r" x="360" y="198" text-anchor="middle">JOIN ON 특강</text>
+<rect class="bad" x="30" y="232" width="660" height="110" rx="14"/>
+<text class="t" x="360" y="265">7행 (원본은 4행)</text>
+<text class="ts" x="360" y="308" style="font-weight:500">100 │ 알고리즘 │ 박교수 같은 가짜 행</text>
+<text class="g" x="30" y="400">무손실 분해 — 공통 속성 교수가 R2'의 키</text>
+<rect class="box" x="30" y="424" width="320" height="90" rx="14"/>
+<text class="t" x="190" y="453">R1'</text><text class="ts" x="190" y="490" style="font-weight:500">학생번호, 교수</text>
+<rect class="box" x="370" y="424" width="320" height="90" rx="14"/>
+<text class="t" x="530" y="453">R2'</text><text class="ts" x="530" y="490" style="font-weight:500">교수, 특강</text>
+<line class="flow" x1="190" y1="520" x2="190" y2="586" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="520" x2="530" y2="586" marker-end="url(#p)"/>
+<text class="w" x="360" y="558" text-anchor="middle">JOIN ON 교수</text>
+<rect class="ok" x="30" y="592" width="660" height="80" rx="14"/>
+<text class="t" x="360" y="632">원본과 같은 4행</text>
+<text class="cap" x="360" y="740">공통 속성이 한쪽의 키여야 조인이 원본을 되살린다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="796" viewBox="0 0 720 796" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="110" y="30" width="500" height="84" rx="14"/><text class="t" x="360" y="72">클라이언트</text>
+<line class="flow" x1="280" y1="118" x2="280" y2="174" marker-end="url(#p)"/><text class="w" x="260" y="146" text-anchor="end" dominant-baseline="central">요청</text>
+<line class="solid" x1="440" y1="174" x2="440" y2="118" marker-end="url(#k)"/><text class="l" x="460" y="146" dominant-baseline="central">응답</text>
+<rect class="box" x="110" y="178" width="500" height="84" rx="14"/><text class="t" x="360" y="220">SecurityMiddleware</text>
+<line class="flow" x1="280" y1="266" x2="280" y2="322" marker-end="url(#p)"/><text class="w" x="260" y="294" text-anchor="end" dominant-baseline="central">요청</text>
+<line class="solid" x1="440" y1="322" x2="440" y2="266" marker-end="url(#k)"/><text class="l" x="460" y="294" dominant-baseline="central">응답</text>
+<rect class="box" x="110" y="326" width="500" height="84" rx="14"/><text class="t" x="360" y="368">SessionMiddleware</text>
+<line class="flow" x1="280" y1="414" x2="280" y2="470" marker-end="url(#p)"/><text class="w" x="260" y="442" text-anchor="end" dominant-baseline="central">요청</text>
+<line class="solid" x1="440" y1="470" x2="440" y2="414" marker-end="url(#k)"/><text class="l" x="460" y="442" dominant-baseline="central">응답</text>
+<rect class="bad" x="60" y="474" width="600" height="84" rx="14"/><text class="t" x="360" y="516">Auth: 401 반환 (get_response 미호출)</text>
+<rect class="ghost" x="60" y="622" width="600" height="84" rx="14"/><text class="t" x="360" y="664">뷰·안쪽 미들웨어는 실행 안 됨</text>
+<text class="cap" x="360" y="750">단락: 응답은 요청이 지나온 바깥쪽 층만 다시 거친다</text>
+</svg>

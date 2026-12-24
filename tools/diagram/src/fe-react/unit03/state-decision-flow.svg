@@ -1,0 +1,26 @@
+<svg width="720" height="750" viewBox="0 0 720 750" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="145" y1="86" x2="145" y2="136"/><text class="m" x="160" y="120">아니오</text>
+<line class="solid" x1="145" y1="202" x2="145" y2="252"/><text class="m" x="160" y="236">아니오</text>
+<line class="solid" x1="145" y1="318" x2="145" y2="368"/><text class="m" x="160" y="352">아니오</text>
+<line class="solid" x1="145" y1="434" x2="145" y2="484"/><text class="m" x="160" y="468">아니오</text>
+<line class="solid" x1="145" y1="550" x2="145" y2="600"/><text class="m" x="160" y="584">아니오</text>
+<rect class="res" x="30" y="20" width="230" height="66" rx="14"/><text class="t" x="145" y="53">계산 가능?</text>
+<line class="flow" x1="264" y1="53" x2="326" y2="53" marker-end="url(#p)"/><text class="w" x="295" y="37" text-anchor="middle">예</text>
+<rect class="ok" x="330" y="20" width="360" height="66" rx="14"/><text class="t" x="510" y="53">렌더 중 계산</text>
+<rect class="res" x="30" y="136" width="230" height="66" rx="14"/><text class="t" x="145" y="169">화면과 무관?</text>
+<line class="flow" x1="264" y1="169" x2="326" y2="169" marker-end="url(#p)"/><text class="w" x="295" y="153" text-anchor="middle">예</text>
+<rect class="box" x="330" y="136" width="360" height="66" rx="14"/><text class="t" x="510" y="169">useRef (unit07)</text>
+<rect class="res" x="30" y="252" width="230" height="66" rx="14"/><text class="t" x="145" y="285">서버 데이터?</text>
+<line class="flow" x1="264" y1="285" x2="326" y2="285" marker-end="url(#p)"/><text class="w" x="295" y="269" text-anchor="middle">예</text>
+<rect class="box" x="330" y="252" width="360" height="66" rx="14"/><text class="t" x="510" y="285">서버 상태 (unit04)</text>
+<rect class="res" x="30" y="368" width="230" height="66" rx="14"/><text class="t" x="145" y="401">한 컴포넌트만?</text>
+<line class="flow" x1="264" y1="401" x2="326" y2="401" marker-end="url(#p)"/><text class="w" x="295" y="385" text-anchor="middle">예</text>
+<rect class="ok" x="330" y="368" width="360" height="66" rx="14"/><text class="t" x="510" y="401">지역 useState</text>
+<rect class="res" x="30" y="484" width="230" height="66" rx="14"/><text class="t" x="145" y="517">형제 몇 개?</text>
+<line class="flow" x1="264" y1="517" x2="326" y2="517" marker-end="url(#p)"/><text class="w" x="295" y="501" text-anchor="middle">예</text>
+<rect class="ok" x="330" y="484" width="360" height="66" rx="14"/><text class="t" x="510" y="517">공통 조상으로 올림</text>
+<rect class="res" x="30" y="600" width="230" height="66" rx="14"/><text class="t" x="145" y="633">트리 곳곳?</text>
+<line class="flow" x1="264" y1="633" x2="326" y2="633" marker-end="url(#p)"/><text class="w" x="295" y="617" text-anchor="middle">예</text>
+<rect class="box" x="330" y="600" width="360" height="66" rx="14"/><text class="t" x="510" y="633">Context·스토어 (unit04)</text>
+<text class="cap" x="360" y="720">위에서부터 걸러 내려가며 첫 번째 예를 따른다</text>
+</svg>

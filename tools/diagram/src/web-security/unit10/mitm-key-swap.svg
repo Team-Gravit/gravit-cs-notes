@@ -1,0 +1,13 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="10" y="30" width="200" height="64" rx="32"/><text class="t" x="110" y="62">클라이언트</text><line class="tick" x1="110" y1="94" x2="110" y2="350"/>
+<rect class="bad" x="260" y="30" width="200" height="64" rx="32"/><text class="t" x="360" y="62">공격자</text><line class="tick" x1="360" y1="94" x2="360" y2="350"/>
+<rect class="res" x="510" y="30" width="200" height="64" rx="32"/><text class="t" x="610" y="62">서버</text><line class="tick" x1="610" y1="94" x2="610" y2="350"/>
+<line class="flow" x1="114" y1="160" x2="352" y2="160" marker-end="url(#p)"/><text class="w" x="235" y="140" text-anchor="middle">공개키 요청</text>
+<line class="flow" x1="364" y1="160" x2="602" y2="160" marker-end="url(#p)"/><text class="w" x="483" y="140" text-anchor="middle">공개키 요청</text>
+<line class="flow" x1="606" y1="250" x2="368" y2="250" marker-end="url(#p)"/><text class="w" x="487" y="230" text-anchor="middle">서버 공개키</text>
+<line class="flowr" x1="356" y1="330" x2="118" y2="330" marker-end="url(#rd)"/><text class="r" x="237" y="310" text-anchor="middle">공격자 공개키</text>
+<rect class="bad" x="40" y="380" width="640" height="110" rx="14"/>
+<text class="t" x="360" y="417">클라이언트는 공격자의 키로 암호화</text>
+<text class="ts" x="360" y="455" style="font-weight:500;fill:#555">→ 공격자가 열람하고 다시 암호화해 전달</text>
+<text class="cap" x="360" y="540">보증이 없으면 키 바꿔치기를 알아챌 수 없다</text>
+</svg>

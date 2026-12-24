@@ -1,0 +1,10 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="160" y="30" width="400" height="96" rx="14"/><text class="t" x="360" y="62">View (ViewController)</text><text class="ts" x="360" y="96" style="font-weight:500;fill:#555">UIKit 의존 · 그리기만</text>
+<rect class="ok" x="160" y="216" width="400" height="96" rx="14"/><text class="t" x="360" y="248">ViewModel</text><text class="ts" x="360" y="282" style="font-weight:500;fill:#555">UIKit 비의존 · 상태·액션</text>
+<rect class="res" x="160" y="402" width="400" height="96" rx="14"/><text class="t" x="360" y="434">Service (Model)</text><text class="ts" x="360" y="468" style="font-weight:500;fill:#555">네트워크·저장소 접근</text>
+<line class="flow" x1="270" y1="130" x2="270" y2="210" marker-end="url(#p)"/><text class="w" x="254" y="178" text-anchor="end">입력 전달</text>
+<line class="solid" x1="450" y1="212" x2="450" y2="132" marker-end="url(#k)"/><text class="l" x="468" y="178">상태 관찰</text>
+<line class="flow" x1="270" y1="316" x2="270" y2="396" marker-end="url(#p)"/><text class="w" x="254" y="364" text-anchor="end">요청</text>
+<line class="solid" x1="450" y1="398" x2="450" y2="318" marker-end="url(#k)"/><text class="l" x="468" y="364">결과</text>
+<text class="cap" x="360" y="558">표현 로직이 ViewModel로 빠져 UIKit 없이 테스트된다</text>
+</svg>

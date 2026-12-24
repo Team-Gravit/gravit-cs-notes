@@ -1,0 +1,11 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="40" y="24" width="640" height="72" rx="14"/><text class="ts" x="360" y="60">① &lt;Post&gt; 렌더 중 throw</text>
+<path class="flow" d="M360,100 L360,136" marker-end="url(#p)"/>
+<rect class="res" x="40" y="140" width="640" height="72" rx="14"/><text class="ts" x="360" y="176">② 가장 가까운 경계가 fallback 렌더</text>
+<path class="flowr" d="M360,216 L360,252" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="256" width="640" height="72" rx="14"/><text class="ts" x="360" y="292">③ fallback 렌더도 throw</text>
+<text class="l" x="40" y="366" style="font-weight:700">에러가 한 단계 위 경계로 넘어간다</text>
+<rect class="ok" x="40" y="384" width="640" height="72" rx="14"/><text class="ts" x="360" y="420">④ 위에 경계가 있으면 → 그 fallback 표시</text>
+<rect class="bad" x="40" y="476" width="640" height="72" rx="14"/><text class="ts" x="360" y="512">⑤ 없으면 → 루트 전체 언마운트</text>
+<text class="cap" x="360" y="596">fallback이 터지면 에러는 위 경계로 번진다</text>
+</svg>

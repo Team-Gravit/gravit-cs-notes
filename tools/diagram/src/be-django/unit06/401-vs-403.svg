@@ -1,0 +1,14 @@
+<svg width="720" height="664" viewBox="0 0 720 664" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="10" y="30" width="360" height="76" rx="14"/><text class="t" x="190" y="68">권한 검사 실패</text>
+<line class="solid" x1="190" y1="110" x2="190" y2="150" marker-end="url(#k)"/>
+<rect class="box" x="10" y="156" width="360" height="100" rx="14"/><text class="t" x="190" y="188">인증 클래스가 있는데</text><text class="ts" x="190" y="228">성공한 것이 없나?</text>
+<line class="solid" x1="374" y1="206" x2="466" y2="206" marker-end="url(#k)"/><text class="l" x="420" y="176" text-anchor="middle">아니오</text>
+<rect class="bad" x="472" y="156" width="228" height="100" rx="14"/><text class="t" x="586" y="188">403</text><text class="ts" x="586" y="228">권한 부족</text>
+<line class="solid" x1="190" y1="260" x2="190" y2="310" marker-end="url(#k)"/><text class="l" x="226" y="292">예</text>
+<rect class="box" x="10" y="316" width="360" height="100" rx="14"/><text class="t" x="190" y="348">첫 인증 클래스가</text><text class="ts" x="190" y="388">인증 헤더를 주나?</text>
+<line class="solid" x1="374" y1="366" x2="466" y2="366" marker-end="url(#k)"/><text class="l" x="420" y="336" text-anchor="middle">예</text>
+<rect class="ok" x="472" y="316" width="228" height="100" rx="14"/><text class="t" x="586" y="348">401</text><text class="ts" x="586" y="388">+ 인증 안내 헤더</text>
+<line class="solid" x1="190" y1="420" x2="190" y2="470" marker-end="url(#k)"/><text class="l" x="226" y="452">아니오</text>
+<rect class="bad" x="10" y="476" width="360" height="100" rx="14"/><text class="t" x="190" y="508">403</text><text class="ts" x="190" y="548">401을 보낼 수 없음</text>
+<text class="cap" x="360" y="636">401이냐 403이냐는 첫 인증 클래스가 정한다</text>
+</svg>

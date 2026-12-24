@@ -1,0 +1,8 @@
+<svg width="720" height="460" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="280" height="140" rx="14"/><text class="t" x="180" y="62">struct 복사본 s1</text><text class="ts" x="180" y="104">id: 값 복사</text><text class="ts" x="180" y="140">cache: 참조 복사</text>
+<rect class="box" x="400" y="30" width="280" height="140" rx="14"/><text class="t" x="540" y="62">struct 복사본 s2</text><text class="ts" x="540" y="104">id: 값 복사</text><text class="ts" x="540" y="140">cache: 참조 복사</text>
+<rect class="bad" x="190" y="290" width="340" height="86" rx="14"/><text class="t" x="360" y="320">class 인스턴스 1개</text><text class="ts" x="360" y="354">두 복사본이 공유</text>
+<line class="solid" x1="200" y1="174" x2="300" y2="284" marker-end="url(#k)"/>
+<line class="solid" x1="520" y1="174" x2="420" y2="284" marker-end="url(#k)"/>
+<text class="cap" x="360" y="430">복사본이 둘이어도 안쪽 인스턴스는 하나다</text>
+</svg>

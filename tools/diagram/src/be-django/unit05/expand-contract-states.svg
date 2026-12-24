@@ -1,0 +1,15 @@
+<svg width="720" height="710" viewBox="0 0 720 710" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 확장 직후</text>
+<rect class="res" x="30" y="56" width="660" height="66" rx="14"/><text class="ts" x="360" y="89">DB: name, full_name(nullable)</text>
+<rect class="ok" x="30" y="138" width="320" height="64" rx="14"/><text class="ts" x="190" y="170">v1 코드 정상</text>
+<rect class="ghost" x="370" y="138" width="320" height="64" rx="14"/><text class="ts" x="530" y="170">v2 아직 없음</text>
+<text class="l" x="30" y="260" style="font-weight:700">② 롤링 배포 중</text>
+<rect class="res" x="30" y="276" width="660" height="66" rx="14"/><text class="ts" x="360" y="309">DB: name, full_name(nullable)</text>
+<rect class="ok" x="30" y="358" width="320" height="64" rx="14"/><text class="ts" x="190" y="390">v1 코드 정상</text>
+<rect class="ok" x="370" y="358" width="320" height="64" rx="14"/><text class="ts" x="530" y="390">v2 코드 정상</text>
+<text class="l" x="30" y="480" style="font-weight:700">③ v1이 남은 채 수축하면</text>
+<rect class="res" x="30" y="496" width="660" height="66" rx="14"/><text class="ts" x="360" y="529">DB: full_name</text>
+<rect class="bad" x="30" y="578" width="320" height="64" rx="14"/><text class="ts" x="190" y="610">v1 name 조회 실패</text>
+<rect class="ok" x="370" y="578" width="320" height="64" rx="14"/><text class="ts" x="530" y="610">v2 코드 정상</text>
+<text class="cap" x="360" y="688">구코드가 살아 있는 동안 컬럼을 지우지 않는다</text>
+</svg>

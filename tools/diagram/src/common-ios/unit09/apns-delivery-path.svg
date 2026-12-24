@@ -1,0 +1,15 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="200" height="64" rx="32"/><text class="t" x="120" y="62">앱</text><line class="tick" x1="120" y1="94" x2="120" y2="620"/>
+<rect class="box" x="260" y="30" width="200" height="64" rx="32"/><text class="t" x="360" y="62">우리 서버</text><line class="tick" x1="360" y1="94" x2="360" y2="620"/>
+<rect class="res" x="500" y="30" width="200" height="64" rx="32"/><text class="t" x="600" y="62">APNs</text><line class="tick" x1="600" y1="94" x2="600" y2="620"/>
+<text class="m" x="14" y="236">등록</text>
+<line class="tick" x1="14" y1="362" x2="706" y2="362"/>
+<text class="m" x="14" y="496">발송</text>
+<line class="flow" x1="130" y1="150" x2="588" y2="150" marker-end="url(#p)"/><text class="w" x="360" y="138" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">① 토큰 요청 (매 실행)</text>
+<line class="flow" x1="590" y1="235" x2="132" y2="235" marker-end="url(#p)"/><text class="w" x="360" y="223" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">② 디바이스 토큰</text>
+<line class="flow" x1="130" y1="320" x2="348" y2="320" marker-end="url(#p)"/><text class="w" x="240" y="308" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">③ 토큰 저장</text>
+<line class="flow" x1="370" y1="420" x2="588" y2="420" marker-end="url(#p)"/><text class="w" x="468" y="394" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">④ HTTP/2 POST</text>
+<line class="flow" x1="590" y1="505" x2="132" y2="505" marker-end="url(#p)"/><text class="w" x="360" y="493" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">⑤ 기기로 전달</text>
+<line class="flowr" x1="590" y1="590" x2="372" y2="590" marker-end="url(#rd)"/><text class="r" x="480" y="578" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">⑥ 응답 코드</text>
+<text class="cap" x="360" y="676">서버는 앱이 아니라 APNs에 보내고, 응답은 서버가 받는다</text>
+</svg>

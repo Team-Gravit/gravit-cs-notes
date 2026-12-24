@@ -1,0 +1,11 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① let 안에서 return</text>
+<rect class="box" x="40" y="62" width="290" height="96" rx="14"/><text class="t" x="185" y="94">let { return x }</text><text class="ts" x="185" y="130" style="font-weight:500;fill:#555">인라인된 람다</text>
+<path class="flowr" d="M336,110 L384,110" marker-end="url(#rd)"/>
+<rect class="bad" x="390" y="62" width="290" height="96" rx="14"/><text class="t" x="535" y="94">바깥 함수 종료</text><text class="ts" x="535" y="130" style="font-weight:500;fill:#555">호출자에게 x 반환</text>
+<text class="l" x="40" y="224" style="font-weight:700">② let 안에서 return@let</text>
+<rect class="box" x="40" y="242" width="290" height="96" rx="14"/><text class="t" x="185" y="274">return@let x</text><text class="ts" x="185" y="310" style="font-weight:500;fill:#555">람다만 종료</text>
+<path class="flow" d="M336,290 L384,290" marker-end="url(#p)"/>
+<rect class="ok" x="390" y="242" width="290" height="96" rx="14"/><text class="t" x="535" y="274">let 식의 값 = x</text><text class="ts" x="535" y="310" style="font-weight:500;fill:#555">다음 줄부터 계속</text>
+<text class="cap" x="360" y="394">라벨이 없으면 반환 대상은 람다가 아니라 바깥 함수다</text>
+</svg>

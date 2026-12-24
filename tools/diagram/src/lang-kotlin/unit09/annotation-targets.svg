@@ -1,0 +1,9 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="80" y="30" width="560" height="96" rx="14"/><text class="t" x="360" y="62">@Anno val id: Long</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">생성자 안에 선언한 프로퍼티</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="176" marker-end="url(#k)"/><text class="l" x="378" y="160" style="paint-order:stroke;stroke:#fff;stroke-width:8px">붙을 수 있는 곳</text>
+<rect class="ok" x="40" y="186" width="640" height="88" rx="14"/><text class="t" x="360" y="214">① param</text><text class="ts" x="360" y="248" style="font-weight:500;fill:#555">생성자 파라미터 — 가장 먼저 시도</text>
+<rect class="ok" x="40" y="288" width="640" height="88" rx="14"/><text class="t" x="360" y="316">② property</text><text class="ts" x="360" y="350" style="font-weight:500;fill:#555">Kotlin 전용 대상 — 자바에서 안 보임</text>
+<rect class="ok" x="40" y="390" width="640" height="88" rx="14"/><text class="t" x="360" y="418">③ field</text><text class="ts" x="360" y="452" style="font-weight:500;fill:#555">백킹 필드 — ①②가 안 될 때 시도</text>
+<rect class="box" x="40" y="492" width="640" height="88" rx="14"/><text class="t" x="360" y="520">get / set</text><text class="ts" x="360" y="554" style="font-weight:500;fill:#555">기본 대상 아님 — @get: @set:로 직접 지정</text>
+<text class="cap" x="360" y="622">기본은 ①→②→③ 순서, 그 밖은 직접 지정한다</text>
+</svg>

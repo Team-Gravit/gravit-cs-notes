@@ -1,0 +1,14 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="240" height="64" rx="32"/><text class="t" x="150" y="62">클라이언트</text>
+<rect class="res" x="450" y="30" width="240" height="64" rx="32"/><text class="t" x="570" y="62">DNS 서버</text>
+<line class="tick" x1="150" y1="96" x2="150" y2="520"/><line class="tick" x1="570" y1="96" x2="570" y2="520"/>
+<text class="w" x="360" y="150" text-anchor="middle">① UDP 53 질의</text>
+<line class="flow" x1="154" y1="170" x2="564" y2="170" marker-end="url(#p)"/>
+<text class="r" x="360" y="260" text-anchor="middle">② 잘린 응답 (TC=1)</text>
+<line class="flowr" x1="566" y1="280" x2="156" y2="280" marker-end="url(#rd)"/>
+<text class="w" x="360" y="370" text-anchor="middle">③ TCP 53으로 재질의</text>
+<line class="flow" x1="154" y1="390" x2="564" y2="390" marker-end="url(#p)"/>
+<text class="g" x="360" y="480" text-anchor="middle">④ 전체 응답 (TCP)</text>
+<line class="solid" x1="566" y1="500" x2="156" y2="500" marker-end="url(#k)"/>
+<text class="cap" x="360" y="580">TC=1이면 클라이언트가 TCP로 다시 묻는다</text>
+</svg>

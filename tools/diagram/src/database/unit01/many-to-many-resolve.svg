@@ -1,0 +1,8 @@
+<svg width="720" height="330" viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="38">posts · post_tags · tags</text>
+<rect class="box" x="20" y="70" width="190" height="150" rx="14"/><text class="t" x="115" y="98">posts</text><text class="ts" x="115" y="148" style="font-weight:500">id 1</text><text class="ts" x="115" y="188" style="font-weight:500">id 2</text>
+<rect class="res" x="265" y="70" width="190" height="190" rx="14"/><text class="t" x="360" y="98">post_tags</text><text class="ts" x="360" y="148" style="font-weight:500">(1, 10)</text><text class="ts" x="360" y="188" style="font-weight:500">(1, 11)</text><text class="ts" x="360" y="228" style="font-weight:500">(2, 10)</text>
+<rect class="box" x="510" y="70" width="190" height="150" rx="14"/><text class="t" x="605" y="98">tags</text><text class="ts" x="605" y="148" style="font-weight:500">10 java</text><text class="ts" x="605" y="188" style="font-weight:500">11 spring</text>
+<line class="solid" x1="262" y1="150" x2="216" y2="150" marker-end="url(#k)"/><line class="solid" x1="457" y1="150" x2="503" y2="150" marker-end="url(#k)"/>
+<text class="cap" x="360" y="304">M:N은 FK 두 개를 가진 연결 테이블로 1:N 두 개가 된다</text>
+</svg>

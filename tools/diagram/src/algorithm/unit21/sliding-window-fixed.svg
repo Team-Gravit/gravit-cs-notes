@@ -1,0 +1,24 @@
+<svg width="720" height="510" viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="20" width="84" height="70" rx="10"/><text class="t" x="72" y="55">2</text>
+<rect class="res" x="114" y="20" width="84" height="70" rx="10"/><text class="t" x="156" y="55">5</text>
+<rect class="res" x="198" y="20" width="84" height="70" rx="10"/><text class="t" x="240" y="55">1</text>
+<rect class="box" x="282" y="20" width="84" height="70" rx="10"/><text class="t" x="324" y="55">4</text>
+<rect class="box" x="366" y="20" width="84" height="70" rx="10"/><text class="t" x="408" y="55">3</text>
+<rect class="flow" x="26" y="12" width="260" height="86" rx="14"/>
+<text class="l" x="30" y="132">2 + 5 + 1 = 8</text>
+<rect class="bad" x="30" y="170" width="84" height="70" rx="10"/><text class="t" x="72" y="205">2</text>
+<rect class="res" x="114" y="170" width="84" height="70" rx="10"/><text class="t" x="156" y="205">5</text>
+<rect class="res" x="198" y="170" width="84" height="70" rx="10"/><text class="t" x="240" y="205">1</text>
+<rect class="ok" x="282" y="170" width="84" height="70" rx="10"/><text class="t" x="324" y="205">4</text>
+<rect class="box" x="366" y="170" width="84" height="70" rx="10"/><text class="t" x="408" y="205">3</text>
+<rect class="flow" x="110" y="162" width="260" height="86" rx="14"/>
+<text class="l" x="30" y="282">8 <tspan class="r">− 2</tspan> <tspan class="g">+ 4</tspan> = 10</text>
+<rect class="box" x="30" y="320" width="84" height="70" rx="10"/><text class="t" x="72" y="355">2</text>
+<rect class="bad" x="114" y="320" width="84" height="70" rx="10"/><text class="t" x="156" y="355">5</text>
+<rect class="res" x="198" y="320" width="84" height="70" rx="10"/><text class="t" x="240" y="355">1</text>
+<rect class="res" x="282" y="320" width="84" height="70" rx="10"/><text class="t" x="324" y="355">4</text>
+<rect class="ok" x="366" y="320" width="84" height="70" rx="10"/><text class="t" x="408" y="355">3</text>
+<rect class="flow" x="194" y="312" width="260" height="86" rx="14"/>
+<text class="l" x="30" y="432">10 <tspan class="r">− 5</tspan> <tspan class="g">+ 3</tspan> = 8</text>
+<text class="cap" x="360" y="490">합을 다시 더하지 않고 빼고 더한다</text>
+</svg>

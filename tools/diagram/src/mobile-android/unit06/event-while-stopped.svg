@@ -1,0 +1,13 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="110" y="30" width="500" height="70" rx="14"/><text class="t" x="360" y="65">STOPPED 중 이벤트 1건 발생</text>
+<rect class="box" x="30" y="150" width="270" height="100" rx="14"/><text class="t" x="165" y="185">SharedFlow</text><text class="ts" x="165" y="220">replay = 0</text>
+<line class="flow" x1="304" y1="200" x2="364" y2="200" marker-end="url(#p)"/>
+<rect class="bad" x="370" y="150" width="320" height="100" rx="14"/><text class="t" x="530" y="185">버려짐</text><text class="ts" x="530" y="220">복귀해도 못 받음</text>
+<rect class="box" x="30" y="280" width="270" height="100" rx="14"/><text class="t" x="165" y="315">Channel</text><text class="ts" x="165" y="350">receiveAsFlow</text>
+<line class="flow" x1="304" y1="330" x2="364" y2="330" marker-end="url(#p)"/>
+<rect class="res" x="370" y="280" width="320" height="100" rx="14"/><text class="t" x="530" y="315">버퍼에 보관</text><text class="ts" x="530" y="350">복귀 시 1회 전달</text>
+<rect class="box" x="30" y="410" width="270" height="100" rx="14"/><text class="t" x="165" y="445">UI 상태</text><text class="ts" x="165" y="480">userMessage</text>
+<line class="flow" x1="304" y1="460" x2="364" y2="460" marker-end="url(#p)"/>
+<rect class="ok" x="370" y="410" width="320" height="100" rx="14"/><text class="t" x="530" y="445">상태에 남음</text><text class="ts" x="530" y="480">표시 후 비움</text>
+<text class="cap" x="360" y="558">상태는 STOPPED 중에도 값이 남는다</text>
+</svg>

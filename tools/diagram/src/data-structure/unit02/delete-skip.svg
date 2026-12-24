@@ -1,0 +1,18 @@
+<svg width="720" height="410" viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 20 삭제 전</text>
+<rect class="box" x="30" y="98" width="120" height="64" rx="14"/><text class="t" x="90" y="130">10</text>
+<rect class="box" x="210" y="98" width="120" height="64" rx="14"/><text class="t" x="270" y="130">20</text>
+<rect class="box" x="390" y="98" width="120" height="64" rx="14"/><text class="t" x="450" y="130">30</text>
+<rect class="box" x="570" y="98" width="120" height="64" rx="14"/><text class="t" x="630" y="130">40</text>
+<line class="solid" x1="154" y1="130" x2="204" y2="130" marker-end="url(#k)"/>
+<line class="solid" x1="334" y1="130" x2="384" y2="130" marker-end="url(#k)"/>
+<line class="solid" x1="514" y1="130" x2="564" y2="130" marker-end="url(#k)"/>
+<text class="l" x="40" y="206" style="font-weight:700">② 10이 20을 건너뛰고 30을 가리킨다</text>
+<rect class="box" x="30" y="268" width="120" height="64" rx="14"/><text class="t" x="90" y="300">10</text>
+<rect class="ghost" x="210" y="268" width="120" height="64" rx="14"/><text class="m" x="270" y="300" text-anchor="middle" dominant-baseline="central">20</text>
+<rect class="box" x="390" y="268" width="120" height="64" rx="14"/><text class="t" x="450" y="300">30</text>
+<rect class="box" x="570" y="268" width="120" height="64" rx="14"/><text class="t" x="630" y="300">40</text>
+<path class="solid" d="M90,268 C90,216 450,216 450,262" fill="none" marker-end="url(#k)"/>
+<line class="solid" x1="514" y1="300" x2="564" y2="300" marker-end="url(#k)"/>
+<text class="cap" x="360" y="384">앞 노드의 next 하나만 바꾸면 끝난다</text>
+</svg>

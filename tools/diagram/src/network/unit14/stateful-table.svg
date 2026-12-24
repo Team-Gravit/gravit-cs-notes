@@ -1,0 +1,14 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="20" width="640" height="90" rx="14"/><text class="t" x="360" y="50">연결 상태 테이블</text><text class="ts" x="360" y="86" style="font-weight:500;fill:#555">PC:50312 ↔ 서버:443 (연결됨)</text>
+<rect class="box" x="40" y="170" width="290" height="90" rx="14"/><text class="t" x="185" y="200">① 내부 PC → 서버</text><text class="ts" x="185" y="236" style="font-weight:500;fill:#555">연결 요청</text>
+<line class="flow" x1="334" y1="215" x2="396" y2="215" marker-end="url(#p)"/>
+<rect class="ok" x="400" y="170" width="280" height="90" rx="14"/><text class="t" x="540" y="200">통과 + 테이블에</text><text class="ts" x="540" y="236">항목 기록</text>
+<line class="flow" x1="540" y1="166" x2="540" y2="116" marker-end="url(#p)"/><text class="w" x="524" y="148" text-anchor="end">기록</text>
+<rect class="box" x="40" y="294" width="290" height="90" rx="14"/><text class="t" x="185" y="324">② 서버 → 내부 PC</text><text class="ts" x="185" y="360" style="font-weight:500;fill:#555">응답</text>
+<line class="flow" x1="334" y1="339" x2="396" y2="339" marker-end="url(#p)"/>
+<rect class="ok" x="400" y="294" width="280" height="90" rx="14"/><text class="t" x="540" y="324">항목 있음</text><text class="ts" x="540" y="360">→ 통과</text>
+<rect class="box" x="40" y="418" width="290" height="90" rx="14"/><text class="t" x="185" y="448">③ 외부 → 내부 PC</text><text class="ts" x="185" y="484" style="font-weight:500;fill:#555">먼저 시도</text>
+<line class="flowr" x1="334" y1="463" x2="396" y2="463" marker-end="url(#rd)"/>
+<rect class="bad" x="400" y="418" width="280" height="90" rx="14"/><text class="t" x="540" y="448">항목 없음</text><text class="ts" x="540" y="484">→ 차단</text>
+<text class="cap" x="360" y="556">시작한 쪽의 연결만 기록되고, 응답은 그 기록으로 통과한다</text>
+</svg>

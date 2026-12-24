@@ -1,0 +1,16 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 처음: dogs는 list[Dog]</text>
+<rect class="res" x="40" y="56" width="640" height="90" rx="14"/>
+<rect class="box" x="70" y="71" width="140" height="60" rx="12"/><text class="t" x="140" y="101">Dog</text>
+<rect class="box" x="230" y="71" width="140" height="60" rx="12"/><text class="t" x="300" y="101">Dog</text>
+<line class="solid" x1="360" y1="150" x2="360" y2="196" marker-end="url(#k)"/>
+<text class="l" x="40" y="226" style="font-weight:700">② 함수가 list[Animal]로 보고 추가</text>
+<rect class="box" x="120" y="242" width="480" height="70" rx="14"/><text class="t" x="360" y="277">animals.append(Cat())</text>
+<line class="solid" x1="360" y1="316" x2="360" y2="362" marker-end="url(#k)"/>
+<text class="l" x="40" y="392" style="font-weight:700">③ 밖에서 dogs를 다시 보면</text>
+<rect class="bad" x="40" y="408" width="640" height="90" rx="14"/>
+<rect class="box" x="70" y="423" width="140" height="60" rx="12"/><text class="t" x="140" y="453">Dog</text>
+<rect class="box" x="230" y="423" width="140" height="60" rx="12"/><text class="t" x="300" y="453">Dog</text>
+<rect class="bad" x="390" y="423" width="140" height="60" rx="12" style="fill:#fff"/><text class="r" x="460" y="453" text-anchor="middle" style="dominant-baseline:central">Cat</text>
+<text class="cap" x="360" y="550">list[Dog]에 Cat이 섞이므로 검사기가 거부한다</text>
+</svg>

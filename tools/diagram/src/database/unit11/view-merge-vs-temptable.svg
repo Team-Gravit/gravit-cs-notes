@@ -1,0 +1,16 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="35">① 병합(MERGE): 정의를 쿼리에 합친다</text>
+<rect class="box" x="40" y="60" width="300" height="70" rx="14"/><text class="t" x="190" y="95">바깥 쿼리</text>
+<rect class="res" x="380" y="60" width="300" height="70" rx="14"/><text class="t" x="530" y="95">뷰 정의</text>
+<line class="flow" x1="190" y1="134" x2="290" y2="184" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="134" x2="430" y2="184" marker-end="url(#p)"/>
+<rect class="ok" x="60" y="190" width="600" height="70" rx="14"/><text class="t" x="360" y="225">기반 테이블을 한 번에 조회</text>
+<line class="tick" x1="30" y1="292" x2="690" y2="292"/>
+<text class="l" x="30" y="332">② 구체화(TEMPTABLE): 뷰를 먼저 실행</text>
+<rect class="box" x="40" y="357" width="300" height="70" rx="14"/><text class="t" x="190" y="392">뷰 정의 실행</text>
+<rect class="res" x="380" y="357" width="300" height="70" rx="14"/><text class="t" x="530" y="392">임시 테이블</text>
+<line class="flow" x1="344" y1="392" x2="372" y2="392" marker-end="url(#p)"/>
+<line class="flow" x1="530" y1="431" x2="530" y2="480" marker-end="url(#p)"/>
+<rect class="box" x="60" y="486" width="600" height="70" rx="14"/><text class="t" x="360" y="521">바깥 쿼리가 임시 테이블을 읽음</text>
+<text class="cap" x="360" y="615">병합은 한 단계, 구체화는 두 단계</text>
+</svg>

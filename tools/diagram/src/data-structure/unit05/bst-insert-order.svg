@@ -1,0 +1,21 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">삽입 순서 3 → 1 → 4 → 2 → 5</text>
+<line class="lane" x1="150" y1="100" x2="80" y2="165"/><line class="lane" x1="150" y1="100" x2="220" y2="165"/><line class="lane" x1="80" y1="165" x2="120" y2="230"/><line class="lane" x1="220" y1="165" x2="290" y2="230"/>
+<circle class="ok" cx="150" cy="100" r="26"/><text class="t" x="150" y="100">3</text>
+<circle class="ok" cx="80" cy="165" r="26"/><text class="t" x="80" y="165">1</text>
+<circle class="ok" cx="220" cy="165" r="26"/><text class="t" x="220" y="165">4</text>
+<circle class="ok" cx="120" cy="230" r="26"/><text class="t" x="120" y="230">2</text>
+<circle class="ok" cx="290" cy="230" r="26"/><text class="t" x="290" y="230">5</text>
+<text class="g" x="380" y="140">높이 3</text>
+<text class="m" x="380" y="180">탐색은 최대 3번 비교</text>
+<text class="l" x="30" y="330" style="font-weight:700">삽입 순서 1 → 2 → 3 → 4 → 5</text>
+<line class="lane" x1="70" y1="390" x2="130" y2="452"/><line class="lane" x1="130" y1="452" x2="190" y2="514"/><line class="lane" x1="190" y1="514" x2="250" y2="576"/><line class="lane" x1="250" y1="576" x2="310" y2="638"/>
+<circle class="bad" cx="70" cy="390" r="26"/><text class="t" x="70" y="390">1</text>
+<circle class="bad" cx="130" cy="452" r="26"/><text class="t" x="130" y="452">2</text>
+<circle class="bad" cx="190" cy="514" r="26"/><text class="t" x="190" y="514">3</text>
+<circle class="bad" cx="250" cy="576" r="26"/><text class="t" x="250" y="576">4</text>
+<circle class="bad" cx="310" cy="638" r="26"/><text class="t" x="310" y="638">5</text>
+<text class="r" x="400" y="440">높이 5 (= n)</text>
+<text class="m" x="400" y="480">탐색은 최대 5번 비교</text>
+<text class="cap" x="360" y="710">같은 값이라도 넣는 순서가 모양을 정한다</text>
+</svg>

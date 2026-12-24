@@ -1,0 +1,11 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="24" width="640" height="84" rx="14"/><text class="t" x="360" y="66">같은 타입의 후보 빈이 2개 이상</text>
+<line class="solid" x1="360" y1="108" x2="360" y2="134" marker-end="url(#k)"/>
+<rect class="box" x="40" y="138" width="640" height="104" rx="14"/><text class="t" x="360" y="172">① @Qualifier로 후보 좁히기</text><text class="ts" x="360" y="212" style="font-weight:500;fill:#555">한정자 값이 같은 빈만 남김</text>
+<line class="solid" x1="360" y1="242" x2="360" y2="268" marker-end="url(#k)"/>
+<rect class="box" x="40" y="272" width="640" height="104" rx="14"/><text class="t" x="360" y="306">② @Primary가 하나면 선택</text><text class="ts" x="360" y="346" style="font-weight:500;fill:#555">@Fallback(6.2+)은 밀려나는 빈 표시</text>
+<line class="solid" x1="360" y1="376" x2="360" y2="402" marker-end="url(#k)"/>
+<rect class="box" x="40" y="406" width="640" height="104" rx="14"/><text class="t" x="360" y="440">③ 주입 지점 이름 = 빈 이름</text><text class="ts" x="360" y="480" style="font-weight:500;fill:#555">필드·파라미터 이름이 같은 빈 선택</text>
+<line class="flowr" x1="360" y1="512" x2="360" y2="540" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="542" width="640" height="70" rx="14"/><text class="ts" x="360" y="577">모두 실패 → NoUniqueBeanDefinitionException</text>
+</svg>

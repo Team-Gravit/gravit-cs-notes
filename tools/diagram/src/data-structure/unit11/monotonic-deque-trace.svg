@@ -1,0 +1,20 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="46" style="font-weight:700">i=1 · 3 도착</text>
+<rect class="ok" x="300" y="14" width="86" height="64" rx="10"/><text class="t" x="343" y="46">3</text>
+<text class="m" x="40" y="108">뒤의 1이 3보다 작아 버린다</text>
+<text class="l" x="40" y="186" style="font-weight:700">i=3 · -3 도착</text>
+<rect class="ok" x="300" y="154" width="86" height="64" rx="10"/><text class="t" x="343" y="186">3</text>
+<rect class="box" x="386" y="154" width="86" height="64" rx="10"/><text class="t" x="429" y="186">-1</text>
+<rect class="box" x="472" y="154" width="86" height="64" rx="10"/><text class="t" x="515" y="186">-3</text>
+<text class="m" x="40" y="248">작은 값이 없어 그대로 붙인다</text>
+<text class="l" x="40" y="326" style="font-weight:700">i=4 · 5 도착</text>
+<rect class="ok" x="300" y="294" width="86" height="64" rx="10"/><text class="t" x="343" y="326">5</text>
+<text class="m" x="40" y="388">앞의 3은 윈도우 밖, -1과 -3은 5보다 작다</text>
+<text class="l" x="40" y="466" style="font-weight:700">i=5 · 3 도착</text>
+<rect class="ok" x="300" y="434" width="86" height="64" rx="10"/><text class="t" x="343" y="466">5</text>
+<rect class="box" x="386" y="434" width="86" height="64" rx="10"/><text class="t" x="429" y="466">3</text>
+<text class="m" x="40" y="528">3은 5보다 작아 뒤에 붙는다</text>
+<text class="l" x="40" y="606" style="font-weight:700">i=6 · 6 도착</text>
+<rect class="ok" x="300" y="574" width="86" height="64" rx="10"/><text class="t" x="343" y="606">6</text>
+<text class="m" x="40" y="668">뒤의 3, 5가 모두 6보다 작아 버린다</text>
+</svg>

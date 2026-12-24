@@ -1,0 +1,11 @@
+<svg width="720" height="542" viewBox="0 0 720 542" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">제한: 1분에 100건 (고정 윈도우)</text>
+<rect class="box" x="30" y="75" width="325" height="100" rx="14"/><text class="t" x="192" y="106">12:00 창</text><text class="ts" x="192" y="146">최대 100건</text>
+<rect class="box" x="365" y="75" width="325" height="100" rx="14"/><text class="t" x="527" y="106">12:01 창</text><text class="ts" x="527" y="146">0부터 다시 셈</text>
+<line class="lane" x1="30" y1="260" x2="690" y2="260"/><line class="lane" x1="360" y1="190" x2="360" y2="300"/>
+<rect class="bad" x="285" y="235" width="70" height="50" rx="8"/><rect class="bad" x="365" y="235" width="70" height="50" rx="8"/>
+<text class="r" x="270" y="232" text-anchor="end">100건</text><text class="r" x="450" y="232">100건</text>
+<text class="m" x="340" y="334" text-anchor="end">12:00:59</text><text class="m" x="380" y="334">12:01:00</text>
+<rect class="bad" x="110" y="370" width="500" height="80" rx="14"/><text class="t" x="360" y="410">약 1초에 200건 통과</text>
+<text class="cap" x="360" y="510">창이 바뀌는 순간 카운터가 0이 된다</text>
+</svg>

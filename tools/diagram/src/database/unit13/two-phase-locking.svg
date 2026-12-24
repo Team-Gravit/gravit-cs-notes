@@ -1,0 +1,17 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40">2PL</text>
+<text class="m" x="390" y="72" text-anchor="middle">락 포인트</text>
+<line class="tick" x1="390" y1="84" x2="390" y2="226"/>
+<line class="lane" x1="90" y1="50" x2="90" y2="226"/><line class="lane" x1="90" y1="226" x2="690" y2="226"/>
+<polyline class="solid" points="90,226 150,226 150,186 230,186 230,146 310,146 310,106 390,106 450,106 450,146 510,146 510,186 570,186 570,226 690,226"/>
+<text class="w" x="250" y="262" text-anchor="middle">확장</text>
+<text class="r" x="520" y="262" text-anchor="middle">축소</text>
+<text class="m" x="104" y="76">락 수</text>
+<text class="l" x="30" y="340">Strict 2PL</text>
+<line class="lane" x1="90" y1="350" x2="90" y2="526"/><line class="lane" x1="90" y1="526" x2="690" y2="526"/>
+<polyline class="solid" points="90,526 150,526 150,486 230,486 230,446 310,446 310,406 560,406"/>
+<line class="flowr" x1="560" y1="408" x2="560" y2="520" marker-end="url(#rd)"/>
+<text class="r" x="544" y="372" text-anchor="end">커밋·롤백 때 한꺼번에 해제</text>
+<text class="w" x="250" y="562" text-anchor="middle">확장</text>
+<text class="cap" x="360" y="612">풀기 시작한 뒤에는 새 락을 걸지 않는다</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="285" y="30" width="150" height="64" rx="14"/><text class="t" x="360" y="62">[ ]</text>
+<rect class="res" x="115" y="170" width="150" height="64" rx="14"/><text class="t" x="190" y="202">[0]</text>
+<rect class="res" x="455" y="170" width="150" height="64" rx="14"/><text class="t" x="530" y="202">[1]</text>
+<rect class="ok" x="30" y="310" width="150" height="64" rx="14"/><text class="t" x="105" y="342">[0, 0]</text>
+<rect class="ok" x="200" y="310" width="150" height="64" rx="14"/><text class="t" x="275" y="342">[0, 1]</text>
+<rect class="ok" x="370" y="310" width="150" height="64" rx="14"/><text class="t" x="445" y="342">[1, 0]</text>
+<rect class="ok" x="540" y="310" width="150" height="64" rx="14"/><text class="t" x="615" y="342">[1, 1]</text>
+<line class="solid" x1="335" y1="98" x2="205" y2="162" marker-end="url(#k)"/><text class="l" x="238" y="138" text-anchor="middle">0</text>
+<line class="solid" x1="385" y1="98" x2="515" y2="162" marker-end="url(#k)"/><text class="l" x="482" y="138" text-anchor="middle">1</text>
+<line class="solid" x1="170" y1="238" x2="120" y2="302" marker-end="url(#k)"/><text class="l" x="106" y="272" text-anchor="middle">0</text>
+<line class="solid" x1="210" y1="238" x2="260" y2="302" marker-end="url(#k)"/><text class="l" x="274" y="272" text-anchor="middle">1</text>
+<line class="solid" x1="510" y1="238" x2="460" y2="302" marker-end="url(#k)"/><text class="l" x="446" y="272" text-anchor="middle">0</text>
+<line class="solid" x1="550" y1="238" x2="600" y2="302" marker-end="url(#k)"/><text class="l" x="614" y="272" text-anchor="middle">1</text>
+<text class="cap" x="360" y="436">깊이 2에 닿으면 출력하고, 돌아오며 pop한다</text>
+</svg>

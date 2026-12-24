@@ -1,0 +1,18 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="190" y="30" width="340" height="70" rx="14"/><text class="t" x="360" y="65">__enter__() 호출</text>
+<rect class="box" x="240" y="150" width="240" height="70" rx="14"/><text class="t" x="360" y="185">블록 실행</text>
+<line class="flow" x1="360" y1="104" x2="360" y2="144" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="270" width="300" height="70" rx="14"/><text class="t" x="180" y="305">정상 종료</text>
+<rect class="bad" x="390" y="270" width="300" height="70" rx="14"/><text class="t" x="540" y="305">예외 발생</text>
+<line class="flow" x1="305" y1="224" x2="195" y2="264" marker-end="url(#p)"/>
+<line class="flow" x1="415" y1="224" x2="525" y2="264" marker-end="url(#p)"/>
+<rect class="res" x="20" y="400" width="320" height="100" rx="14"/><text class="t" x="180" y="436">__exit__</text><text class="ts" x="180" y="472" style="font-weight:500;fill:#555">(None, None, None)</text>
+<rect class="res" x="380" y="400" width="320" height="100" rx="14"/><text class="t" x="540" y="436">__exit__</text><text class="ts" x="540" y="472" style="font-weight:500;fill:#555">(type, exc, tb)</text>
+<line class="flow" x1="180" y1="344" x2="180" y2="394" marker-end="url(#p)"/>
+<line class="flow" x1="540" y1="344" x2="540" y2="394" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="580" width="300" height="100" rx="14"/><text class="t" x="180" y="616">예외 억제</text><text class="ts" x="180" y="652" style="font-weight:500;fill:#555">다음 문장 계속</text>
+<rect class="bad" x="390" y="580" width="300" height="100" rx="14"/><text class="t" x="540" y="616">예외 전파</text><text class="ts" x="540" y="652" style="font-weight:500;fill:#555">바깥으로 다시 발생</text>
+<line class="flow" x1="470" y1="504" x2="250" y2="574" marker-end="url(#p)"/><text class="w" x="410" y="562" style="paint-order:stroke;stroke:#fff;stroke-width:8px">True</text>
+<line class="flow" x1="540" y1="504" x2="540" y2="574" marker-end="url(#p)"/><text class="w" x="556" y="545" style="paint-order:stroke;stroke:#fff;stroke-width:8px">False·None</text>
+<text class="cap" x="360" y="730">예외 때만 __exit__의 반환값이 운명을 정한다</text>
+</svg>

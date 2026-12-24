@@ -1,0 +1,10 @@
+<svg width="720" height="594" viewBox="0 0 720 594" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="96" rx="14"/><text class="t" x="360" y="51">① 프로파일러로 측정</text><text class="ts" x="360" y="88" style="font-weight:500;fill:#555">느린 커밋이 실제로 있는가?</text>
+<line class="flow" x1="360" y1="118" x2="360" y2="152" marker-end="url(#p)"/>
+<rect class="box" x="40" y="156" width="640" height="96" rx="14"/><text class="t" x="360" y="187">② 렌더 원인 확인</text><text class="ts" x="360" y="224" style="font-weight:500;fill:#555">부모? props? state? context?</text>
+<line class="flow" x1="360" y1="254" x2="360" y2="288" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="292" width="640" height="96" rx="14"/><text class="t" x="360" y="323">③ 구조 개선</text><text class="ts" x="360" y="360" style="font-weight:500;fill:#555">상태 내리기 · children 분리</text>
+<line class="flow" x1="360" y1="390" x2="360" y2="424" marker-end="url(#p)"/>
+<rect class="res" x="40" y="428" width="640" height="96" rx="14"/><text class="t" x="360" y="459">④ 남으면 memo 계열 적용</text><text class="ts" x="360" y="496" style="font-weight:500;fill:#555">적용 후 다시 측정해 효과 확인</text>
+<text class="cap" x="360" y="572">측정으로 시작하고 측정으로 끝낸다</text>
+</svg>

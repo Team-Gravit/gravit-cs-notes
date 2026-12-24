@@ -1,0 +1,16 @@
+<svg width="720" height="542" viewBox="0 0 720 542"xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">이전 [A B C] → 새 목록 [X A B C]</text>
+<text class="l" x="40" y="94" style="font-weight:700">① key 없음: 같은 자리끼리 비교</text>
+<rect class="bad" x="40" y="116" width="148" height="86" rx="14"/><text class="t" x="114" y="159">A → X</text>
+<rect class="bad" x="204" y="116" width="148" height="86" rx="14"/><text class="t" x="278" y="159">B → A</text>
+<rect class="bad" x="368" y="116" width="148" height="86" rx="14"/><text class="t" x="442" y="159">C → B</text>
+<rect class="box" x="532" y="116" width="148" height="86" rx="14"/><text class="t" x="606" y="159">C 생성</text>
+<text class="r" x="40" y="246">내용 패치 3회 + 생성 1회</text>
+<text class="l" x="40" y="314" style="font-weight:700">② key 있음: 같은 key끼리 비교</text>
+<rect class="box" x="40" y="336" width="148" height="86" rx="14"/><text class="t" x="114" y="379">X 생성</text>
+<rect class="ok" x="204" y="336" width="148" height="86" rx="14"/><text class="t" x="278" y="379">A 재사용</text>
+<rect class="ok" x="368" y="336" width="148" height="86" rx="14"/><text class="t" x="442" y="379">B 재사용</text>
+<rect class="ok" x="532" y="336" width="148" height="86" rx="14"/><text class="t" x="606" y="379">C 재사용</text>
+<text class="g" x="40" y="466">새 항목 X만 만든다</text>
+<text class="cap" x="360" y="522">key는 "이 노드가 그 노드인가"를 판단하는 기준이다</text>
+</svg>

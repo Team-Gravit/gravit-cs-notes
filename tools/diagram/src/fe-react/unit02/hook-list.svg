@@ -1,0 +1,10 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="170" height="80" rx="14"/><text class="t" x="115" y="70">Fiber 노드</text>
+<line class="solid" x1="115" y1="112" x2="115" y2="172" marker-end="url(#k)"/><text class="l" x="132" y="148">memoizedState</text>
+<rect class="res" x="30" y="180" width="170" height="130" rx="14"/><text class="t" x="115" y="212">훅 #0</text><text class="ts" x="115" y="248">useState</text><text class="m" x="115" y="286" text-anchor="middle">state·queue</text>
+<rect class="res" x="270" y="180" width="170" height="130" rx="14"/><text class="t" x="355" y="212">훅 #1</text><text class="ts" x="355" y="248">useEffect</text><text class="m" x="355" y="286" text-anchor="middle">effect·deps</text>
+<rect class="res" x="510" y="180" width="170" height="130" rx="14"/><text class="t" x="595" y="212">훅 #2</text><text class="ts" x="595" y="248">useRef</text><text class="m" x="595" y="286" text-anchor="middle">{ current }</text>
+<text class="l" x="235" y="222" text-anchor="middle">next</text><line class="solid" x1="203" y1="245" x2="266" y2="245" marker-end="url(#k)"/>
+<text class="l" x="475" y="222" text-anchor="middle">next</text><line class="solid" x1="443" y1="245" x2="506" y2="245" marker-end="url(#k)"/>
+<text class="cap" x="360" y="366">훅은 이름이 아니라 호출 순서로 셀을 찾는다</text>
+</svg>

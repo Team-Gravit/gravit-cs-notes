@@ -1,0 +1,16 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="24" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="58">① 설정 읽기</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">@Configuration · 컴포넌트 스캔 · 자동 설정</text>
+<line class="solid" x1="360" y1="130" x2="360" y2="158" marker-end="url(#k)"/>
+<rect class="res" x="40" y="162" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="196">② BeanDefinition 등록</text><text class="ts" x="360" y="236" style="font-weight:500;fill:#555">빈의 설계도: 클래스·스코프·의존 관계</text>
+<line class="solid" x1="360" y1="268" x2="360" y2="296" marker-end="url(#k)"/>
+<rect class="box" x="40" y="300" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="334">③ BeanFactoryPostProcessor</text><text class="ts" x="360" y="374" style="font-weight:500;fill:#555">설계도를 수정 (${...} 값 치환 등)</text>
+<line class="solid" x1="360" y1="406" x2="360" y2="434" marker-end="url(#k)"/>
+<rect class="box" x="40" y="438" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="472">④ 싱글톤 빈 미리 생성</text><text class="ts" x="360" y="512" style="font-weight:500;fill:#555">생성 → 주입 → 초기화 콜백</text>
+<line class="solid" x1="360" y1="544" x2="360" y2="572" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="576" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="628.0">⑤ 사용 → 종료 시 소멸 콜백</text>
+<text class="cap" x="360" y="734">빈은 객체가 되기 전에 먼저 설계도로 등록된다</text></svg>

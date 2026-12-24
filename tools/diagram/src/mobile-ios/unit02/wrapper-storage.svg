@@ -1,0 +1,19 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="170" y="40">뷰 구조체</text><text class="t" x="560" y="40">SwiftUI 저장소</text>
+<rect class="box" x="30" y="75" width="280" height="84" rx="14"/><text class="t" x="170" y="117">@State</text>
+<rect class="res" x="430" y="75" width="260" height="84" rx="14"/><text class="ts" x="560" y="117">값 · 뷰가 소유</text>
+<line class="solid" x1="314" y1="117" x2="424" y2="117" marker-end="url(#k)"/>
+<rect class="box" x="30" y="183" width="280" height="84" rx="14"/><text class="t" x="170" y="225">@Binding</text>
+<rect class="res" x="430" y="183" width="260" height="84" rx="14"/><text class="ts" x="560" y="225">부모의 값 · 참조</text>
+<line class="flow" x1="314" y1="225" x2="424" y2="225" marker-end="url(#p)"/>
+<rect class="box" x="30" y="291" width="280" height="84" rx="14"/><text class="t" x="170" y="333">@StateObject</text>
+<rect class="res" x="430" y="291" width="260" height="84" rx="14"/><text class="ts" x="560" y="333">객체 · 뷰가 소유</text>
+<line class="solid" x1="314" y1="333" x2="424" y2="333" marker-end="url(#k)"/>
+<rect class="box" x="30" y="399" width="280" height="84" rx="14"/><text class="t" x="170" y="441">@ObservedObject</text>
+<rect class="res" x="430" y="399" width="260" height="84" rx="14"/><text class="ts" x="560" y="441">외부 객체 · 구독</text>
+<line class="flow" x1="314" y1="441" x2="424" y2="441" marker-end="url(#p)"/>
+<rect class="box" x="30" y="507" width="280" height="84" rx="14"/><text class="t" x="170" y="549">@Environment</text>
+<rect class="res" x="430" y="507" width="260" height="84" rx="14"/><text class="ts" x="560" y="549">트리의 공유 값</text>
+<line class="flow" x1="314" y1="549" x2="424" y2="549" marker-end="url(#p)"/>
+<text class="cap" x="360" y="650">실선은 이 뷰가 소유, 점선은 남의 것을 참조</text>
+</svg>

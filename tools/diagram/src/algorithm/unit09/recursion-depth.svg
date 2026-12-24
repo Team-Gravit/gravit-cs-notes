@@ -1,0 +1,27 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 균형 분할: 줄마다 절반, log n 줄</text>
+<rect class="box" x="40" y="60" width="640" height="44" rx="8"/><text class="ts" x="360" y="82">n</text>
+<rect class="box" x="40" y="112" width="316" height="44" rx="8"/><text class="ts" x="198" y="134">n/2</text>
+<rect class="box" x="364" y="112" width="316" height="44" rx="8"/><text class="ts" x="522" y="134">n/2</text>
+<rect class="box" x="40" y="164" width="154" height="44" rx="8"/><text class="ts" x="117" y="186">n/4</text>
+<rect class="box" x="202" y="164" width="154" height="44" rx="8"/><text class="ts" x="279" y="186">n/4</text>
+<rect class="box" x="364" y="164" width="154" height="44" rx="8"/><text class="ts" x="441" y="186">n/4</text>
+<rect class="box" x="526" y="164" width="154" height="44" rx="8"/><text class="ts" x="603" y="186">n/4</text>
+<rect class="box" x="40" y="216" width="73" height="44" rx="8"/><text class="ts" x="76" y="238">n/8</text>
+<rect class="box" x="121" y="216" width="73" height="44" rx="8"/><text class="ts" x="157" y="238">n/8</text>
+<rect class="box" x="202" y="216" width="73" height="44" rx="8"/><text class="ts" x="238" y="238">n/8</text>
+<rect class="box" x="283" y="216" width="73" height="44" rx="8"/><text class="ts" x="319" y="238">n/8</text>
+<rect class="box" x="364" y="216" width="73" height="44" rx="8"/><text class="ts" x="400" y="238">n/8</text>
+<rect class="box" x="445" y="216" width="73" height="44" rx="8"/><text class="ts" x="481" y="238">n/8</text>
+<rect class="box" x="526" y="216" width="73" height="44" rx="8"/><text class="ts" x="562" y="238">n/8</text>
+<rect class="box" x="607" y="216" width="73" height="44" rx="8"/><text class="ts" x="643" y="238">n/8</text>
+<text class="m" x="360" y="296" text-anchor="middle">⋮ 줄마다 합은 n, 줄 수는 log n</text>
+
+<text class="l" x="40" y="352" style="font-weight:700">② 한쪽 분할: 줄마다 피벗 하나(초록)만 확정</text>
+<rect class="bad" x="40" y="372" width="640" height="44" rx="8"/><text class="ts" x="360" y="394">n</text>
+<rect class="ok" x="40" y="424" width="20" height="44" rx="4"/><rect class="bad" x="64" y="424" width="616" height="44" rx="8"/><text class="ts" x="372" y="446">n−1</text>
+<rect class="ok" x="40" y="476" width="20" height="44" rx="4"/><rect class="ok" x="64" y="476" width="20" height="44" rx="4"/><rect class="bad" x="88" y="476" width="592" height="44" rx="8"/><text class="ts" x="384" y="498">n−2</text>
+<rect class="ok" x="40" y="528" width="20" height="44" rx="4"/><rect class="ok" x="64" y="528" width="20" height="44" rx="4"/><rect class="ok" x="88" y="528" width="20" height="44" rx="4"/><rect class="bad" x="112" y="528" width="568" height="44" rx="8"/><text class="ts" x="396" y="550">n−3</text>
+<text class="m" x="360" y="612" text-anchor="middle">⋮ 줄마다 거의 n, 줄 수는 n</text>
+<text class="cap" x="360" y="662">줄 수 × 줄마다 작업 → n log n 대 n²</text>
+</svg>

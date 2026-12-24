@@ -1,0 +1,22 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">검색어 입력</text><line class="tick" x1="190" y1="94" x2="190" y2="700"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">네트워크 요청</text><line class="tick" x1="530" y1="94" x2="530" y2="700"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① a·ab·abc 연타</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">0~200ms</text>
+<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② 500ms에 abc 요청</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">a·ab는 버려짐</text>
+<rect class="box" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">③ 700ms abcd 입력</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">1000ms에 통과</text>
+<rect class="bad" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ 1000ms abc 취소</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">switchToLatest</text>
+<rect class="ok" x="375.0" y="601.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="631.0">⑤ abcd 결과만</text>
+<text class="ts" x="530" y="667.0" style="font-weight:500;fill:#555">results에 반영</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="752">이전 요청은 취소되고 최신 결과만 남는다</text>
+</svg>

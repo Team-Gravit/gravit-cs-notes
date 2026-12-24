@@ -1,0 +1,16 @@
+<svg width="720" height="640" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="30" y="30" width="340" height="90" rx="14"/><text class="t" x="200" y="75">민감한 정보인가?</text>
+<line class="flow" x1="372" y1="75" x2="446" y2="75" marker-end="url(#p)"/><text class="w" x="409" y="52" text-anchor="middle">예</text>
+<rect class="res" x="450" y="30" width="240" height="90" rx="14"/><text class="t" x="570" y="75">Keychain</text>
+<line class="flow" x1="200" y1="122" x2="200" y2="168" marker-end="url(#p)"/><text class="w" x="216" y="150">아니오</text>
+<rect class="box" x="30" y="170" width="340" height="90" rx="14"/><text class="t" x="200" y="215">작고 단순한 값인가?</text>
+<line class="flow" x1="372" y1="215" x2="446" y2="215" marker-end="url(#p)"/><text class="w" x="409" y="192" text-anchor="middle">예</text>
+<rect class="res" x="450" y="170" width="240" height="90" rx="14"/><text class="t" x="570" y="215">UserDefaults</text>
+<line class="flow" x1="200" y1="262" x2="200" y2="308" marker-end="url(#p)"/><text class="w" x="216" y="290">아니오</text>
+<rect class="box" x="30" y="310" width="340" height="110" rx="14"/><text class="t" x="200" y="350">관계·검색·정렬이</text><text class="t" x="200" y="388">필요한가?</text>
+<line class="flow" x1="372" y1="365" x2="446" y2="365" marker-end="url(#p)"/><text class="w" x="409" y="342" text-anchor="middle">예</text>
+<rect class="res" x="450" y="310" width="240" height="110" rx="14"/><text class="t" x="570" y="350">Core Data</text><text class="t" x="570" y="388">SwiftData</text>
+<line class="flow" x1="200" y1="422" x2="200" y2="468" marker-end="url(#p)"/><text class="w" x="216" y="450">아니오</text>
+<rect class="res" x="30" y="470" width="340" height="110" rx="14"/><text class="t" x="200" y="510">파일</text><text class="ts" x="200" y="548" style="font-weight:500;fill:#555">Caches / Documents</text>
+<text class="cap" x="360" y="620">민감 → 작음 → 구조 순서로 걸러 낸다</text>
+</svg>

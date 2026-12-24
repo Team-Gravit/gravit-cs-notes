@@ -1,0 +1,16 @@
+<svg width="720" height="570" viewBox="0 0 720 570" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="190" y="30" width="340" height="64" rx="14"/><text class="t" x="360" y="62">Optional&lt;Int&gt;</text>
+<path class="solid" d="M300,98 L190,146" marker-end="url(#k)"/>
+<path class="solid" d="M420,98 L530,146" marker-end="url(#k)"/>
+<rect class="box" x="35" y="150" width="310" height="80" rx="14"/><text class="t" x="190" y="190">.none</text>
+<rect class="box" x="375" y="150" width="310" height="80" rx="14"/><text class="t" x="530" y="190">.some(5)</text>
+<path class="solid" d="M190,232 L190,268" marker-end="url(#k)"/>
+<path class="solid" d="M530,232 L530,268" marker-end="url(#k)"/>
+<rect class="box" x="35" y="270" width="310" height="80" rx="14"/><text class="t" x="190" y="296">nil</text><text class="ts" x="190" y="330" style="font-weight:500;fill:#555">값이 없는 상태</text>
+<rect class="box" x="375" y="270" width="310" height="80" rx="14"/><text class="t" x="530" y="296">상자 안에 5</text><text class="ts" x="530" y="330" style="font-weight:500;fill:#555">값이 담긴 상태</text>
+<path class="solid" d="M190,352 L190,388" marker-end="url(#k)"/>
+<path class="solid" d="M530,352 L530,388" marker-end="url(#k)"/>
+<rect class="bad" x="35" y="390" width="310" height="100" rx="14"/><text class="t" x="190" y="424">꺼낼 값 없음</text><text class="ts" x="190" y="460" style="font-weight:500;fill:#555">else · nil · 크래시</text>
+<rect class="ok" x="375" y="390" width="310" height="100" rx="14"/><text class="t" x="530" y="424">5를 꺼내 사용</text><text class="ts" x="530" y="460" style="font-weight:500;fill:#555">if let · guard let</text>
+<text class="cap" x="360" y="540">언래핑은 .some일 때만 값을 꺼낸다</text>
+</svg>

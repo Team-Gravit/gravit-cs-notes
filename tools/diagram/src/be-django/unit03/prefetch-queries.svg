@@ -1,0 +1,8 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="100" rx="14"/><text class="t" x="360" y="62">① post 조회</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">SELECT * FROM post</text>
+<rect class="box" x="40" y="146" width="640" height="100" rx="14"/><text class="t" x="360" y="178">② tags 조회 (M2M)</text><text class="ts" x="360" y="214" style="font-weight:500;fill:#555">JOIN post_tags … post_id IN (…)</text>
+<rect class="box" x="40" y="262" width="640" height="100" rx="14"/><text class="t" x="360" y="294">③ comments 조회</text><text class="ts" x="360" y="330" style="font-weight:500;fill:#555">WHERE post_id IN (…)</text>
+<line class="solid" x1="360" y1="366" x2="360" y2="404" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="410" width="640" height="100" rx="14"/><text class="t" x="360" y="442">파이썬에서 post.id로 짝 맞춤</text><text class="ts" x="360" y="478" style="font-weight:500;fill:#555">post.tags.all() · post.comments.all() = 캐시</text>
+<text class="cap" x="360" y="558">총 3회: 본 쿼리 1 + 관계마다 1 (N과 무관)</text>
+</svg>

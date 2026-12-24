@@ -1,0 +1,15 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 풀 크기 3, 요청 4개가 동시에 도착</text>
+<rect class="res" x="40" y="62" width="640" height="90" rx="14"/>
+<circle cx="100" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="m" x="134" y="108" style="dominant-baseline:central">A 사용</text>
+<circle cx="300" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="m" x="334" y="108" style="dominant-baseline:central">B 사용</text>
+<circle cx="500" cy="107" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="m" x="534" y="108" style="dominant-baseline:central">C 사용</text>
+<rect class="bad" x="40" y="172" width="640" height="80" rx="14"/><text class="ts" x="360" y="212">요청 D는 빈 커넥션이 없어 대기</text>
+<text class="l" x="40" y="314" style="font-weight:700">② 요청 B가 끝나 커넥션을 반납</text>
+<rect class="res" x="40" y="332" width="640" height="90" rx="14"/>
+<circle cx="100" cy="377" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="m" x="134" y="378" style="dominant-baseline:central">A 사용</text>
+<circle cx="300" cy="377" r="21" fill="#fff" stroke="#B43FD3" stroke-width="4"/><text class="m" x="334" y="378" style="dominant-baseline:central">빈 칸</text>
+<circle cx="500" cy="377" r="21" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="m" x="534" y="378" style="dominant-baseline:central">C 사용</text>
+<rect class="ok" x="40" y="442" width="640" height="80" rx="14"/><text class="ts" x="360" y="482">대기하던 D가 그 커넥션을 받는다</text>
+<text class="cap" x="360" y="580">대기가 한계 시간을 넘으면 D는 예외를 받는다</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="130" rx="14"/><text class="t" x="360" y="62">외부 데이터</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">요청 본문 · API 응답 · 환경 변수</text><text class="ts" x="360" y="134" style="font-weight:500;fill:#555">저장소 · 사용자 입력</text>
+<line class="flow" x1="240" y1="162" x2="240" y2="216" marker-end="url(#p)"/><text class="w" x="260" y="196">unknown</text>
+<rect class="box" x="40" y="220" width="400" height="88" rx="14"/><text class="t" x="240" y="250">검증(파싱)</text><text class="ts" x="240" y="284" style="font-weight:500;fill:#555">서술 함수 · 스키마</text>
+<line class="flow" x1="240" y1="310" x2="240" y2="364" marker-end="url(#p)"/><text class="w" x="260" y="344">통과</text>
+<rect class="ok" x="40" y="368" width="400" height="88" rx="14"/><text class="t" x="240" y="398">내부 코드</text><text class="ts" x="240" y="432" style="font-weight:500;fill:#555">User 타입 보장</text>
+<path class="flowr" d="M620,162 L620,412 L452,412" marker-end="url(#rd)"/><text class="r" x="604" y="262" text-anchor="end">as User</text><text class="r" x="604" y="298" text-anchor="end">검증 생략</text>
+<text class="cap" x="360" y="494">검증을 건너뛰면 타입은 믿을 근거가 없다</text>
+</svg>

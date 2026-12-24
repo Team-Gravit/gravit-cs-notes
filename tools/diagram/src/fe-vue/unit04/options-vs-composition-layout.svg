@@ -1,0 +1,12 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① Options API — 종류별 블록</text>
+<rect class="box" x="40" y="56" width="640" height="60" rx="12"/><text class="l" x="62" y="87" style="font-weight:700;dominant-baseline:central">data</text><text class="r" x="658" y="87" style="text-anchor:end;dominant-baseline:central">검색 · 페이징 · 모달</text>
+<rect class="box" x="40" y="128" width="640" height="60" rx="12"/><text class="l" x="62" y="159" style="font-weight:700;dominant-baseline:central">computed</text><text class="r" x="658" y="159" style="text-anchor:end;dominant-baseline:central">검색 · 페이징</text>
+<rect class="box" x="40" y="200" width="640" height="60" rx="12"/><text class="l" x="62" y="231" style="font-weight:700;dominant-baseline:central">methods</text><text class="r" x="658" y="231" style="text-anchor:end;dominant-baseline:central">검색 · 페이징 · 모달</text>
+<rect class="box" x="40" y="272" width="640" height="60" rx="12"/><text class="l" x="62" y="303" style="font-weight:700;dominant-baseline:central">mounted</text><text class="r" x="658" y="303" style="text-anchor:end;dominant-baseline:central">검색 · 모달</text>
+<text class="l" x="40" y="388" style="font-weight:700">② Composition API — 기능별 함수</text>
+<rect class="ok" x="40" y="408" width="640" height="60" rx="12"/><text class="l" x="62" y="439" style="font-weight:700;dominant-baseline:central">useSearch()</text><text class="g" x="658" y="439" style="text-anchor:end;dominant-baseline:central">검색 전부</text>
+<rect class="ok" x="40" y="480" width="640" height="60" rx="12"/><text class="l" x="62" y="511" style="font-weight:700;dominant-baseline:central">usePagination()</text><text class="g" x="658" y="511" style="text-anchor:end;dominant-baseline:central">페이징 전부</text>
+<rect class="ok" x="40" y="552" width="640" height="60" rx="12"/><text class="l" x="62" y="583" style="font-weight:700;dominant-baseline:central">useModal()</text><text class="g" x="658" y="583" style="text-anchor:end;dominant-baseline:central">모달 전부</text>
+<text class="cap" x="360" y="662">빨간 글자: 한 블록에 섞인 기능 / 초록 글자: 한 함수에 모인 기능</text>
+</svg>

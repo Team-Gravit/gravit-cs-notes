@@ -1,0 +1,12 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="96" rx="14"/><text class="t" x="360" y="62">① 징후 관찰</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">회전 뒤 메모리 우상향 · 잦은 GC · OOM</text>
+<rect class="res" x="40" y="166" width="640" height="96" rx="14"/><text class="t" x="360" y="198">② LeakCanary</text><text class="ts" x="360" y="234" style="font-weight:500;fill:#555">파괴된 객체가 GC 뒤에도 남으면 힙 덤프</text>
+<rect class="res" x="40" y="302" width="640" height="96" rx="14"/><text class="t" x="360" y="334">③ Memory Profiler</text><text class="ts" x="360" y="370" style="font-weight:500;fill:#555">힙 덤프: 인스턴스 수 · Retained Size</text>
+<rect class="box" x="40" y="438" width="640" height="96" rx="14"/><text class="t" x="360" y="470">④ 참조 체인 역추적</text><text class="ts" x="360" y="506" style="font-weight:500;fill:#555">루트 → 누수 객체 경로에서 끊을 곳 찾기</text>
+<rect class="ok" x="40" y="574" width="640" height="96" rx="14"/><text class="t" x="360" y="606">⑤ 수정 후 재검증</text><text class="ts" x="360" y="642" style="font-weight:500;fill:#555">회전 반복 + 강제 GC 뒤 인스턴스 수 1</text>
+<line class="flow" x1="360" y1="128" x2="360" y2="160" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="264" x2="360" y2="296" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="400" x2="360" y2="432" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="536" x2="360" y2="568" marker-end="url(#p)"/>
+<text class="cap" x="360" y="725">징후 → 자동 감지 → 힙 덤프 → 경로 → 재검증</text>
+</svg>

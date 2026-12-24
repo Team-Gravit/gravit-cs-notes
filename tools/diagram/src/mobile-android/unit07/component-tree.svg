@@ -1,0 +1,14 @@
+<svg width="720" height="704" viewBox="0 0 720 704" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<path class="solid" d="M52,116 L52,176 L70,176"/>
+<path class="solid" d="M92,220 L92,280 L110,280"/>
+<path class="solid" d="M92,220 L92,384 L110,384"/>
+<path class="solid" d="M132,428 L132,488 L150,488"/>
+<path class="solid" d="M52,116 L52,592 L70,592"/>
+<rect class="res" x="30" y="30" width="660" height="84" rx="14"/><text class="t" x="360" y="60">SingletonComponent</text><text class="ts" x="360" y="92" style="font-weight:500;fill:#555">앱 프로세스 수명</text>
+<rect class="res" x="70" y="134" width="620" height="84" rx="14"/><text class="t" x="380" y="164">ActivityRetainedComponent</text><text class="ts" x="380" y="196" style="font-weight:500;fill:#555">회전을 넘어 유지</text>
+<rect class="res" x="110" y="238" width="580" height="84" rx="14"/><text class="t" x="400" y="268">ViewModelComponent</text><text class="ts" x="400" y="300" style="font-weight:500;fill:#555">ViewModel 수명</text>
+<rect class="res" x="110" y="342" width="580" height="84" rx="14"/><text class="t" x="400" y="372">ActivityComponent</text><text class="ts" x="400" y="404" style="font-weight:500;fill:#555">Activity 인스턴스 수명</text>
+<rect class="res" x="150" y="446" width="540" height="84" rx="14"/><text class="t" x="420" y="476">FragmentComponent</text><text class="ts" x="420" y="508" style="font-weight:500;fill:#555">Fragment 수명</text>
+<rect class="res" x="70" y="550" width="620" height="84" rx="14"/><text class="t" x="380" y="580">ServiceComponent</text><text class="ts" x="380" y="612" style="font-weight:500;fill:#555">Service 수명</text>
+<text class="cap" x="360" y="676">자식은 부모의 바인딩을 쓸 수 있고, 부모는 자식 것을 못 본다</text>
+</svg>

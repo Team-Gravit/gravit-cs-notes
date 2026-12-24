@@ -1,0 +1,16 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">evil.com에서 mybank.com으로 보낸 요청</text>
+<text class="l" x="30" y="112">① 링크 클릭 (최상위 GET)</text>
+<rect class="ghost" x="30" y="130" width="210" height="70" rx="14"/><text class="ts" x="135" y="165">Strict ✕</text>
+<rect class="res" x="255" y="130" width="210" height="70" rx="14"/><text class="ts" x="360" y="165">Lax 전송</text>
+<rect class="res" x="480" y="130" width="210" height="70" rx="14"/><text class="ts" x="585" y="165">None 전송</text>
+<text class="l" x="30" y="252">② 폼 전송 (POST)</text>
+<rect class="ghost" x="30" y="270" width="210" height="70" rx="14"/><text class="ts" x="135" y="305">Strict ✕</text>
+<rect class="ghost" x="255" y="270" width="210" height="70" rx="14"/><text class="ts" x="360" y="305">Lax ✕</text>
+<rect class="res" x="480" y="270" width="210" height="70" rx="14"/><text class="ts" x="585" y="305">None 전송</text>
+<text class="l" x="30" y="392">③ fetch · 이미지 · iframe</text>
+<rect class="ghost" x="30" y="410" width="210" height="70" rx="14"/><text class="ts" x="135" y="445">Strict ✕</text>
+<rect class="ghost" x="255" y="410" width="210" height="70" rx="14"/><text class="ts" x="360" y="445">Lax ✕</text>
+<rect class="res" x="480" y="410" width="210" height="70" rx="14"/><text class="ts" x="585" y="445">None 전송</text>
+<text class="cap" x="360" y="532">보라 칸에서만 mybank.com 쿠키가 붙는다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="40" y="30" width="380" height="84" rx="14"/><text class="t" x="230" y="54">ProductDetail</text><text class="ts" x="230" y="90" style="font-weight:500;fill:#555">현재 화면 (맨 위)</text>
+<rect class="box" x="40" y="130" width="380" height="84" rx="14"/><text class="t" x="230" y="154">ProductList</text><text class="ts" x="230" y="190" style="font-weight:500;fill:#555">이전 화면</text>
+<rect class="box" x="40" y="230" width="380" height="84" rx="14"/><text class="t" x="230" y="254">Home</text><text class="ts" x="230" y="290" style="font-weight:500;fill:#555">시작 목적지 (바닥)</text>
+<text class="w" x="565" y="34" text-anchor="middle">navigate()</text>
+<line class="flow" x1="690" y1="62" x2="428" y2="62" marker-end="url(#p)"/>
+<line class="flow" x1="428" y1="108" x2="690" y2="108" marker-end="url(#p)"/>
+<text class="w" x="565" y="148" text-anchor="middle">뒤로 가기</text>
+<text class="cap" x="360" y="368">쌓기와 빼기는 항상 맨 위에서만</text>
+</svg>

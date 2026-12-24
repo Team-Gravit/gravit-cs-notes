@@ -1,0 +1,21 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="52" style="font-weight:700">응용 계층 · 데이터</text>
+<rect class="box" x="320" y="68" width="270" height="64" rx="12"/><text class="t" x="455" y="100">HTTP 요청</text>
+<line class="flow" x1="695" y1="136" x2="695" y2="199" marker-end="url(#p)"/>
+<text class="l" x="40" y="187" style="font-weight:700">전송 계층 · 세그먼트</text>
+<rect class="res" x="230" y="203" width="90" height="64" rx="12"/><text class="t" x="275" y="235">TCP</text>
+<rect class="box" x="320" y="203" width="270" height="64" rx="12"/><text class="t" x="455" y="235">HTTP 요청</text>
+<line class="flow" x1="695" y1="271" x2="695" y2="334" marker-end="url(#p)"/>
+<text class="l" x="40" y="322" style="font-weight:700">네트워크 계층 · 패킷</text>
+<rect class="res" x="150" y="338" width="80" height="64" rx="12"/><text class="t" x="190" y="370">IP</text>
+<rect class="res" x="230" y="338" width="90" height="64" rx="12"/><text class="t" x="275" y="370">TCP</text>
+<rect class="box" x="320" y="338" width="270" height="64" rx="12"/><text class="t" x="455" y="370">HTTP 요청</text>
+<line class="flow" x1="695" y1="406" x2="695" y2="469" marker-end="url(#p)"/>
+<text class="l" x="40" y="457" style="font-weight:700">데이터 링크 계층 · 프레임</text>
+<rect class="res" x="50" y="473" width="100" height="64" rx="12"/><text class="t" x="100" y="505">Eth</text>
+<rect class="res" x="150" y="473" width="80" height="64" rx="12"/><text class="t" x="190" y="505">IP</text>
+<rect class="res" x="230" y="473" width="90" height="64" rx="12"/><text class="t" x="275" y="505">TCP</text>
+<rect class="box" x="320" y="473" width="270" height="64" rx="12"/><text class="t" x="455" y="505">HTTP 요청</text>
+<rect class="res" x="590" y="473" width="80" height="64" rx="12"/><text class="t" x="630" y="505">FCS</text>
+<text class="cap" x="360" y="590">내려갈수록 앞(과 뒤)에 헤더가 쌓인다</text>
+</svg>

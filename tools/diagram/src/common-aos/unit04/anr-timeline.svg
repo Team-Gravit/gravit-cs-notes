@@ -1,0 +1,11 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="290" height="64" rx="32"/><text class="t" x="175" y="62">시스템</text><line class="tick" x1="175" y1="94" x2="175" y2="580"/>
+<rect class="res" x="400" y="30" width="290" height="64" rx="32"/><text class="t" x="545" y="62">메인 스레드</text><line class="tick" x1="545" y1="94" x2="545" y2="580"/>
+<rect class="box" x="30" y="113" width="290" height="96" rx="14"/><text class="t" x="175" y="143">① 0초</text><text class="ts" x="175" y="179" style="font-weight:500;fill:#555">터치 이벤트 도착</text>
+<rect class="bad" x="400" y="235" width="290" height="96" rx="14"/><text class="t" x="545" y="265">② 메인 스레드</text><text class="ts" x="545" y="301" style="font-weight:500;fill:#555">블로킹 I/O 6초</text>
+<rect class="bad" x="30" y="357" width="290" height="96" rx="14"/><text class="t" x="175" y="387">③ 5초 경과</text><text class="ts" x="175" y="423" style="font-weight:500;fill:#555">처리 못 함 → ANR</text>
+<rect class="box" x="400" y="479" width="290" height="96" rx="14"/><text class="t" x="545" y="509">④ 6초</text><text class="ts" x="545" y="545" style="font-weight:500;fill:#555">I/O 끝났지만 늦음</text>
+<line class="flow" x1="326" y1="165" x2="392" y2="275" marker-end="url(#p)"/>
+<line class="flowr" x1="394" y1="291" x2="328" y2="395" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="620">입력을 5초 안에 처리하지 못하면 ANR</text>
+</svg>

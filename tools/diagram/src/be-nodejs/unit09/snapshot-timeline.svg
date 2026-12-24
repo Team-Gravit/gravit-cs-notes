@@ -1,0 +1,10 @@
+<svg width="720" height="600" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="76" rx="14"/><text class="t" x="360" y="68">스냅샷 1 (워밍업 후 기준)</text>
+<line class="flow" x1="360" y1="108" x2="360" y2="160" marker-end="url(#p)"/><text class="w" x="380" y="140">부하 N회</text>
+<rect class="box" x="40" y="164" width="640" height="76" rx="14"/><text class="t" x="360" y="202">스냅샷 2 (GC 강제 수집 후)</text>
+<line class="flow" x1="360" y1="242" x2="360" y2="294" marker-end="url(#p)"/><text class="w" x="380" y="274">부하 N회</text>
+<rect class="box" x="40" y="298" width="640" height="76" rx="14"/><text class="t" x="360" y="336">스냅샷 3 (GC 강제 수집 후)</text>
+<line class="solid" x1="360" y1="376" x2="360" y2="428" marker-end="url(#k)"/><text class="l" x="380" y="408">2와 3을 비교</text>
+<rect class="ok" x="40" y="432" width="640" height="84" rx="14"/><text class="t" x="360" y="462">Delta가 N에 비례하는 생성자</text><text class="ts" x="360" y="496" style="font-weight:500;fill:#555">= 누수 후보</text>
+<text class="cap" x="360" y="566">같은 부하를 두 번 주고 늘어난 객체만 본다</text>
+</svg>

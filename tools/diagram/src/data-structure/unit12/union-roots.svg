@@ -1,0 +1,28 @@
+<svg width="720" height="770" viewBox="0 0 720 770" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① Union(4, 6) 전</text>
+<line class="solid" x1="117" y1="188" x2="150" y2="145" marker-end="url(#k)"/>
+<line class="solid" x1="223" y1="188" x2="190" y2="145" marker-end="url(#k)"/>
+<line class="solid" x1="240" y1="272" x2="240" y2="242" marker-end="url(#k)"/>
+<line class="solid" x1="530" y1="182" x2="530" y2="152" marker-end="url(#k)"/>
+<circle class="res" cx="170" cy="120" r="26"/><text class="t" x="170" y="120">1</text>
+<circle class="box" cx="100" cy="210" r="26"/><text class="t" x="100" y="210">2</text>
+<circle class="box" cx="240" cy="210" r="26"/><text class="t" x="240" y="210">3</text>
+<circle class="box" cx="240" cy="300" r="26"/><text class="t" x="240" y="300">4</text>
+<circle class="res" cx="530" cy="120" r="26"/><text class="t" x="530" y="120">5</text>
+<circle class="box" cx="530" cy="210" r="26"/><text class="t" x="530" y="210">6</text>
+<text class="w" x="170" y="360" text-anchor="middle">Find(4) = 1</text>
+<text class="w" x="530" y="360" text-anchor="middle">Find(6) = 5</text>
+<text class="l" x="40" y="430" style="font-weight:700">② parent[5] = 1 한 줄만 바꾼다</text>
+<line class="solid" x1="224" y1="575" x2="333" y2="507" marker-end="url(#k)"/>
+<line class="solid" x1="346" y1="562" x2="354" y2="521" marker-end="url(#k)"/>
+<line class="flow" x1="496" y1="575" x2="387" y2="507" marker-end="url(#p)"/>
+<line class="solid" x1="340" y1="652" x2="340" y2="622" marker-end="url(#k)"/>
+<line class="solid" x1="520" y1="652" x2="520" y2="622" marker-end="url(#k)"/>
+<circle class="res" cx="360" cy="490" r="26"/><text class="t" x="360" y="490">1</text>
+<circle class="box" cx="200" cy="590" r="26"/><text class="t" x="200" y="590">2</text>
+<circle class="box" cx="340" cy="590" r="26"/><text class="t" x="340" y="590">3</text>
+<circle class="box" cx="340" cy="680" r="26"/><text class="t" x="340" y="680">4</text>
+<circle class="box" cx="520" cy="590" r="26"/><text class="t" x="520" y="590">5</text>
+<circle class="box" cx="520" cy="680" r="26"/><text class="t" x="520" y="680">6</text>
+<text class="cap" x="360" y="750">루트끼리 이으면 6은 옮기지 않아도 된다</text>
+</svg>

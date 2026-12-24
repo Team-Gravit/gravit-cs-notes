@@ -1,0 +1,16 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="195" y="34">서버 캐시</text><text class="t" x="525" y="34">브라우저 라우터 캐시</text>
+<text class="l" x="40" y="80" dominant-baseline="central">① 빌드 후 첫 방문</text>
+<rect class="res" x="40" y="104" width="310" height="92" rx="14"/><text class="t" x="195" y="136">제목 A 저장</text><text class="ts" x="195" y="170" style="font-weight:500;fill:#555">저장본 응답</text>
+<rect class="res" x="370" y="104" width="310" height="92" rx="14"/><text class="t" x="525" y="150">제목 A 보관</text>
+<text class="l" x="40" y="246" dominant-baseline="central">② 제목을 B로 수정 + revalidateTag</text>
+<rect class="res" x="40" y="270" width="310" height="92" rx="14"/><text class="t" x="195" y="302">캐시 비움</text><text class="ts" x="195" y="336" style="font-weight:500;fill:#555">다음 요청에 B</text>
+<rect class="bad" x="370" y="270" width="310" height="92" rx="14"/><text class="t" x="525" y="316">제목 A 그대로</text>
+<text class="l" x="40" y="412" dominant-baseline="central">③ 5분 안에 &lt;Link&gt;로 재방문</text>
+<rect class="ghost" x="40" y="436" width="310" height="92" rx="14"/><text class="t" x="195" y="482">요청 안 받음</text>
+<rect class="bad" x="370" y="436" width="310" height="92" rx="14"/><text class="t" x="525" y="482">제목 A 표시</text>
+<text class="l" x="40" y="578" dominant-baseline="central">④ router.refresh() 호출</text>
+<rect class="ok" x="40" y="602" width="310" height="92" rx="14"/><text class="t" x="195" y="634">B로 렌더링</text><text class="ts" x="195" y="668" style="font-weight:500;fill:#555">저장 후 응답</text>
+<rect class="ok" x="370" y="602" width="310" height="92" rx="14"/><text class="t" x="525" y="648">제목 B 표시</text>
+<text class="cap" x="360" y="738">서버 캐시를 비워도 브라우저의 A는 자동으로 안 바뀐다</text>
+</svg>

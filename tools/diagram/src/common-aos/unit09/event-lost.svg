@@ -1,0 +1,10 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">ViewModel</text><line class="tick" x1="190" y1="94" x2="190" y2="580"/>
+<rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">UI(화면)</text><line class="tick" x1="530" y1="94" x2="530" y2="580"/>
+<rect class="box" x="375" y="113" width="310" height="96" rx="14"/><text class="t" x="530" y="143">① 홈 버튼으로 이탈</text><text class="ts" x="530" y="179" style="font-weight:500;fill:#555">구독이 끊김</text>
+<rect class="box" x="35" y="235" width="310" height="96" rx="14"/><text class="t" x="190" y="265">② 결제 성공</text><text class="ts" x="190" y="301" style="font-weight:500;fill:#555">emit(PaymentDone)</text>
+<rect class="bad" x="35" y="357" width="310" height="96" rx="14"/><text class="t" x="190" y="387">③ 받는 쪽이 없다</text><text class="ts" x="190" y="423" style="font-weight:500;fill:#555">이벤트가 버려짐</text>
+<rect class="bad" x="375" y="479" width="310" height="96" rx="14"/><text class="t" x="530" y="509">④ 앱으로 복귀</text><text class="ts" x="530" y="545" style="font-weight:500;fill:#555">완료 화면 이동 없음</text>
+<path class="flowr" d="M349,405 C360,405 360,527 369,527" marker-end="url(#rd)"/>
+<text class="cap" x="360" y="630">구독자가 없을 때 보낸 이벤트는 되살릴 수 없다</text>
+</svg>

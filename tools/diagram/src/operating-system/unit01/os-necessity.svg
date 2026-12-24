@@ -1,0 +1,19 @@
+<svg width="720" height="860" viewBox="0 0 720 860" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="30" y="36">① OS가 없을 때</text>
+<rect class="box" x="60" y="60" width="240" height="80" rx="14"/><text class="t" x="180" y="100">앱 A</text>
+<rect class="box" x="420" y="60" width="240" height="80" rx="14"/><text class="t" x="540" y="100">앱 B</text>
+<rect class="bad" x="180" y="220" width="360" height="80" rx="14"/><text class="t" x="360" y="260">디스크</text>
+<line class="flowr" x1="180" y1="142" x2="270" y2="216" marker-end="url(#rd)"/>
+<line class="flowr" x1="540" y1="142" x2="450" y2="216" marker-end="url(#rd)"/>
+<text class="r" x="360" y="187" text-anchor="middle">충돌 위험</text>
+<line class="tick" x1="30" y1="338" x2="690" y2="338"/>
+<text class="w" x="30" y="382">② OS가 있을 때</text>
+<rect class="box" x="60" y="406" width="240" height="80" rx="14"/><text class="t" x="180" y="446">앱 A</text>
+<rect class="box" x="420" y="406" width="240" height="80" rx="14"/><text class="t" x="540" y="446">앱 B</text>
+<rect class="ok" x="120" y="556" width="480" height="90" rx="14"/><text class="t" x="360" y="584">운영체제</text><text class="ts" x="360" y="620" style="font-weight:500;fill:#555">접근 순서·권한을 한곳에서 관리</text>
+<rect class="res" x="180" y="716" width="360" height="80" rx="14"/><text class="t" x="360" y="756">디스크</text>
+<line class="flow" x1="180" y1="488" x2="250" y2="552" marker-end="url(#p)"/>
+<line class="flow" x1="540" y1="488" x2="470" y2="552" marker-end="url(#p)"/>
+<line class="solid" x1="360" y1="648" x2="360" y2="712" marker-end="url(#k)"/><text class="l" x="378" y="688">순서대로 전달</text>
+<text class="cap" x="360" y="838">장치 접근을 OS 한곳에서 조율한다</text>
+</svg>

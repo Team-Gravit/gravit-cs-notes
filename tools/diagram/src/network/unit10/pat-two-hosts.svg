@@ -1,0 +1,15 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="310" height="90" rx="14"/><text class="t" x="195" y="57">PC A</text><text class="ts" x="195" y="93">192.168.0.5:5000</text>
+<rect class="box" x="370" y="30" width="310" height="90" rx="14"/><text class="t" x="525" y="57">PC B</text><text class="ts" x="525" y="93">192.168.0.6:5000</text>
+<line class="flow" x1="195" y1="124" x2="195" y2="196" marker-end="url(#p)"/>
+<line class="flow" x1="525" y1="124" x2="525" y2="196" marker-end="url(#p)"/>
+<rect class="res" x="40" y="200" width="640" height="200" rx="14"/>
+<text class="t" x="360" y="232">공유기 NAT 표 (공인 IP 203.0.113.10)</text>
+<text class="ts" x="360" y="290">A 192.168.0.5:5000 ↔ :60000</text>
+<text class="ts" x="360" y="334">B 192.168.0.6:5000 ↔ :60001</text>
+<text class="m" x="360" y="378" text-anchor="middle">출발지 포트가 같아도 변환 포트가 다르다</text>
+<text class="l" x="360" y="438" text-anchor="middle">출발지 203.0.113.10:60000 / :60001</text>
+<line class="flow" x1="360" y1="452" x2="360" y2="516" marker-end="url(#p)"/>
+<rect class="ok" x="110" y="520" width="500" height="90" rx="14"/><text class="t" x="360" y="565">서버 198.51.100.7:443</text>
+<text class="cap" x="360" y="660">응답의 목적지 포트로 되돌릴 PC를 찾는다</text>
+</svg>

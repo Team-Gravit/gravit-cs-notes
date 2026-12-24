@@ -1,0 +1,26 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 2-way: 같은 값이 한쪽에 몰림</text>
+<rect class="ghost" x="40" y="60" width="96" height="60" rx="10"/><text class="m" x="88" y="97" text-anchor="middle">&lt;5</text>
+<rect class="ok" x="150" y="60" width="64" height="60"/><text class="ts" x="182" y="90">5</text>
+<rect class="bad" x="214" y="60" width="64" height="60"/><text class="ts" x="246" y="90">5</text>
+<rect class="bad" x="278" y="60" width="64" height="60"/><text class="ts" x="310" y="90">5</text>
+<rect class="bad" x="342" y="60" width="64" height="60"/><text class="ts" x="374" y="90">5</text>
+<rect class="bad" x="406" y="60" width="64" height="60"/><text class="ts" x="438" y="90">5</text>
+<rect class="bad" x="470" y="60" width="64" height="60"/><text class="ts" x="502" y="90">5</text>
+<text class="g" x="182" y="164" text-anchor="middle">확정</text>
+<text class="r" x="404" y="164" text-anchor="middle">n−1개를 다시 정렬</text>
+<text class="r" x="360" y="204" text-anchor="middle">같은 일이 n번 반복 → O(n²)</text>
+
+<text class="l" x="40" y="276" style="font-weight:700">② 3-way: 같은 값을 가운데로 모음</text>
+<rect class="ghost" x="40" y="296" width="96" height="60" rx="10"/><text class="m" x="88" y="333" text-anchor="middle">&lt;5</text>
+<rect class="ok" x="150" y="296" width="64" height="60"/><text class="ts" x="182" y="326">5</text>
+<rect class="ok" x="214" y="296" width="64" height="60"/><text class="ts" x="246" y="326">5</text>
+<rect class="ok" x="278" y="296" width="64" height="60"/><text class="ts" x="310" y="326">5</text>
+<rect class="ok" x="342" y="296" width="64" height="60"/><text class="ts" x="374" y="326">5</text>
+<rect class="ok" x="406" y="296" width="64" height="60"/><text class="ts" x="438" y="326">5</text>
+<rect class="ok" x="470" y="296" width="64" height="60"/><text class="ts" x="502" y="326">5</text>
+<rect class="ghost" x="548" y="296" width="96" height="60" rx="10"/><text class="m" x="596" y="333" text-anchor="middle">&gt;5</text>
+<text class="g" x="342" y="400" text-anchor="middle">= 5는 한 번에 전부 확정</text>
+<text class="g" x="360" y="440" text-anchor="middle">재귀할 구간이 없음 → O(n)</text>
+<text class="cap" x="360" y="494">같은 값이 많을수록 3-way가 유리하다</text>
+</svg>

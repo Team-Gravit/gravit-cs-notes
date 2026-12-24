@@ -1,0 +1,21 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">클라이언트</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">서버</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① POST /users</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">{name: kim}</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">user 42 생성</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">응답이 중간에 유실</text>
+<rect class="box" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">② 타임아웃</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">같은 POST 재전송</text>
+<rect class="bad" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">user 43 또 생성</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">kim이 2명 → 중복</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flowr" d="M371.0,283.0 C361.0,283.0 361.0,405.0 351.0,405.0" marker-end="url(#rd)"/>
+<text class="r" x="360.0" y="354.0" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">응답 못 받음</text>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="630">POST는 재시도할수록 자원이 늘어난다</text>
+</svg>

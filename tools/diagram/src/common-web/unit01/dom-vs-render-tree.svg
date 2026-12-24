@@ -1,0 +1,19 @@
+<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">DOM 트리 — 문서에 있는 모든 것</text>
+<rect class="box" x="260" y="68" width="200" height="60" rx="14"/><text class="ts" x="360" y="98">body</text>
+<path class="solid" d="M360,130 L360,156" marker-end="url(#k)"/>
+<rect class="box" x="260" y="162" width="200" height="60" rx="14"/><text class="ts" x="360" y="192">div.card</text>
+<path class="solid" d="M320,224 L210,260" marker-end="url(#k)"/>
+<path class="solid" d="M400,224 L510,260" marker-end="url(#k)"/>
+<rect class="box" x="60" y="266" width="280" height="70" rx="14"/><text class="ts" x="200" y="301">h2 "제목"</text>
+<rect class="bad" x="380" y="266" width="310" height="70" rx="14"/><text class="ts" x="535" y="301">p (display: none)</text>
+<line class="tick" x1="30" y1="384" x2="690" y2="384"/>
+<text class="l" x="30" y="436" style="font-weight:700">렌더 트리 — 화면에 그릴 것만</text>
+<rect class="res" x="260" y="460" width="200" height="60" rx="14"/><text class="ts" x="360" y="490">body</text>
+<path class="solid" d="M360,522 L360,548" marker-end="url(#k)"/>
+<rect class="res" x="260" y="554" width="200" height="60" rx="14"/><text class="ts" x="360" y="584">div.card</text>
+<path class="solid" d="M320,616 L210,652" marker-end="url(#k)"/>
+<rect class="res" x="60" y="658" width="280" height="60" rx="14"/><text class="ts" x="200" y="688">h2 "제목"</text>
+<rect class="ghost" x="380" y="658" width="310" height="60" rx="14"/><text class="m" x="535" y="698" text-anchor="middle">p 없음</text>
+<text class="cap" x="360" y="764">display: none인 p는 렌더 트리에서 빠진다</text>
+</svg>

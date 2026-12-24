@@ -1,0 +1,18 @@
+<svg width="720" height="658" viewBox="0 0 720 658" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">사용자</text><line class="tick" x1="190" y1="94" x2="190" y2="578"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">React</text><line class="tick" x1="530" y1="94" x2="530" y2="578"/>
+<rect class="bad" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① 클릭</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">아직 연결 전인 영역</text>
+<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">② 캡처 단계에서</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">그 경계를 먼저 연결</text>
+<rect class="ok" x="375.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="387.0">③ 핸들러 실행</text>
+<text class="ts" x="530" y="423.0" style="font-weight:500;fill:#555">클릭이 반영됨</text>
+<rect class="res" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">④ 나머지 경계</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">이어서 하이드레이션</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="630">상호작용한 영역이 하이드레이션 순서를 앞당긴다</text>
+</svg>

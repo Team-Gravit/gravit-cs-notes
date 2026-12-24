@@ -1,0 +1,11 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 해시만 붙인 경우</text>
+<rect class="box" x="40" y="62" width="640" height="96" rx="14"/><text class="t" x="360" y="92">공격자</text><text class="ts" x="360" y="128" style="font-weight:500;fill:#555">메시지를 바꾸고 해시도 다시 계산</text>
+<line class="flowr" x1="360" y1="162" x2="360" y2="210" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="214" width="640" height="96" rx="14"/><text class="t" x="360" y="244">수신자</text><text class="ts" x="360" y="280" style="font-weight:500;fill:#555">해시가 일치 → 위조를 통과시킨다</text>
+<text class="l" x="40" y="370" style="font-weight:700">② MAC을 붙인 경우</text>
+<rect class="box" x="40" y="392" width="640" height="96" rx="14"/><text class="t" x="360" y="422">공격자</text><text class="ts" x="360" y="458" style="font-weight:500;fill:#555">키가 없어 맞는 태그를 못 만든다</text>
+<line class="flow" x1="360" y1="492" x2="360" y2="540" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="544" width="640" height="96" rx="14"/><text class="t" x="360" y="574">수신자</text><text class="ts" x="360" y="610" style="font-weight:500;fill:#555">태그 불일치 → 위조를 거부한다</text>
+<text class="cap" x="360" y="688">비밀 키가 있어야만 유효한 태그를 만들 수 있다</text>
+</svg>

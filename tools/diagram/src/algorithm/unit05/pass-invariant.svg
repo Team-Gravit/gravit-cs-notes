@@ -1,0 +1,33 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="24" y="65">초기</text>
+<rect class="box" x="230" y="20" width="84" height="70" rx="10"/><text class="t" x="272" y="55">64</text>
+<rect class="box" x="318" y="20" width="84" height="70" rx="10"/><text class="t" x="360" y="55">25</text>
+<rect class="box" x="406" y="20" width="84" height="70" rx="10"/><text class="t" x="448" y="55">12</text>
+<rect class="box" x="494" y="20" width="84" height="70" rx="10"/><text class="t" x="536" y="55">22</text>
+<rect class="box" x="582" y="20" width="84" height="70" rx="10"/><text class="t" x="624" y="55">11</text>
+<text class="l" x="24" y="155">1회전 후</text>
+<rect class="box" x="230" y="110" width="84" height="70" rx="10"/><text class="t" x="272" y="145">25</text>
+<rect class="box" x="318" y="110" width="84" height="70" rx="10"/><text class="t" x="360" y="145">12</text>
+<rect class="box" x="406" y="110" width="84" height="70" rx="10"/><text class="t" x="448" y="145">22</text>
+<rect class="box" x="494" y="110" width="84" height="70" rx="10"/><text class="t" x="536" y="145">11</text>
+<rect class="ok" x="582" y="110" width="84" height="70" rx="10"/><text class="t" x="624" y="145">64</text>
+<text class="l" x="24" y="245">2회전 후</text>
+<rect class="box" x="230" y="200" width="84" height="70" rx="10"/><text class="t" x="272" y="235">12</text>
+<rect class="box" x="318" y="200" width="84" height="70" rx="10"/><text class="t" x="360" y="235">22</text>
+<rect class="box" x="406" y="200" width="84" height="70" rx="10"/><text class="t" x="448" y="235">11</text>
+<rect class="ok" x="494" y="200" width="84" height="70" rx="10"/><text class="t" x="536" y="235">25</text>
+<rect class="ok" x="582" y="200" width="84" height="70" rx="10"/><text class="t" x="624" y="235">64</text>
+<text class="l" x="24" y="335">3회전 후</text>
+<rect class="box" x="230" y="290" width="84" height="70" rx="10"/><text class="t" x="272" y="325">12</text>
+<rect class="box" x="318" y="290" width="84" height="70" rx="10"/><text class="t" x="360" y="325">11</text>
+<rect class="ok" x="406" y="290" width="84" height="70" rx="10"/><text class="t" x="448" y="325">22</text>
+<rect class="ok" x="494" y="290" width="84" height="70" rx="10"/><text class="t" x="536" y="325">25</text>
+<rect class="ok" x="582" y="290" width="84" height="70" rx="10"/><text class="t" x="624" y="325">64</text>
+<text class="l" x="24" y="425">4회전 후</text>
+<rect class="ok" x="230" y="380" width="84" height="70" rx="10"/><text class="t" x="272" y="415">11</text>
+<rect class="ok" x="318" y="380" width="84" height="70" rx="10"/><text class="t" x="360" y="415">12</text>
+<rect class="ok" x="406" y="380" width="84" height="70" rx="10"/><text class="t" x="448" y="415">22</text>
+<rect class="ok" x="494" y="380" width="84" height="70" rx="10"/><text class="t" x="536" y="415">25</text>
+<rect class="ok" x="582" y="380" width="84" height="70" rx="10"/><text class="t" x="624" y="415">64</text>
+<text class="cap" x="360" y="500">패스마다 뒤쪽 한 칸씩 확정된다 (초록)</text>
+</svg>

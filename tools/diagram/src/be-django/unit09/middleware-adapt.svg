@@ -1,0 +1,10 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="330" height="72" rx="14"/><text class="t" x="205" y="66">ASGI 서버 (이벤트 루프)</text>
+<line class="flow" x1="205" y1="104" x2="205" y2="154" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="160" width="330" height="72" rx="14"/><text class="t" x="205" y="196">async 미들웨어</text>
+<line class="flow" x1="205" y1="234" x2="205" y2="284" marker-end="url(#p)"/><text class="r" x="230" y="266">스레드로 전환</text>
+<rect class="bad" x="40" y="290" width="330" height="72" rx="14"/><text class="t" x="205" y="326">sync 미들웨어</text>
+<line class="flow" x1="205" y1="364" x2="205" y2="414" marker-end="url(#p)"/><text class="r" x="230" y="396">루프로 복귀</text>
+<rect class="ok" x="40" y="420" width="330" height="72" rx="14"/><text class="t" x="205" y="456">async 뷰</text>
+<text class="cap" x="360" y="545">경계마다 전환 비용이 생긴다</text>
+</svg>

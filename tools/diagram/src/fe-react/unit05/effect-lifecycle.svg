@@ -1,0 +1,29 @@
+<svg width="720" height="1024" viewBox="0 0 720 1024" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">React 컴포넌트</text><line class="tick" x1="190" y1="94" x2="190" y2="944"/>
+<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">외부 시스템</text><line class="tick" x1="530" y1="94" x2="530" y2="944"/>
+<rect class="box" x="35.0" y="113.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="143.0">① roomId = A</text>
+<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">렌더·커밋</text>
+<rect class="res" x="375.0" y="235.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="265.0">A 방에 연결</text>
+<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">이펙트 실행</text>
+<rect class="box" x="35.0" y="357.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="387.0">② roomId → B</text>
+<text class="ts" x="190" y="423.0" style="font-weight:500;fill:#555">다시 렌더·커밋</text>
+<rect class="ok" x="375.0" y="479.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="509.0">A 연결 해제</text>
+<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">클린업(이전 값)</text>
+<rect class="res" x="375.0" y="601.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="631.0">B 방에 연결</text>
+<text class="ts" x="530" y="667.0" style="font-weight:500;fill:#555">이펙트(새 값)</text>
+<rect class="box" x="35.0" y="723.0" width="310" height="96" rx="14"/>
+<text class="t" x="190" y="753.0">③ 언마운트</text>
+<text class="ts" x="190" y="789.0" style="font-weight:500;fill:#555">화면에서 사라짐</text>
+<rect class="ok" x="375.0" y="845.0" width="310" height="96" rx="14"/>
+<text class="t" x="530" y="875.0">B 연결 해제</text>
+<text class="ts" x="530" y="911.0" style="font-weight:500;fill:#555">클린업</text>
+<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<path class="flow" d="M349.0,771.0 C359.0,771.0 359.0,893.0 369.0,893.0" marker-end="url(#p)"/>
+<text class="cap" x="360.0" y="996">값이 바뀌면 클린업 → 이펙트 순서로 다시 맞춘다</text>
+</svg>

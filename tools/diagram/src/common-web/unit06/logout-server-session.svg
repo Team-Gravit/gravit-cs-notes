@@ -1,0 +1,15 @@
+<svg width="720" height="442" viewBox="0 0 720 442" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">① 브라우저 쿠키만 삭제</text>
+<rect class="bad" x="30" y="66" width="180" height="100" rx="14"/><text class="ts" x="120" y="98">공격자</text><text class="ts" x="120" y="134">복사한 sid</text>
+<path class="flowr" d="M214,116 L252,116" marker-end="url(#rd)"/>
+<rect class="res" x="260" y="66" width="230" height="100" rx="14"/><text class="ts" x="375" y="98">서버 세션</text><text class="ts" x="375" y="134">sid 남아 있음</text>
+<path class="flowr" d="M494,116 L522,116" marker-end="url(#rd)"/>
+<rect class="bad" x="530" y="66" width="160" height="100" rx="14"/><text class="ts" x="610" y="98">인증</text><text class="ts" x="610" y="134">성공</text>
+<text class="l" x="30" y="234" style="font-weight:700">② 서버 세션까지 삭제</text>
+<rect class="bad" x="30" y="256" width="180" height="100" rx="14"/><text class="ts" x="120" y="288">공격자</text><text class="ts" x="120" y="324">복사한 sid</text>
+<path class="flow" d="M214,306 L252,306" marker-end="url(#p)"/>
+<rect class="res" x="260" y="256" width="230" height="100" rx="14"/><text class="ts" x="375" y="288">서버 세션</text><text class="ts" x="375" y="324">sid 삭제됨</text>
+<path class="flow" d="M494,306 L522,306" marker-end="url(#p)"/>
+<rect class="ok" x="530" y="256" width="160" height="100" rx="14"/><text class="ts" x="610" y="288">401</text><text class="ts" x="610" y="324">거부</text>
+<text class="cap" x="360" y="414">로그아웃은 서버에서 끝나야 한다</text>
+</svg>

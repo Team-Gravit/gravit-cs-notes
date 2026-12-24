@@ -1,0 +1,8 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="60" y="30" width="600" height="100" rx="14"/><text class="t" x="360" y="64">UI 레이어</text><text class="ts" x="360" y="102" style="font-weight:500;fill:#555">Activity·Fragment · ViewModel</text>
+<rect class="ghost" x="60" y="190" width="600" height="100" rx="14"/><text class="t" x="360" y="224">Domain 레이어 (선택)</text><text class="ts" x="360" y="262" style="font-weight:500;fill:#555">UseCase</text>
+<rect class="res" x="60" y="350" width="600" height="100" rx="14"/><text class="t" x="360" y="384">Data 레이어</text><text class="ts" x="360" y="422" style="font-weight:500;fill:#555">Repository → DataSource (Remote·Local)</text>
+<line class="solid" x1="360" y1="132" x2="360" y2="184" marker-end="url(#k)"/><text class="l" x="378" y="164">의존</text>
+<line class="solid" x1="360" y1="292" x2="360" y2="344" marker-end="url(#k)"/><text class="l" x="378" y="324">의존</text>
+<text class="cap" x="360" y="494">화살표는 의존 방향. Domain이 없으면 UI가 Data를 직접 쓴다</text>
+</svg>

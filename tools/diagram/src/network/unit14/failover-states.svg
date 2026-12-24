@@ -1,0 +1,14 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 정상</text>
+<rect class="ok" x="40" y="56" width="240" height="84" rx="14"/><text class="t" x="160" y="84">Active 라우터</text><text class="ts" x="160" y="118" style="font-weight:500;fill:#555">트래픽 처리</text>
+<rect class="ghost" x="440" y="56" width="240" height="84" rx="14"/><text class="t" x="560" y="84">Standby 라우터</text><text class="ts" x="560" y="118" style="font-weight:500;fill:#555">대기</text>
+<line class="flow" x1="284" y1="98" x2="436" y2="98" marker-end="url(#p)"/><text class="w" x="360" y="72" text-anchor="middle">생존 신호</text>
+<text class="l" x="40" y="206" style="font-weight:700">② Active 장애</text>
+<rect class="bad" x="40" y="226" width="240" height="84" rx="14"/><text class="t" x="160" y="254">Active 라우터</text><text class="ts" x="160" y="288" style="font-weight:500;fill:#555">고장</text>
+<rect class="box" x="440" y="226" width="240" height="84" rx="14"/><text class="t" x="560" y="254">Standby 라우터</text><text class="ts" x="560" y="288" style="font-weight:500;fill:#555">신호 끊김 감지</text>
+<line class="flowr" x1="284" y1="268" x2="436" y2="268" marker-end="url(#rd)"/><text class="r" x="360" y="242" text-anchor="middle">신호 없음</text>
+<text class="l" x="40" y="376" style="font-weight:700">③ 전환 완료</text>
+<rect class="bad" x="40" y="396" width="240" height="84" rx="14"/><text class="t" x="160" y="424">Active 라우터</text><text class="ts" x="160" y="458" style="font-weight:500;fill:#555">복구 대기</text>
+<rect class="ok" x="440" y="396" width="240" height="84" rx="14"/><text class="t" x="560" y="424">Standby 라우터</text><text class="ts" x="560" y="458" style="font-weight:500;fill:#555">트래픽 인수</text>
+<text class="cap" x="360" y="552">장애를 감지하면 대기 장비가 트래픽을 넘겨받는다</text>
+</svg>

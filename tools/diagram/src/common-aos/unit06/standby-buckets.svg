@@ -1,0 +1,13 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">사용이 줄수록 아래 버킷으로 내려간다</text>
+<rect class="ok" x="40" y="64" width="640" height="70" rx="14"/><text class="l" x="64" y="110" style="font-weight:700">Active</text><text class="l" x="656" y="110" text-anchor="end">제한 최소</text>
+<line class="solid" x1="360" y1="136" x2="360" y2="170" marker-end="url(#k)"/>
+<rect class="box" x="40" y="174" width="640" height="70" rx="14"/><text class="l" x="64" y="220" style="font-weight:700">Working set</text><text class="l" x="656" y="220" text-anchor="end">가벼운 제한</text>
+<line class="solid" x1="360" y1="246" x2="360" y2="280" marker-end="url(#k)"/>
+<rect class="box" x="40" y="284" width="640" height="70" rx="14"/><text class="l" x="64" y="330" style="font-weight:700">Frequent</text><text class="l" x="656" y="330" text-anchor="end">더 강한 제한</text>
+<line class="solid" x1="360" y1="356" x2="360" y2="390" marker-end="url(#k)"/>
+<rect class="box" x="40" y="394" width="640" height="70" rx="14"/><text class="l" x="64" y="440" style="font-weight:700">Rare</text><text class="l" x="656" y="440" text-anchor="end">엄격 + 네트워크 제한</text>
+<line class="solid" x1="360" y1="466" x2="360" y2="500" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="504" width="640" height="70" rx="14"/><text class="l" x="64" y="550" style="font-weight:700">Restricted</text><text class="l" x="656" y="550" text-anchor="end">작업·알람 하루 1회</text>
+<text class="cap" x="360" y="620">버킷이 낮을수록 작업과 알람이 드물게 실행된다</text>
+</svg>

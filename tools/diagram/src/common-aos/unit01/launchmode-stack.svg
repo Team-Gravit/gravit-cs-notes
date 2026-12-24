@@ -1,0 +1,20 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44">스택 A-B-C-D (맨 위는 D)</text>
+<text class="w" x="30" y="108">standard · D 요청 → 새 D가 쌓임</text>
+<rect class="box" x="30" y="130" width="84" height="64" rx="10"/><text class="t" x="72" y="162">A</text>
+<rect class="box" x="126" y="130" width="84" height="64" rx="10"/><text class="t" x="168" y="162">B</text>
+<rect class="box" x="222" y="130" width="84" height="64" rx="10"/><text class="t" x="264" y="162">C</text>
+<rect class="box" x="318" y="130" width="84" height="64" rx="10"/><text class="t" x="360" y="162">D</text>
+<rect class="ok" x="414" y="130" width="84" height="64" rx="10"/><text class="t" x="456" y="162">D</text>
+<text class="w" x="30" y="268">singleTop · D 요청 → 기존 D가 받음</text>
+<rect class="box" x="30" y="290" width="84" height="64" rx="10"/><text class="t" x="72" y="322">A</text>
+<rect class="box" x="126" y="290" width="84" height="64" rx="10"/><text class="t" x="168" y="322">B</text>
+<rect class="box" x="222" y="290" width="84" height="64" rx="10"/><text class="t" x="264" y="322">C</text>
+<rect class="ok" x="318" y="290" width="84" height="64" rx="10"/><text class="t" x="360" y="322">D</text>
+<text class="w" x="30" y="428">singleTask · B 요청 → C·D 제거</text>
+<rect class="box" x="30" y="450" width="84" height="64" rx="10"/><text class="t" x="72" y="482">A</text>
+<rect class="ok" x="126" y="450" width="84" height="64" rx="10"/><text class="t" x="168" y="482">B</text>
+<rect class="ghost" x="222" y="450" width="84" height="64" rx="10"/><text class="t" x="264" y="482" style="fill:#999">C</text>
+<rect class="ghost" x="318" y="450" width="84" height="64" rx="10"/><text class="t" x="360" y="482" style="fill:#999">D</text>
+<text class="cap" x="360" y="562">초록 상자가 새 인텐트를 받는 액티비티다</text>
+</svg>

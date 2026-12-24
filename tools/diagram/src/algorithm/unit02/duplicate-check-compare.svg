@@ -1,0 +1,20 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 해시 셋: 본 값을 따로 저장</text>
+<rect class="box" x="40" y="62" width="100" height="70" rx="10"/><text class="t" x="90" y="97">3</text>
+<rect class="box" x="150" y="62" width="100" height="70" rx="10"/><text class="t" x="200" y="97">1</text>
+<rect class="box" x="260" y="62" width="100" height="70" rx="10"/><text class="t" x="310" y="97">4</text>
+<rect class="bad" x="370" y="62" width="100" height="70" rx="10"/><text class="t" x="420" y="97">1</text>
+<line class="flow" x1="420" y1="136" x2="420" y2="168" marker-end="url(#p)"/>
+<rect class="res" x="40" y="172" width="640" height="76" rx="14"/><text class="ts" x="360" y="210">set = {3, 1, 4}: 최대 n개 저장</text>
+<text class="r" x="40" y="286">1은 이미 set에 있다 → 중복</text>
+<text class="m" x="40" y="326">시간 O(n) · 보조 공간 O(n)</text>
+<text class="l" x="40" y="400" style="font-weight:700">② 정렬 후 인접 비교</text>
+<rect class="bad" x="40" y="422" width="100" height="70" rx="10"/><text class="t" x="90" y="457">1</text>
+<rect class="bad" x="150" y="422" width="100" height="70" rx="10"/><text class="t" x="200" y="457">1</text>
+<rect class="box" x="260" y="422" width="100" height="70" rx="10"/><text class="t" x="310" y="457">3</text>
+<rect class="box" x="370" y="422" width="100" height="70" rx="10"/><text class="t" x="420" y="457">4</text>
+<text class="r" x="40" y="540">이웃한 두 값이 같다 → 중복</text>
+<text class="m" x="40" y="580">시간 O(n log n)</text>
+<text class="m" x="40" y="620">보조 공간: 정렬 방식에 따라 O(1)~O(n)</text>
+<text class="cap" x="360" y="676">빠른 쪽은 메모리를, 아끼는 쪽은 시간을 쓴다</text>
+</svg>

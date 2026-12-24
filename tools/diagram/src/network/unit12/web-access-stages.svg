@@ -1,0 +1,16 @@
+<svg width="720" height="892" viewBox="0 0 720 892" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="20" width="640" height="84" rx="14"/><text class="t" x="360" y="48">① URL 파싱</text><text class="ts" x="360" y="81">스킴·호스트·포트·경로 분리</text>
+<path class="flow" d="M360,108 L360,132" marker-end="url(#p)"/>
+<rect class="res" x="40" y="138" width="640" height="84" rx="14"/><text class="t" x="360" y="166">② DNS 조회</text><text class="ts" x="360" y="199">도메인 → IP 주소</text>
+<path class="flow" d="M360,226 L360,250" marker-end="url(#p)"/>
+<rect class="res" x="40" y="256" width="640" height="84" rx="14"/><text class="t" x="360" y="284">③ TCP 3-way 핸드셰이크</text><text class="ts" x="360" y="317">IP:443 연결 맺기</text>
+<path class="flow" d="M360,344 L360,368" marker-end="url(#p)"/>
+<rect class="res" x="40" y="374" width="640" height="84" rx="14"/><text class="t" x="360" y="402">④ TLS 핸드셰이크</text><text class="ts" x="360" y="435">암호화 채널 준비 (HTTPS)</text>
+<path class="flow" d="M360,462 L360,486" marker-end="url(#p)"/>
+<rect class="res" x="40" y="492" width="640" height="84" rx="14"/><text class="t" x="360" y="520">⑤ HTTP 요청 → 응답</text><text class="ts" x="360" y="553">요청 1번에 응답 1번</text>
+<path class="flow" d="M360,580 L360,604" marker-end="url(#p)"/>
+<rect class="box" x="40" y="610" width="640" height="84" rx="14"/><text class="t" x="360" y="638">⑥ 렌더링</text><text class="ts" x="360" y="671">DOM·CSSOM → 렌더 트리 → 화면</text>
+<path class="flow" d="M360,698 L360,722" marker-end="url(#p)"/>
+<rect class="res" x="40" y="728" width="640" height="84" rx="14"/><text class="t" x="360" y="756">⑦ 연결 재사용 또는 종료</text><text class="ts" x="360" y="789">다음 요청은 ③④ 없이 보낼 수 있다</text>
+<text class="cap" x="360" y="862">보라 상자는 네트워크 왕복이 드는 단계</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="720" height="700" viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="30" y="30" width="660" height="290" rx="16"/><text class="l" x="56" y="66" style="font-weight:700">물리 트랜잭션 1 (커넥션 A)</text>
+<rect class="box" x="60" y="92" width="600" height="80" rx="14"/><text class="t" x="360" y="132">outer() — REQUIRED 시작</text>
+<rect class="box" x="60" y="222" width="600" height="80" rx="14"/><text class="t" x="360" y="262">inner1() — REQUIRED 참여</text>
+<line class="flow" x1="360" y1="176" x2="360" y2="218" marker-end="url(#p)"/>
+<text class="w" x="380" y="204">같은 A를 공유</text>
+<line class="flow" x1="360" y1="322" x2="360" y2="414" marker-end="url(#p)"/>
+<text class="w" x="380" y="372" style="paint-order:stroke;stroke:#fff;stroke-width:8px">A는 보류하고 B를 연다</text>
+<rect class="res" x="30" y="418" width="660" height="190" rx="16"/><text class="l" x="56" y="454" style="font-weight:700">물리 트랜잭션 2 (커넥션 B)</text>
+<rect class="box" x="60" y="480" width="600" height="80" rx="14"/><text class="t" x="360" y="520">inner2() — REQUIRES_NEW</text>
+<text class="m" x="56" y="590">B는 A와 따로 commit·rollback</text>
+<text class="cap" x="360" y="660">REQUIRED는 하나를 공유, REQUIRES_NEW는 하나를 더 쥔다</text>
+</svg>

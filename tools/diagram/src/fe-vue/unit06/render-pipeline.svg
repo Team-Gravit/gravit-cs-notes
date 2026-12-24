@@ -1,0 +1,10 @@
+<svg width="720" height="530" viewBox="0 0 720 530" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="70" rx="14"/><text class="t" x="360" y="65">① 반응형 상태가 바뀜</text>
+<line class="flow" x1="360" y1="102" x2="360" y2="136" marker-end="url(#p)"/>
+<rect class="box" x="40" y="140" width="640" height="70" rx="14"/><text class="t" x="360" y="175">② 렌더 함수 재실행 → 새 VNode 트리</text>
+<line class="flow" x1="360" y1="212" x2="360" y2="246" marker-end="url(#p)"/>
+<rect class="res" x="40" y="250" width="640" height="100" rx="14"/><text class="t" x="360" y="285">③ 이전 VNode 트리와 비교 (patch)</text><text class="ts" x="360" y="322" style="font-weight:500;fill:#555">정적 노드·변하지 않는 부분은 건너뜀</text>
+<line class="flow" x1="360" y1="352" x2="360" y2="386" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="390" width="640" height="70" rx="14"/><text class="t" x="360" y="425">④ 달라진 부분만 실제 DOM에 반영</text>
+<text class="cap" x="360" y="508">화면 갱신은 새 트리를 만들고 비교하는 과정이다</text>
+</svg>

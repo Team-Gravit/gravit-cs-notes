@@ -4,12 +4,12 @@
 `/improve-unit <file-path>`
 
 예시:
-- `/improve-unit algorithm/unit01.md`
-- `/improve-unit web-security/unit01.md`
-- `/improve-unit data-structure/unit03.md`
+- `/improve-unit notes/algorithm/unit01.md`
+- `/improve-unit notes/web-security/unit01.md`
+- `/improve-unit notes/data-structure/unit03.md`
 
 ## Arguments
-$ARGUMENTS: 저장소 루트 기준 상대 경로.
+$ARGUMENTS: 저장소 루트 기준 상대 경로 (노트는 `notes/` 아래). `algorithm/unit01.md`처럼 `notes/` 없이 주면 앞에 붙여 읽는다.
 
 ---
 
@@ -26,7 +26,7 @@ $ARGUMENTS: 저장소 루트 기준 상대 경로.
 
 | 항목                   | 현재 값 | 최소 기준 (실패 임계값) | 개선 목표 | 통과 여부 |
 | ---------------------- | ------- | ----------------------- | --------- | --------- |
-| 줄 수                  |         | ≥ 80                    | ≥ 120     |           |
+| 줄 수                  |         | ≥ 60                    | 80–200    |           |
 | `###` 섹션 수          |         | ≥ 4       |           |
 | callout 블록 수        |         | ≥ 2       |           |
 | fenced code block 수   |         | ≥ 1       |           |
@@ -43,7 +43,8 @@ $ARGUMENTS: 저장소 루트 기준 상대 경로.
 - [ ] 비교 표가 있는가
 - [ ] 복잡도 분석이 있는가 (복잡도가 있는 주제일 경우)
 - [ ] 실제 코드 예시가 있는가 (의사코드가 아닌 실행 가능한 코드)
-- [ ] 다이어그램(이미지 또는 ASCII art)이 있는가
+- [ ] 상호작용·시간 순서·상태 변화가 있는 개념에 **실제 그림**이 있는가 (ASCII 그림은 `CLAUDE.md` §7-1 규격 그림으로 교체)
+- [ ] 구조(조건·단계·분류)가 세부 설명보다 먼저 나오는가
 - [ ] 사용 사례 또는 다른 개념과의 비교가 있는가
 
 감사 결과를 출력한 뒤 Step 4로 진행한다.
@@ -82,7 +83,8 @@ WebSearch로 부족한 부분의 정보를 수집한다. 기존의 정확한 내
 **절대 하지 말아야 할 것:**
 - 기존에 정확한 내용 삭제 또는 의미 변경
 - 주제 범위를 벗어난 내용 추가
-- 실제 존재 여부가 확인되지 않은 이미지 태그 추가 (ASCII 다이어그램으로 대체)
+- 실제 존재 여부가 확인되지 않은 이미지 태그 추가 (그림이 필요하면 `CLAUDE.md` §7-1 절차로 직접 그려서 넣는다)
+- 분량을 늘리는 것 자체를 목표로 삼기 (같은 내용이면 짧은 쪽이 낫다)
 
 ### Step 6 — 변경 요약 출력
 

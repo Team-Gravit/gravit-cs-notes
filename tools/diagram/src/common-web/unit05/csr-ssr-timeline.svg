@@ -1,0 +1,27 @@
+<svg width="720" height="1050" viewBox="0 0 720 1050" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">CSR</text>
+<rect class="bad" x="40" y="62" width="450" height="64" rx="14"/><text class="ts" x="265" y="94">빈 HTML 도착</text>
+<line class="flow" x1="265" y1="128" x2="265" y2="152" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="158" width="450" height="64" rx="14"/><text class="ts" x="265" y="190">JS 다운로드·실행</text>
+<line class="flow" x1="265" y1="224" x2="265" y2="248" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="254" width="450" height="64" rx="14"/><text class="ts" x="265" y="286">API 요청·응답</text>
+<line class="flow" x1="265" y1="320" x2="265" y2="344" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="350" width="450" height="64" rx="14"/><text class="ts" x="265" y="382">화면 표시 + 클릭 가능</text>
+<path d="M505,62 h18 V318 h-18" fill="none" stroke="#D33" stroke-width="4"/>
+<text class="r" x="542" y="200">흰 화면</text>
+
+<text class="l" x="40" y="490" style="font-weight:700">SSR</text>
+<rect class="box" x="40" y="512" width="450" height="64" rx="14"/><text class="ts" x="265" y="544">서버가 데이터 조회·HTML 생성</text>
+<line class="flow" x1="265" y1="578" x2="265" y2="602" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="608" width="450" height="64" rx="14"/><text class="ts" x="265" y="640">HTML 도착 → 화면 표시</text>
+<line class="flow" x1="265" y1="674" x2="265" y2="698" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="704" width="450" height="64" rx="14"/><text class="ts" x="265" y="736">JS 다운로드</text>
+<line class="flow" x1="265" y1="770" x2="265" y2="794" marker-end="url(#p)"/>
+<rect class="bad" x="40" y="800" width="450" height="64" rx="14"/><text class="ts" x="265" y="832">하이드레이션</text>
+<line class="flow" x1="265" y1="866" x2="265" y2="890" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="896" width="450" height="64" rx="14"/><text class="ts" x="265" y="928">클릭 가능</text>
+<path d="M505,672 h18 V864 h-18" fill="none" stroke="#D33" stroke-width="4"/>
+<text class="r" x="542" y="760">보이지만</text><text class="r" x="542" y="798">안 눌림</text>
+
+<text class="cap" x="360" y="1020">SSR은 화면을 앞당기지만 클릭은 JS를 기다린다</text>
+</svg>

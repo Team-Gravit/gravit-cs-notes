@@ -1,0 +1,16 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="70" rx="14"/><text class="t" x="360" y="65">알림 도착 (APNs → 기기)</text>
+<line class="solid" x1="360" y1="102" x2="360" y2="136" marker-end="url(#k)"/>
+<rect class="res" x="40" y="140" width="640" height="80" rx="14"/><text class="t" x="360" y="180">mutable-content: 1 + alert 있음?</text>
+<line class="flow" x1="165" y1="222" x2="165" y2="266" marker-end="url(#p)"/><text class="w" x="182" y="252">아니오</text>
+<line class="flow" x1="505" y1="222" x2="505" y2="266" marker-end="url(#p)"/><text class="w" x="522" y="252">예</text>
+<rect class="box" x="40" y="270" width="250" height="90" rx="14"/><text class="t" x="165" y="303">원본 그대로</text><text class="ts" x="165" y="339">표시</text>
+<rect class="res" x="330" y="270" width="350" height="90" rx="14"/><text class="t" x="505" y="303">Service Extension</text><text class="ts" x="505" y="339">didReceive (약 30초)</text>
+<line class="flow" x1="420" y1="362" x2="160" y2="426" marker-end="url(#p)"/>
+<line class="flow" x1="505" y1="362" x2="360" y2="426" marker-end="url(#p)"/>
+<line class="flow" x1="590" y1="362" x2="580" y2="426" marker-end="url(#p)"/>
+<rect class="ok" x="40" y="430" width="200" height="96" rx="14"/><text class="t" x="140" y="463">정상 완료</text><text class="ts" x="140" y="499">수정본 표시</text>
+<rect class="box" x="260" y="430" width="200" height="96" rx="14"/><text class="t" x="360" y="463">30초 초과</text><text class="ts" x="360" y="499">willExpire</text>
+<rect class="bad" x="480" y="430" width="200" height="96" rx="14"/><text class="t" x="580" y="463">호출 안 함</text><text class="ts" x="580" y="499">원본 표시</text>
+<text class="cap" x="360" y="582">끝내지 못해도 handler를 부르면 그 시점의 내용이 표시된다</text>
+</svg>

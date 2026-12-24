@@ -1,0 +1,8 @@
+<svg width="720" height="510" viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="96" rx="14"/><text class="t" x="360" y="64">UsersController</text><text class="ts" x="360" y="98" style="font-weight:500;fill:#555">DEFAULT → 실제 REQUEST</text>
+<rect class="box" x="40" y="176" width="640" height="96" rx="14"/><text class="t" x="360" y="210">UsersService</text><text class="ts" x="360" y="244" style="font-weight:500;fill:#555">DEFAULT → 실제 REQUEST</text>
+<rect class="res" x="40" y="322" width="640" height="96" rx="14"/><text class="t" x="360" y="356">RequestContextService</text><text class="ts" x="360" y="390" style="font-weight:500;fill:#555">선언한 스코프: REQUEST</text>
+<line class="solid" x1="360" y1="130" x2="360" y2="168" marker-end="url(#k)"/><text class="l" x="380" y="157">주입</text>
+<line class="solid" x1="360" y1="276" x2="360" y2="314" marker-end="url(#k)"/><text class="l" x="380" y="303">주입</text>
+<text class="cap" x="360" y="470">하나가 REQUEST면 위쪽도 모두 요청마다 생성</text>
+</svg>

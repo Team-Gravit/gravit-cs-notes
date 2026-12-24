@@ -1,0 +1,29 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="60" y="34">텍스트</text>
+<rect class="box" x="60" y="48" width="96" height="64" rx="10"/><text class="t" x="108" y="80">A</text>
+<rect class="box" x="160" y="48" width="96" height="64" rx="10"/><text class="t" x="208" y="80">A</text>
+<rect class="box" x="260" y="48" width="96" height="64" rx="10"/><text class="t" x="308" y="80">A</text>
+<rect class="box" x="360" y="48" width="96" height="64" rx="10"/><text class="t" x="408" y="80">A</text>
+<rect class="box" x="460" y="48" width="96" height="64" rx="10"/><text class="t" x="508" y="80">A</text>
+<rect class="box" x="560" y="48" width="96" height="64" rx="10"/><text class="t" x="608" y="80">B</text>
+
+<text class="l" x="60" y="164">① 시작 0: 4번째에서 불일치</text>
+<rect class="ok" x="60" y="178" width="96" height="64" rx="10"/><text class="t" x="108" y="210">A</text>
+<rect class="ok" x="160" y="178" width="96" height="64" rx="10"/><text class="t" x="208" y="210">A</text>
+<rect class="ok" x="260" y="178" width="96" height="64" rx="10"/><text class="t" x="308" y="210">A</text>
+<rect class="bad" x="360" y="178" width="96" height="64" rx="10"/><text class="t" x="408" y="210">B</text>
+
+<text class="l" x="60" y="294">② 시작 1: 앞의 AAA를 다시 비교</text>
+<rect class="ok" x="160" y="308" width="96" height="64" rx="10"/><text class="t" x="208" y="340">A</text>
+<rect class="ok" x="260" y="308" width="96" height="64" rx="10"/><text class="t" x="308" y="340">A</text>
+<rect class="ok" x="360" y="308" width="96" height="64" rx="10"/><text class="t" x="408" y="340">A</text>
+<rect class="bad" x="460" y="308" width="96" height="64" rx="10"/><text class="t" x="508" y="340">B</text>
+
+<text class="l" x="60" y="424">③ 시작 2: 일치 (비교 12번)</text>
+<rect class="ok" x="260" y="438" width="96" height="64" rx="10"/><text class="t" x="308" y="470">A</text>
+<rect class="ok" x="360" y="438" width="96" height="64" rx="10"/><text class="t" x="408" y="470">A</text>
+<rect class="ok" x="460" y="438" width="96" height="64" rx="10"/><text class="t" x="508" y="470">A</text>
+<rect class="ok" x="560" y="438" width="96" height="64" rx="10"/><text class="t" x="608" y="470">B</text>
+
+<text class="cap" x="360" y="540">밀 때마다 맞춘 글자를 다시 비교한다</text>
+</svg>

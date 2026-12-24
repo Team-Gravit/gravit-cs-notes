@@ -1,0 +1,17 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① WHERE student_id = 1</text>
+<rect class="res" x="40" y="62" width="640" height="100" rx="14"/>
+<circle cx="130" cy="112" r="30" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="t" x="130" y="112" style="fill:#fff">1</text>
+<circle cx="270" cy="112" r="30" fill="#fff" stroke="#B43FD3" stroke-width="4"/><text class="t" x="270" y="112">2</text>
+<circle cx="410" cy="112" r="30" fill="#fff" stroke="#B43FD3" stroke-width="4"/><text class="t" x="410" y="112">3</text>
+<circle cx="550" cy="112" r="30" fill="#fff" stroke="#B43FD3" stroke-width="4"/><text class="t" x="550" y="112">4</text>
+<rect class="ok" x="40" y="180" width="640" height="70" rx="14"/><text class="ts" x="360" y="215">조건에 맞는 1행만 변경</text>
+<text class="l" x="40" y="318" style="font-weight:700">② WHERE 누락</text>
+<rect class="res" x="40" y="340" width="640" height="100" rx="14"/>
+<circle cx="130" cy="390" r="30" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="t" x="130" y="390" style="fill:#fff">1</text>
+<circle cx="270" cy="390" r="30" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="t" x="270" y="390" style="fill:#fff">2</text>
+<circle cx="410" cy="390" r="30" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="t" x="410" y="390" style="fill:#fff">3</text>
+<circle cx="550" cy="390" r="30" fill="#B43FD3" stroke="#B43FD3" stroke-width="4"/><text class="t" x="550" y="390" style="fill:#fff">4</text>
+<rect class="bad" x="40" y="458" width="640" height="70" rx="14"/><text class="ts" x="360" y="493">조건이 없으니 4행 전부 변경</text>
+<text class="cap" x="360" y="565">원 안의 숫자는 student_id, 보라색 원이 바뀐 행이다</text>
+</svg>

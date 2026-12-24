@@ -1,0 +1,13 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="290" height="80" rx="14"/><text class="t" x="185" y="70">앱 A</text>
+<rect class="box" x="390" y="30" width="290" height="80" rx="14"/><text class="t" x="535" y="70">앱 B</text>
+<rect class="res" x="40" y="210" width="290" height="100" rx="14"/><text class="t" x="185" y="248">A의 컨테이너</text><text class="ts" x="185" y="282">UUID가 서로 다름</text>
+<rect class="res" x="390" y="210" width="290" height="100" rx="14"/><text class="t" x="535" y="248">B의 컨테이너</text><text class="ts" x="535" y="282">UUID가 서로 다름</text>
+<line class="solid" x1="185" y1="112" x2="185" y2="202" marker-end="url(#k)"/><text class="l" x="200" y="162">쓰기·읽기</text>
+<line class="solid" x1="535" y1="112" x2="535" y2="202" marker-end="url(#k)"/><text class="l" x="550" y="162">쓰기·읽기</text>
+<line class="flowr" x1="300" y1="112" x2="430" y2="200" marker-end="url(#rd)"/><text class="r" x="368" y="146">거부</text>
+<rect class="res" x="40" y="410" width="640" height="100" rx="14"/><text class="t" x="360" y="448">App Group 공유 컨테이너</text><text class="ts" x="360" y="482">같은 Team ID · group. 식별자</text>
+<line class="solid" x1="185" y1="312" x2="185" y2="402" marker-end="url(#k)"/><text class="l" x="200" y="362">A도 접근</text>
+<line class="solid" x1="535" y1="312" x2="535" y2="402" marker-end="url(#k)"/><text class="l" x="550" y="362">B도 접근</text>
+<text class="cap" x="360" y="558">다른 앱 경로는 거부, App Group만 허용</text>
+</svg>

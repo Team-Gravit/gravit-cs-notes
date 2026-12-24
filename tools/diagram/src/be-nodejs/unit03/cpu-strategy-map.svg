@@ -1,0 +1,20 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">CPU 작업이 이벤트 루프를 막을 때</text>
+<rect class="bad" x="30" y="62" width="300" height="96" rx="14"/><rect class="ok" x="400" y="62" width="290" height="96" rx="14"/>
+<text class="ts" x="180" y="96">수십 ms,</text><text class="ts" x="180" y="130">나눌 수 있음</text>
+<text class="ts" x="545" y="96">① 분할 실행</text><text class="ts" x="545" y="130">(setImmediate)</text>
+<path class="flow" d="M336,110 L394,110" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="182" width="300" height="96" rx="14"/><rect class="ok" x="400" y="182" width="290" height="96" rx="14"/>
+<text class="ts" x="180" y="216">수백 ms 이상,</text><text class="ts" x="180" y="250">같은 프로세스</text>
+<text class="ts" x="545" y="216">② worker_threads</text><text class="ts" x="545" y="250">(스레드 분리)</text>
+<path class="flow" d="M336,230 L394,230" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="302" width="300" height="96" rx="14"/><rect class="ok" x="400" y="302" width="290" height="96" rx="14"/>
+<text class="ts" x="180" y="336">HTTP 처리량</text><text class="ts" x="180" y="370">자체를 늘림</text>
+<text class="ts" x="545" y="336">③ cluster</text><text class="ts" x="545" y="370">(프로세스 복제)</text>
+<path class="flow" d="M336,350 L394,350" marker-end="url(#p)"/>
+<rect class="bad" x="30" y="422" width="300" height="96" rx="14"/><rect class="ok" x="400" y="422" width="290" height="96" rx="14"/>
+<text class="ts" x="180" y="456">외부 실행 파일,</text><text class="ts" x="180" y="490">격리·재시도 필요</text>
+<text class="ts" x="545" y="456">④ child_process</text><text class="ts" x="545" y="490">또는 작업 큐</text>
+<path class="flow" d="M336,470 L394,470" marker-end="url(#p)"/>
+<text class="cap" x="360" y="576">상황에 맞는 수단 하나를 고른다</text>
+</svg>

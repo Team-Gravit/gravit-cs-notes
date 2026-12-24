@@ -1,0 +1,15 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 순차 await (각 호출 100ms)</text>
+<rect class="box" x="40" y="62" width="196" height="64" rx="12"/><text class="t" x="138" y="94">A</text>
+<rect class="box" x="240" y="62" width="196" height="64" rx="12"/><text class="t" x="338" y="94">B</text>
+<rect class="box" x="440" y="62" width="196" height="64" rx="12"/><text class="t" x="538" y="94">C</text>
+<rect class="bad" x="40" y="146" width="596" height="60" rx="14"/><text class="ts" x="338" y="176">A가 끝나야 B 시작 → 총 300ms</text>
+<text class="l" x="40" y="274" style="font-weight:700">② Promise.all (동시에 시작)</text>
+<rect class="box" x="40" y="292" width="196" height="54" rx="12"/><text class="t" x="138" y="319">A</text>
+<rect class="box" x="40" y="358" width="196" height="54" rx="12"/><text class="t" x="138" y="385">B</text>
+<rect class="box" x="40" y="424" width="196" height="54" rx="12"/><text class="t" x="138" y="451">C</text>
+<rect class="ok" x="270" y="292" width="366" height="186" rx="14"/>
+<text class="ts" x="453" y="360">전부 동시에 대기</text>
+<text class="ts" x="453" y="410">총 100ms (가장 느린 것)</text>
+<text class="cap" x="360" y="535">두 경우 모두 메인 스레드는 멈추지 않는다</text>
+</svg>

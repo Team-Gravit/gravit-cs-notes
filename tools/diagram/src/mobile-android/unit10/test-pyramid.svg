@@ -1,0 +1,6 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="210" y="30" width="300" height="100" rx="14"/><text class="t" x="360" y="68">E2E 화면 흐름</text><text class="ts" x="360" y="104" style="font-weight:500;fill:#555">소수 · 느리고 불안정</text>
+<rect class="box" x="120" y="146" width="480" height="100" rx="14"/><text class="t" x="360" y="184">Compose UI 테스트</text><text class="ts" x="360" y="220" style="font-weight:500;fill:#555">일부 · 상태 → 화면 표시</text>
+<rect class="ok" x="30" y="262" width="660" height="100" rx="14"/><text class="t" x="360" y="300">ViewModel · Repository 단위</text><text class="ts" x="360" y="336" style="font-weight:500;fill:#555">대부분 · JVM에서 수 초</text>
+<text class="cap" x="360" y="410">로직은 아래에서, 화면은 위에서 최소한만 검증한다</text>
+</svg>

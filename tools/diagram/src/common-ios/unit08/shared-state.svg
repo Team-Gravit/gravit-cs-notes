@@ -1,0 +1,17 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 화면마다 복사본을 보관</text>
+<rect class="bad" x="40" y="62" width="200" height="96" rx="14"/><text class="t" x="140" y="94">홈</text><text class="ts" x="140" y="128">닉네임: 철수</text>
+<rect class="ok" x="260" y="62" width="200" height="96" rx="14"/><text class="t" x="360" y="94">설정</text><text class="ts" x="360" y="128">닉네임: 영희</text>
+<rect class="bad" x="480" y="62" width="200" height="96" rx="14"/><text class="t" x="580" y="94">프로필</text><text class="ts" x="580" y="128">닉네임: 철수</text>
+<text class="r" x="40" y="200">설정에서 바꾼 값이 두 화면에 안 닿는다</text>
+<text class="l" x="40" y="270" style="font-weight:700">② 한 곳에 두고 구독</text>
+<rect class="res" x="160" y="292" width="400" height="90" rx="14"/><text class="t" x="360" y="324">SessionStore</text><text class="ts" x="360" y="358" style="font-weight:500;fill:#555">닉네임: 영희 (유일한 원본)</text>
+<line class="flow" x1="260" y1="386" x2="150" y2="440" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="386" x2="360" y2="440" marker-end="url(#p)"/>
+<line class="flow" x1="460" y1="386" x2="570" y2="440" marker-end="url(#p)"/>
+<text class="w" x="378" y="418">구독</text>
+<rect class="ok" x="40" y="446" width="200" height="80" rx="14"/><text class="ts" x="140" y="486">홈: 영희</text>
+<rect class="ok" x="260" y="446" width="200" height="80" rx="14"/><text class="ts" x="360" y="486">설정: 영희</text>
+<rect class="ok" x="480" y="446" width="200" height="80" rx="14"/><text class="ts" x="580" y="486">프로필: 영희</text>
+<text class="cap" x="360" y="566">원본이 하나면 불일치가 생길 자리가 없다</text>
+</svg>

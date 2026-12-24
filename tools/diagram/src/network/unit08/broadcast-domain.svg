@@ -1,0 +1,17 @@
+<svg width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 같은 서브넷: 스위치로 연결</text>
+<rect class="box" x="30" y="62" width="190" height="90" rx="14"/><text class="t" x="125" y="107">호스트 A</text>
+<rect class="res" x="265" y="62" width="190" height="90" rx="14"/><text class="t" x="360" y="107">L2 스위치</text>
+<rect class="box" x="500" y="62" width="190" height="90" rx="14"/><text class="t" x="595" y="107">호스트 B</text>
+<line class="flow" x1="222" y1="107" x2="262" y2="107" marker-end="url(#p)"/>
+<line class="flow" x1="457" y1="107" x2="497" y2="107" marker-end="url(#p)"/>
+<rect class="ok" x="30" y="172" width="660" height="70" rx="14"/><text class="ts" x="360" y="207">스위치는 그대로 전달한다</text>
+<text class="l" x="30" y="290" style="font-weight:700">② 서브넷이 다름: 라우터로 연결</text>
+<rect class="box" x="30" y="312" width="190" height="90" rx="14"/><text class="t" x="125" y="357">호스트 A</text>
+<rect class="res" x="265" y="312" width="190" height="90" rx="14"/><text class="t" x="360" y="357">라우터</text>
+<rect class="box" x="500" y="312" width="190" height="90" rx="14"/><text class="t" x="595" y="357">호스트 C</text>
+<line class="flow" x1="222" y1="357" x2="262" y2="357" marker-end="url(#p)"/>
+<text class="r" x="477" y="357" text-anchor="middle" dominant-baseline="central" style="font-size:40px">✕</text>
+<rect class="ok" x="30" y="422" width="660" height="70" rx="14"/><text class="ts" x="360" y="457">라우터에서 멈춘다</text>
+<text class="cap" x="360" y="528">브로드캐스트 도메인의 경계는 라우터다</text>
+</svg>

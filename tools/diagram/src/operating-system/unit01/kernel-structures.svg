@@ -1,0 +1,24 @@
+<svg width="720" height="810" viewBox="0 0 720 810" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="w" x="30" y="36">① 일체형 커널</text>
+<text class="m" x="30" y="132">사용자</text><text class="m" x="30" y="164">공간</text>
+<rect class="box" x="220" y="90" width="320" height="76" rx="14"/><text class="t" x="380" y="128">응용 프로그램</text>
+<line class="solid" x1="380" y1="168" x2="380" y2="230" marker-end="url(#k)"/><text class="l" x="396" y="206">시스템 콜</text>
+<rect class="res" x="40" y="232" width="640" height="130" rx="14"/>
+<text class="t" x="360" y="262">커널 공간 (한 덩어리)</text>
+<text class="ts" x="360" y="304" style="font-weight:500;fill:#555">스케줄러 · 메모리 관리</text>
+<text class="ts" x="360" y="338" style="font-weight:500;fill:#555">파일 시스템 · 드라이버</text>
+<line class="tick" x1="30" y1="398" x2="690" y2="398"/>
+<text class="w" x="30" y="442">② 마이크로 커널</text>
+<text class="m" x="30" y="486">사용자 공간</text>
+<rect class="box" x="40" y="500" width="200" height="76" rx="14"/><text class="t" x="140" y="538">앱</text>
+<rect class="box" x="260" y="500" width="200" height="76" rx="14"/><text class="t" x="360" y="538">파일 서버</text>
+<rect class="box" x="480" y="500" width="200" height="76" rx="14"/><text class="t" x="580" y="538">드라이버</text>
+<line class="flow" x1="140" y1="578" x2="140" y2="656" marker-end="url(#p)"/>
+<line class="flow" x1="360" y1="578" x2="360" y2="656" marker-end="url(#p)"/>
+<line class="flow" x1="580" y1="578" x2="580" y2="656" marker-end="url(#p)"/>
+<text class="w" x="376" y="624" style="paint-order:stroke;stroke:#fff;stroke-width:8px">IPC 메시지</text>
+<rect class="res" x="40" y="658" width="640" height="104" rx="14"/>
+<text class="t" x="360" y="690">커널 공간 (최소 기능)</text>
+<text class="ts" x="360" y="730" style="font-weight:500;fill:#555">IPC · 스케줄링 · 기본 메모리 관리</text>
+<text class="cap" x="360" y="796">서비스 간 통신: 함수 호출 vs 메시지(IPC)</text>
+</svg>

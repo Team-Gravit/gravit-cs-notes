@@ -1,0 +1,8 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="90" rx="14"/><text class="t" x="360" y="62">원본 IP 패킷 4000B</text><text class="ts" x="360" y="97" style="font-weight:500;fill:#555">헤더 20 + 데이터 3980</text>
+<line class="flow" x1="360" y1="124" x2="360" y2="178" marker-end="url(#p)"/><text class="w" x="384" y="158">MTU 1500 링크</text>
+<rect class="box" x="40" y="190" width="640" height="92" rx="14"/><text class="t" x="360" y="222">조각 1 · 데이터 1480B</text><text class="ts" x="360" y="258" style="font-weight:500;fill:#555">오프셋 0 · MF=1</text>
+<rect class="box" x="40" y="300" width="640" height="92" rx="14"/><text class="t" x="360" y="332">조각 2 · 데이터 1480B</text><text class="ts" x="360" y="368" style="font-weight:500;fill:#555">오프셋 185 · MF=1</text>
+<rect class="ok" x="40" y="410" width="640" height="92" rx="14"/><text class="t" x="360" y="442">조각 3 · 데이터 1020B</text><text class="ts" x="360" y="478" style="font-weight:500;fill:#555">오프셋 370 · MF=0 (마지막)</text>
+<text class="cap" x="360" y="548">조각마다 IP 헤더가 붙고, 목적지에서만 합친다</text>
+</svg>

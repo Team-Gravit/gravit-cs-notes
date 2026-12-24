@@ -1,0 +1,17 @@
+<svg width="720" height="920" viewBox="0 0 720 920" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="300" height="44" rx="22"/><text class="ts" x="190" y="52">부모</text>
+<rect class="res" x="380" y="30" width="300" height="44" rx="22"/><text class="ts" x="530" y="52">자식</text>
+<text class="w" x="40" y="108">마운트</text>
+<rect class="box" x="40" y="126" width="300" height="56" rx="14"/><text class="ts" x="190" y="154">① setup</text>
+<rect class="box" x="40" y="194" width="300" height="56" rx="14"/><text class="ts" x="190" y="222">② onBeforeMount</text>
+<rect class="box" x="380" y="262" width="300" height="56" rx="14"/><text class="ts" x="530" y="290">③ setup</text>
+<rect class="box" x="380" y="330" width="300" height="56" rx="14"/><text class="ts" x="530" y="358">④ onBeforeMount</text>
+<rect class="ok" x="380" y="398" width="300" height="56" rx="14"/><text class="ts" x="530" y="426">⑤ onMounted</text>
+<rect class="ok" x="40" y="466" width="300" height="56" rx="14"/><text class="ts" x="190" y="494">⑥ onMounted</text>
+<text class="r" x="40" y="568">언마운트</text>
+<rect class="box" x="40" y="586" width="300" height="56" rx="14"/><text class="ts" x="190" y="614">① onBeforeUnmount</text>
+<rect class="box" x="380" y="654" width="300" height="56" rx="14"/><text class="ts" x="530" y="682">② onBeforeUnmount</text>
+<rect class="bad" x="380" y="722" width="300" height="56" rx="14"/><text class="ts" x="530" y="750">③ onUnmounted</text>
+<rect class="bad" x="40" y="790" width="300" height="56" rx="14"/><text class="ts" x="190" y="818">④ onUnmounted</text>
+<text class="cap" x="360" y="898">자식이 먼저 끝나고, 부모가 마지막에 끝난다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ghost" x="40" y="30" width="480" height="76" rx="14"/><text class="ts" x="280" y="68" style="fill:#666">항목 1~40 (DOM 없음)</text>
+<rect class="ok" x="40" y="122" width="480" height="62" rx="14"/><text class="t" x="280" y="153">항목 41</text>
+<rect class="ok" x="40" y="196" width="480" height="62" rx="14"/><text class="t" x="280" y="227">항목 42</text>
+<rect class="ok" x="40" y="270" width="480" height="62" rx="14"/><text class="t" x="280" y="301">항목 43</text>
+<rect class="ghost" x="40" y="348" width="480" height="76" rx="14"/><text class="ts" x="280" y="386" style="fill:#666">항목 44~10000 (DOM 없음)</text>
+<path class="flow" d="M540,122 L560,122 L560,332 L540,332"/>
+<text class="w" x="578" y="215">보이는</text><text class="w" x="578" y="251">구간</text>
+<text class="cap" x="360" y="458">보이는 구간만 DOM으로 만들고 나머지는 높이만 둔다</text>
+</svg>

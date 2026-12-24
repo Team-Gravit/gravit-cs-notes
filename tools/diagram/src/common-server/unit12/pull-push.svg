@@ -1,0 +1,11 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① Pull: 수집기가 가지러 간다</text>
+<rect class="res" x="30" y="64" width="230" height="110" rx="14"/><text class="t" x="145" y="100">수집기</text><text class="ts" x="145" y="140">대상 목록 필요</text>
+<rect class="box" x="460" y="64" width="230" height="110" rx="14"/><text class="t" x="575" y="100">서버</text><text class="ts" x="575" y="140">/metrics 공개</text>
+<line class="flow" x1="264" y1="119" x2="452" y2="119" marker-end="url(#p)"/><text class="w" x="360" y="102" text-anchor="middle">주기적 요청</text>
+<text class="l" x="30" y="248" style="font-weight:700">② Push: 서버가 보낸다</text>
+<rect class="res" x="30" y="272" width="230" height="110" rx="14"/><text class="t" x="145" y="308">수집기</text><text class="ts" x="145" y="348">받을 주소 공개</text>
+<rect class="box" x="460" y="272" width="230" height="110" rx="14"/><text class="t" x="575" y="308">서버</text><text class="ts" x="575" y="348">보낼 곳 설정</text>
+<line class="flow" x1="456" y1="327" x2="268" y2="327" marker-end="url(#p)"/><text class="w" x="360" y="310" text-anchor="middle">지표 전송</text>
+<text class="cap" x="360" y="456">화살표는 연결을 시작하는 방향</text>
+</svg>

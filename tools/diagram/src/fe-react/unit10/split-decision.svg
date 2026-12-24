@@ -1,0 +1,18 @@
+<svg width="720" height="688" viewBox="0 0 720 688" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="20" y="30" width="400" height="100" rx="14"/><text class="ts" x="220" y="64">같은 구조를</text><text class="ts" x="220" y="98">두 곳 이상에서 쓰는가?</text>
+<line class="flow" x1="424" y1="80" x2="478" y2="80" marker-end="url(#p)"/><text class="w" x="451" y="52" text-anchor="middle">예</text>
+<rect class="ok" x="486" y="30" width="214" height="100" rx="14"/><text class="t" x="593" y="64">분리</text><text class="ts" x="593" y="100" style="fill:#555">재사용</text>
+<line class="solid" x1="220" y1="132" x2="220" y2="180" marker-end="url(#k)"/><text class="l" x="240" y="168">아니오</text>
+<rect class="box" x="20" y="186" width="400" height="100" rx="14"/><text class="ts" x="220" y="220">자체 상태·이펙트를</text><text class="ts" x="220" y="254">가지는가?</text>
+<line class="flow" x1="424" y1="236" x2="478" y2="236" marker-end="url(#p)"/><text class="w" x="451" y="208" text-anchor="middle">예</text>
+<rect class="ok" x="486" y="186" width="214" height="100" rx="14"/><text class="t" x="593" y="220">분리</text><text class="ts" x="593" y="256" style="fill:#555">관심사 격리</text>
+<line class="solid" x1="220" y1="288" x2="220" y2="336" marker-end="url(#k)"/><text class="l" x="240" y="324">아니오</text>
+<rect class="box" x="20" y="342" width="400" height="100" rx="14"/><text class="ts" x="220" y="376">이름을 붙이면 부모 JSX가</text><text class="ts" x="220" y="410">읽기 쉬워지는가?</text>
+<line class="flow" x1="424" y1="392" x2="478" y2="392" marker-end="url(#p)"/><text class="w" x="451" y="364" text-anchor="middle">예</text>
+<rect class="ok" x="486" y="342" width="214" height="100" rx="14"/><text class="t" x="593" y="376">분리</text><text class="ts" x="593" y="412" style="fill:#555">가독성</text>
+<line class="solid" x1="220" y1="444" x2="220" y2="492" marker-end="url(#k)"/><text class="l" x="240" y="480">아니오</text>
+<rect class="box" x="20" y="498" width="400" height="100" rx="14"/><text class="ts" x="220" y="532">한 번만 쓰는</text><text class="ts" x="220" y="566">짧은 조각인가?</text>
+<line class="flow" x1="424" y1="548" x2="478" y2="548" marker-end="url(#p)"/><text class="w" x="451" y="520" text-anchor="middle">예</text>
+<rect class="ghost" x="486" y="498" width="214" height="100" rx="14"/><text class="t" x="593" y="532">분리 안 함</text><text class="ts" x="593" y="568" style="fill:#555">과한 추상화</text>
+<text class="cap" x="360" y="660">위에서부터 묻고, 처음 "예"에서 멈춘다</text>
+</svg>

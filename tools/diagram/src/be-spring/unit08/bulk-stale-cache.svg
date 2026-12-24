@@ -1,0 +1,17 @@
+<svg width="720" height="740" viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="20" width="300" height="56" rx="28"/><text class="t" x="190" y="48">1차 캐시</text>
+<rect class="res" x="380" y="20" width="300" height="56" rx="28"/><text class="t" x="530" y="48">DB</text>
+<text class="l" x="40" y="124" style="font-weight:700">① findById(1)</text>
+<rect class="box" x="40" y="144" width="300" height="70" rx="14"/><text class="ts" x="190" y="179">age = 20</text>
+<rect class="box" x="380" y="144" width="300" height="70" rx="14"/><text class="ts" x="530" y="179">age = 20</text>
+<text class="l" x="40" y="274" style="font-weight:700">② 벌크 update — 컨텍스트를 안 거침</text>
+<rect class="bad" x="40" y="294" width="300" height="70" rx="14"/><text class="ts" x="190" y="329">age = 20 (낡음)</text>
+<rect class="box" x="380" y="294" width="300" height="70" rx="14"/><text class="ts" x="530" y="329">age = 21</text>
+<text class="l" x="40" y="424" style="font-weight:700">③ m.getAge() / findById(1)</text>
+<rect class="bad" x="40" y="444" width="300" height="70" rx="14"/><text class="ts" x="190" y="479">20 반환 ✗</text>
+<rect class="ghost" x="380" y="444" width="300" height="70" rx="14"/><text class="ts" x="530" y="479" style="fill:#888">조회 안 함</text>
+<text class="l" x="40" y="574" style="font-weight:700">④ clear() 후 다시 조회</text>
+<rect class="ok" x="40" y="594" width="300" height="70" rx="14"/><text class="ts" x="190" y="629">age = 21</text>
+<rect class="box" x="380" y="594" width="300" height="70" rx="14"/><text class="ts" x="530" y="629">SELECT 실행</text>
+<text class="cap" x="360" y="716">벌크 연산은 1차 캐시를 모른다</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="720" height="504" viewBox="0 0 720 504" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">메인 스레드의 태스크 3개</text>
+<text class="ts" x="80" y="84">A 30ms</text><text class="ts" x="300" y="84">B 120ms</text><text class="ts" x="580" y="84">C 80ms</text>
+<rect class="ok" x="44" y="108" width="72" height="90" rx="4"/>
+<rect class="ok" x="156" y="108" width="120" height="90" rx="4"/><rect class="bad" x="276" y="108" width="168" height="90" rx="4"/>
+<rect class="ok" x="484" y="108" width="120" height="90" rx="4"/><rect class="bad" x="604" y="108" width="72" height="90" rx="4"/>
+<text class="m" x="80" y="244" style="text-anchor:middle">0ms</text>
+<text class="r" x="360" y="244" style="text-anchor:middle">+70ms</text>
+<text class="r" x="640" y="244" style="text-anchor:middle">+30ms</text>
+<rect class="ok" x="80" y="282" width="36" height="36" rx="4"/><text class="l" x="130" y="310">50ms까지</text>
+<rect class="bad" x="390" y="282" width="36" height="36" rx="4"/><text class="l" x="440" y="310">차단 시간</text>
+<rect class="res" x="40" y="350" width="640" height="76" rx="14"/><text class="t" x="360" y="388">TBT = 0 + 70 + 30 = 100ms</text>
+<text class="cap" x="360" y="478">태스크마다 50ms를 넘긴 부분만 더한다</text>
+</svg>

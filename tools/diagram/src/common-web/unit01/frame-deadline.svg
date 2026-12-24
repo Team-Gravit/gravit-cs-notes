@@ -1,0 +1,14 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="44" style="font-weight:700">화면 갱신 시점 (60Hz, 16.7ms 간격)</text>
+<text class="ts" x="60" y="96">0</text><text class="ts" x="260" y="96">16.7</text><text class="ts" x="460" y="96">33.3</text><text class="ts" x="650" y="96">50ms</text>
+<line class="tick" x1="60" y1="116" x2="60" y2="390"/><line class="tick" x1="260" y1="116" x2="260" y2="390"/><line class="tick" x1="460" y1="116" x2="460" y2="390"/><line class="tick" x1="660" y1="116" x2="660" y2="390"/>
+<text class="l" x="70" y="152">브라우저의 작업</text>
+<rect class="ok" x="62" y="168" width="156" height="70" rx="12"/><text class="ts" x="140" y="203">A 12ms</text>
+<rect class="bad" x="262" y="168" width="296" height="70" rx="12"/><text class="ts" x="410" y="203">B 25ms (초과)</text>
+<text class="l" x="70" y="296">화면에 보이는 것</text>
+<rect class="box" x="62" y="312" width="196" height="70" rx="12"/><text class="ts" x="160" y="347">이전</text>
+<rect class="res" x="262" y="312" width="196" height="70" rx="12"/><text class="ts" x="360" y="347">A</text>
+<rect class="bad" x="462" y="312" width="196" height="70" rx="12"/><text class="ts" x="560" y="347">A 그대로</text>
+<text class="r" x="660" y="428" text-anchor="end">B는 50ms에야 보인다</text>
+<text class="cap" x="360" y="478">마감을 놓치면 다음 갱신 시점까지 기다린다</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="40" y="82">H</text><text class="t" x="40" y="182">M</text><text class="t" x="40" y="282">L</text>
+<rect class="ghost" x="230" y="50" width="410" height="64" rx="12"/><text class="ts" x="435" y="82">L의 락을 기다림</text>
+<rect class="box" x="640" y="50" width="60" height="64" rx="12"/><text class="ts" x="670" y="82">H</text>
+<rect class="bad" x="300" y="150" width="260" height="64" rx="12"/><text class="ts" x="430" y="182">M이 끼어듦</text>
+<rect class="res" x="90" y="250" width="210" height="64" rx="12"/><text class="ts" x="195" y="282">락 쥠</text>
+<rect class="ghost" x="300" y="250" width="260" height="64" rx="12"/><text class="ts" x="430" y="282">M에게 밀림</text>
+<rect class="res" x="560" y="250" width="80" height="64" rx="12"/><text class="ts" x="600" y="282">해제</text>
+<text class="m" x="700" y="355" text-anchor="end">시간 →</text>
+<text class="cap" x="360" y="410">M이 끼어든 만큼 H가 늦어진다</text>
+</svg>

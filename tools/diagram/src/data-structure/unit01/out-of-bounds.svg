@@ -1,0 +1,21 @@
+<svg width="720" height="550" viewBox="0 0 720 550" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="34">Java: arr[5] 접근</text>
+<rect class="box" x="40" y="52" width="90" height="70" rx="10"/><text class="t" x="85" y="87">0</text>
+<rect class="box" x="130" y="52" width="90" height="70" rx="10"/><text class="t" x="175" y="87">1</text>
+<rect class="box" x="220" y="52" width="90" height="70" rx="10"/><text class="t" x="265" y="87">2</text>
+<rect class="box" x="310" y="52" width="90" height="70" rx="10"/><text class="t" x="355" y="87">3</text>
+<rect class="box" x="400" y="52" width="90" height="70" rx="10"/><text class="t" x="445" y="87">4</text>
+<rect class="ghost" x="490" y="52" width="190" height="70" rx="10"/><text class="t" x="585" y="87">범위 밖</text>
+<line class="solid" x1="585" y1="124" x2="585" y2="160" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="164" width="640" height="64" rx="14"/><text class="t" x="360" y="196">검사 후 예외 → 잘못된 접근 차단</text>
+<text class="l" x="40" y="274">C/C++: arr[5] = 9</text>
+<rect class="box" x="40" y="292" width="90" height="70" rx="10"/><text class="t" x="85" y="327">0</text>
+<rect class="box" x="130" y="292" width="90" height="70" rx="10"/><text class="t" x="175" y="327">1</text>
+<rect class="box" x="220" y="292" width="90" height="70" rx="10"/><text class="t" x="265" y="327">2</text>
+<rect class="box" x="310" y="292" width="90" height="70" rx="10"/><text class="t" x="355" y="327">3</text>
+<rect class="box" x="400" y="292" width="90" height="70" rx="10"/><text class="t" x="445" y="327">4</text>
+<rect class="bad" x="490" y="292" width="190" height="70" rx="10"/><text class="t" x="585" y="327">옆 메모리</text>
+<line class="flowr" x1="585" y1="364" x2="585" y2="400" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="404" width="640" height="64" rx="14"/><text class="t" x="360" y="436">검사 없음 → 옆 메모리를 덮어씀</text>
+<text class="cap" x="360" y="520">범위 검사가 없으면 옆 데이터가 망가진다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="400" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="280" height="100" rx="14"/><text class="t" x="180" y="64">컴포넌트 A</text><text class="ts" x="180" y="100" style="font-weight:500;fill:#555">useCounter() 호출</text>
+<rect class="box" x="400" y="30" width="280" height="100" rx="14"/><text class="t" x="540" y="64">컴포넌트 B</text><text class="ts" x="540" y="100" style="font-weight:500;fill:#555">useCounter() 호출</text>
+<line class="solid" x1="180" y1="134" x2="180" y2="192" marker-end="url(#k)"/>
+<line class="solid" x1="540" y1="134" x2="540" y2="192" marker-end="url(#k)"/>
+<rect class="res" x="40" y="200" width="280" height="100" rx="14"/><text class="t" x="180" y="234">A의 훅 리스트</text><text class="ts" x="180" y="270">count = 3</text>
+<rect class="res" x="400" y="200" width="280" height="100" rx="14"/><text class="t" x="540" y="234">B의 훅 리스트</text><text class="ts" x="540" y="270">count = 0</text>
+<line class="flowr" x1="324" y1="250" x2="396" y2="250"/><text class="r" x="360" y="236" text-anchor="middle">✕</text>
+<text class="cap" x="360" y="362">로직은 공유해도 상태는 호출마다 따로</text>
+</svg>

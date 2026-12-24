@@ -1,0 +1,8 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">bcrypt cost별 검증 시간 (상대값)</text>
+<text class="l" x="30" y="112">cost 10</text><rect class="res" x="190" y="84" width="60" height="50" rx="10"/><text class="m" x="270" y="112">×1</text>
+<text class="l" x="30" y="192">cost 11</text><rect class="res" x="190" y="164" width="120" height="50" rx="10"/><text class="m" x="330" y="192">×2</text>
+<text class="l" x="30" y="272">cost 12</text><rect class="res" x="190" y="244" width="240" height="50" rx="10"/><text class="m" x="450" y="272">×4</text>
+<text class="l" x="30" y="352">cost 13</text><rect class="bad" x="190" y="324" width="480" height="50" rx="10"/><text class="r" x="430" y="352" text-anchor="middle">×8</text>
+<text class="cap" x="360" y="438">cost를 1 올릴 때마다 시간이 2배, 공격 비용도 2배</text>
+</svg>

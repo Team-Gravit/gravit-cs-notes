@@ -1,0 +1,15 @@
+<svg width="720" height="520" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="30" width="640" height="104" rx="14"/><text class="t" x="360" y="68">URLSessionConfiguration</text><text class="ts" x="360" y="106" style="font-weight:500;fill:#555">타임아웃 · 헤더 · 캐시 · 쿠키</text>
+<line class="solid" x1="200" y1="136" x2="200" y2="196" marker-end="url(#k)"/><text class="l" x="218" y="172">설정을 받아 생성</text>
+<rect class="box" x="40" y="200" width="360" height="90" rx="14"/><text class="t" x="220" y="245">URLSession</text>
+<rect class="box" x="470" y="200" width="210" height="90" rx="14"/><text class="t" x="575" y="245">delegate</text>
+<line class="flow" x1="402" y1="245" x2="462" y2="245" marker-end="url(#p)"/>
+<text class="w" x="575" y="318" text-anchor="middle">인증 · 진행률 콜백</text>
+<line class="solid" x1="120" y1="292" x2="120" y2="372" marker-end="url(#k)"/>
+<line class="solid" x1="220" y1="292" x2="360" y2="372" marker-end="url(#k)"/>
+<line class="solid" x1="320" y1="292" x2="600" y2="372" marker-end="url(#k)"/>
+<rect class="box" x="10" y="376" width="220" height="96" rx="14"/><text class="t" x="120" y="408">dataTask</text><text class="ts" x="120" y="444" style="font-weight:500;fill:#555">메모리로 수신</text>
+<rect class="box" x="250" y="376" width="220" height="96" rx="14"/><text class="t" x="360" y="408">downloadTask</text><text class="ts" x="360" y="444" style="font-weight:500;fill:#555">파일로 저장</text>
+<rect class="box" x="490" y="376" width="220" height="96" rx="14"/><text class="t" x="600" y="408">uploadTask</text><text class="ts" x="600" y="444" style="font-weight:500;fill:#555">본문 업로드</text>
+<text class="cap" x="360" y="508">설정은 세션이 쥐고, 요청은 태스크가 보낸다</text>
+</svg>

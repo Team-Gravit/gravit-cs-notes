@@ -1,0 +1,8 @@
+<svg width="720" height="580" viewBox="0 0 720 580" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="40" y="20" width="640" height="76" rx="14"/><text class="t" x="360" y="58">잎의 일 n^(log_b a) 와 f(n) 비교</text>
+<line class="flow" x1="360" y1="98" x2="360" y2="126" marker-end="url(#p)"/>
+<rect class="box" x="40" y="130" width="640" height="98" rx="14"/><text class="ts" x="360" y="160">① 잎이 더 크다</text><text class="ts" x="360" y="198" style="fill:#1E8E4E">T(n) = Θ(n^(log_b a))</text>
+<rect class="box" x="40" y="244" width="640" height="98" rx="14"/><text class="ts" x="360" y="274">② 비슷하다</text><text class="ts" x="360" y="312" style="fill:#1E8E4E">T(n) = Θ(f(n) · log n)</text>
+<rect class="box" x="40" y="358" width="640" height="98" rx="14"/><text class="ts" x="360" y="388">③ f(n)이 더 크다 (정칙 조건)</text><text class="ts" x="360" y="426" style="fill:#1E8E4E">T(n) = Θ(f(n))</text>
+<text class="cap" x="360" y="518">더 큰 쪽이 전체 비용을 정한다</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg width="720" height="440" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="40" y="30" width="640" height="96" rx="14"/><text class="t" x="360" y="62">scope (일반 Job)</text><text class="ts" x="360" y="100" style="font-weight:500;fill:#555">③ Cancelled → 새 launch도 즉시 취소</text>
+<rect class="bad" x="40" y="260" width="200" height="96" rx="14"/><text class="t" x="140" y="292">launch A</text><text class="ts" x="140" y="330" style="font-weight:500;fill:#555">예외 발생</text>
+<rect class="ghost" x="260" y="260" width="200" height="96" rx="14"/><text class="t" x="360" y="292">launch B</text><text class="ts" x="360" y="330" style="font-weight:500;fill:#555">취소됨</text>
+<rect class="ghost" x="480" y="260" width="200" height="96" rx="14"/><text class="t" x="580" y="292">launch C</text><text class="ts" x="580" y="330" style="font-weight:500;fill:#555">취소됨</text>
+<line class="flowr" x1="140" y1="256" x2="140" y2="132" marker-end="url(#rd)"/><text class="r" x="154" y="200" style="paint-order:stroke;stroke:#fff;stroke-width:8px">① 부모 취소</text>
+<line class="flow" x1="360" y1="132" x2="360" y2="254" marker-end="url(#p)"/><text class="w" x="374" y="200" style="paint-order:stroke;stroke:#fff;stroke-width:8px">② 형제 취소</text>
+<line class="flow" x1="580" y1="132" x2="580" y2="254" marker-end="url(#p)"/>
+<text class="cap" x="360" y="406">한 자식의 예외가 부모를 거쳐 형제 전부를 취소한다</text>
+</svg>

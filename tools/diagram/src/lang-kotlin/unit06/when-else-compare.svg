@@ -1,0 +1,11 @@
+<svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① else가 있는 when</text>
+<rect class="box" x="40" y="62" width="640" height="70" rx="14"/><text class="t" x="360" y="97">새 하위 타입 Empty 추가</text>
+<line class="flow" x1="360" y1="136" x2="360" y2="198" marker-end="url(#p)"/><text class="w" x="380" y="174">컴파일 통과</text>
+<rect class="bad" x="40" y="204" width="640" height="70" rx="14"/><text class="t" x="360" y="239">Empty가 스피너로 처리됨</text>
+<text class="l" x="40" y="344" style="font-weight:700">② 하위 타입을 모두 적은 when</text>
+<rect class="box" x="40" y="362" width="640" height="70" rx="14"/><text class="t" x="360" y="397">새 하위 타입 Empty 추가</text>
+<line class="flow" x1="360" y1="436" x2="360" y2="498" marker-end="url(#p)"/><text class="w" x="380" y="474">컴파일 에러</text>
+<rect class="ok" x="40" y="504" width="640" height="70" rx="14"/><text class="t" x="360" y="539">누락한 분기를 바로 알려 줌</text>
+<text class="cap" x="360" y="626">else를 빼면 새 하위 타입을 컴파일러가 잡아 준다</text>
+</svg>

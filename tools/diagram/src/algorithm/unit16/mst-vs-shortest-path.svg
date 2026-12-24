@@ -1,0 +1,14 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="100" y1="250" x2="360" y2="90"/>
+<line class="solid" x1="360" y1="90" x2="620" y2="250"/>
+<line class="flow" x1="100" y1="250" x2="620" y2="250"/>
+<circle class="box" cx="100" cy="250" r="32"/><text class="t" x="100" y="250">A</text>
+<circle class="box" cx="360" cy="90" r="32"/><text class="t" x="360" y="90">B</text>
+<circle class="box" cx="620" cy="250" r="32"/><text class="t" x="620" y="250">C</text>
+<text class="l" x="196" y="150" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">3</text>
+<text class="l" x="524" y="150" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">3</text>
+<text class="w" x="360" y="296" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:10px">4</text>
+<line class="solid" x1="40" y1="365" x2="100" y2="365"/><text class="l" x="112" y="366" dominant-baseline="central">MST (합 3+3 = 6)</text>
+<line class="flow" x1="40" y1="415" x2="100" y2="415"/><text class="w" x="112" y="416" dominant-baseline="central">A에서 C로 가는 최단 경로 (4)</text>
+<text class="cap" x="360" y="478">MST 위의 A→C 경로는 6, 최단 경로는 4</text>
+</svg>

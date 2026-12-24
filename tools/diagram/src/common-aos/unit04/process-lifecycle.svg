@@ -1,0 +1,12 @@
+<svg width="720" height="690" viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="ok" x="130" y="30" width="460" height="80" rx="14"/><text class="t" x="360" y="70">포그라운드 프로세스</text>
+<line class="flow" x1="360" y1="112" x2="360" y2="164" marker-end="url(#p)"/><text class="w" x="380" y="140">홈으로 이동</text>
+<rect class="res" x="60" y="168" width="600" height="100" rx="14"/><text class="t" x="360" y="204">캐시 프로세스</text><text class="ts" x="360" y="240" style="font-weight:500;fill:#555">프로세스는 살아 있고 onStop 상태</text>
+<line class="flow" x1="185" y1="270" x2="185" y2="336" marker-end="url(#p)"/><text class="w" x="203" y="308">다시 열기</text>
+<line class="flowr" x1="520" y1="270" x2="520" y2="336" marker-end="url(#rd)"/><text class="r" x="502" y="308" text-anchor="end">메모리 부족</text>
+<rect class="ok" x="30" y="340" width="310" height="100" rx="14"/><text class="t" x="185" y="375">웜 스타트</text><text class="ts" x="185" y="411" style="font-weight:500;fill:#555">상태 그대로 복귀</text>
+<rect class="bad" x="350" y="340" width="340" height="100" rx="14"/><text class="t" x="520" y="375">LMK가 프로세스 종료</text><text class="ts" x="520" y="411" style="font-weight:500;fill:#555">onDestroy 호출 없음</text>
+<line class="flow" x1="520" y1="442" x2="520" y2="498" marker-end="url(#p)"/><text class="w" x="538" y="474">다시 열기</text>
+<rect class="box" x="350" y="502" width="340" height="100" rx="14"/><text class="t" x="520" y="537">콜드 스타트</text><text class="ts" x="520" y="573" style="font-weight:500;fill:#555">정적 변수 초기화</text>
+<text class="cap" x="360" y="650">캐시 상태에서는 시스템이 언제든 조용히 종료한다</text>
+</svg>

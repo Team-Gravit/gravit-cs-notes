@@ -1,0 +1,16 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="44" style="font-weight:700">① 만들 때: 부모 먼저</text>
+<rect class="res" x="40" y="66" width="260" height="80" rx="14"/><text class="ts" x="170" y="106">1. departments</text>
+<rect class="box" x="420" y="66" width="260" height="80" rx="14"/><text class="ts" x="550" y="106">2. students</text>
+<line class="flow" x1="304" y1="106" x2="412" y2="106" marker-end="url(#p)"/>
+<text class="l" x="40" y="214" style="font-weight:700">② 지울 때: 자식 먼저</text>
+<rect class="box" x="40" y="236" width="260" height="80" rx="14"/><text class="ts" x="170" y="276">1. students</text>
+<rect class="res" x="420" y="236" width="260" height="80" rx="14"/><text class="ts" x="550" y="276">2. departments</text>
+<line class="flow" x1="304" y1="276" x2="412" y2="276" marker-end="url(#p)"/>
+<text class="l" x="40" y="384" style="font-weight:700">③ 부모를 먼저 지우면</text>
+<rect class="res" x="40" y="406" width="260" height="80" rx="14"/><text class="ts" x="170" y="446">departments</text>
+<rect class="box" x="420" y="406" width="260" height="80" rx="14"/><text class="ts" x="550" y="446">students</text>
+<line class="solid" x1="416" y1="446" x2="308" y2="446" marker-end="url(#k)"/><text class="l" x="360" y="400" text-anchor="middle">참조</text>
+<rect class="bad" x="40" y="516" width="640" height="80" rx="14"/><text class="ts" x="360" y="556">DROP·TRUNCATE 오류</text>
+<text class="cap" x="360" y="632">삭제 순서는 생성 순서의 반대</text>
+</svg>

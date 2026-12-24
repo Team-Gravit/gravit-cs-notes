@@ -1,0 +1,9 @@
+<svg width="720" height="610" viewBox="0 0 720 610" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="36" style="font-weight:700">① 일반 OFFSET</text>
+<rect class="bad" x="40" y="56" width="640" height="110" rx="14"/><text class="ts" x="360" y="93">100,010행 모두 테이블에서 읽고</text><text class="ts" x="360" y="129">앞 100,000행은 버림</text>
+<text class="l" x="40" y="226" style="font-weight:700">② 지연 조인</text>
+<rect class="res" x="40" y="246" width="640" height="110" rx="14"/><text class="ts" x="360" y="283">서브쿼리: 인덱스만 훑어서</text><text class="ts" x="360" y="319">id 10개를 고른다</text>
+<line class="flow" x1="360" y1="360" x2="360" y2="444" marker-end="url(#p)"/><text class="w" x="385" y="410">그 id로 조인</text>
+<rect class="ok" x="40" y="450" width="640" height="110" rx="14"/><text class="ts" x="360" y="487">테이블에서는 10행만 읽는다</text><text class="ts" x="360" y="523">(앞 100,000행은 테이블을 안 읽음)</text>
+<text class="cap" x="360" y="596">건너뛰는 일은 인덱스 안에서만 한다</text>
+</svg>

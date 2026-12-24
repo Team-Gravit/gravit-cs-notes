@@ -1,0 +1,14 @@
+<svg width="720" height="746" viewBox="0 0 720 746" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="640" height="76" rx="14"/><text class="ts" x="360" y="68">① 파일 열기: open()</text>
+<line class="solid" x1="360" y1="108" x2="360" y2="136" marker-end="url(#k)"/>
+<rect class="res" x="40" y="142" width="640" height="76" rx="14"/><text class="ts" x="360" y="180">② defer 1 등록: close()</text>
+<line class="solid" x1="360" y1="220" x2="360" y2="248" marker-end="url(#k)"/>
+<rect class="bad" x="40" y="254" width="640" height="76" rx="14"/><text class="ts" x="360" y="292">③ work()가 에러를 throw</text>
+<line class="solid" x1="360" y1="332" x2="360" y2="360" marker-end="url(#k)"/>
+<rect class="ghost" x="40" y="366" width="640" height="76" rx="14"/><text class="ts" x="360" y="404">④ 이후 코드·defer 2 등록은 건너뜀</text>
+<line class="solid" x1="360" y1="444" x2="360" y2="472" marker-end="url(#k)"/>
+<rect class="ok" x="40" y="478" width="640" height="76" rx="14"/><text class="ts" x="360" y="516">⑤ 스코프 탈출 → defer 1만 실행</text>
+<line class="solid" x1="360" y1="556" x2="360" y2="584" marker-end="url(#k)"/>
+<rect class="box" x="40" y="590" width="640" height="76" rx="14"/><text class="ts" x="360" y="628">⑥ 에러가 catch·호출자로 전파</text>
+<text class="cap" x="360" y="708">등록된 defer만 실행되고, 순서는 등록의 역순</text>
+</svg>

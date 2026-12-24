@@ -1,0 +1,10 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① 락 없이 — 3개가 동시에 갱신</text>
+<rect class="bad" x="40" y="60" width="640" height="100" rx="14"/><text class="t" x="360" y="92">A · refresh(R1) 성공</text><text class="ts" x="360" y="132" style="font-weight:500;fill:#555">서버: R1 폐기, R2 발급</text>
+<rect class="bad" x="40" y="172" width="640" height="100" rx="14"/><text class="t" x="360" y="204">B · refresh(R1) 실패</text><text class="ts" x="360" y="244" style="font-weight:500;fill:#555">R1은 이미 폐기됨</text>
+<rect class="bad" x="40" y="284" width="640" height="100" rx="14"/><text class="t" x="360" y="316">C · refresh(R1) 실패</text><text class="ts" x="360" y="356" style="font-weight:500;fill:#555">갱신 실패 → 로그아웃</text>
+<text class="l" x="40" y="436" style="font-weight:700">② 락 + 재확인 — 갱신은 1번</text>
+<rect class="ok" x="40" y="456" width="640" height="100" rx="14"/><text class="t" x="360" y="488">A · 락 획득 → refresh(R1)</text><text class="ts" x="360" y="528" style="font-weight:500;fill:#555">T2·R2 저장, 락 해제</text>
+<rect class="ok" x="40" y="568" width="640" height="100" rx="14"/><text class="t" x="360" y="600">B · C · 락 대기 후 진입</text><text class="ts" x="360" y="640" style="font-weight:500;fill:#555">저장된 T2 ≠ 요청의 T1 → 갱신 생략</text>
+<text class="cap" x="360" y="724">락을 얻은 뒤 토큰이 이미 바뀌었는지 보고 갱신을 건너뛴다</text>
+</svg>

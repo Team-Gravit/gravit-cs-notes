@@ -1,0 +1,10 @@
+<svg width="720" height="560" viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="box" x="40" y="30" width="290" height="100" rx="14"/><text class="t" x="185" y="68">cart</text><text class="ts" x="185" y="104" style="font-weight:500;fill:#555">items 참조</text>
+<rect class="box" x="390" y="30" width="290" height="100" rx="14"/><text class="t" x="535" y="68">cart.copy()</text><text class="ts" x="535" y="104" style="font-weight:500;fill:#555">같은 참조를 복사</text>
+<line class="solid" x1="185" y1="134" x2="290" y2="246" marker-end="url(#k)"/>
+<line class="solid" x1="535" y1="134" x2="430" y2="246" marker-end="url(#k)"/>
+<rect class="res" x="150" y="250" width="420" height="100" rx="14"/><text class="t" x="360" y="288">MutableList 하나</text><text class="ts" x="360" y="324" style="font-weight:500;fill:#555">[사과, 배]</text>
+<line class="flowr" x1="360" y1="414" x2="360" y2="358" marker-end="url(#rd)"/>
+<rect class="bad" x="40" y="418" width="640" height="90" rx="14"/><text class="ts" x="360" y="463">한쪽에서 add → 양쪽이 같이 바뀜</text>
+<text class="cap" x="360" y="545">copy()는 프로퍼티 값(참조)만 복사하는 얕은 복사다</text>
+</svg>

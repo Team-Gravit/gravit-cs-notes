@@ -1,0 +1,10 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="bad" x="160" y="28" width="440" height="72" rx="14" style="stroke-dasharray:8 6"/><text class="ts" x="380" y="64">종료 조건이 없으면 계속 push</text>
+<rect class="ok" x="160" y="124" width="440" height="76" rx="14"/><text class="t" x="380" y="162">fact(1)  n=1</text>
+<rect class="res" x="160" y="214" width="440" height="76" rx="14"/><text class="t" x="380" y="252">fact(2)  n=2</text>
+<rect class="res" x="160" y="304" width="440" height="76" rx="14"/><text class="t" x="380" y="342">fact(3)  n=3</text>
+<rect class="res" x="160" y="394" width="440" height="76" rx="14"/><text class="t" x="380" y="432">main()</text>
+<text class="w" x="30" y="162">top ▶</text>
+<text class="l" x="360" y="508" text-anchor="middle">프레임 = 인자 · 지역변수 · 반환 주소</text>
+<text class="cap" x="360" y="560">호출마다 push, return마다 pop (LIFO)</text>
+</svg>
