@@ -1,0 +1,388 @@
+{
+  "note": "lang-kotlin/unit07",
+  "unit_id": 202,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "상속 방식과 클래스 위임 방식 CountingSet에서 addAll 호출 후 added 값을 예측할 수 있다",
+      "concepts": [
+        "클래스 위임",
+        "취약한 기반 클래스 문제"
+      ],
+      "facts": [
+        "F14",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "위임 객체의 자기 호출을 가로채야 하는지에 따라 상속과 클래스 위임 중 하나를 골라 판단할 수 있다",
+      "concepts": [
+        "클래스 위임",
+        "상속 대신 합성"
+      ],
+      "facts": [
+        "F16",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F15",
+        "F24",
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "접근자에서 field 대신 프로퍼티 이름을 쓸 때 StackOverflowError가 나는 이유를 설명할 수 있다",
+      "concepts": [
+        "backing field",
+        "프로퍼티 접근자"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F5"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "계산 프로퍼티에 비싼 계산이나 부수 효과가 있을 때의 문제를 판단하고 개선 방법을 고를 수 있다",
+      "concepts": [
+        "계산 프로퍼티",
+        "lazy"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F6"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "프로퍼티 위임이 getValue/setValue 호출로 컴파일되는 과정을 설명할 수 있다",
+      "concepts": [
+        "프로퍼티 위임",
+        "operator 함수"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F25",
+        "F45"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "변경 감지·유효성 검증·값 변환 요구에 맞게 observable, vetoable, setter 중 하나를 골라 판단할 수 있다",
+      "concepts": [
+        "observable 위임",
+        "vetoable 위임"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "lazy 초기화에서 예외 발생 시 동작과 스레드 안전 모드별 동작을 예측할 수 있다",
+      "concepts": [
+        "lazy",
+        "LazyThreadSafetyMode"
+      ],
+      "facts": [
+        "F31",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "observable·vetoable 위임 프로퍼티에 값을 대입했을 때 콜백 실행 시점에 따른 결과를 예측할 수 있다",
+      "concepts": [
+        "observable 위임",
+        "vetoable 위임"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F39"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Kotlin 프로퍼티는 호출 문법이 항상 obj.x이며, 접근자를 추가해도 호출부는 그대로다."
+    },
+    {
+      "id": "F2",
+      "text": "backing field는 필요할 때만 생성된다."
+    },
+    {
+      "id": "F3",
+      "text": "Kotlin 프로퍼티는 JVM에서 getter/setter 메서드 쌍으로 컴파일된다."
+    },
+    {
+      "id": "F4",
+      "text": "val은 getter만, var는 getter와 setter를 자동 생성한다."
+    },
+    {
+      "id": "F5",
+      "text": "backing field는 기본 접근자를 쓰거나 접근자 안에서 field를 참조할 때만 만들어진다."
+    },
+    {
+      "id": "F6",
+      "text": "field를 쓰지 않는 접근자만 있으면 프로퍼티에 저장 공간이 없다."
+    },
+    {
+      "id": "F7",
+      "text": "private set으로 setter 가시성만 좁히면 외부는 읽기만, 내부는 쓰기가 된다."
+    },
+    {
+      "id": "F8",
+      "text": "접근자 안에서 field 대신 프로퍼티 이름을 쓰면 저장 값이 아니라 getter/setter 호출이다."
+    },
+    {
+      "id": "F9",
+      "text": "get() = name.trim()처럼 getter에서 프로퍼티 이름을 쓰면 getter가 자기 자신을 다시 불러 무한 재귀가 되고 StackOverflowError로 끝난다."
+    },
+    {
+      "id": "F10",
+      "text": "backing field가 없는 계산 프로퍼티는 접근할 때마다 getter가 실행된다."
+    },
+    {
+      "id": "F11",
+      "text": "계산 프로퍼티의 계산 비용이 크면 호출할 때마다 반복된다."
+    },
+    {
+      "id": "F12",
+      "text": "계산 프로퍼티 getter에 부수 효과(저장·로깅)를 넣으면 읽기만 해도 상태가 바뀐다."
+    },
+    {
+      "id": "F13",
+      "text": "비싼 계산은 lazy로 캐시하고, 부수 효과는 함수로 분리한다."
+    },
+    {
+      "id": "F14",
+      "text": "class A(b: B) : I by b는 인터페이스 I의 모든 멤버 호출을 b에게 전달하라는 뜻이다."
+    },
+    {
+      "id": "F15",
+      "text": "클래스 위임에서는 컴파일러가 전달 메서드를 생성해 주므로 데코레이터·래퍼의 보일러플레이트가 사라진다."
+    },
+    {
+      "id": "F16",
+      "text": "기능을 덧붙이려고 상속을 쓰면 부모 구현의 내부 호출 방식에 종속된다."
+    },
+    {
+      "id": "F17",
+      "text": "HashSet의 addAll은 AbstractCollection.addAll을 물려받은 것이며, 원소마다 add를 호출한다."
+    },
+    {
+      "id": "F18",
+      "text": "상속 방식 CountingSet에서 addAll(listOf(1, 2, 3))을 호출하면 오버라이드한 addAll이 3을 더하고 부모 addAll이 부른 add가 3을 더 보태 added가 6이 된다."
+    },
+    {
+      "id": "F19",
+      "text": "위임 방식 CountingSet에서 addAll(listOf(1, 2, 3))을 호출하면 added는 3이다."
+    },
+    {
+      "id": "F20",
+      "text": "상속에서는 부모 안의 this.add() 호출이 오버라이드한 add를 탄다."
+    },
+    {
+      "id": "F21",
+      "text": "위임에서는 inner가 래퍼의 존재를 모르므로 자기 add만 부른다."
+    },
+    {
+      "id": "F22",
+      "text": "위임 클래스에서 오버라이드한 멤버는 위임 객체의 다른 멤버에서 호출되지 않는다."
+    },
+    {
+      "id": "F23",
+      "text": "위임은 취약한 기반 클래스 문제를 피하지만, 위임 객체의 자기 호출까지 가로채고 싶다면 위임이 답이 아니다."
+    },
+    {
+      "id": "F24",
+      "text": "위임 클래스에서 오버라이드한 멤버는 직접 구현이 쓰이고, 나머지는 컴파일러가 생성한 전달 메서드가 inner를 호출한다."
+    },
+    {
+      "id": "F25",
+      "text": "프로퍼티 위임은 접근자 로직의 재사용 수단이다."
+    },
+    {
+      "id": "F26",
+      "text": "val x: T by delegate에서 x를 읽으면 delegate.getValue()가, 쓰면 setValue()가 호출된다."
+    },
+    {
+      "id": "F27",
+      "text": "컴파일러는 위임 객체를 숨은 필드(prop$delegate)에 보관하고, 접근자가 그 객체에 전달하도록 코드를 생성한다."
+    },
+    {
+      "id": "F28",
+      "text": "getValue/setValue는 operator 함수이며, 시그니처만 맞으면 어떤 클래스든 위임 객체가 될 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "thisRef는 프로퍼티를 가진 객체(확장 프로퍼티면 확장 대상)이고, 그 타입이나 상위 타입으로 받아야 한다."
+    },
+    {
+      "id": "F30",
+      "text": "property 인자는 이름·타입을 담은 KProperty<*>이며, 이 덕분에 위임 객체가 프로퍼티 이름을 알 수 있다."
+    },
+    {
+      "id": "F31",
+      "text": "lazy { }는 val용 위임으로, 최초 접근 시 한 번 계산하고 캐시한다."
+    },
+    {
+      "id": "F32",
+      "text": "Delegates.observable은 var용 위임으로, 값을 저장한 뒤 콜백(property, old, new)을 호출한다."
+    },
+    {
+      "id": "F33",
+      "text": "Delegates.vetoable은 var용 위임으로, 저장 전에 콜백을 호출하고 false를 반환하면 변경을 거부한다."
+    },
+    {
+      "id": "F34",
+      "text": "Delegates.notNull()은 var용 위임으로, 초기화 전에 읽으면 예외가 나며 lateinit을 못 쓰는 Int 등에 쓴다."
+    },
+    {
+      "id": "F35",
+      "text": "Delegates.notNull()은 T : Any로 선언되어 Int 같은 타입에도 쓸 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "다른 프로퍼티(::prop)에 위임하면 접근을 그 프로퍼티로 전달하며 $delegate 필드를 만들지 않는다. 이름 변경 시 하위 호환(@Deprecated)에 쓴다."
+    },
+    {
+      "id": "F37",
+      "text": "observable은 저장 후 콜백을 호출하므로 값 변환이 불가능하고, setter 직접 작성은 field = value.trim()처럼 변환이 가능하다."
+    },
+    {
+      "id": "F38",
+      "text": "observable은 이전 값을 콜백 인자 old로 제공하고, setter 직접 작성은 val old = field로 직접 보관해야 한다."
+    },
+    {
+      "id": "F39",
+      "text": "observable 콜백 안에서 같은 프로퍼티에 다시 대입하면 콜백이 또 호출되며, 조건 없이 대입하면 무한 재귀(StackOverflowError)다."
+    },
+    {
+      "id": "F40",
+      "text": "observable 콜백에서 재대입이 꼭 필요하면 if (new < 0) count = 0처럼 다음 호출에서 조건이 거짓이 되게 하고, 값을 바꾸려는 목적이면 vetoable이나 setter로 옮긴다."
+    },
+    {
+      "id": "F41",
+      "text": "변환이 필요하면 setter, 같은 감지 로직을 여러 프로퍼티에 쓰면 위임이 맞다."
+    },
+    {
+      "id": "F42",
+      "text": "Map 위임은 프로퍼티 이름을 키로 맵에서 읽고 쓴다. val은 읽기 전용 Map으로, var는 MutableMap으로 위임할 수 있다."
+    },
+    {
+      "id": "F43",
+      "text": "Map 위임에서 키가 없으면 접근 시 NoSuchElementException이 나며, withDefault로 만든 맵은 기본값을 제공한다."
+    },
+    {
+      "id": "F44",
+      "text": "Map 위임에서 값 타입이 선언과 다르면 컴파일러가 맵 값 타입을 검증하지 못해 런타임에야 드러난다."
+    },
+    {
+      "id": "F45",
+      "text": "lazy 함수는 Lazy<T> 객체를 반환하고, Lazy<T>가 getValue를 제공해 위임 대상이 된다."
+    },
+    {
+      "id": "F46",
+      "text": "lazy의 람다가 예외를 던지면 값이 저장되지 않아 상태가 초기화 전에 머물고, 다음 접근에서 람다를 다시 실행한다."
+    },
+    {
+      "id": "F47",
+      "text": "LazyThreadSafetyMode의 기본값은 SYNCHRONIZED이며, 락으로 한 스레드만 초기화하고 모든 스레드가 같은 값을 본다."
+    },
+    {
+      "id": "F48",
+      "text": "PUBLICATION 모드는 여러 스레드가 초기화 람다를 각자 실행할 수 있으나 계산된 값 중 하나만 채택되어 모든 스레드가 같은 값을 본다."
+    },
+    {
+      "id": "F49",
+      "text": "NONE 모드는 락이 없어 여러 스레드가 접근하면 동작이 정해져 있지 않으며, 한 스레드에서만 접근이 확실할 때 쓴다."
+    },
+    {
+      "id": "F50",
+      "text": "실패할 수 있는 외부 호출(네트워크·파일)을 lazy 안에 두면 접근할 때마다 같은 실패를 반복한다."
+    },
+    {
+      "id": "F51",
+      "text": "lateinit은 var에만 쓰고 외부에서 초기화하며, 기본 타입은 쓸 수 없고 커스텀 getter/setter도 둘 수 없다."
+    },
+    {
+      "id": "F52",
+      "text": "lateinit 프로퍼티를 초기화 전에 읽으면 UninitializedPropertyAccessException이 난다."
+    },
+    {
+      "id": "F53",
+      "text": "lazy는 val 전용이고 프로퍼티가 스스로 초기화한다."
+    },
+    {
+      "id": "F54",
+      "text": "ReadOnlyProperty·ReadWriteProperty 인터페이스를 구현하면 getValue/setValue 시그니처 실수를 컴파일러가 잡아 준다."
+    },
+    {
+      "id": "F55",
+      "text": "위임 객체가 property.name을 받으므로 하나의 클래스가 프로퍼티마다 다르게 동작할 수 있다."
+    },
+    {
+      "id": "F56",
+      "text": "읽기 전용 위임은 ReadOnlyProperty { thisRef, prop -> ... }처럼 람다로 만들 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "provideDelegate를 정의하면 프로퍼티가 초기화될 때 한 번 호출되어, 위임 객체를 만들기 전에 이름 검증이나 등록을 할 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O8"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O6",
+        "accept": true,
+        "reason": "observable(저장 후 콜백)과 vetoable(저장 전 콜백, false면 거부)의 동작 예측은 노트에 근거가 있는 표준 위임의 핵심이며, 위임을 고르는 O6과는 문제 유형이 달라 O6을 넓히지 않고 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "d84e970dfb5131a5"
+}

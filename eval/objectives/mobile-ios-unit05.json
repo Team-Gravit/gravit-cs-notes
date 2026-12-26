@@ -1,0 +1,424 @@
+{
+  "note": "mobile-ios/unit05",
+  "unit_id": 181,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "UIKit과 SwiftUI를 잇는 브리지 도구를 연결 방향과 대상 단위(뷰·뷰 컨트롤러)에 따라 구분할 수 있다.",
+      "concepts": [
+        "UIKit-SwiftUI 상호운용"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F25"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "UIViewRepresentable 생명주기 메서드의 호출 시점과 역할을 구분할 수 있다.",
+      "concepts": [
+        "UIViewRepresentable 생명주기"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F9",
+        "F12",
+        "F20"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Coordinator가 필요한 이유와 SwiftUI↔UIKit 데이터 전달 방향을 설명할 수 있다.",
+      "concepts": [
+        "Coordinator",
+        "데이터 흐름 방향"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F4"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "updateUIView를 멱등하게 작성해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "멱등한 갱신"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F14",
+        "F11"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "updateUIView 안에서 Binding을 직접 쓸 때의 문제와 올바른 대안을 판단할 수 있다.",
+      "concepts": [
+        "뷰 갱신 중 상태 변경"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F13",
+        "F6"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "타이머·옵저버를 쓰는 Representable에서 정리를 dismantleUIView에 두어야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "리소스 정리",
+        "dismantleUIView"
+      ],
+      "facts": [
+        "F9",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Representable과 HostingController에서 크기를 누가 어떻게 정하는지 설명하고 sizingOptions를 고를 수 있다.",
+      "concepts": [
+        "SwiftUI 크기 제안",
+        "sizingOptions"
+      ],
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F8",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "UIKit 앱에 SwiftUI 화면·셀을 붙이는 올바른 방법을 상황에 맞게 비교해 고를 수 있다.",
+      "concepts": [
+        "UIHostingController",
+        "UIHostingConfiguration"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F37",
+        "F38",
+        "F39",
+        "F3",
+        "F49",
+        "F47",
+        "F48",
+        "F50",
+        "F51"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "UIHostingController를 자식 뷰 컨트롤러로 붙이는 코드가 컨테이너 계약을 지키는지 판단할 수 있다.",
+      "concepts": [
+        "UIHostingController",
+        "뷰 컨트롤러 컨테인먼트"
+      ],
+      "facts": [
+        "F25",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "UIKit에서 호스팅한 SwiftUI 화면에 상태·모델·환경값을 전달하는 올바른 방법을 판단할 수 있다.",
+      "concepts": [
+        "UIHostingController",
+        "상태 전달"
+      ],
+      "facts": [
+        "F26",
+        "F46",
+        "F56"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "UIViewRepresentable은 UIKit 뷰를 SwiftUI 안에 넣는 도구이고, UIHostingController는 SwiftUI 뷰를 UIKit 안에 넣는 도구다."
+    },
+    {
+      "id": "F2",
+      "text": "UIViewControllerRepresentable은 뷰 컨트롤러 단위(UIImagePickerController 등)를 SwiftUI에 넣을 때 쓰며, 메서드 이름만 makeUIViewController·updateUIViewController로 바뀌고 구조는 같다."
+    },
+    {
+      "id": "F3",
+      "text": "UIHostingConfiguration(iOS 16+)은 기존 UIKit 앱의 셀에 SwiftUI를 도입하는 데 쓴다."
+    },
+    {
+      "id": "F4",
+      "text": "makeCoordinator()는 가장 먼저, makeUIView보다 앞서 호출되며 델리게이트·타깃 액션을 받을 브리지 객체를 만든다."
+    },
+    {
+      "id": "F5",
+      "text": "makeUIView(context:)는 뷰가 처음 만들어질 때 호출되어 UIView 생성, 델리게이트 연결, 초기 설정을 한다."
+    },
+    {
+      "id": "F6",
+      "text": "updateUIView(_:context:)는 생성 직후 호출되고, 이후 SwiftUI가 뷰를 갱신할 때마다 호출된다."
+    },
+    {
+      "id": "F7",
+      "text": "updateUIView는 SwiftUI 상태를 UIView에 멱등하게 반영해야 한다."
+    },
+    {
+      "id": "F8",
+      "text": "sizeThatFits(_:uiView:context:)(iOS 16+)는 레이아웃 중 제안 크기를 바꿔 가며 여러 번 호출될 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "dismantleUIView(_:coordinator:)는 뷰 제거 직전에 호출되는 static 메서드로, 옵저버 해제·타이머 중지 등 정리를 한다."
+    },
+    {
+      "id": "F10",
+      "text": "UIKit의 델리게이트·타깃 액션은 참조 타입(NSObject)이 받아야 하므로, 구조체인 Representable 대신 Coordinator 클래스가 받는다."
+    },
+    {
+      "id": "F11",
+      "text": "Representable은 값 타입이라 프로퍼티에 둔 값이 갱신 사이에 유지된다고 기대할 수 없으며, 유지할 값은 Coordinator나 @State에 둔다."
+    },
+    {
+      "id": "F12",
+      "text": "Coordinator는 makeUIView보다 먼저 만들어지고 이후 메서드에 context.coordinator로 전달된다."
+    },
+    {
+      "id": "F13",
+      "text": "SwiftUI → UIKit 데이터 전달은 updateUIView로, UIKit → SwiftUI 전달은 Coordinator가 Binding·클로저로 한다."
+    },
+    {
+      "id": "F14",
+      "text": "updateUIView에서 매번 무조건 값을 대입하면 UITextField 커서가 튀거나 WKWebView가 같은 페이지를 다시 로드한다."
+    },
+    {
+      "id": "F15",
+      "text": "SwiftUI는 부모가 크기를 제안하고 자식이 선택하며, Representable은 sizeThatFits로 크기를 고른다."
+    },
+    {
+      "id": "F16",
+      "text": "sizeThatFits가 nil을 반환하면 시스템의 기본 크기 알고리즘을 쓴다."
+    },
+    {
+      "id": "F17",
+      "text": "UIKit의 intrinsicContentSize는 폭을 입력받지 않고 값 하나만 내므로, 폭에 따라 높이가 달라지는 뷰(여러 줄 레이블)는 폭 제안을 받아 높이를 계산해야 한다."
+    },
+    {
+      "id": "F18",
+      "text": "center·bounds·frame·transform은 SwiftUI가 전적으로 제어하며, 직접 설정하면 정의되지 않은 동작이다."
+    },
+    {
+      "id": "F19",
+      "text": "Representable의 크기를 바꾸려면 sizeThatFits나 SwiftUI 쪽 .frame·.fixedSize를 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "dismantleUIView는 static이라 인스턴스 값에 접근할 수 없고 UIView와 Coordinator를 인자로 받는다."
+    },
+    {
+      "id": "F21",
+      "text": "Timer.scheduledTimer(timeInterval:target:...)는 타깃(Coordinator)을 invalidate할 때까지 강하게 붙든다."
+    },
+    {
+      "id": "F22",
+      "text": "타이머가 살아 있으면 Coordinator가 해제되지 않아 deinit이 호출되지 않으므로, 정리를 deinit에 맡기면 안 된다."
+    },
+    {
+      "id": "F23",
+      "text": "정리를 빠뜨리면 뷰가 사라진 뒤에도 타이머가 돌고, 화면에 들어올 때마다 옵저버가 하나씩 더 등록되어 같은 이벤트가 중복 처리된다."
+    },
+    {
+      "id": "F24",
+      "text": "해제 여부는 Coordinator의 deinit에 로그를 찍어 확인한다."
+    },
+    {
+      "id": "F25",
+      "text": "UIHostingController는 SwiftUI 뷰를 루트로 가지는 UIViewController다."
+    },
+    {
+      "id": "F26",
+      "text": "상태가 바뀔 때마다 새 HostingController를 만들어 교체하면 화면이 쌓이거나 SwiftUI 상태가 초기화되므로, 하나를 두고 rootView나 관찰 객체를 갱신한다."
+    },
+    {
+      "id": "F27",
+      "text": "HostingController를 자식 VC로 붙일 때는 addChild → addSubview → didMove(toParent:) 순서를 지킨다."
+    },
+    {
+      "id": "F28",
+      "text": "컨트롤러와 뷰를 떼어 놓으면 툴바·키보드 단축키·UIViewControllerRepresentable 기반 뷰가 동작하지 않을 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "addChild 계약을 어기면 화면 회전·세이프 에어리어·viewWillAppear 전달이 깨진다."
+    },
+    {
+      "id": "F30",
+      "text": "호스팅 뷰는 Auto Layout이 정한 프레임이 SwiftUI의 제안 크기가 된다."
+    },
+    {
+      "id": "F31",
+      "text": "콘텐츠 크기가 바뀌어도 기본 설정에서는 UIKit에 자동 반영되지 않으며, sizingOptions(iOS 16+)로 알려야 하고 기본값은 빈 집합이다."
+    },
+    {
+      "id": "F32",
+      "text": "sizingOptions에 .intrinsicContentSize를 주면 콘텐츠의 ideal size가 바뀔 때 intrinsic content size를 무효화하며, Auto Layout 안의 가변 높이 뷰에 쓴다."
+    },
+    {
+      "id": "F33",
+      "text": "sizingOptions에 .preferredContentSize를 주면 ideal size를 preferredContentSize에 반영하며, 팝오버·시트에 쓴다."
+    },
+    {
+      "id": "F34",
+      "text": "한 번만 크기를 물어볼 때는 sizeThatFits(in:)을 쓴다."
+    },
+    {
+      "id": "F35",
+      "text": "세이프 에어리어는 호스팅 콘텐츠에 기본(.all)으로 적용되므로 UIKit 쪽 제약과 겹치지 않는지 확인한다."
+    },
+    {
+      "id": "F36",
+      "text": "iOS 16.4+ safeAreaRegions를 []로 하면 해당 영역이 SwiftUI 레이아웃에서 제외된다."
+    },
+    {
+      "id": "F37",
+      "text": "UIHostingConfiguration은 컨트롤러 없이 셀이 호스팅하며 self-resizing이 기본으로 켜져 있고 셀 콘텐츠만 크기에 영향을 준다."
+    },
+    {
+      "id": "F38",
+      "text": "셀 안의 UIHostingController는 기본 sizingOptions가 비어 있어 콘텐츠 크기 변화가 intrinsic content size에 자동 반영되지 않아 셀 높이가 어긋날 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "셀 안의 UIHostingController는 재사용 때마다 addChild·제거를 직접 관리해야 한다."
+    },
+    {
+      "id": "F40",
+      "text": "UIKit은 뷰 수명을 개발자가 생성·보관·해제하고, SwiftUI는 프레임워크가 정체성 기준으로 관리한다."
+    },
+    {
+      "id": "F41",
+      "text": "UIKit의 갱신 트리거는 명령형 호출이고, SwiftUI는 상태 변경에 따른 body 재평가다."
+    },
+    {
+      "id": "F42",
+      "text": "UIKit 객체가 SwiftUI 뷰를 클로저로 강하게 붙들면 누수와 오래된 상태 참조가 생기므로 클로저에서 [weak self]를 쓴다."
+    },
+    {
+      "id": "F43",
+      "text": "updateUIView 안에서 Binding에 값을 쓰면 'Modifying state during view update' 경고와 함께 정의되지 않은 동작이 된다."
+    },
+    {
+      "id": "F44",
+      "text": "UIKit → SwiftUI 방향의 값 쓰기는 델리게이트·액션 콜백(Coordinator)에서 해야 한다."
+    },
+    {
+      "id": "F45",
+      "text": "갱신 중 상태를 꼭 바꿔야 하면 DispatchQueue.main.async 또는 Task { @MainActor in ... }로 다음 런루프로 미룬다."
+    },
+    {
+      "id": "F46",
+      "text": "UIHostingController로 UIKit을 한 번 거치면 SwiftUI 환경 체인이 끊기므로, rootView에 .environment(...)·.environmentObject(...)를 다시 붙여 주입한다."
+    },
+    {
+      "id": "F47",
+      "text": "내비게이션 바·뒤로 가기·타이틀은 스택 하나가 소유하게 하는 것이 원칙이며, 스택이 둘이면 바·제스처·타이틀이 따로 움직인다."
+    },
+    {
+      "id": "F48",
+      "text": "UINavigationController에 push한 호스팅 화면 안에는 NavigationStack을 또 만들지 않는다."
+    },
+    {
+      "id": "F49",
+      "text": "NavigationStack에서 UIKit 화면으로 이동할 때는 UIViewControllerRepresentable로 감싸 navigationDestination 목적지로 쓴다."
+    },
+    {
+      "id": "F50",
+      "text": "UIKit 방식의 present가 필요한 경우에도 .sheet·.fullScreenCover 같은 SwiftUI 프레젠테이션을 우선 고려한다."
+    },
+    {
+      "id": "F51",
+      "text": "SwiftUI 뷰가 UIKit 내비게이션 컨트롤러를 직접 호출하면 뷰가 특정 UIKit 객체에 묶이므로, 화면 전환은 흐름을 소유한 Coordinator에 맡기고 뷰는 클로저로 이벤트만 내보낸다."
+    },
+    {
+      "id": "F52",
+      "text": "기존 UIKit 앱에 새 화면을 추가할 때는 화면 단위로 UIHostingController를 쓰고 흐름은 기존 Coordinator를 유지한다."
+    },
+    {
+      "id": "F53",
+      "text": "SwiftUI 앱에서 웹뷰·지도·카메라가 필요하면 UIViewRepresentable + Coordinator를 쓰고 갱신은 멱등하게 한다."
+    },
+    {
+      "id": "F54",
+      "text": "테이블/컬렉션 셀 내부만 SwiftUI로 만들 때는 UIHostingConfiguration(iOS 16+)을 쓴다."
+    },
+    {
+      "id": "F55",
+      "text": "매우 큰 목록·복잡한 제스처·정밀 스크롤 제어가 필요하면 UIKit 컴포넌트를 유지하고 SwiftUI는 셀 내용만 담당한다."
+    },
+    {
+      "id": "F56",
+      "text": "양쪽에서 같은 모델을 공유할 때는 @Observable/ObservableObject 객체를 한 곳이 소유하고 참조로 전달한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "자식 VC 계약과 HostingController의 상태 갱신·환경 주입·모델 공유는 SwiftUI를 UIKit에 넣는 방향의 본론인데 기존 목표의 사실에 연결되어 있지 않아, 붙이기 계약과 상태 전달을 두 목표로 더한다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "노트가 뷰 단위와 뷰 컨트롤러 단위의 Representable을 나눠 설명하고 같은 도구 구분 유형의 문제로 확인되므로, O1을 대상 단위 구분까지 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "43edc4151665776a"
+}

@@ -1,0 +1,432 @@
+{
+  "note": "lang-typescript/unit05",
+  "unit_id": 209,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "주어진 타입 정의가 interface로 가능한지 type으로만 가능한지 구분할 수 있다",
+      "concepts": [
+        "인터페이스와 타입 별칭",
+        "표현 범위"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F7",
+        "F8",
+        "F9",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F5"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "호환되지 않는 프로퍼티가 겹치는 확장에서 interface extends와 type &가 오류를 드러내는 시점을 비교할 수 있다",
+      "concepts": [
+        "교차 타입",
+        "인터페이스 확장"
+      ],
+      "facts": [
+        "F10",
+        "F27",
+        "F28",
+        "F31",
+        "F45",
+        "F14"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "합성 코드에서 never가 나오는 원인을 교차 타입의 프로퍼티 충돌로 설명할 수 있다",
+      "concepts": [
+        "교차 타입",
+        "never"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "같은 이름을 두 번 선언했을 때 interface와 type의 결과를 예측할 수 있다",
+      "concepts": [
+        "선언 병합"
+      ],
+      "facts": [
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F9",
+        "F63",
+        "F38"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "라이브러리·전역 타입에 필드를 추가하는 올바른 방법을 판단할 수 있다",
+      "concepts": [
+        "선언 병합",
+        "모듈 보강"
+      ],
+      "facts": [
+        "F2",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F59",
+        "F9"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "age?: number와 age: number | undefined가 허용하는 값의 차이를 구분할 수 있다",
+      "concepts": [
+        "선택적 프로퍼티"
+      ],
+      "facts": [
+        "F16",
+        "F18",
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "readonly가 막는 것과 막지 못하는 것을 설명할 수 있다",
+      "concepts": [
+        "readonly"
+      ],
+      "facts": [
+        "F17",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "implements를 쓴 클래스 코드에서 컴파일러가 검사하는 결과를 예측할 수 있다",
+      "concepts": [
+        "implements"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F56"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "상황에 맞게 implements 인터페이스와 extends 추상 클래스를 비교해 고를 수 있다",
+      "concepts": [
+        "implements",
+        "추상 클래스"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F55"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "interface와 type은 대부분 바꿔 쓸 수 있지만 라이브러리 타입에 필드를 덧붙일 때와 유니온·튜플·타입 연산 결과에 이름을 붙일 때 갈린다."
+    },
+    {
+      "id": "F2",
+      "text": "라이브러리가 선언한 타입에 내 필드를 덧붙이는 방법은 같은 이름의 interface를 다시 선언하는 선언 병합뿐이다."
+    },
+    {
+      "id": "F3",
+      "text": "유니온·튜플·타입 연산 결과에 이름을 붙이는 것은 type만 할 수 있다."
+    },
+    {
+      "id": "F4",
+      "text": "구조가 같으면 interface로 정의한 타입과 type으로 정의한 타입은 서로 대입할 수 있다(구조적 타이핑)."
+    },
+    {
+      "id": "F5",
+      "text": "interface와 type 모두 객체·함수 타입, 제네릭, readonly, 선택적 프로퍼티(?), 인덱스 시그니처를 표현할 수 있다."
+    },
+    {
+      "id": "F6",
+      "text": "interface와 type 모두 런타임 코드로 남지 않는다(타입 소거)."
+    },
+    {
+      "id": "F7",
+      "text": "유니온·교차·튜플·원시 타입 별칭은 type만 가능하고 interface로는 불가능하다."
+    },
+    {
+      "id": "F8",
+      "text": "매핑·조건부·템플릿 리터럴 타입은 type만 가능하고 interface로는 불가능하다."
+    },
+    {
+      "id": "F9",
+      "text": "선언 병합은 interface만 가능하고 type은 불가능하다."
+    },
+    {
+      "id": "F10",
+      "text": "확장은 interface가 extends로, type은 &(교차 타입)로 한다."
+    },
+    {
+      "id": "F11",
+      "text": "interface X { ... }는 =로 타입 식을 받지 않고 중괄호 안에 멤버를 선언한다. 그래서 interface Bad = string | number는 오류다."
+    },
+    {
+      "id": "F12",
+      "text": "type X = ...의 우변에는 타입 식을 쓸 수 있고 별칭은 그 식에 이름을 붙일 뿐이다."
+    },
+    {
+      "id": "F13",
+      "text": "interface도 Pick, Partial 같은 타입 연산의 입력으로 쓸 수 있고, 연산 결과는 type으로 나온다."
+    },
+    {
+      "id": "F14",
+      "text": "interface는 멤버를 정적으로 알 수 있는 객체 타입만 extends할 수 있고, 유니온 타입은 extends할 수 없어 오류가 난다."
+    },
+    {
+      "id": "F15",
+      "text": "유니온을 포함한 합성은 type과 &로 해야 한다."
+    },
+    {
+      "id": "F16",
+      "text": "?는 프로퍼티가 없어도 된다는 뜻이며, 읽으면 T | undefined가 된다."
+    },
+    {
+      "id": "F17",
+      "text": "readonly는 프로퍼티 대입을 금지한다."
+    },
+    {
+      "id": "F18",
+      "text": "age?: number는 키 자체를 생략할 수 있다."
+    },
+    {
+      "id": "F19",
+      "text": "age: number | undefined는 키를 반드시 적어야 하고 값만 undefined일 수 있다."
+    },
+    {
+      "id": "F20",
+      "text": "exactOptionalPropertyTypes를 켜면 age?: number에 undefined를 대입하는 것도 오류가 된다."
+    },
+    {
+      "id": "F21",
+      "text": "exactOptionalPropertyTypes를 켠 상태에서 undefined도 허용하려면 age?: number | undefined로 적는다."
+    },
+    {
+      "id": "F22",
+      "text": "readonly는 컴파일 타임에만 작동하고 JS 출력에는 흔적이 없다."
+    },
+    {
+      "id": "F23",
+      "text": "타입 호환성 검사는 readonly 여부를 보지 않으므로 readonly 프로퍼티 타입에 writable 객체를 대입할 수 있고, 별칭을 통해 값이 바뀔 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "타입 단언이나 any로 readonly를 우회할 수 있다."
+    },
+    {
+      "id": "F25",
+      "text": "readonly는 프로퍼티 재대입만 막고 내부 객체의 변경은 막지 못한다."
+    },
+    {
+      "id": "F26",
+      "text": "readonly를 런타임에도 막으려면 Object.freeze 같은 별도 수단이 필요하다."
+    },
+    {
+      "id": "F27",
+      "text": "같은 이름의 프로퍼티가 호환되지 않는 타입으로 겹칠 때 interface extends는 확장하는 선언에서 바로 오류를 낸다."
+    },
+    {
+      "id": "F28",
+      "text": "같은 이름의 프로퍼티가 호환되지 않는 타입으로 겹칠 때 type &는 선언을 통과시키고 값을 쓰는 곳에서 never 오류로 나타난다."
+    },
+    {
+      "id": "F29",
+      "text": "교차 타입에서 충돌한 프로퍼티의 타입은 never로 계산될 수 있다(string & number = never)."
+    },
+    {
+      "id": "F30",
+      "text": "리터럴 타입으로 구분되는 판별 프로퍼티가 충돌하면 교차 타입 전체가 never로 줄어든다(TS 3.9부터)."
+    },
+    {
+      "id": "F31",
+      "text": "교차 타입의 충돌은 사용 시점에 발견되고 메시지가 'never에 대입할 수 없다'는 식이라 원인을 찾기 어렵다."
+    },
+    {
+      "id": "F32",
+      "text": "합성 코드에서 정체불명의 never가 나오면 교차 타입의 프로퍼티 충돌을 먼저 의심한다."
+    },
+    {
+      "id": "F33",
+      "text": "같은 이름의 interface를 여러 번 선언하면 하나로 합쳐진다."
+    },
+    {
+      "id": "F34",
+      "text": "type 별칭을 같은 이름으로 두 번 선언하면 중복 식별자 오류다."
+    },
+    {
+      "id": "F35",
+      "text": "병합 시 프로퍼티는 합집합이 되며, 같은 이름의 프로퍼티는 타입이 같아야 하고 다르면 오류다."
+    },
+    {
+      "id": "F36",
+      "text": "병합 시 같은 이름의 메서드는 오버로드로 쌓이고 나중에 선언된 쪽이 앞에 온다."
+    },
+    {
+      "id": "F37",
+      "text": "병합 시 매개변수가 문자열 리터럴 하나인 시그니처는 오버로드 맨 위로 올라간다."
+    },
+    {
+      "id": "F38",
+      "text": "선언 병합은 같은 스코프(모듈 또는 전역)에서만 일어난다."
+    },
+    {
+      "id": "F39",
+      "text": "모듈 파일에서 전역 타입을 확장하려면 declare global { ... }가 필요하다."
+    },
+    {
+      "id": "F40",
+      "text": "스크립트 파일에서 interface Window를 선언하면 lib.dom.d.ts의 Window와 병합된다."
+    },
+    {
+      "id": "F41",
+      "text": "declare module로 라이브러리 interface를 확장하는 형태를 모듈 보강(Module Augmentation)이라 한다."
+    },
+    {
+      "id": "F42",
+      "text": "선언 병합은 라이브러리 사용자가 타입을 확장하는 공식 통로이며, Express의 Request, Vue의 ComponentCustomProperties, styled-components의 DefaultTheme가 interface로 선언된 예다."
+    },
+    {
+      "id": "F43",
+      "text": "내 타입이 외부에서 몰래 바뀌는 것을 막고 싶다면 type 별칭이 안전하다."
+    },
+    {
+      "id": "F44",
+      "text": "interface 사이의 타입 관계는 캐시되지만 교차 타입은 전체로는 캐시되지 않는다."
+    },
+    {
+      "id": "F45",
+      "text": "interface는 충돌을 탐지하는 하나의 평평한 객체 타입을 만들어 TypeScript 위키 성능 가이드가 extends를 교차 타입보다 권장한다."
+    },
+    {
+      "id": "F46",
+      "text": "interface는 암시적 인덱스 시그니처가 없어 Record<string, unknown>에 대입할 수 없다."
+    },
+    {
+      "id": "F47",
+      "text": "객체 리터럴 타입 별칭은 암시적 인덱스 시그니처가 있어 Record<string, unknown>에 대입할 수 있다."
+    },
+    {
+      "id": "F48",
+      "text": "interface가 Record<string, unknown>에 대입되지 않는 이유는 다른 파일에서 병합되어 호환되지 않는 프로퍼티가 추가될 수 있기 때문이다."
+    },
+    {
+      "id": "F49",
+      "text": "class C implements I는 클래스가 I의 모양을 만족하는지 검사하며, 만족하지 않으면 클래스 선언에서 오류가 난다."
+    },
+    {
+      "id": "F50",
+      "text": "implements 대상은 interface와 객체 타입 별칭이며, 유니온 별칭은 implements할 수 없다(TS2422)."
+    },
+    {
+      "id": "F51",
+      "text": "implements는 검사만 하고 클래스의 타입을 바꾸지 않으며, 인터페이스의 선택적 프로퍼티가 클래스에 생기지 않는다."
+    },
+    {
+      "id": "F52",
+      "text": "implements는 컴파일 후 흔적이 남지 않는다."
+    },
+    {
+      "id": "F53",
+      "text": "implements 인터페이스는 모양 검사만 제공하고 구현은 주지 않으며, extends 추상 클래스는 모양과 구현을 상속한다."
+    },
+    {
+      "id": "F54",
+      "text": "인터페이스는 런타임에 없어 instanceof가 불가능하고, 추상 클래스는 JS 클래스로 남아 instanceof가 가능하다."
+    },
+    {
+      "id": "F55",
+      "text": "implements는 여러 개 가능하지만 extends 추상 클래스는 하나만 상속한다."
+    },
+    {
+      "id": "F56",
+      "text": "런타임에 객체가 인터페이스를 만족하는지 확인하려면 컴파일러가 아닌 코드로 직접 검사해야 한다."
+    },
+    {
+      "id": "F57",
+      "text": "객체 모양 정의(특히 공개 API·라이브러리)와 상속 계층이 있는 도메인 모델에는 interface를 권장한다."
+    },
+    {
+      "id": "F58",
+      "text": "유니온·튜플·원시 타입·함수 시그니처에 이름을 붙일 때와 매핑·조건부·템플릿 리터럴 타입에는 type을 쓴다."
+    },
+    {
+      "id": "F59",
+      "text": "외부 라이브러리 타입 확장에는 interface가 선언 병합·모듈 보강의 유일한 수단이다."
+    },
+    {
+      "id": "F60",
+      "text": "핸드북은 interface로 시작해서 type의 기능이 필요할 때 type을 쓰라는 휴리스틱을 제시하며, 팀 컨벤션 통일이 가장 중요하다."
+    },
+    {
+      "id": "F61",
+      "text": "생성자에서 구체 클래스 대신 interface에 의존하면 테스트에서 모양만 맞는 가짜 객체를 넣을 수 있고, 구조적 타이핑이라 가짜 객체에 implements를 적을 필요가 없다."
+    },
+    {
+      "id": "F62",
+      "text": "구현이 하나뿐이고 교체할 지점도 없는데 클래스마다 1:1로 인터페이스를 만들면 선언 두 곳을 함께 고쳐야 한다."
+    },
+    {
+      "id": "F63",
+      "text": "같은 이름의 인터페이스는 오류 없이 병합되므로 이름이 겹치면 의도치 않게 합쳐진다."
+    },
+    {
+      "id": "F64",
+      "text": "인터페이스는 구현을 바꿔 끼우는 경계(외부 시스템, 테스트 대역)에 둔다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O8"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O8",
+        "accept": true,
+        "reason": "implements의 검사 동작을 예측하는 문제와 추상 클래스 상속 중에서 고르는 문제는 유형이 다르고 둘 다 노트 7절의 본론이므로, O8은 implements 동작에 두고 비교는 새 목표로 나눈다."
+      }
+    ]
+  },
+  "note_sha": "4a6ab1d953ffbeb6"
+}

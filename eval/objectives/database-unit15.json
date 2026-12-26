@@ -1,0 +1,393 @@
+{
+  "note": "database/unit15",
+  "unit_id": 244,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "주어진 SQL 문장을 DDL·DML·DCL·TCL로 구분할 수 있다",
+      "concepts": [
+        "SQL 명령어 분류"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F11"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "MySQL·Oracle에서 트랜잭션 도중 DDL이나 DCL을 실행했을 때 앞선 변경이 확정되는지와 ROLLBACK 가능 여부를 DBMS별로 예측할 수 있다",
+      "concepts": [
+        "암묵적 커밋",
+        "DDL"
+      ],
+      "facts": [
+        "F10",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F36"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "SAVEPOINT와 ROLLBACK TO SAVEPOINT가 섞인 트랜잭션의 최종 데이터 값을 계산할 수 있다",
+      "concepts": [
+        "SAVEPOINT",
+        "TCL"
+      ],
+      "facts": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F9"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "데이터 삭제 요구 상황에서 DELETE·TRUNCATE·DROP 중 알맞은 명령을 비교해 고를 수 있다",
+      "concepts": [
+        "DELETE TRUNCATE DROP 비교"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F31",
+        "F32",
+        "F35",
+        "F37",
+        "F18",
+        "F34"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "WHERE·GROUP BY·HAVING·ORDER BY가 포함된 SELECT의 논리적 실행 순서에 따라 단계별 행 수와 최종 결과를 계산할 수 있다",
+      "concepts": [
+        "SELECT 논리적 실행 순서"
+      ],
+      "facts": [
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "WHERE에서는 SELECT 별칭을 쓸 수 없고 ORDER BY에서는 쓸 수 있는 이유를 실행 순서로 설명할 수 있다",
+      "concepts": [
+        "SELECT 논리적 실행 순서"
+      ],
+      "facts": [
+        "F38",
+        "F39",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "NULL이 포함된 비교식의 결과(UNKNOWN)를 예측하고 올바른 NULL 조건식을 고를 수 있다",
+      "concepts": [
+        "NULL과 3값 논리"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "최소 권한 원칙에 따라 애플리케이션·마이그레이션·읽기 전용 계정에 줄 권한을 판단할 수 있다",
+      "concepts": [
+        "최소 권한 원칙",
+        "DCL"
+      ],
+      "facts": [
+        "F48",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F49"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "SQL(Structured Query Language)은 관계형 데이터베이스에서 데이터를 정의·조작·제어하기 위한 표준 언어다."
+    },
+    {
+      "id": "F2",
+      "text": "SQL은 선언형 언어라서 \"어떻게\"가 아니라 \"무엇을\" 원하는지만 쓰고, 반복문·분기 없이 원하는 결과 집합만 선언한다."
+    },
+    {
+      "id": "F3",
+      "text": "SQL에서 접근 방법(인덱스를 탈지, 조인 순서를 어떻게 할지)은 옵티마이저가 정한다."
+    },
+    {
+      "id": "F4",
+      "text": "SQL은 집합 단위 언어라서 한 문장이 조건에 맞는 모든 행을 한 번에 처리한다."
+    },
+    {
+      "id": "F5",
+      "text": "ANSI/ISO 표준 문법을 대부분의 RDBMS가 따르지만, 페이징처럼 DBMS마다 다른 문법이 있다(MySQL의 LIMIT, Oracle의 ROWNUM)."
+    },
+    {
+      "id": "F6",
+      "text": "DDL(정의어)은 CREATE, ALTER, DROP, TRUNCATE이며 테이블·인덱스·뷰 같은 객체의 구조에 작용한다."
+    },
+    {
+      "id": "F7",
+      "text": "DML(조작어)은 SELECT, INSERT, UPDATE, DELETE이며 테이블에 저장된 행(데이터)에 작용한다."
+    },
+    {
+      "id": "F8",
+      "text": "DCL(제어어)은 GRANT, REVOKE이며 사용자의 권한에 작용한다."
+    },
+    {
+      "id": "F9",
+      "text": "TCL(트랜잭션 제어어)은 COMMIT, ROLLBACK, SAVEPOINT이며 DML 변경을 확정하거나 취소한다."
+    },
+    {
+      "id": "F10",
+      "text": "DML은 롤백할 수 있지만 DDL은 보통 즉시 확정된다."
+    },
+    {
+      "id": "F11",
+      "text": "SELECT만 따로 DQL(Data Query Language)로 분류하기도 하며, SQLD·정보처리기사에서는 SELECT를 DML에 포함하는 4분류가 기본이다."
+    },
+    {
+      "id": "F12",
+      "text": "MySQL·Oracle에서는 DDL을 실행하는 순간 진행 중이던 트랜잭션을 먼저 커밋하고 DDL 자기 변경도 곧바로 확정한다."
+    },
+    {
+      "id": "F13",
+      "text": "DDL 앞에 쓴 UPDATE도 DDL 실행 때 함께 확정되므로, DDL 이후의 ROLLBACK은 되돌릴 것이 없다."
+    },
+    {
+      "id": "F14",
+      "text": "Oracle은 모든 DDL 앞뒤로 현재 트랜잭션을 암묵적으로 커밋한다."
+    },
+    {
+      "id": "F15",
+      "text": "MySQL은 DDL 실행 전에 트랜잭션을 끝내고, 대부분 실행 뒤에도 암묵적 커밋을 한다."
+    },
+    {
+      "id": "F16",
+      "text": "MySQL은 GRANT·REVOKE·CREATE ROLE도 암묵적 커밋을 일으키는 문장 목록에 넣는다."
+    },
+    {
+      "id": "F17",
+      "text": "Oracle은 GRANT·REVOKE를 DDL로 분류하므로, MySQL·Oracle에서는 DCL도 자동 커밋이다."
+    },
+    {
+      "id": "F18",
+      "text": "MySQL·Oracle에서는 TRUNCATE를 포함한 DDL을 롤백할 수 없다."
+    },
+    {
+      "id": "F19",
+      "text": "PostgreSQL의 TRUNCATE는 트랜잭션 안전(transaction-safe)이라 커밋 전이면 롤백되고, SQL Server도 트랜잭션 안에서 TRUNCATE를 롤백할 수 있다."
+    },
+    {
+      "id": "F20",
+      "text": "트랜잭션 도중에 DDL을 섞지 않는다."
+    },
+    {
+      "id": "F21",
+      "text": "SAVEPOINT는 트랜잭션 중간에 되돌아갈 지점을 표시한다."
+    },
+    {
+      "id": "F22",
+      "text": "DML은 COMMIT 전까지 확정되지 않고, TCL로 확정·취소한다."
+    },
+    {
+      "id": "F23",
+      "text": "ROLLBACK TO SAVEPOINT sp1은 sp1 이후의 작업만 취소하므로 sp1 이전의 작업(예: 계좌 1 출금)은 살아 있다."
+    },
+    {
+      "id": "F24",
+      "text": "계좌 1(50000)에서 10000 출금, SAVEPOINT sp1, 계좌 2(30000)에 10000 입금, ROLLBACK TO SAVEPOINT sp1, COMMIT을 순서대로 실행하면 최종 잔액은 계좌 1이 40000, 계좌 2가 30000이다."
+    },
+    {
+      "id": "F25",
+      "text": "DELETE는 조건에 맞는 행을 지우며 WHERE를 쓸 수 있고, DML이라 커밋 전이면 롤백할 수 있다."
+    },
+    {
+      "id": "F26",
+      "text": "TRUNCATE는 구조는 유지한 채 모든 행을 지우며 WHERE를 쓸 수 없고, DDL로 분류된다."
+    },
+    {
+      "id": "F27",
+      "text": "DROP은 테이블 구조 자체를 지우는 DDL이며, MySQL·Oracle에서는 롤백할 수 없다."
+    },
+    {
+      "id": "F28",
+      "text": "DELETE는 행을 하나씩 지우며 행마다 로그를 남긴다."
+    },
+    {
+      "id": "F29",
+      "text": "TRUNCATE는 행을 스캔하지 않고 한꺼번에 비운다."
+    },
+    {
+      "id": "F30",
+      "text": "SQL Server의 TRUNCATE는 행 삭제 대신 데이터 페이지 해제만 기록하고, MySQL의 TRUNCATE는 테이블을 drop하고 다시 만든다."
+    },
+    {
+      "id": "F31",
+      "text": "TRUNCATE는 ON DELETE 트리거를 실행하지 않는다(MySQL, PostgreSQL, SQL Server 공통)."
+    },
+    {
+      "id": "F32",
+      "text": "TRUNCATE하면 MySQL의 AUTO_INCREMENT와 SQL Server의 IDENTITY가 처음 값으로 돌아가지만, DELETE는 이 값을 유지한다."
+    },
+    {
+      "id": "F33",
+      "text": "PostgreSQL의 TRUNCATE는 기본이 자동 증가 값 유지(CONTINUE IDENTITY)이고, RESTART IDENTITY를 줘야 값이 돌아간다."
+    },
+    {
+      "id": "F34",
+      "text": "SQL Server는 다른 테이블이 외래키로 참조하는 테이블을 TRUNCATE할 수 없다."
+    },
+    {
+      "id": "F35",
+      "text": "DELETE는 행만 지워 확보한 공간을 그 테이블이 다시 쓰게 두고, TRUNCATE는 테이블의 저장 공간을 초기화한다."
+    },
+    {
+      "id": "F36",
+      "text": "MySQL은 TRUNCATE를 DDL로 규정하므로 TRUNCATE에서 암묵적 커밋이 일어난다."
+    },
+    {
+      "id": "F37",
+      "text": "DROP은 데이터와 테이블 정의를 모두 사라지게 하므로, 비우기만 하려면 TRUNCATE나 DELETE를 쓴다."
+    },
+    {
+      "id": "F38",
+      "text": "SQL은 작성 순서와 실행 순서가 다르다."
+    },
+    {
+      "id": "F39",
+      "text": "논리적 실행 순서에서 WHERE는 ②번, SELECT는 ⑤번, ORDER BY는 ⑥번이다."
+    },
+    {
+      "id": "F40",
+      "text": "예시 쿼리에서 WHERE가 8행을 5행으로 줄이고, GROUP BY가 부서별 3그룹(10: 평균 4000, 20: 평균 4300, 30: 평균 3500)으로 묶고, HAVING이 평균 4000 미만인 30번 그룹을 버리며, 최종 결과는 `20 | 4300` 한 행이다."
+    },
+    {
+      "id": "F41",
+      "text": "WHERE는 그룹화 전에 실행되어 행 하나의 값으로만 거를 수 있고, HAVING은 그룹화 후에 실행되어 AVG(salary) 같은 집계 결과로 거른다."
+    },
+    {
+      "id": "F42",
+      "text": "집계가 필요 없는 조건(예: dept_id = 10)은 WHERE에 쓰는 편이 유리하며, 그룹으로 묶기 전에 행이 줄어 묶을 양이 적기 때문이다."
+    },
+    {
+      "id": "F43",
+      "text": "SELECT에서 만든 별칭(avg_sal)은 ⑤ SELECT에서 만들어지므로 ② WHERE 시점에는 없고, 표준 SQL은 WHERE에서 별칭 참조를 허용하지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "ORDER BY는 SELECT 뒤에 실행되므로 SELECT에서 만든 별칭을 쓸 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "NULL은 \"값이 없음(알 수 없음)\"이라는 표시이며, 0이나 빈 문자열은 NULL이 아니라 값이다(MySQL에서 `0 IS NULL`과 `'' IS NULL`은 둘 다 거짓)."
+    },
+    {
+      "id": "F46",
+      "text": "NULL이 낀 비교는 TRUE도 FALSE도 아닌 UNKNOWN이 되고, WHERE는 결과가 TRUE인 행만 통과시키므로 `= NULL`은 어떤 행도 고르지 못한다."
+    },
+    {
+      "id": "F47",
+      "text": "`NULL = NULL`도 UNKNOWN이며, NULL 여부는 전용 연산자 `IS NULL`로 물어야 한다."
+    },
+    {
+      "id": "F48",
+      "text": "GRANT는 권한을 주고 REVOKE는 권한을 회수한다."
+    },
+    {
+      "id": "F49",
+      "text": "MySQL·Oracle에서는 GRANT와 REVOKE가 자동 커밋이라 ROLLBACK으로 되돌릴 수 없다."
+    },
+    {
+      "id": "F50",
+      "text": "최소 권한 원칙은 계정에 일을 하는 데 필요한 최소한의 권한만 주는 것이다."
+    },
+    {
+      "id": "F51",
+      "text": "애플리케이션 계정에는 필요한 테이블의 SELECT·INSERT·UPDATE·DELETE 권한을 주고, 서비스 서버의 커넥션 풀에서 쓴다."
+    },
+    {
+      "id": "F52",
+      "text": "마이그레이션 계정에는 CREATE·ALTER·DROP·INDEX 권한을 주고, 배포 때만 사용한다."
+    },
+    {
+      "id": "F53",
+      "text": "읽기 전용 계정에는 SELECT 권한만 주고 리포트·분석에 쓴다."
+    },
+    {
+      "id": "F54",
+      "text": "관리자(DBA) 계정은 전체 권한을 가지며 사람이 직접 접속할 때만 쓴다."
+    },
+    {
+      "id": "F55",
+      "text": "애플리케이션 계정에 DBA 수준 권한을 주면 코드 버그나 침해가 곧 DB 전체의 사고가 된다."
+    },
+    {
+      "id": "F56",
+      "text": "SQL 인젝션 취약점이 있을 때 계정이 DML 권한만 가졌다면 피해는 그 테이블의 데이터 조회·변조로 제한된다."
+    },
+    {
+      "id": "F57",
+      "text": "계정에 DROP·GRANT 권한까지 있으면 공격자가 테이블을 지우거나 새 권한을 만들 수 있고, MySQL·Oracle에서는 DDL이 자동 커밋이라 되돌릴 수도 없다."
+    },
+    {
+      "id": "F58",
+      "text": "권한은 취약점을 막지는 못하지만 피해 범위를 줄인다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": false,
+        "reason": "노트가 집계와 HAVING을 unit16(집계 함수와 GROUP BY·HAVING) 담당으로 넘기고 있어 WHERE/HAVING 조건 배치 판단은 그 유닛의 목표로 두며, 이 유닛에서는 F41을 실행 순서를 적용하는 O5 안에서 다루는 것으로 충분하다."
+      }
+    ]
+  },
+  "note_sha": "485e4bfab149c8b4"
+}

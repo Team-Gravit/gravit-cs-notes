@@ -1,0 +1,485 @@
+{
+  "note": "be-nodejs/unit06",
+  "unit_id": 128,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "직접 new 방식과 DI 컨테이너 방식의 차이를 인스턴스 공유, 구현 교체, 의존 연결 관점에서 구분할 수 있다.",
+      "concepts": [
+        "의존성 주입",
+        "DI 컨테이너"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "상황에 맞는 커스텀 프로바이더 등록 형태(useClass, useValue, useFactory, useExisting)를 비교해 고를 수 있다.",
+      "concepts": [
+        "커스텀 프로바이더"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F41"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "인터페이스를 주입할 때 토큰과 @Inject가 필요한 이유와 테스트에서 overrideProvider로 구현을 교체하는 방법을 설명할 수 있다.",
+      "concepts": [
+        "주입 토큰",
+        "프로바이더 오버라이드"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F12",
+        "F15"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "DEFAULT·REQUEST·TRANSIENT 스코프별 인스턴스 수와 필드 상태 변화를 예측할 수 있다.",
+      "concepts": [
+        "프로바이더 스코프"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "REQUEST 스코프 의존이 스코프 버블링으로 DEFAULT 서비스까지 요청마다 재생성되는 상황을 판단할 수 있다.",
+      "concepts": [
+        "스코프 버블링",
+        "요청 스코프"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F34",
+        "F27",
+        "F26"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "같은 클래스를 여러 모듈에 등록하거나 동적 모듈을 여러 번 호출할 때 프로바이더 인스턴스가 중복되는 이유를 설명할 수 있다.",
+      "concepts": [
+        "프로바이더 싱글톤",
+        "동적 모듈"
+      ],
+      "facts": [
+        "F40",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F6"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "비동기 useFactory가 reject될 때 부팅에 미치는 영향과 대응 방식을 설명할 수 있다.",
+      "concepts": [
+        "비동기 프로바이더",
+        "빠른 실패"
+      ],
+      "facts": [
+        "F22",
+        "F23",
+        "F24",
+        "F16"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "순환 종속 오류의 원인(DI 순환과 파일 import 순환)을 구분하고 구조적 해결책을 골라 적용할 수 있다.",
+      "concepts": [
+        "순환 종속",
+        "forwardRef"
+      ],
+      "facts": [
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "모듈의 imports·exports 구성을 보고 프로바이더를 다른 모듈에서 주입할 수 있는지 판단할 수 있다.",
+      "concepts": [
+        "모듈 캡슐화"
+      ],
+      "facts": [
+        "F5",
+        "F7",
+        "F9"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "요청별 데이터를 다뤄야 하는 상황에서 REQUEST 프로바이더와 AsyncLocalStorage 같은 분리 방법을 비교해 고를 수 있다.",
+      "concepts": [
+        "요청 컨텍스트",
+        "AsyncLocalStorage"
+      ],
+      "facts": [
+        "F32",
+        "F34",
+        "F70"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "NestJS는 모듈 단위로 코드를 묶고, DI 컨테이너가 프로바이더의 생성·연결·수명을 맡는다."
+    },
+    {
+      "id": "F2",
+      "text": "서비스가 new UsersRepository()로 의존 객체를 직접 만들면 서비스마다 인스턴스가 따로 생겨 캐시와 커넥션이 쪼개진다."
+    },
+    {
+      "id": "F3",
+      "text": "서비스가 의존 객체를 직접 new로 만들면 테스트에서 가짜 객체로 바꿀 수 없다."
+    },
+    {
+      "id": "F4",
+      "text": "부팅 시 Nest는 모듈 그래프를 순회하며 생성자 파라미터(TypeScript 메타데이터)로 의존성 그래프를 만들고 인스턴스를 생성한다."
+    },
+    {
+      "id": "F5",
+      "text": "모듈은 캡슐화 단위여서, exports하지 않은 프로바이더는 다른 모듈에서 주입할 수 없다."
+    },
+    {
+      "id": "F6",
+      "text": "모듈 자체가 싱글톤이어서, 여러 모듈이 같은 모듈을 imports해도 그 모듈의 프로바이더는 인스턴스 하나를 공유한다."
+    },
+    {
+      "id": "F7",
+      "text": "@Global() 모듈은 imports 없이 어디서나 주입되지만, 공식 문서는 전부 global로 만드는 것을 권장하지 않는다."
+    },
+    {
+      "id": "F8",
+      "text": "@Global()은 설정·로거 정도에만 쓰고 루트 모듈에서 한 번만 등록한다."
+    },
+    {
+      "id": "F9",
+      "text": "exports에는 프로바이더뿐 아니라 imports한 모듈도 넣을 수 있다(모듈 re-export)."
+    },
+    {
+      "id": "F10",
+      "text": "re-export를 남용하면 프로바이더가 어느 모듈에서 오는지 imports만으로 알 수 없어, re-export 체인을 끝까지 열어 봐야 의존 관계를 추적할 수 있다."
+    },
+    {
+      "id": "F11",
+      "text": "DI 컨테이너는 기본적으로 등록 단위로 인스턴스 하나를 공유하고, 직접 new는 호출한 곳마다 인스턴스를 생성한다."
+    },
+    {
+      "id": "F12",
+      "text": "DI 컨테이너에서는 토큰에 다른 구현을 지정해 구현을 교체한다."
+    },
+    {
+      "id": "F13",
+      "text": "프로바이더 등록 형태에는 클래스(축약형), useValue, useClass, useFactory, useExisting이 있다."
+    },
+    {
+      "id": "F14",
+      "text": "useClass는 같은 토큰에 다른 구현 클래스를 꽂을 때 쓰며, 예로 운영 SES와 개발 콘솔 출력 구현을 환경별로 바꾼다."
+    },
+    {
+      "id": "F15",
+      "text": "useValue는 이미 만들어진 값을 그대로 쓸 때 쓰며, 상수·설정 객체·테스트용 목(mock)이 대표 상황이다."
+    },
+    {
+      "id": "F16",
+      "text": "useFactory는 값을 다른 프로바이더에서 계산하거나 비동기로 만들 때 쓰며, inject로 다른 프로바이더를 받는다."
+    },
+    {
+      "id": "F17",
+      "text": "useExisting은 새로 만들지 않고 기존 인스턴스에 별칭(다른 토큰)을 줄 때 쓴다."
+    },
+    {
+      "id": "F18",
+      "text": "TypeScript 인터페이스는 컴파일 후 사라져 Nest가 런타임에 참조할 수 없다."
+    },
+    {
+      "id": "F19",
+      "text": "인터페이스를 주입하려면 문자열·Symbol 토큰(또는 추상 클래스)을 provide에 쓰고 @Inject(TOKEN)으로 받는다."
+    },
+    {
+      "id": "F20",
+      "text": "소비자는 토큰만 알고 구현 클래스를 모르므로, 환경별 교체는 provide: MAILER 한 줄에서 처리된다."
+    },
+    {
+      "id": "F21",
+      "text": "테스트에서는 Test.createTestingModule(...).overrideProvider(TOKEN)에 useValue, useClass, useFactory를 지정해 프로바이더를 교체한다."
+    },
+    {
+      "id": "F22",
+      "text": "비동기 useFactory의 Promise가 reject되면 그것에 의존하는 프로바이더를 만들 수 없고, Nest는 resolve될 때까지 기다리므로 부팅이 끝나지 못한다."
+    },
+    {
+      "id": "F23",
+      "text": "팩토리 실패 시 부팅 코드에서 오류를 잡아 로그를 남기고 process.exit(1)로 빨리 실패시키며, 재시작은 프로세스 관리자나 오케스트레이터에 맡긴다."
+    },
+    {
+      "id": "F24",
+      "text": "외부 시스템이 잠깐 늦게 뜨는 환경이면 팩토리 안에서 횟수·대기 시간 상한을 두고 재시도하고, 끝내 실패하면 throw한다."
+    },
+    {
+      "id": "F25",
+      "text": "스코프는 DEFAULT, REQUEST, TRANSIENT 3종이다."
+    },
+    {
+      "id": "F26",
+      "text": "DEFAULT 스코프는 앱 부팅 시 한 번 생성되어 앱 전체에 1개의 인스턴스를 가진다."
+    },
+    {
+      "id": "F27",
+      "text": "REQUEST 스코프는 HTTP 요청마다 새로 생성되고 응답 후 GC된다."
+    },
+    {
+      "id": "F28",
+      "text": "TRANSIENT 스코프는 주입받는 소비자마다 새 인스턴스가 생성된다."
+    },
+    {
+      "id": "F29",
+      "text": "count++ 필드를 가진 서비스에 요청 3번이 들어오면 DEFAULT는 인스턴스 1개로 count가 1, 2, 3이 된다."
+    },
+    {
+      "id": "F30",
+      "text": "같은 상황에서 REQUEST는 인스턴스 3개로 count가 매번 1이다."
+    },
+    {
+      "id": "F31",
+      "text": "같은 상황에서 TRANSIENT는 소비자가 2곳이면 인스턴스 2개이고 각자 자기 count를 가진다."
+    },
+    {
+      "id": "F32",
+      "text": "DEFAULT 프로바이더의 필드에 요청별 데이터를 저장하면 다른 사용자의 데이터가 섞인다."
+    },
+    {
+      "id": "F33",
+      "text": "TRANSIENT는 한 소비자 안에서는 같은 인스턴스를 유지하고 소비자끼리는 공유하지 않는다."
+    },
+    {
+      "id": "F34",
+      "text": "REQUEST 스코프는 요청마다 의존 서브트리를 새로 만들어 성능 비용이 있으며, 공식 문서는 요청별 값의 대안으로 AsyncLocalStorage를 제시한다."
+    },
+    {
+      "id": "F35",
+      "text": "스코프 버블링: REQUEST 프로바이더에 의존하는 프로바이더는 암묵적으로 REQUEST 스코프가 되고 컨트롤러까지 이어진다."
+    },
+    {
+      "id": "F36",
+      "text": "DEFAULT로 선언한 UsersService도 REQUEST 프로바이더에 의존하면 요청마다 새로 생성되어, 그 필드 캐시가 요청이 끝나면 사라진다."
+    },
+    {
+      "id": "F37",
+      "text": "DEFAULT 프로바이더가 TRANSIENT를 주입받는 것은 문제 없으며, DEFAULT는 싱글톤으로 남고 만들어질 때 받은 전용 인스턴스를 계속 사용한다."
+    },
+    {
+      "id": "F38",
+      "text": "Durable 프로바이더(durable: true + ContextIdStrategy)는 테넌트별 하나처럼 요청보다 큰 단위로 REQUEST 인스턴스를 재사용해 비용을 줄인다."
+    },
+    {
+      "id": "F39",
+      "text": "요청 스코프 프로바이더는 부팅 시 app.get()으로 꺼낼 수 없고, moduleRef.resolve(클래스, contextId)로 컨텍스트를 지정해 얻어야 한다."
+    },
+    {
+      "id": "F40",
+      "text": "같은 클래스를 여러 모듈의 providers에 등록하면 등록한 모듈마다 별도 인스턴스가 생기며, 해결은 한 모듈에서만 providers+exports하고 나머지는 imports하는 것이다."
+    },
+    {
+      "id": "F41",
+      "text": "useFactory에 scope: Scope.TRANSIENT를 주면 팩토리가 소비자마다 호출되어 매번 새 객체가 생긴다."
+    },
+    {
+      "id": "F42",
+      "text": "동적 모듈의 forRoot()를 여러 모듈에서 호출하면 호출마다 별개의 모듈 객체와 프로바이더가 생긴다."
+    },
+    {
+      "id": "F43",
+      "text": "Nest는 동적 모듈을 기본적으로 객체 참조로 구분하므로, forRoot()나 register()는 옵션이 같아도 호출마다 별개의 모듈과 프로바이더를 만든다."
+    },
+    {
+      "id": "F44",
+      "text": "forRoot는 한 번 설정해 여러 곳에서 재사용하려는 의도이며 루트에서 한 번만 호출한다."
+    },
+    {
+      "id": "F45",
+      "text": "forFeature는 forRoot 설정을 쓰되 호출 모듈에 맞게 일부 조정하는 의도이며, 설정을 다시 만들지 않으므로 중복이 아니다."
+    },
+    {
+      "id": "F46",
+      "text": "register는 호출한 모듈 전용 설정을 위한 것이며, 모듈마다 따로 갖는 것이 의도다."
+    },
+    {
+      "id": "F47",
+      "text": "반환된 DynamicModule을 변수에 담아 여러 모듈에서 import하면 같은 객체이므로 하나로 합쳐진다."
+    },
+    {
+      "id": "F48",
+      "text": "moduleIdGeneratorAlgorithm 옵션으로 정의가 같은 동적 모듈을 하나로 합치게 할 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "Node.js 모듈 캐시는 파일 단위 싱글톤이지만, Nest DEFAULT 스코프에서는 같은 클래스를 각각 등록한 모듈 수만큼 인스턴스가 생긴다."
+    },
+    {
+      "id": "F50",
+      "text": "onModuleInit은 해당 모듈의 의존성이 해결된 직후 호출된다."
+    },
+    {
+      "id": "F51",
+      "text": "onApplicationBootstrap은 모든 모듈 초기화 후 연결 수신(listen) 전에 호출된다."
+    },
+    {
+      "id": "F52",
+      "text": "초기화 훅은 가장 깊이 import된 모듈과 global 모듈부터 호출되고 루트 모듈이 마지막이며, 종료 훅은 반대 순서다."
+    },
+    {
+      "id": "F53",
+      "text": "훅이 Promise를 반환하면 Nest가 끝날 때까지 기다린다."
+    },
+    {
+      "id": "F54",
+      "text": "생성자는 동기 구간이라 await할 수 없고 정리 시점에 대응하는 자리도 없어서, 연결 수립과 정리는 훅에 둔다."
+    },
+    {
+      "id": "F55",
+      "text": "REQUEST 스코프 클래스에서는 생명주기 훅이 호출되지 않는다."
+    },
+    {
+      "id": "F56",
+      "text": "종료 훅은 시그널(SIGTERM 등) 종료 시 기본으로는 호출되지 않아, 켜지 않으면 onModuleDestroy의 풀 close()가 실행되지 않은 채 프로세스가 끝난다."
+    },
+    {
+      "id": "F57",
+      "text": "프로바이더끼리 서로를 주입하는 DI 순환(A → B → A)은 forwardRef 없이는 Nest가 인스턴스를 만들지 못한다."
+    },
+    {
+      "id": "F58",
+      "text": "'Nest can't resolve dependencies of ... (argument at index [n])' 오류는 두 파일이 서로 import하는 파일 순환으로 한쪽 클래스가 undefined로 읽힐 때 난다."
+    },
+    {
+      "id": "F59",
+      "text": "DI 순환(모듈)은 imports 배열의 모듈이 undefined라는 오류로 나타나며, 양쪽 모듈을 forwardRef로 감싸 해결한다."
+    },
+    {
+      "id": "F60",
+      "text": "파일 import 순환은 직접 경로 import와 상수의 별도 파일 분리로 해결한다."
+    },
+    {
+      "id": "F61",
+      "text": "프로바이더 순환은 양쪽 모두 @Inject(forwardRef(() => X))로 감싸야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "인스턴스 생성 순서가 정해져 있지 않으므로 forwardRef 사용 시 생성자 안에서 상대 서비스를 호출하면 안 된다."
+    },
+    {
+      "id": "F63",
+      "text": "forwardRef는 증상 완화이며, 순환은 대개 책임 분리가 잘못됐다는 신호이므로 구조 개선을 먼저 검토한다."
+    },
+    {
+      "id": "F64",
+      "text": "공통 모듈 추출은 둘 다 필요로 하는 로직을 제3의 모듈로 빼고 양쪽이 그것만 의존하게 하는 방법이다."
+    },
+    {
+      "id": "F65",
+      "text": "이벤트 기반 역전은 한쪽이 상대를 직접 호출하는 대신 이벤트를 발행(@nestjs/event-emitter)하고 상대가 구독하게 해 컴파일 시점 의존을 없앤다."
+    },
+    {
+      "id": "F66",
+      "text": "호출 방향 단일화는 한 방향 호출만 남기고 반대 방향은 컨트롤러나 상위 서비스(파사드)로 올리는 방법이다."
+    },
+    {
+      "id": "F67",
+      "text": "ModuleRef로 필요한 시점에 moduleRef.get()으로 지연 조회하면 부팅 시 순환이 사라지지만, 의존이 숨겨지므로 최후 수단이다."
+    },
+    {
+      "id": "F68",
+      "text": "배럴 파일(index.ts)은 DI 순환이 없어도 파일 import 순환을 만들어 forwardRef를 써도 undefined 오류가 날 수 있다."
+    },
+    {
+      "id": "F69",
+      "text": "순환 오류가 나면 배럴이 아닌 직접 경로로 import하는지 먼저 확인하고, madge --circular 같은 도구로 파일 순환을 검출한다."
+    },
+    {
+      "id": "F70",
+      "text": "REQUEST 스코프 의존의 버블링으로 싱글톤이라 믿은 서비스가 요청마다 재생성되면, 요청 데이터를 별도 REQUEST 프로바이더나 AsyncLocalStorage로 분리해 해결한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F70"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "exports하지 않은 프로바이더는 주입할 수 없다는 모듈 캡슐화는 §1의 본론이고 주입 가능 여부 판단은 반드시 할 수 있어야 하므로, 이를 목표로 더하되 @Global()은 imports 없이 주입되는 예외로만 연결한다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O5",
+        "accept": true,
+        "reason": "요청별 값을 어디에 둘지 고르는 것은 §3·§5에 근거한 실무 핵심이지만 버블링 판단과는 문제 유형이 달라, O5를 넓히지 않고 별도 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "4e82f2f86e02b306"
+}

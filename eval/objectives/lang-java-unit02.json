@@ -1,0 +1,548 @@
+{
+  "note": "lang-java/unit02",
+  "unit_id": 187,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "GC 루트에서의 도달 가능성으로 객체가 회수 대상인지 판단할 수 있다",
+      "concepts": [
+        "도달 가능성",
+        "GC 루트"
+      ],
+      "facts": [
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Java에서 순환 참조가 메모리 누수 원인이 아닌 이유를 설명할 수 있다",
+      "concepts": [
+        "추적 GC",
+        "메모리 누수"
+      ],
+      "facts": [
+        "F3",
+        "F4",
+        "F5",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Strong·Soft·Weak·Phantom 참조의 회수 시점을 구분할 수 있다",
+      "concepts": [
+        "참조 강도"
+      ],
+      "facts": [
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "Young과 Old의 생존율에 맞춰 Mark-Sweep·Mark-Compact·Copying 중 적합한 알고리즘을 비교해 고를 수 있다",
+      "concepts": [
+        "GC 알고리즘",
+        "세대별 수집"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "단편화로 힙 여유가 있어도 Full GC나 OOM이 발생하는 이유를 설명할 수 있다",
+      "concepts": [
+        "단편화",
+        "Compaction"
+      ],
+      "facts": [
+        "F30",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F66",
+        "F67"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "Minor GC·Mixed GC·Full GC의 수집 범위와 STW 영향을 구분할 수 있다",
+      "concepts": [
+        "Minor GC",
+        "Stop-The-World"
+      ],
+      "facts": [
+        "F42",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F53"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "처리량·지연 시간 요구와 실행 환경에 맞는 컬렉터를 비교해 고를 수 있다",
+      "concepts": [
+        "GC 컬렉터 선택",
+        "처리량과 지연 시간"
+      ],
+      "facts": [
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F68",
+        "F70",
+        "F81"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "메모리 누수나 의도치 않은 Full GC가 의심되는 상황에서 GC 로그와 힙 덤프를 활용한 진단 순서를 판단할 수 있다",
+      "concepts": [
+        "GC 튜닝",
+        "메모리 누수"
+      ],
+      "facts": [
+        "F72",
+        "F77",
+        "F78",
+        "F79",
+        "F11",
+        "F73",
+        "F76",
+        "F71"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "조기 승격이 Full GC를 늘리는 이유를 설명할 수 있다",
+      "concepts": [
+        "조기 승격",
+        "세대별 수집"
+      ],
+      "facts": [
+        "F42",
+        "F52"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "객체의 나이와 크기 조건에 따라 Old 영역으로 가는 시점을 판단할 수 있다",
+      "concepts": [
+        "객체 승격",
+        "세대별 수집"
+      ],
+      "facts": [
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "가비지 컬렉션(GC)은 힙에서 더 이상 쓰이지 않는 객체를 JVM이 자동으로 찾아 회수하는 메커니즘이다."
+    },
+    {
+      "id": "F2",
+      "text": "GC는 dangling pointer, 이중 해제, 해제 누락 같은 수동 해제 오류를 없애는 대신 정지 시간으로 비용을 낸다."
+    },
+    {
+      "id": "F3",
+      "text": "GC는 참조 카운트가 아니라 도달 가능성으로 객체의 생존을 판단한다."
+    },
+    {
+      "id": "F4",
+      "text": "GC 루트에서 참조를 따라 닿는 객체는 살아 있고, 닿지 못하는 객체는 가비지다."
+    },
+    {
+      "id": "F5",
+      "text": "서로를 참조하지만 루트와 끊긴 객체 E와 F는 회수된다."
+    },
+    {
+      "id": "F6",
+      "text": "GC 루트에는 실행 중인 스레드의 스택 프레임 지역 변수·매개변수가 포함된다."
+    },
+    {
+      "id": "F7",
+      "text": "GC 루트에는 로딩된 클래스의 static 필드가 포함된다."
+    },
+    {
+      "id": "F8",
+      "text": "GC 루트에는 JNI 참조, 실행 중인 스레드 객체, synchronized로 잠긴 객체 등도 포함된다."
+    },
+    {
+      "id": "F9",
+      "text": "JVM은 추적(Tracing) GC이므로 순환 참조 자체는 누수 원인이 아니다."
+    },
+    {
+      "id": "F10",
+      "text": "참조 카운팅은 Python 기본 방식과 Swift ARC에서 쓰이며, 순환 참조가 문제가 된다."
+    },
+    {
+      "id": "F11",
+      "text": "Java의 메모리 누수는 쓰지 않는 객체를 루트에서 계속 붙잡고 있는 것이다."
+    },
+    {
+      "id": "F12",
+      "text": "Strong 참조는 도달 가능한 동안 회수되지 않는다."
+    },
+    {
+      "id": "F13",
+      "text": "SoftReference는 메모리가 부족해질 때(OutOfMemoryError 전) 회수되며 메모리 민감 캐시에 쓴다."
+    },
+    {
+      "id": "F14",
+      "text": "WeakReference는 강한 참조가 없어진 뒤 다음 GC에서 회수된다."
+    },
+    {
+      "id": "F15",
+      "text": "PhantomReference의 get()은 항상 null이며, 회수 가능해진 뒤 큐로 통지만 받는다."
+    },
+    {
+      "id": "F16",
+      "text": "WeakHashMap은 키를 약하게 참조하며, 키가 다른 곳에서 강하게 잡혀 있지 않으면 엔트리가 사라진다."
+    },
+    {
+      "id": "F17",
+      "text": "WeakHashMap에서 값이 키를 강하게 참조하면 엔트리가 영원히 남는다."
+    },
+    {
+      "id": "F18",
+      "text": "문자열 리터럴이나 캐시된 작은 Integer처럼 늘 잡혀 있는 키는 WeakHashMap에서 사라지지 않는다."
+    },
+    {
+      "id": "F19",
+      "text": "Weak 참조는 다음 GC에서 바로 사라져 캐시로는 수명이 너무 짧다."
+    },
+    {
+      "id": "F20",
+      "text": "Soft 참조는 회수 시점을 JVM이 정하므로 예측할 수 없다."
+    },
+    {
+      "id": "F21",
+      "text": "Soft 캐시는 평소 Old를 채우고, 메모리가 모자랄 때 한꺼번에 비워져 적중률이 급락한다."
+    },
+    {
+      "id": "F22",
+      "text": "상한과 만료 정책이 있는 캐시를 기본으로 하고 Soft·Weak는 보조 수단으로 쓴다."
+    },
+    {
+      "id": "F23",
+      "text": "finalize()는 Java 9에서 deprecated, Java 18에서 제거 예정(deprecated for removal)이 되었다(JEP 421)."
+    },
+    {
+      "id": "F24",
+      "text": "finalize()는 실행 시점을 예측할 수 없고 실행된다는 보장도 없다."
+    },
+    {
+      "id": "F25",
+      "text": "finalize() 안에서 던진 예외는 무시된다."
+    },
+    {
+      "id": "F26",
+      "text": "finalize()는 객체를 다시 살릴 수 있고, finalize 대상 객체는 회수가 GC 한 번 이상 늦어진다."
+    },
+    {
+      "id": "F27",
+      "text": "Cleaner는 내부적으로 PhantomReference를 써서 객체가 회수 가능해진 뒤 등록된 정리 작업을 실행한다."
+    },
+    {
+      "id": "F28",
+      "text": "Cleaner의 정리 작업이 객체 자신을 참조하면 객체가 회수되지 않으므로 필요한 값만 따로 넘긴다."
+    },
+    {
+      "id": "F29",
+      "text": "Cleaner도 GC 시점에 의존하므로 안전망일 뿐이며, 정상 경로에서는 close()로 즉시 해제한다."
+    },
+    {
+      "id": "F30",
+      "text": "Mark-Sweep은 도달 가능 객체를 표시하고 나머지를 해제하며, 객체 이동이 없지만 단편화가 생긴다."
+    },
+    {
+      "id": "F31",
+      "text": "Mark-Compact는 Mark 후 생존 객체를 한쪽으로 밀어 단편화를 해소하지만 이동·참조 갱신으로 정지가 길다."
+    },
+    {
+      "id": "F32",
+      "text": "Copying은 생존 객체만 다른 공간으로 복사하고 원래 공간을 통째로 비우며, 생존이 적을수록 빠르지만 예비 공간이 필요하다."
+    },
+    {
+      "id": "F33",
+      "text": "수집 알고리즘 선택 기준은 생존율이다."
+    },
+    {
+      "id": "F34",
+      "text": "Young은 대부분 금방 죽어 복사할 객체가 적으므로 Copying이 가장 싸다."
+    },
+    {
+      "id": "F35",
+      "text": "Old는 생존율이 높고 크므로 Copying 대신 Mark-Sweep이나 Mark-Compact를 쓴다."
+    },
+    {
+      "id": "F36",
+      "text": "Compaction 없이 Sweep만 하면 총 여유가 충분해도 연속 공간이 없어 큰 객체를 놓지 못한다."
+    },
+    {
+      "id": "F37",
+      "text": "단편화로 큰 객체를 Old에 넣지 못하면 Full GC가 발생하며, CMS의 concurrent mode failure가 대표 증상이었다."
+    },
+    {
+      "id": "F38",
+      "text": "Full GC로 압축한 뒤에도 연속 공간을 못 얻으면 OutOfMemoryError가 나므로 힙 사용량이 100%가 아니어도 OOM이 날 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "G1은 선택한 리전의 생존 객체만 다른 리전으로 복사해 단편화와 정지 시간을 함께 줄인다."
+    },
+    {
+      "id": "F40",
+      "text": "약한 세대 가설: 대부분의 객체는 생성 직후 금방 쓰레기가 된다."
+    },
+    {
+      "id": "F41",
+      "text": "약한 세대 가설: 오래 살아남은 객체는 계속 살아남을 가능성이 크다."
+    },
+    {
+      "id": "F42",
+      "text": "힙을 Young과 Old로 나누고 객체가 많이 죽는 Young을 자주·빠르게 수집한다."
+    },
+    {
+      "id": "F43",
+      "text": "HotSpot의 -XX:MaxTenuringThreshold 최대값은 15다."
+    },
+    {
+      "id": "F44",
+      "text": "실제 승격 시점은 JVM이 Survivor 사용률을 보고 최대 임계값 이하로 동적으로 조정할 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "Survivor에 담기 어려울 만큼 큰 객체는 Old로 바로 할당되기도 한다."
+    },
+    {
+      "id": "F46",
+      "text": "Major GC는 JVM 명세의 용어가 아니라 Old 수집을 가리키는 관용어이며 컬렉터마다 동작이 다르다."
+    },
+    {
+      "id": "F47",
+      "text": "Serial·Parallel은 Old가 차면 Young과 Old를 함께 수집하는 Full GC로 처리한다."
+    },
+    {
+      "id": "F48",
+      "text": "G1은 Old 점유율이 -XX:InitiatingHeapOccupancyPercent 임계값을 넘으면 동시 마킹 뒤 Mixed GC로 Old 리전을 나눠 수집한다."
+    },
+    {
+      "id": "F49",
+      "text": "G1은 할당 속도를 못 따라가면 Full GC로 떨어진다."
+    },
+    {
+      "id": "F50",
+      "text": "Full GC는 Young·Old와 메타스페이스까지 전부 수집하고 압축하며, Serial·Parallel·G1에서는 모든 앱 스레드를 멈추는 STW다."
+    },
+    {
+      "id": "F51",
+      "text": "카드 테이블은 Old 객체가 Young 객체를 참조하는 위치를 표시해 Minor GC가 Old 전체를 훑지 않게 한다."
+    },
+    {
+      "id": "F52",
+      "text": "조기 승격은 Young이 너무 작거나 Minor GC가 너무 잦을 때 잠깐 쓸 객체까지 Old로 올라가 Old가 빨리 차고 Full GC가 늘어나는 현상이다."
+    },
+    {
+      "id": "F53",
+      "text": "STW는 GC가 정확한 객체 그래프를 얻으려고 애플리케이션 스레드를 모두 멈추는 것이다."
+    },
+    {
+      "id": "F54",
+      "text": "스레드는 JIT가 넣어 둔 세이프포인트에서 멈추며, 긴 반복문에 세이프포인트가 없으면 세이프포인트 지연이 생길 수 있다."
+    },
+    {
+      "id": "F55",
+      "text": "처리량은 전체 실행 시간 중 GC가 아닌 애플리케이션 실행에 쓴 비율이다."
+    },
+    {
+      "id": "F56",
+      "text": "지연 시간은 한 번의 STW가 지속되는 시간이며 최대값·백분위수로 관리한다."
+    },
+    {
+      "id": "F57",
+      "text": "Full GC 같은 긴 정지가 응답 시간 급증의 원인이다."
+    },
+    {
+      "id": "F58",
+      "text": "Serial은 단일 스레드이며 Young은 Copying, Old는 Mark-Compact를 쓰고 정지가 힙에 비례한다."
+    },
+    {
+      "id": "F59",
+      "text": "Serial은 프로세서 2개 미만 또는 물리 메모리 1792MB 미만이면 기본으로 선택된다."
+    },
+    {
+      "id": "F60",
+      "text": "Parallel은 Serial을 다중 스레드로 병렬화한 처리량 우선 컬렉터이며 Java 8까지 기본이었다."
+    },
+    {
+      "id": "F61",
+      "text": "CMS는 Old를 앱과 동시에 Mark-Sweep하며 단편화 시 긴 Full GC가 생기고, Java 9에서 deprecated, Java 14에서 제거되었다."
+    },
+    {
+      "id": "F62",
+      "text": "G1은 힙을 리전으로 나누고 가비지가 많은 리전부터 수집하며 -XX:MaxGCPauseMillis 목표 정지 시간 기반이고 Java 9부터 기본이다."
+    },
+    {
+      "id": "F63",
+      "text": "ZGC는 컬러드 포인터·로드 배리어로 거의 모든 작업을 동시 수행하며, 정지 목표는 1ms 미만이고 힙 크기와 무관하다."
+    },
+    {
+      "id": "F64",
+      "text": "ZGC는 15에서 정식, 21에서 세대별 추가, 23에서 세대별이 기본, 24에서 비세대가 제거되었다."
+    },
+    {
+      "id": "F65",
+      "text": "Shenandoah는 ZGC와 비슷한 동시 컴팩션이며 15에서 정식이고 일부 OpenJDK 빌드에서만 제공된다."
+    },
+    {
+      "id": "F66",
+      "text": "G1의 거대 객체(리전 크기의 절반 이상)는 연속된 리전이 필요하다."
+    },
+    {
+      "id": "F67",
+      "text": "G1에서 연속 공간을 못 찾으면 힙이 다 차기 전에 Full GC가 날 수 있어, 거대 객체 할당이 잦으면 -XX:G1HeapRegionSize로 리전 크기를 키운다."
+    },
+    {
+      "id": "F68",
+      "text": "server-class 머신(프로세서 2개 이상, 물리 메모리 1792MB 이상)에서는 G1, 그 외에는 Serial이 기본이다."
+    },
+    {
+      "id": "F69",
+      "text": "실제 선택된 컬렉터는 java -XX:+PrintFlagsFinal -version | grep \"Use.*GC\"로 확인한다."
+    },
+    {
+      "id": "F70",
+      "text": "저지연이 최우선이면 -XX:+UseZGC를 검토한다."
+    },
+    {
+      "id": "F71",
+      "text": "System.gc()는 대부분의 컬렉터에서 Full GC를 요청하므로 애플리케이션 코드에서 직접 호출하지 않는다."
+    },
+    {
+      "id": "F72",
+      "text": "Full GC가 의심되면 GC 로그의 원인(cause)에 System.gc()가 찍혀 있는지 먼저 확인한다."
+    },
+    {
+      "id": "F73",
+      "text": "정적 컬렉션에 추가만 하고 제거하지 않으면 메모리 누수가 생긴다."
+    },
+    {
+      "id": "F74",
+      "text": "LinkedHashMap의 removeEldestEntry를 오버라이드하고 접근 순서 모드로 만들면 상한이 있는 LRU 캐시를 만들 수 있다."
+    },
+    {
+      "id": "F75",
+      "text": "LinkedHashMap은 스레드 안전하지 않다."
+    },
+    {
+      "id": "F76",
+      "text": "스레드 풀에서 ThreadLocal을 remove()하지 않는 경우와 리스너·콜백을 해제하지 않는 경우도 대표적인 누수 원인이다."
+    },
+    {
+      "id": "F77",
+      "text": "Java 9+에서는 -Xlog:gc*로 통합 GC 로깅을 한다."
+    },
+    {
+      "id": "F78",
+      "text": "튜닝은 먼저 기본 컬렉터로 GC 로그를 수집해 Full GC 빈도·최대 정지 시간·Old 증가 추세를 보는 것에서 시작한다."
+    },
+    {
+      "id": "F79",
+      "text": "누수가 의심되면 옵션 튜닝보다 힙 덤프로 원인 객체를 찾는 것이 먼저다."
+    },
+    {
+      "id": "F80",
+      "text": "힙 크기는 -Xms와 -Xmx를 같게 고정해 리사이징 비용을 없애고, 그다음 목표 정지 시간, 컬렉터 순으로 조정한다."
+    },
+    {
+      "id": "F81",
+      "text": "컬렉터 선택은 기본 G1, 처리량 우선이면 Parallel, 저지연·대용량 힙이면 ZGC이다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O6",
+      "O7",
+      "O8"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O6",
+        "accept": true,
+        "reason": "수집 범위를 구분하는 문제와 조기 승격의 원인을 설명하는 문제는 유형이 다르므로, O6에는 구분을 남기고 설명은 새 목표로 나눴다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "객체가 언제 Old로 가는지는 세대별 수집의 본론이고 §4-1에 근거가 있어 승격 판단 목표를 더하되, 본문 글에 없는 Survivor 교대 과정은 목표에 넣지 않았다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O7",
+        "accept": true,
+        "reason": "실행 환경에 따른 기본 컬렉터도 컬렉터 선택의 일부라 O7의 조건을 넓혔고, 처리량 정의는 선택 기준의 근거로 두어 별도 계산 목표는 만들지 않았다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O8",
+        "accept": true,
+        "reason": "System.gc()에 의한 Full GC를 로그로 확인하는 것도 같은 GC 진단 능력이므로 O8의 상황을 넓혔다."
+      }
+    ]
+  },
+  "note_sha": "ac4f53b97bfb39a3"
+}

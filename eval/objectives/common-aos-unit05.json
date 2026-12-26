@@ -1,0 +1,462 @@
+{
+  "note": "common-aos/unit05",
+  "unit_id": 96,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "안드로이드에서 메모리 누수가 생기는 원리를 GC 루트의 참조 체인과 수명 차이로 설명할 수 있다.",
+      "concepts": [
+        "메모리 누수",
+        "GC 루트"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Context나 View를 오래 사는 객체가 보관하는 코드에서 누수가 생기는지 판단할 수 있다.",
+      "concepts": [
+        "Context 누수"
+      ],
+      "facts": [
+        "F8",
+        "F14",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "리스너·콜백 등록 코드에서 해제 누락으로 인한 누수를 판단하고, 필요한 구간에 맞는 등록·해제 콜백 쌍을 골라 쓸 수 있다.",
+      "concepts": [
+        "리스너 해제",
+        "생명주기 콜백 쌍"
+      ],
+      "facts": [
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F31"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "Lifecycle 관찰자가 직접 짝 맞추기보다 누수 예방에 유리한 이유를 설명할 수 있다.",
+      "concepts": [
+        "Lifecycle 관찰자"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F25",
+        "F29"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "Handler·스레드·코루틴·내부 클래스가 액티비티를 붙잡는 상황을 판단하고 끊는 방법을 고를 수 있다.",
+      "concepts": [
+        "내부 클래스 누수",
+        "코루틴 스코프"
+      ],
+      "facts": [
+        "F11",
+        "F22",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F54",
+        "F12"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "ViewModel이 View·Context를 쥐면 누수가 되는 이유를 설명하고, Context가 필요할 때의 대안을 비교해 고를 수 있다.",
+      "concepts": [
+        "ViewModel 누수",
+        "AndroidViewModel"
+      ],
+      "facts": [
+        "F41",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F21",
+        "F40",
+        "F20"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Fragment 뷰 바인딩 누수가 생기는 이유를 설명하고 onDestroyView 처리와 viewLifecycleOwner로 해결할 수 있다.",
+      "concepts": [
+        "Fragment 뷰 바인딩 누수",
+        "viewLifecycleOwner"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "힙 덤프 지표와 회전·강제 GC 결과를 보고 누수 여부를 판단하고 수정 지점을 찾을 수 있다.",
+      "concepts": [
+        "힙 덤프 분석",
+        "LeakCanary"
+      ],
+      "facts": [
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F7"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "작업 내용과 보관 수명에 맞는 Context 종류를 골라 쓸 수 있다.",
+      "concepts": [
+        "Application Context"
+      ],
+      "facts": [
+        "F13",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "메모리 누수는 더 이상 필요 없는 객체가 계속 참조되어 가비지 컬렉터(GC)가 회수하지 못하는 상태다."
+    },
+    {
+      "id": "F2",
+      "text": "파괴된 화면이 뷰 트리·비트맵과 함께 메모리에 남으면 OOM과 잦은 GC로 인한 버벅임으로 이어진다."
+    },
+    {
+      "id": "F3",
+      "text": "ART의 GC는 GC 루트에서 도달 가능한 객체를 살아 있다고 판단한다."
+    },
+    {
+      "id": "F4",
+      "text": "정적 변수, 실행 중인 스레드의 스택, JNI 참조 등이 GC 루트다."
+    },
+    {
+      "id": "F5",
+      "text": "파괴된 액티비티가 GC 루트에서 이어진 참조 체인 위에 있으면 회수되지 않는다."
+    },
+    {
+      "id": "F6",
+      "text": "액티비티가 붙잡히면 액티비티가 쥔 뷰 계층·어댑터·비트맵·리스너가 전부 함께 남는다."
+    },
+    {
+      "id": "F7",
+      "text": "화면 회전마다 액티비티가 재생성되므로 누수가 있으면 회전할 때마다 인스턴스가 하나씩 쌓인다."
+    },
+    {
+      "id": "F8",
+      "text": "안드로이드의 누수는 항상 수명이 긴 객체가 수명이 짧은 객체를 참조할 때 생긴다."
+    },
+    {
+      "id": "F9",
+      "text": "GC는 도달 가능한 객체를 치우지 못하므로 참조를 끊지 않으면 누수다."
+    },
+    {
+      "id": "F10",
+      "text": "onDestroy()는 콜백일 뿐이며, 회수는 모든 참조가 끊긴 뒤 GC가 돌 때 일어난다."
+    },
+    {
+      "id": "F11",
+      "text": "lifecycleScope·viewModelScope는 자기 수명이 끝날 때만 취소된다."
+    },
+    {
+      "id": "F12",
+      "text": "WeakReference로 감싸면 참조가 언제 사라질지 예측하기 어렵다."
+    },
+    {
+      "id": "F13",
+      "text": "Application Context는 누수를 막지만 UI 작업에는 쓸 수 없다."
+    },
+    {
+      "id": "F14",
+      "text": "액티비티 Context를 싱글턴이나 정적 필드에 넣으면 액티비티 전체가 붙잡힌다."
+    },
+    {
+      "id": "F15",
+      "text": "싱글턴에는 context.applicationContext만 보관하는 것이 해법이다."
+    },
+    {
+      "id": "F16",
+      "text": "Application Context는 액티비티 테마가 적용되지 않아 레이아웃을 인플레이트하면 스타일이 어긋난다."
+    },
+    {
+      "id": "F17",
+      "text": "Application Context로는 윈도우 토큰이 없어 다이얼로그를 띄울 수 없다."
+    },
+    {
+      "id": "F18",
+      "text": "Activity Context는 다이얼로그·뷰 생성·테마가 필요한 UI 작업에 쓰며 오래 사는 객체에 저장하면 안 된다."
+    },
+    {
+      "id": "F19",
+      "text": "Service Context는 서비스가 끝나면 무효가 되므로 서비스 밖에 보관하지 않는다."
+    },
+    {
+      "id": "F20",
+      "text": "정적 필드에 View나 Drawable을 저장해도 뷰가 만들어진 액티비티 Context를 참조하므로 같은 누수가 된다."
+    },
+    {
+      "id": "F21",
+      "text": "액티비티를 직접 참조하는 RecyclerView.Adapter를 ViewModel이나 싱글턴이 보관해도 같은 구조의 누수다."
+    },
+    {
+      "id": "F22",
+      "text": "콜백이 익명 클래스나 람다이면 외부 클래스(액티비티)에 대한 암묵적 참조가 들어 있다."
+    },
+    {
+      "id": "F23",
+      "text": "리스너를 등록만 하고 해제하지 않으면 시스템 서비스·이벤트 버스 같은 등록 받은 쪽이 액티비티를 붙잡는다."
+    },
+    {
+      "id": "F24",
+      "text": "registerReceiver()는 unregisterReceiver()로, RxJava subscribe()는 Disposable.dispose()로, LiveData.observeForever()는 removeObserver()로 해제한다."
+    },
+    {
+      "id": "F25",
+      "text": "해제는 등록과 같은 쌍의 콜백에 둔다."
+    },
+    {
+      "id": "F26",
+      "text": "onStart/onStop 쌍은 화면이 보이는 동안 켜지며 위치 갱신·브로드캐스트 수신·데이터 관찰의 기본 선택이다."
+    },
+    {
+      "id": "F27",
+      "text": "onResume/onPause 쌍은 카메라 미리보기·애니메이션에 알맞지만 화면 일부만 가려져도 onPause가 불려 해제·재등록이 잦다."
+    },
+    {
+      "id": "F28",
+      "text": "콜백 등록을 onCreate/onDestroy 쌍에 두면 화면이 보이지 않는 동안에도 콜백이 계속 도착한다."
+    },
+    {
+      "id": "F29",
+      "text": "onDestroy는 호출 시점을 시스템이 정하고 프로세스가 종료되면 호출되지 않을 수도 있다."
+    },
+    {
+      "id": "F30",
+      "text": "Fragment 공식 문서는 Lifecycle 구성요소를 프래그먼트의 STARTED 상태에 묶기를 강하게 권장한다."
+    },
+    {
+      "id": "F31",
+      "text": "onStart에서 비동기 확인 뒤 start()를 부르는 구조에서는 결과가 onStop 뒤에 도착해 켜진 콜백을 아무도 끄지 않을 수 있다."
+    },
+    {
+      "id": "F32",
+      "text": "Lifecycle 관찰자(DefaultLifecycleObserver)는 등록·해제 짝을 클래스 안에 가두며 addObserver()만 하면 짝이 맞는다."
+    },
+    {
+      "id": "F33",
+      "text": "직접 짝 맞추기는 해제 코드가 화면마다 onStop에 흩어져 새 화면에 복사하다 해제를 빠뜨리기 쉽다."
+    },
+    {
+      "id": "F34",
+      "text": "Lifecycle 관찰자에서는 늦게 온 비동기 결과를 lifecycle.currentState로 STARTED 이상인지 확인할 수 있다."
+    },
+    {
+      "id": "F35",
+      "text": "코틀린 inner class, 자바의 비정적 내부 클래스와 익명 클래스는 외부 인스턴스 참조를 자동으로 가진다."
+    },
+    {
+      "id": "F36",
+      "text": "Handler 지연 메시지는 메인 루퍼에 매달린 MessageQueue가 Runnable을 통해 액티비티를 붙잡는다."
+    },
+    {
+      "id": "F37",
+      "text": "Handler 누수는 onDestroy에서 removeCallbacksAndMessages(null)로 끊는다."
+    },
+    {
+      "id": "F38",
+      "text": "스레드·Executor 작업은 실행 중인 스레드가 GC 루트이며, 작업을 취소하거나 필요한 값만 캡처해 끊는다."
+    },
+    {
+      "id": "F39",
+      "text": "내부 클래스가 액티비티보다 오래 살아야 하면 정적(중첩) 클래스로 바꾸고 필요한 값만 생성자로 넘기며, 코틀린에서는 inner를 붙이지 않은 중첩 클래스가 이에 해당한다."
+    },
+    {
+      "id": "F40",
+      "text": "lifecycleScope는 해당 Lifecycle이 끝날 때, viewModelScope는 ViewModel이 clear될 때 취소된다."
+    },
+    {
+      "id": "F41",
+      "text": "화면 회전은 ViewModel을 지우지 않으므로 viewModelScope 안에서 잡은 Activity·View 참조는 회전 뒤에도 남는다."
+    },
+    {
+      "id": "F42",
+      "text": "AsyncTask는 API 30에서 deprecated 되었으며 공식 문서는 이유로 Context 누수, 콜백 누락, 구성 변경 시 크래시를 든다."
+    },
+    {
+      "id": "F43",
+      "text": "공식 문서는 ViewModel이 Context·Resources 같은 생명주기 관련 참조를 갖지 말라고 한다."
+    },
+    {
+      "id": "F44",
+      "text": "AndroidViewModel은 Application을 받아 누수는 없지만 ViewModel이 프레임워크 클래스에 묶여 테스트에 Application이 필요하다."
+    },
+    {
+      "id": "F45",
+      "text": "Repository가 applicationContext를 받고 ViewModel은 Repository만 알게 하면 ViewModel이 순수 Kotlin이라 fake로 바꿔 테스트하기 쉽다."
+    },
+    {
+      "id": "F46",
+      "text": "화면 이동·토스트 같은 일회성 이벤트는 ViewModel이 View 콜백을 쥐는 대신 UI 상태로 노출하고 UI가 처리한 뒤 상태를 비운다."
+    },
+    {
+      "id": "F47",
+      "text": "프래그먼트가 백스택으로 들어가면 onDestroyView()가 불려 뷰 트리는 파괴되지만 Fragment 인스턴스는 남는다."
+    },
+    {
+      "id": "F48",
+      "text": "바인딩을 프로퍼티로 들고 있으면 Fragment가 파괴된 뷰 트리를 계속 쥐어 자식 뷰·Drawable·Bitmap·어댑터·리스너·Context가 붙잡힌다."
+    },
+    {
+      "id": "F49",
+      "text": "Fragment 뷰 바인딩 누수는 파괴된 뷰 트리만 새고 Fragment는 정상이며, 새 뷰가 만들어져 바인딩이 바뀌면 풀린다."
+    },
+    {
+      "id": "F50",
+      "text": "Fragment 뷰 바인딩 누수는 onDestroyView()에서 _binding = null로 해결한다."
+    },
+    {
+      "id": "F51",
+      "text": "Fragment에서 observe의 소유자로 this를 쓰면 뷰가 다시 만들어질 때 옵저버가 중복 등록되어 UI 갱신·토스트·화면 이동이 여러 번 실행될 수 있다."
+    },
+    {
+      "id": "F52",
+      "text": "viewLifecycleOwner는 onCreateView~onDestroyView 수명이며 뷰가 파괴될 때 옵저버가 함께 해제된다."
+    },
+    {
+      "id": "F53",
+      "text": "this 수명의 코루틴에서 Flow를 수집하면 뷰 파괴 뒤에도 수집이 이어져 _binding이 null인 상태에서 binding 접근 시 NPE로 크래시한다."
+    },
+    {
+      "id": "F54",
+      "text": "WeakReference는 콜백을 받는 쪽을 고칠 수 없을 때의 차선책이고 근본 해법은 수명이 맞는 스코프에 객체를 두는 것이다."
+    },
+    {
+      "id": "F55",
+      "text": "누수 의심 징후는 잦은 GC 로그, 회전을 반복할 때 우상향하는 메모리, OOM 크래시 리포트다."
+    },
+    {
+      "id": "F56",
+      "text": "Android Studio Profiler의 Heap Dump로 .hprof를 캡처해 클래스별 인스턴스 수와 Retained Size를 확인하며, Filter by에서 Activity/Fragment leaks를 고르면 누수 의심 인스턴스만 보인다."
+    },
+    {
+      "id": "F57",
+      "text": "Total Count는 클래스의 인스턴스 개수이며 액티비티 클래스가 화면 수보다 많으면 누수를 의심한다."
+    },
+    {
+      "id": "F58",
+      "text": "Shallow Size는 객체 자체의 크기이고, Retained Size는 객체가 사라지면 함께 회수될 메모리 총량이다."
+    },
+    {
+      "id": "F59",
+      "text": "파괴된 액티비티의 Retained Size가 크면 뷰 트리 누수를 의심한다."
+    },
+    {
+      "id": "F60",
+      "text": "References(참조 경로)에서 체인의 첫 앱 코드 지점이 수정 대상이다."
+    },
+    {
+      "id": "F61",
+      "text": "adb shell dumpsys meminfo로 Activities·Views 개수를 확인하며 회전 후 Activities가 늘면 누수를 의심한다."
+    },
+    {
+      "id": "F62",
+      "text": "파괴됐어야 할 Activity 인스턴스가 강제 GC 뒤에도 2개 이상 남아 있으면 누수일 가능성이 높다."
+    },
+    {
+      "id": "F63",
+      "text": "구성 변경 직후에는 GC 전이라 이전 인스턴스가 잠시 남을 수 있어 강제 GC를 거치지 않은 개수만으로 판단하지 않는다."
+    },
+    {
+      "id": "F64",
+      "text": "LeakCanary는 debugImplementation으로만 추가해 릴리스 빌드에 포함되지 않게 한다."
+    },
+    {
+      "id": "F65",
+      "text": "LeakCanary는 파괴된 Activity·Fragment·Fragment View와 clear된 ViewModel을 WeakReference로 감시하고 GC 뒤에도 남으면 힙 덤프를 떠 Leak Trace를 출력한다."
+    },
+    {
+      "id": "F66",
+      "text": "Leak Trace에서는 ~~~ 밑줄이 달린 의심 참조를 먼저 본다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O2"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O2",
+        "accept": true,
+        "reason": "코드에서 누수 여부를 판단하는 문제와 작업에 맞는 Context 종류를 고르는 문제는 유형이 다르고 둘 다 노트 2-1절의 핵심이므로, O2는 누수 판단에 두고 Context 선택은 새 목표로 나눴다."
+      }
+    ]
+  },
+  "note_sha": "274aea167a625cb7"
+}

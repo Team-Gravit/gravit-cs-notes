@@ -1,0 +1,467 @@
+{
+  "note": "lang-python/unit05",
+  "unit_id": 216,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "@ 문법이 g = f(g)로 풀린다는 점을 바탕으로 데코레이터 본문(정의 시 1회)과 wrapper(호출 시 매번)의 실행 시점을 구분할 수 있다.",
+      "concepts": [
+        "데코레이터",
+        "클로저"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "functools.wraps를 쓰지 않았을 때 어떤 메타데이터가 사라지고 pickle·multiprocessing이 왜 실패하는지 설명할 수 있다.",
+      "concepts": [
+        "functools.wraps",
+        "pickle"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "인자를 받는 데코레이터에 팩토리 → 데코레이터 → wrapper의 3중 구조가 필요한 이유를 설명할 수 있다.",
+      "concepts": [
+        "데코레이터 팩토리"
+      ],
+      "facts": [
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "여러 데코레이터를 겹쳤을 때의 적용 순서와 호출 시 실행 순서를 예측할 수 있다.",
+      "concepts": [
+        "데코레이터 적용 순서"
+      ],
+      "facts": [
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "함수형 데코레이터에서는 self가 args[0]으로 전달되지만 클래스형 데코레이터에서는 사라지는 이유를 설명할 수 있다.",
+      "concepts": [
+        "디스크립터",
+        "바운드 메서드"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "property·classmethod와 데코레이터를 함께 쓸 때 순서에 따른 결과를 예측할 수 있다.",
+      "concepts": [
+        "디스크립터",
+        "데코레이터 적용 순서"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "동기 wrapper를 async 함수에 적용했을 때 생기는 문제를 예측할 수 있다.",
+      "concepts": [
+        "코루틴",
+        "비동기 데코레이터"
+      ],
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "wrapper의 return 누락·예외 삼킴 같은 실수를 증상이나 코드에서 찾아낼 수 있다.",
+      "concepts": [
+        "데코레이터 디버깅"
+      ],
+      "facts": [
+        "F53",
+        "F54"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "인자를 받는 데코레이터를 괄호를 붙여 쓸 때와 괄호 없이 쓸 때의 호출 결과를 예측할 수 있다.",
+      "concepts": [
+        "데코레이터 팩토리"
+      ],
+      "facts": [
+        "F20",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "캐시·권한 검사처럼 순서에 따라 동작이 달라지는 데코레이터들을 어떤 순서로 겹쳐야 하는지 판단할 수 있다.",
+      "concepts": [
+        "데코레이터 적용 순서",
+        "메모이제이션"
+      ],
+      "facts": [
+        "F30",
+        "F31"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "데코레이터는 함수(또는 클래스)를 인자로 받아 새 함수를 돌려주는 고차 함수다."
+    },
+    {
+      "id": "F2",
+      "text": "@ 문법은 데코레이터 호출 결과를 원래 이름에 다시 할당하는 문법 설탕이다."
+    },
+    {
+      "id": "F3",
+      "text": "파이썬에서 함수는 변수에 담고, 인자로 넘기고, 반환하고, 속성을 가질 수 있는 일급 객체다."
+    },
+    {
+      "id": "F4",
+      "text": "안쪽 함수가 바깥 함수의 지역 변수를 기억하는 것을 클로저라 하며, double.__closure__에서 확인할 수 있다."
+    },
+    {
+      "id": "F5",
+      "text": "데코레이터는 함수를 받아 클로저로 감싸서 돌려주는 함수다."
+    },
+    {
+      "id": "F6",
+      "text": "@log_call을 붙인 add는 add = log_call(add)와 완전히 동일하다."
+    },
+    {
+      "id": "F7",
+      "text": "정의 시점에 이름 add가 wrapper로 바뀌고, 원본은 wrapper의 클로저 셀에 남는다."
+    },
+    {
+      "id": "F8",
+      "text": "데코레이터 본문(log_call(add))은 모듈이 import될 때 한 번 실행된다."
+    },
+    {
+      "id": "F9",
+      "text": "호출 때마다 도는 것은 데코레이터 안에서 만들어진 wrapper뿐이다."
+    },
+    {
+      "id": "F10",
+      "text": "wraps가 없으면 데코레이터를 씌운 함수의 __name__·__doc__·시그니처가 wrapper의 것으로 바뀌거나 사라진다."
+    },
+    {
+      "id": "F11",
+      "text": "functools.wraps는 원본의 __module__·__name__·__qualname__·__annotations__·__doc__을 wrapper에 복사한다."
+    },
+    {
+      "id": "F12",
+      "text": "functools.wraps는 3.12부터 __type_params__도 복사한다."
+    },
+    {
+      "id": "F13",
+      "text": "functools.wraps는 wrapper의 __dict__를 갱신하고 원본을 가리키는 __wrapped__를 추가한다."
+    },
+    {
+      "id": "F14",
+      "text": "wraps 없이는 __name__이 wrapper가 되어 로깅·트레이스백·프로파일러에 영향을 준다."
+    },
+    {
+      "id": "F15",
+      "text": "wraps 없이는 __doc__이 None이 되어 help()와 Sphinx에 영향을 준다."
+    },
+    {
+      "id": "F16",
+      "text": "wraps 없이는 __qualname__이 log_call.<locals>.wrapper가 되어 pickle과 multiprocessing에 영향을 준다."
+    },
+    {
+      "id": "F17",
+      "text": "pickle은 함수를 값이 아니라 모듈 + 한정 이름으로 저장하고, 그 이름으로 다시 찾을 수 있어야 한다."
+    },
+    {
+      "id": "F18",
+      "text": "wraps가 없으면 wrapper의 이름이 모듈 최상위에서 찾을 수 없는 지역 함수 이름이라 pickle이 실패한다."
+    },
+    {
+      "id": "F19",
+      "text": "multiprocessing은 함수를 프로세스 사이로 넘길 때 pickle을 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "@retry(times=3)처럼 괄호가 붙으면 먼저 retry(times=3)이 호출되어 진짜 데코레이터를 반환하고, 그 반환값이 함수에 적용된다."
+    },
+    {
+      "id": "F21",
+      "text": "인자를 받는 데코레이터는 팩토리 → 데코레이터 → wrapper의 3중 함수 구조다."
+    },
+    {
+      "id": "F22",
+      "text": "@retry(times=2, delay=0)은 fetch = retry(times=2, delay=0)(fetch)와 같다."
+    },
+    {
+      "id": "F23",
+      "text": "괄호 없는 @retry는 retry(fetch)를 호출해 fetch를 times 인자로 넘긴다."
+    },
+    {
+      "id": "F24",
+      "text": "@retry를 괄호 없이 쓰면 fetch 이름에는 decorator가 붙고, fetch() 호출 시 func 인자 누락으로 TypeError가 난다."
+    },
+    {
+      "id": "F25",
+      "text": "인자가 있는 데코레이터는 항상 괄호를 붙이기로 정하는 편이 낫다."
+    },
+    {
+      "id": "F26",
+      "text": "클래스 데코레이터는 클래스를 받아 속성을 추가하거나 등록한 뒤 클래스를 돌려준다. @dataclass, @functools.total_ordering이 대표적이다."
+    },
+    {
+      "id": "F27",
+      "text": "__call__을 정의한 인스턴스는 함수처럼 호출되므로 호출 횟수 같은 상태를 속성으로 보관하기 편하다."
+    },
+    {
+      "id": "F28",
+      "text": "functools.update_wrapper는 클래스 버전의 wraps다."
+    },
+    {
+      "id": "F29",
+      "text": "@a @b def f()는 f = a(b(f))와 같다."
+    },
+    {
+      "id": "F30",
+      "text": "여러 데코레이터는 함수에 가까운 b부터 적용되고, 호출 때는 가장 바깥인 a의 wrapper가 먼저 실행된다."
+    },
+    {
+      "id": "F31",
+      "text": "@lru_cache를 권한 검사 데코레이터보다 바깥에 두면 캐시 적중 시 안쪽의 권한 검사를 건너뛴다."
+    },
+    {
+      "id": "F32",
+      "text": "클래스 본문이 끝나면 Account.__dict__['deposit']은 원본이 아니라 wrapper(일반 함수)다."
+    },
+    {
+      "id": "F33",
+      "text": "함수는 __get__를 가진 디스크립터라서 acc.deposit 접근 시 acc가 묶인 바운드 메서드가 만들어진다."
+    },
+    {
+      "id": "F34",
+      "text": "메서드에 적용된 함수형 wrapper는 *args로 받으므로 self가 args[0]으로 들어와 func(*args, **kwargs)를 거쳐 원본의 self가 된다."
+    },
+    {
+      "id": "F35",
+      "text": "CountCalls 인스턴스는 __call__만 있고 __get__이 없어 접근 때 바인딩이 일어나지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "클래스형 데코레이터를 메서드에 붙이면 acc.deposit(100)이 __call__(100)만 불러 self가 전달되지 않고 TypeError가 난다."
+    },
+    {
+      "id": "F37",
+      "text": "클래스형 데코레이터에 __get__을 구현해 types.MethodType(self, instance)를 돌려주면 함수와 같은 바인딩을 흉내 낼 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "__get__ 방식의 클래스형 데코레이터는 count가 인스턴스별이 아니라 메서드 하나에 하나만 생긴다."
+    },
+    {
+      "id": "F39",
+      "text": "메서드에도 붙일 데코레이터라면 함수형(클로저)이 가장 단순하다."
+    },
+    {
+      "id": "F40",
+      "text": "@property 위, 내 데코레이터 아래 순서는 정상 동작한다."
+    },
+    {
+      "id": "F41",
+      "text": "내 데코레이터를 @property 위에 두면 func이 property 객체라 __call__이 없어 호출할 수 없고, 정의 때는 조용하다가 쓸 때 오동작한다."
+    },
+    {
+      "id": "F42",
+      "text": "property 위에 내 데코레이터를 두면 obj.x가 값이 아니라 바운드 메서드를 돌려주고, 그것을 호출해야 TypeError가 난다."
+    },
+    {
+      "id": "F43",
+      "text": "staticmethod 객체는 3.10부터 호출되지만, wrapper가 일반 함수로 저장되어 인스턴스로 부르면 self가 끼어들어 정적 메서드의 의미가 깨진다."
+    },
+    {
+      "id": "F44",
+      "text": "올바른 순서에서는 @classmethod 아래 wrapper의 args[0]이 cls다."
+    },
+    {
+      "id": "F45",
+      "text": "데코레이터 순서 오류는 정의 시점이 아니라 호출 시점에 드러난다."
+    },
+    {
+      "id": "F46",
+      "text": "async def 함수를 호출하면 본문을 실행하지 않고 코루틴 객체만 즉시 반환하며, 본문은 await할 때 실행된다."
+    },
+    {
+      "id": "F47",
+      "text": "동기 wrapper로 async 함수의 실행 시간을 재면 코루틴 객체를 만드는 시간만 재므로 거의 0초가 나온다."
+    },
+    {
+      "id": "F48",
+      "text": "동기 wrapper의 try/except는 예외가 await 때 발생해 try 블록 밖이므로 예외를 잡지 못하고 retry도 일어나지 않는다."
+    },
+    {
+      "id": "F49",
+      "text": "동기 wrapper의 finally 후처리(락 해제 등)는 본문이 돌기 전에 먼저 실행된다."
+    },
+    {
+      "id": "F50",
+      "text": "동기 wrapper로 감싼 async 함수는 inspect.iscoroutinefunction이 False를 돌려준다."
+    },
+    {
+      "id": "F51",
+      "text": "비동기 원본을 감싸는 올바른 wrapper는 async def로 만들고 원본을 await한다."
+    },
+    {
+      "id": "F52",
+      "text": "동기·비동기를 모두 지원하려면 데코레이터 정의 시점에 inspect.iscoroutinefunction(func)로 갈라 적절한 wrapper를 돌려준다."
+    },
+    {
+      "id": "F53",
+      "text": "wrapper에서 return을 빠뜨리면 호출자가 항상 None을 받고, 예외 없이 지나가 뒤쪽 코드에서 터진다."
+    },
+    {
+      "id": "F54",
+      "text": "wrapper에서 except로 예외를 삼키면 결제·저장 같은 쓰기 실패가 흔적 없이 사라진다. 로깅 후 raise로 예방한다."
+    },
+    {
+      "id": "F55",
+      "text": "f.__wrapped__(...)로 원본을 직접 호출해 결과를 비교하면 원인이 wrapper인지 원본인지 갈린다."
+    },
+    {
+      "id": "F56",
+      "text": "단위 테스트에서 부수 효과를 빼고 원본만 검증하려면 __wrapped__를 쓰며, wraps를 쓴 데코레이터에만 있다."
+    },
+    {
+      "id": "F57",
+      "text": "데코레이터를 겹쳐 쓰면 __wrapped__로는 한 겹씩만 벗겨진다."
+    },
+    {
+      "id": "F58",
+      "text": "모든 호출에 같은 전후 처리가 필요하고 인자·반환값이 필요하면 데코레이터를 고른다."
+    },
+    {
+      "id": "F59",
+      "text": "함수의 일부 구간만 감싸는 경우(락, 트랜잭션 블록)는 컨텍스트 매니저를 고른다."
+    },
+    {
+      "id": "F60",
+      "text": "lru_cache와 cache는 인자를 키로 반환값을 메모이제이션하며 인자가 해시 가능해야 한다."
+    },
+    {
+      "id": "F61",
+      "text": "메서드에 lru_cache를 쓰면 self가 캐시에 들어가 캐시가 비워지기 전까지 인스턴스가 해제되지 않는다."
+    },
+    {
+      "id": "F62",
+      "text": "cached_property는 처음 접근 시 계산해 인스턴스에 저장하며, 인스턴스 __dict__가 필요해 __dict__ 없는 __slots__와 충돌한다."
+    },
+    {
+      "id": "F63",
+      "text": "functools.singledispatch는 첫 인자 타입별로 구현을 분기한다."
+    },
+    {
+      "id": "F64",
+      "text": "dataclasses.dataclass는 __init__·__repr__·__eq__를 자동 생성한다."
+    },
+    {
+      "id": "F65",
+      "text": "lru_cache를 적용한 fib는 캐시 없이는 지수 시간, 캐시로 선형 시간이며 cache_info()로 hits·misses·maxsize·currsize를 확인한다."
+    },
+    {
+      "id": "F66",
+      "text": "클로저 변수를 wrapper 안에서 재대입하려면 nonlocal이 필요하다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1",
+      "O3",
+      "O4",
+      "O8"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O1",
+        "accept": true,
+        "reason": "두 행동이 묶인 것은 맞지만 @ 문법의 g = f(g) 등가는 사실 한 줄 수준이자 실행 시점 판단의 전제라서, 새 목표로 쪼개지 않고 O1을 실행 시점 구분 하나로 정리한다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O3",
+        "accept": true,
+        "reason": "3중 구조를 설명하는 문제와 괄호 없이 썼을 때의 결과를 예측하는 문제는 유형이 달라, O3는 구조 설명으로 두고 예측은 새 목표로 분리한다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O4",
+        "accept": true,
+        "reason": "겹친 데코레이터의 실행 순서를 추적하는 문제와 캐시·권한 검사 배치를 판단하는 문제는 유형이 달라 분리한다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O8",
+        "accept": true,
+        "reason": "핵심은 wrapper 실수를 증상으로 찾아내는 것이므로 O8을 그 행동으로 좁히고, __wrapped__를 이용한 원인 분리와 테스트는 보조 수단이라 별도 목표로 올리지 않는다."
+      }
+    ]
+  },
+  "note_sha": "6ab867ab47e0b1fe"
+}

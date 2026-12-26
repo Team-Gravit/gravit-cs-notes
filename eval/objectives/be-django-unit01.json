@@ -1,0 +1,482 @@
+{
+  "note": "be-django/unit01",
+  "unit_id": 132,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "MIDDLEWARE 목록이 주어졌을 때 요청 단계와 응답 단계의 실행(출력) 순서를 예측할 수 있다.",
+      "concepts": [
+        "미들웨어 실행 순서",
+        "양파 구조"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F10",
+        "F11",
+        "F13",
+        "F14",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "미들웨어가 get_response를 호출하지 않고 응답을 반환(단락)했을 때 어느 층까지 실행되는지 예측할 수 있다.",
+      "concepts": [
+        "미들웨어 단락"
+      ],
+      "facts": [
+        "F24",
+        "F25",
+        "F14",
+        "F4",
+        "F5",
+        "F21",
+        "F10"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "미들웨어 간 의존 관계에 따라 MIDDLEWARE에서의 배치 순서를 판단할 수 있다.",
+      "concepts": [
+        "미들웨어 순서와 의존성"
+      ],
+      "facts": [
+        "F7",
+        "F15",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "뷰나 미들웨어에서 예외가 발생했을 때 다른 미들웨어에 도달하는 결과(상태 코드로 변환된 응답 또는 process_exception 호출)를 예측할 수 있다.",
+      "concepts": [
+        "미들웨어 예외 처리",
+        "process_exception"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F18",
+        "F33"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "process_view, process_exception, process_template_response 훅의 호출 시점과 반환값을 구분할 수 있다.",
+      "concepts": [
+        "미들웨어 훅"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F28"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "request.user가 지연(lazy) 객체인 이유와 미들웨어에서 DB를 조회할 때의 비용을 설명할 수 있다.",
+      "concepts": [
+        "지연 평가 request.user",
+        "세션 인증"
+      ],
+      "facts": [
+        "F36",
+        "F39",
+        "F40",
+        "F41",
+        "F67"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "요청별 상태를 self 인스턴스 속성에 두면 안 되는 이유를 설명하고 안전한 저장 위치를 골라 쓸 수 있다.",
+      "concepts": [
+        "요청별 상태",
+        "동시성 안전"
+      ],
+      "facts": [
+        "F9",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F7"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "공통 처리를 미들웨어에 둘지 뷰 데코레이터에 둘지 비교해 고를 수 있다.",
+      "concepts": [
+        "횡단 관심사",
+        "미들웨어 vs 데코레이터"
+      ],
+      "facts": [
+        "F1",
+        "F32",
+        "F66",
+        "F23",
+        "F49",
+        "F67"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "의존하는 미들웨어의 순서가 뒤바뀌었을 때 발생하는 결과를 예측할 수 있다.",
+      "concepts": [
+        "미들웨어 순서와 의존성",
+        "세션 인증"
+      ],
+      "facts": [
+        "F15",
+        "F16",
+        "F34",
+        "F36"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "필요한 동작이나 나타난 증상을 보고 담당하는 기본 미들웨어를 구분할 수 있다.",
+      "concepts": [
+        "Django 기본 미들웨어"
+      ],
+      "facts": [
+        "F34",
+        "F35",
+        "F36",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "미들웨어는 Django가 요청을 뷰에 넘기기 전과 응답을 돌려주기 전에 모든 요청에 공통으로 끼어드는 층이다."
+    },
+    {
+      "id": "F2",
+      "text": "Django는 WSGI 또는 ASGI 서버(gunicorn, uvicorn 등) 위에서 동작한다."
+    },
+    {
+      "id": "F3",
+      "text": "서버가 요청을 넘기면 Django 핸들러가 HttpRequest를 만들고 미들웨어 체인, URL 라우팅, 뷰 순으로 처리한다."
+    },
+    {
+      "id": "F4",
+      "text": "요청 단계에서는 MIDDLEWARE에 적힌 순서대로 위에서 아래로 통과한다."
+    },
+    {
+      "id": "F5",
+      "text": "응답 단계에서는 뷰가 만든 응답이 아래에서 위로 같은 길을 거슬러 올라간다."
+    },
+    {
+      "id": "F6",
+      "text": "뷰는 HttpResponse를 반환해야 하며, 템플릿 렌더링 결과와 DRF의 Response도 HttpResponse의 하위 클래스다."
+    },
+    {
+      "id": "F7",
+      "text": "HttpRequest는 사이클 동안 하나만 만들어 공유되므로, 미들웨어가 붙인 속성(request.session, request.user)을 이후 미들웨어와 뷰가 그대로 쓴다."
+    },
+    {
+      "id": "F8",
+      "text": "미들웨어는 get_response를 인자로 받는 호출 가능 객체다."
+    },
+    {
+      "id": "F9",
+      "text": "미들웨어의 __init__은 웹 서버가 시작될 때 한 번, __call__은 요청마다 실행된다."
+    },
+    {
+      "id": "F10",
+      "text": "get_response(request) 호출 전 코드가 요청 단계, 호출 후 코드가 응답 단계다."
+    },
+    {
+      "id": "F11",
+      "text": "get_response는 다음 미들웨어의 __call__이고, 마지막 미들웨어의 get_response는 URL 라우팅과 뷰 실행을 맡는 핸들러 내부 함수다."
+    },
+    {
+      "id": "F12",
+      "text": "미들웨어는 settings.py의 MIDDLEWARE에 경로 문자열로 등록한다."
+    },
+    {
+      "id": "F13",
+      "text": "기동 시 Django는 MIDDLEWARE를 역순으로 순회하며 M3(뷰), M2(M3), M1(M2)처럼 서로를 감싸 인스턴스를 만든다."
+    },
+    {
+      "id": "F14",
+      "text": "MIDDLEWARE = [M1, M2, M3]이면 출력 순서는 M1 요청, M2 요청, M3 요청, view 실행, M3 응답, M2 응답, M1 응답이다."
+    },
+    {
+      "id": "F15",
+      "text": "AuthenticationMiddleware는 request.session이 필요하므로 SessionMiddleware 아래에 있어야 한다."
+    },
+    {
+      "id": "F16",
+      "text": "Auth와 Session의 순서를 바꾸면 요청이 AuthenticationMiddleware에 들어오는 순간 ImproperlyConfigured가 발생하고(Django 5.2 소스 기준), 이 미들웨어를 지나는 모든 요청이 500으로 실패한다."
+    },
+    {
+      "id": "F17",
+      "text": "process_view는 URL 라우팅 후 뷰 실행 직전에 호출되며, None(계속) 또는 HttpResponse(뷰 건너뜀)를 반환한다."
+    },
+    {
+      "id": "F18",
+      "text": "process_exception은 뷰가 예외를 던졌을 때 호출되며, None(다음 미들웨어로) 또는 HttpResponse를 반환한다."
+    },
+    {
+      "id": "F19",
+      "text": "process_template_response는 뷰가 render() 메서드가 있는 응답(TemplateResponse)을 반환했을 때 호출되고, 렌더링 전이라 템플릿·컨텍스트를 수정할 수 있다."
+    },
+    {
+      "id": "F20",
+      "text": "process_view는 요청 단계라서 위→아래 순서로, process_exception과 process_template_response는 응답 단계라서 아래→위 순서로 호출된다."
+    },
+    {
+      "id": "F21",
+      "text": "process_view가 HttpResponse를 반환하면 뷰를 호출하지 않고, 그 응답이 응답 단계로 올라가 바깥쪽 미들웨어의 응답 처리를 거친다."
+    },
+    {
+      "id": "F22",
+      "text": "process_view는 뷰 함수 객체를 받는다는 점이 __call__과 다르다."
+    },
+    {
+      "id": "F23",
+      "text": "CSRF 검사가 @csrf_exempt 뷰를 건너뛰는 것은 process_view에서 view_func의 csrf_exempt 속성을 확인하기 때문이다."
+    },
+    {
+      "id": "F24",
+      "text": "어떤 미들웨어가 get_response를 호출하지 않고 바로 응답을 반환하면(단락) 그 안쪽 미들웨어와 뷰는 요청을 보지 못한다."
+    },
+    {
+      "id": "F25",
+      "text": "단락 시 응답은 요청이 지나온 바깥쪽 층만 거치며, M2가 401을 반환하면 출력은 M1 요청, M2 요청, M1 응답이 되고 M3와 뷰는 찍히지 않는다."
+    },
+    {
+      "id": "F26",
+      "text": "Django는 get_response 호출 앞뒤(각 층 사이)에서 예외를 응답으로 바꾼다: Http404는 404, PermissionDenied는 403, 그 밖의 예외는 500이다."
+    },
+    {
+      "id": "F27",
+      "text": "__call__에서 get_response를 try/except로 감싸도 뷰의 예외는 잡히지 않는데, 예외 객체가 아니라 이미 변환된 응답이 돌아오기 때문이다."
+    },
+    {
+      "id": "F28",
+      "text": "process_exception은 뷰(와 TemplateResponse의 render)에서 난 예외에만 호출된다."
+    },
+    {
+      "id": "F29",
+      "text": "다른 미들웨어가 낸 예외는 응답으로 변환되어 다음 미들웨어에 전달될 뿐 process_exception이 호출되지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "한 미들웨어가 응답을 반환하면 그보다 바깥쪽의 process_exception은 호출되지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "변환된 응답은 status_code가 404·403·500이므로 응답 단계 코드는 상태 코드를 확인해야 한다."
+    },
+    {
+      "id": "F32",
+      "text": "공통 정책(로깅·표준 에러 응답)은 미들웨어, 특정 뷰의 규칙은 데코레이터로 나눈다."
+    },
+    {
+      "id": "F33",
+      "text": "로깅만 필요하면 process_exception에서 기록하고 None을 반환해 다음 처리로 넘긴다."
+    },
+    {
+      "id": "F34",
+      "text": "SessionMiddleware는 요청 단계에서 쿠키의 세션 키로 request.session을 부착한다."
+    },
+    {
+      "id": "F35",
+      "text": "SessionMiddleware는 응답 단계에서 세션이 수정됐고 비어 있지 않으면 저장 후 쿠키를 설정하며, 응답이 500이면 저장하지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "AuthenticationMiddleware는 요청 단계에서 request.user를 SimpleLazyObject로 부착하고 응답 단계에서는 하는 일이 없다."
+    },
+    {
+      "id": "F37",
+      "text": "쿠키에는 세션 ID만 들어 있고 데이터는 서버 저장소에 있다(쿠키 기반 세션 백엔드 제외)."
+    },
+    {
+      "id": "F38",
+      "text": "세션 데이터를 바꾸지 않으면 Django는 세션 쿠키도 보내지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "login()은 세션에 사용자 PK(_auth_user_id), 인증 백엔드 경로, 비밀번호 기반 세션 해시를 저장하고, 요청 때 get_user()가 이를 읽어 사용자를 조회하고 해시를 검증한다(Django 소스 기준)."
+    },
+    {
+      "id": "F40",
+      "text": "request.user가 지연(lazy)인 이유는 사용자 조회가 세션 저장소 읽기와 DB 쿼리를 부르므로, 인증이 필요 없는 뷰(헬스 체크 등)까지 모든 요청에서 쿼리를 치르지 않게 하기 위해서다."
+    },
+    {
+      "id": "F41",
+      "text": "request.user는 속성에 처음 접근할 때 get_user()를 실행하고 결과를 request._cached_user에 캐시한다(Django 소스 기준)."
+    },
+    {
+      "id": "F42",
+      "text": "SecurityMiddleware는 HTTPS 리다이렉트와 HSTS 등 보안 헤더를 담당하며, SSL 리다이렉트를 켜면 불필요한 미들웨어를 거치지 않도록 맨 위에 둔다."
+    },
+    {
+      "id": "F43",
+      "text": "CommonMiddleware는 APPEND_SLASH 등 URL 정규화를 하며 라우팅 전에 위치한다."
+    },
+    {
+      "id": "F44",
+      "text": "CsrfViewMiddleware는 process_view에서 CSRF 토큰을 검사하며, CSRF 통과를 전제하는 뷰 미들웨어보다 위, 로그인을 수행하는 인증 미들웨어보다도 위에 둔다."
+    },
+    {
+      "id": "F45",
+      "text": "MessageMiddleware는 1회성 플래시 메시지를 제공하며 세션 저장소를 쓰므로 Session 아래에 둔다."
+    },
+    {
+      "id": "F46",
+      "text": "XFrameOptionsMiddleware는 X-Frame-Options 헤더로 클릭재킹을 방지하며 응답 헤더만 추가한다."
+    },
+    {
+      "id": "F47",
+      "text": "CSRF 토큰은 기본적으로 쿠키에 저장되며, CSRF_USE_SESSIONS=True로 세션에 저장할 때만 SessionMiddleware가 CsrfViewMiddleware보다 위여야 한다."
+    },
+    {
+      "id": "F48",
+      "text": "Django 5.1부터 모든 뷰에 로그인을 강제하는 LoginRequiredMiddleware를 쓸 수 있고, AuthenticationMiddleware 아래에 둔다."
+    },
+    {
+      "id": "F49",
+      "text": "직접 만든 미들웨어는 무엇에 의존하는가로 위치를 정하며, request.user가 필요하면 Auth 아래, 모든 요청을 일찍 차단해야 하면 위쪽에 둔다."
+    },
+    {
+      "id": "F50",
+      "text": "미들웨어 인스턴스는 기동 시 한 번 만들어지고 동시에 처리되는 모든 요청이 공유한다(프로세스마다 하나)."
+    },
+    {
+      "id": "F51",
+      "text": "self 인스턴스 속성에 요청별 상태를 저장하면 동시 요청의 값이 서로 덮어써 안전하지 않다."
+    },
+    {
+      "id": "F52",
+      "text": "__call__의 지역 변수와 request 속성은 요청별 상태를 두기에 안전하다."
+    },
+    {
+      "id": "F53",
+      "text": "contextvars.ContextVar는 한 실행 흐름(스레드·코루틴)에 한정되어 안전하며, request를 받지 못하는 로깅 필터 등에 쓴다."
+    },
+    {
+      "id": "F54",
+      "text": "비동기 환경에서는 한 스레드가 여러 요청을 번갈아 처리하므로 thread-local로는 요청이 분리되지 않아 ContextVar를 쓴다."
+    },
+    {
+      "id": "F55",
+      "text": "RequestIdMiddleware는 앞단이 준 X-Request-ID 헤더가 있으면 이어 쓰고, 없으면 uuid4로 발급한다."
+    },
+    {
+      "id": "F56",
+      "text": "RequestIdMiddleware는 맨 위에 두어야 안쪽 모든 미들웨어·뷰의 로그에 ID가 붙고, TimingMiddleware보다 바깥이라 로그 한 줄에 ID와 시간이 같이 남는다."
+    },
+    {
+      "id": "F57",
+      "text": "외부에서 온 요청 ID 헤더 값은 로그 오염을 막기 위해 길이를 제한하거나 검증해서 쓴다."
+    },
+    {
+      "id": "F58",
+      "text": "TimingMiddleware가 재는 시간은 get_response가 응답 객체를 돌려줄 때까지다."
+    },
+    {
+      "id": "F59",
+      "text": "StreamingHttpResponse의 본문은 응답이 클라이언트로 전송될 때 순회되므로, TimingMiddleware 방식은 본문 생성·전송 시간을 빼고 잰다."
+    },
+    {
+      "id": "F60",
+      "text": "스트리밍 응답의 시간은 streaming_content를 감싸서 소진된 시점에 로그를 남겨 잴 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "비동기 경로에서 TimingMiddleware가 재는 값은 CPU 시간이 아니라 경과 시간이라 await 대기도 포함한다."
+    },
+    {
+      "id": "F62",
+      "text": "ASGI에서 동기 전용 미들웨어는 어댑터를 거치므로 그 전환 비용도 측정값에 섞인다."
+    },
+    {
+      "id": "F63",
+      "text": "Django 3.1부터 미들웨어는 sync_capable(기본 True)·async_capable(기본 False) 클래스 속성으로 동기·비동기 경로 지원을 선언한다."
+    },
+    {
+      "id": "F64",
+      "text": "sync_capable과 async_capable이 둘 다 True면 Django가 요청을 변환하지 않고 그대로 넘기고, 맞지 않으면 성능 비용을 치르고 자동 변환한다."
+    },
+    {
+      "id": "F65",
+      "text": "체인 중간에 동기 전용 미들웨어가 있으면 그 지점마다 변환이 일어나 비동기 뷰의 이점이 줄고, 하이브리드 미들웨어도 동기 모드로 호출될 수 있다."
+    },
+    {
+      "id": "F66",
+      "text": "미들웨어는 모든 요청에 공통인 횡단 관심사에만 쓰고, 특정 뷰의 규칙은 데코레이터나 DRF의 인증·권한 클래스로 처리한다."
+    },
+    {
+      "id": "F67",
+      "text": "미들웨어에서 DB를 조회하면 모든 요청에 쿼리가 늘어나므로 SimpleLazyObject처럼 지연시키거나 캐시한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O3",
+      "O4"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O3",
+        "accept": true,
+        "reason": "의존 관계에 맞춰 순서를 정하는 문제와 순서가 틀렸을 때의 결과를 예측하는 문제는 유형이 다르므로, O3은 순서 정하기로 두고 결과 예측은 새 목표로 나눈다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "기본 미들웨어가 각각 무엇을 처리하는지는 노트 6절의 본론이고 Django 학습자가 반드시 구분해야 하며, 순서를 정하는 O3으로는 확인되지 않는다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O4",
+        "accept": true,
+        "reason": "예외가 층 사이에서 상태 코드 응답으로 변환되는 것은 process_exception이 필요한 이유와 같은 원리이므로, O4를 예외 발생 시 미들웨어에 도달하는 결과를 예측하는 능력으로 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "9536c103557cd4a2"
+}

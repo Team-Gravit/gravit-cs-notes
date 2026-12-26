@@ -1,0 +1,464 @@
+{
+  "note": "fe-vue/unit01",
+  "unit_id": 151,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Vue 반응성이 읽기 시 의존성을 추적(track)하고 쓰기 시 이펙트를 트리거(trigger)해 재실행하는 방식임을 설명할 수 있다.",
+      "concepts": [
+        "반응성",
+        "track/trigger"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Vue 2(Object.defineProperty)와 Vue 3(Proxy)가 읽기·쓰기를 가로채는 방식과 감지 단위의 차이를 비교해 구분할 수 있다.",
+      "concepts": [
+        "Object.defineProperty",
+        "Proxy"
+      ],
+      "facts": [
+        "F2",
+        "F7",
+        "F8",
+        "F19",
+        "F20",
+        "F21",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F11",
+        "F61"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Vue 2에서 속성 추가·삭제, 배열 인덱스 대입, length 변경이 감지되지 않는 이유를 설명할 수 있다.",
+      "concepts": [
+        "Vue 2 반응성 한계"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F9",
+        "F10",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "Vue 3에서 추가·삭제·인덱스·length 변경이 감지되는 이유를 Proxy 트랩으로 설명할 수 있다.",
+      "concepts": [
+        "Proxy",
+        "트랩"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F23",
+        "F24",
+        "F25",
+        "F43",
+        "F45"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "원본 객체 직접 수정이나 구조 분해처럼 Vue 3에서 반응성이 끊기는 상황을 판단할 수 있다.",
+      "concepts": [
+        "반응성 손실",
+        "Proxy 정체성"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F29"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "markRaw·Object.freeze·toRaw를 상황에 맞게 골라 쓸 수 있는지 판단할 수 있다.",
+      "concepts": [
+        "markRaw",
+        "toRaw"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F42",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "reactive 배열에서 push 무한 루프 방지와 includes·find의 동작 차이를 예측할 수 있다.",
+      "concepts": [
+        "반응형 배열",
+        "Proxy 정체성"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F33"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "await 뒤의 읽기가 이펙트의 의존성으로 추적되지 않는 이유를 설명할 수 있다.",
+      "concepts": [
+        "이펙트 추적 범위"
+      ],
+      "facts": [
+        "F51",
+        "F52"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "이펙트를 만든 위치와 상황에 따라 필요한 정리 방법을 판단할 수 있다.",
+      "concepts": [
+        "이펙트 정리",
+        "effectScope"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "같은 틱에서 상태를 여러 번 변경할 때 렌더링이 실행되는 횟수와 시점을 예측할 수 있다.",
+      "concepts": [
+        "배칭",
+        "마이크로태스크"
+      ],
+      "facts": [
+        "F58",
+        "F59"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Vue의 반응성은 상태가 바뀌면 그 상태를 사용하는 화면·계산값이 자동으로 갱신되는 메커니즘이다."
+    },
+    {
+      "id": "F2",
+      "text": "Vue 2는 Object.defineProperty로, Vue 3는 Proxy로 반응성을 구현한다."
+    },
+    {
+      "id": "F3",
+      "text": "일반 JavaScript에서는 변수를 바꿔도 그 변수로 계산해 둔 값(sum = a + b)이 자동으로 다시 계산되지 않는다."
+    },
+    {
+      "id": "F4",
+      "text": "Vue는 누가 값을 읽었는지 기록하고(추적, track), 값이 바뀌면 기록된 쪽을 다시 실행하는(트리거, trigger) 두 단계로 반응성을 구현한다."
+    },
+    {
+      "id": "F5",
+      "text": "이펙트(effect)는 기록·재실행의 단위이며, 컴포넌트 렌더 함수·computed·watch가 모두 이펙트다."
+    },
+    {
+      "id": "F6",
+      "text": "반응성을 구현하려면 읽는 순간과 쓰는 순간을 가로챌 수 있어야 한다. 읽기를 가로채지 못하면 의존하는 쪽을 알 수 없고, 쓰기를 가로채지 못하면 갱신 시점을 알 수 없다."
+    },
+    {
+      "id": "F7",
+      "text": "Vue 2는 data()가 반환한 객체의 모든 속성을 순회하며 각 속성을 getter/setter로 바꿔 끼운다."
+    },
+    {
+      "id": "F8",
+      "text": "Vue 2에서는 getter에서 의존성을 수집(dep.depend)하고, setter에서 구독자를 재실행(dep.notify)한다."
+    },
+    {
+      "id": "F9",
+      "text": "Vue 2의 getter/setter는 초기화 시점에 존재하던 속성에만 붙는다."
+    },
+    {
+      "id": "F10",
+      "text": "Vue 2에서는 나중에 추가한 속성, 배열 인덱스, 배열 length에 getter/setter가 붙지 않는다."
+    },
+    {
+      "id": "F11",
+      "text": "Vue 2의 observe()는 배열과 일반 객체만 대상으로 하므로 Map·Set은 반응형이 되지 않는다."
+    },
+    {
+      "id": "F12",
+      "text": "Vue 2에서 새 속성 추가(obj.newKey = 1)는 감지되지 않으며, Vue.set(obj, 'newKey', 1)로 우회한다."
+    },
+    {
+      "id": "F13",
+      "text": "Vue 2에서 속성 삭제(delete obj.key)는 감지되지 않으며, Vue.delete(obj, 'key')로 우회한다."
+    },
+    {
+      "id": "F14",
+      "text": "Vue 2에서 배열 인덱스 대입(arr[0] = x)은 감지되지 않으며, Vue.set(arr, 0, x) 또는 splice로 우회한다."
+    },
+    {
+      "id": "F15",
+      "text": "Vue 2에서 배열 length 변경(arr.length = 0)은 감지되지 않으며, arr.splice(0)으로 우회한다."
+    },
+    {
+      "id": "F16",
+      "text": "Vue 2는 배열 객체의 프로토타입을 Vue가 만든 메서드 묶음으로 바꿔 끼워 push·splice 같은 변경 메서드를 감지한다."
+    },
+    {
+      "id": "F17",
+      "text": "Vue 2에서 배열 항목이 객체이면 그 객체의 속성은 반응형이 되지만 인덱스 자리 자체는 감시하지 않는다."
+    },
+    {
+      "id": "F18",
+      "text": "Vue 2에서 data에 선언하지 않은 속성을 추가(this.user.age = 20)하면 화면이 갱신되지 않는다. data에 미리 선언하거나 this.$set을 써야 한다."
+    },
+    {
+      "id": "F19",
+      "text": "Vue 3는 객체를 하나씩 변환하는 대신 객체 전체를 감싸는 Proxy를 만든다."
+    },
+    {
+      "id": "F20",
+      "text": "Proxy는 속성 읽기·쓰기·추가·삭제·in 연산·순회를 트랩(trap)으로 가로챌 수 있어 속성 목록을 미리 알 필요가 없다."
+    },
+    {
+      "id": "F21",
+      "text": "Vue 3의 reactive는 get·set·deleteProperty·has·ownKeys 트랩을 구현한다."
+    },
+    {
+      "id": "F22",
+      "text": "Vue 3 reactive의 get 트랩은 track으로 의존성을 기록하고, 중첩 객체는 접근 시점에 지연해서 reactive로 변환한다."
+    },
+    {
+      "id": "F23",
+      "text": "Vue 3 reactive의 set 트랩은 값이 바뀌었으면 trigger를 호출하며, 새 속성 추가도 set 트랩에서 감지된다."
+    },
+    {
+      "id": "F24",
+      "text": "Vue 3에서는 속성 삭제도 deleteProperty 트랩으로 감지된다."
+    },
+    {
+      "id": "F25",
+      "text": "Vue 3에서는 새 속성 추가·삭제를 별도 API 없이 감지하므로 Vue.set·Vue.delete가 사라졌다."
+    },
+    {
+      "id": "F26",
+      "text": "Vue 2의 감지 단위는 개별 속성이고, Vue 3의 감지 단위는 객체 전체다."
+    },
+    {
+      "id": "F27",
+      "text": "Vue 2의 초기화는 전체 트리를 재귀로 즉시 변환하고, Vue 3는 접근 시점에 지연 변환한다."
+    },
+    {
+      "id": "F28",
+      "text": "Vue 2에서 원시값의 반응성은 data의 속성으로만 가능하고, Vue 3에서는 ref로 감싼다."
+    },
+    {
+      "id": "F29",
+      "text": "Vue 2는 원본 객체 자체를 변경해 동일 객체를 쓰고, Vue 3의 reactive는 원본과 다른 Proxy 객체를 반환한다."
+    },
+    {
+      "id": "F30",
+      "text": "Vue 3는 Map·Set을 지원한다."
+    },
+    {
+      "id": "F31",
+      "text": "Vue 3는 폴리필할 수 없는 ES2016 기능에 의존하므로 IE를 지원하지 않으며, 레거시 브라우저가 필요하면 Vue 2를 쓰라고 공식 FAQ가 안내한다."
+    },
+    {
+      "id": "F32",
+      "text": "reactive()가 돌려준 Proxy만 트랩을 지나므로 원본 객체를 직접 수정하면 추적되지 않고 화면이 갱신되지 않는다."
+    },
+    {
+      "id": "F33",
+      "text": "reactive(raw)의 반환값 state는 raw와 === 비교하면 false다(서로 다른 객체)."
+    },
+    {
+      "id": "F34",
+      "text": "반응형 객체에서 원시값을 구조 분해로 꺼내면 트랩 밖이 되어 반응성이 끊긴다."
+    },
+    {
+      "id": "F35",
+      "text": "reactive()는 Object·Array와 Map·Set·WeakMap·WeakSet만 Proxy로 감싸고, Date 같은 그 밖의 타입은 그대로 반환한다."
+    },
+    {
+      "id": "F36",
+      "text": "markRaw(obj)로 표시한 객체는 Proxy로 만들지 않으며, 차트·지도 라이브러리 인스턴스에 쓴다."
+    },
+    {
+      "id": "F37",
+      "text": "Object.freeze로 확장 불가가 된 객체는 Proxy 없이 그대로 반환되며, 변하지 않는 대형 상수 데이터에 쓴다."
+    },
+    {
+      "id": "F38",
+      "text": "markRaw의 제외는 루트 수준에서만 적용되어, 표시하지 않은 객체 안에 중첩했다가 꺼내면 Proxy 버전이 돌아와 === 정체성 문제가 생길 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "Proxy가 아닌 원본이 필요하면 toRaw()로 꺼낸다."
+    },
+    {
+      "id": "F40",
+      "text": "reactive는 중첩 객체를 접근할 때마다 깊게 Proxy로 감싸고 속성 읽기마다 track을 하므로, 수천 개 객체의 목록에서는 비용이 쌓여 느려진다."
+    },
+    {
+      "id": "F41",
+      "text": "통째로 교체하는 큰 목록에는 .value 교체만 추적하는 shallowRef를 쓴다."
+    },
+    {
+      "id": "F42",
+      "text": "반응형 객체를 structuredClone, JSON.stringify, 서드파티 라이브러리에 그대로 넘기면 예기치 않은 동작이나 추적 오버헤드가 생길 수 있어 structuredClone(toRaw(state))처럼 원본을 넘긴다."
+    },
+    {
+      "id": "F43",
+      "text": "Vue 3에서 arr[0] = x, arr.length = 0, arr.push(x)는 모두 Proxy의 set 트랩을 지나 감지된다."
+    },
+    {
+      "id": "F44",
+      "text": "Vue 3는 push·pop·shift·unshift·splice 실행 동안 추적을 일시 중지한다."
+    },
+    {
+      "id": "F45",
+      "text": "push 등의 변경 메서드 안에서 추적을 멈추는 이유는 length 읽기·쓰기로 인한 무한 루프를 막기 위해서다."
+    },
+    {
+      "id": "F46",
+      "text": "이펙트 A와 B가 같은 배열에 push하면, push가 length를 읽어 구독하고 상대의 push가 length를 써서 서로를 끝없이 재실행하는 무한 루프가 생길 수 있다."
+    },
+    {
+      "id": "F47",
+      "text": "Vue 3는 includes·indexOf·lastIndexOf를 감싸 원본 배열(toRaw)에서 검색하고, 인자가 Proxy이면 못 찾았을 때 원본 값으로 재검색한다."
+    },
+    {
+      "id": "F48",
+      "text": "reactive 배열에서 list.includes(raw)와 list.includes(list[0])는 모두 true다."
+    },
+    {
+      "id": "F49",
+      "text": "reactive 배열에서 find(x => x === raw)처럼 직접 비교하는 코드는 감싸지 못해, x가 Proxy이므로 undefined가 나온다."
+    },
+    {
+      "id": "F50",
+      "text": "Vue 3는 Map·Set을 컬렉션 타입으로 분류해 전용 핸들러로 처리하며, 속성 읽기·쓰기가 아니라 map.set(k, v)·set.add(v) 같은 메서드 호출을 가로챈다."
+    },
+    {
+      "id": "F51",
+      "text": "추적은 이펙트가 동기적으로 실행되는 동안만 일어나므로, await 뒤에서 읽은 값은 의존성이 되지 않는다."
+    },
+    {
+      "id": "F52",
+      "text": "비동기 watchEffect에서는 첫 await 전에 읽은 속성만 추적되므로 필요한 값은 await 전에 모두 읽어 둔다."
+    },
+    {
+      "id": "F53",
+      "text": "setup()·<script setup> 안에서 동기로 생성한 이펙트는 컴포넌트에 묶여 언마운트 시 자동으로 정지된다."
+    },
+    {
+      "id": "F54",
+      "text": "비동기 콜백 안에서 생성한 이펙트는 컴포넌트에 묶이지 않아 반환된 정지 함수를 직접 호출해야 한다."
+    },
+    {
+      "id": "F55",
+      "text": "정리하지 않은 이펙트는 상태의 구독자 목록(WeakMap<대상, Map<키, Set<이펙트>>>)에 남아, 상태가 전역처럼 오래 살면 메모리 누수가 된다."
+    },
+    {
+      "id": "F56",
+      "text": "effectScope()로 여러 이펙트를 묶어 scope.stop()으로 한 번에 정지할 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "onScopeDispose는 scope.stop() 때 호출되며, 컴포저블에서 onUnmounted 대신 쓸 수 있다."
+    },
+    {
+      "id": "F58",
+      "text": "Vue는 같은 틱 안의 변경을 큐에 모아 한 번만 렌더링하며, 변경이 세 번이어도 같은 렌더 이펙트는 큐에 한 번만 올라간다."
+    },
+    {
+      "id": "F59",
+      "text": "렌더 큐는 Promise.resolve().then(flushJobs)로 예약되어 동기 코드가 끝난 뒤 마이크로태스크에서 렌더가 1회 실행된다."
+    },
+    {
+      "id": "F60",
+      "text": "Vue 3.4부터 computed를 읽는 watchEffect 콜백은 computed 결과가 실제로 바뀐 경우에만 실행된다."
+    },
+    {
+      "id": "F61",
+      "text": "Vue 3가 Proxy로 바꾼 이유는 감지 한계 제거(추가·삭제·인덱스·Map/Set), 지연 변환으로 초기화 비용 감소, 코드 단순화다."
+    },
+    {
+      "id": "F62",
+      "text": "재실행된 이펙트는 상태를 다시 읽으면서 의존성을 새로 기록한다."
+    },
+    {
+      "id": "F63",
+      "text": "렌더는 마이크로태스크에서 실행되므로 갱신된 DOM을 읽으려면 nextTick을 기다려야 한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O8"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F62",
+      "F63"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "같은 틱의 변경이 언제 몇 번 렌더되는지는 8절이 직접 다루는 반응성 동작의 본론이므로 렌더 횟수·시점을 예측하는 목표를 더하되, nextTick을 이용한 DOM 접근은 unit07에 맡긴다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O8",
+        "accept": true,
+        "reason": "await 뒤 읽기의 추적 여부를 설명하는 문제와 생성 위치에 따른 정리 방법을 판단하는 문제는 유형이 달라 O8을 쪼갠다."
+      }
+    ]
+  },
+  "note_sha": "4fafc0c042f46644"
+}

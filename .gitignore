@@ -27,5 +27,8 @@ docs/*
 tools/diagram/src/**/*.png
 
 # 하네스 데이터(숨긴 질문·채점 결과·작업 기록·문제 점검 결과)는 공개하지 않는다. 로컬에만 둔다
-eval/
+# 단, 학습 목표·사실(objectives/)과 개념 정규화(ontology/)는 문제 레포가 태그로 읽는 공유 약속이라 커밋한다
+eval/*
+!eval/objectives/
+!eval/ontology/
 __pycache__/

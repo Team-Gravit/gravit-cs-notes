@@ -1,0 +1,508 @@
+{
+  "note": "common-ios/unit09",
+  "unit_id": 110,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "요구 상황(알람·리마인더, 채팅·주문 상태 등)에 따라 로컬 알림과 원격 푸시 중 알맞은 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "로컬 알림",
+        "원격 푸시"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F14"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "디바이스 토큰을 앱 실행마다 갱신해 서버에 저장해야 하는 이유와 알림 권한과의 관계를 설명할 수 있다.",
+      "concepts": [
+        "디바이스 토큰",
+        "알림 권한"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F11",
+        "F12",
+        "F13",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "사일런트 푸시와 Notification Service Extension 중 요구사항에 맞는 것을 aps 조건과 한계를 근거로 구분해 고를 수 있다.",
+      "concepts": [
+        "사일런트 푸시",
+        "Notification Service Extension"
+      ],
+      "facts": [
+        "F21",
+        "F22",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "페이로드 4KB를 넘는 데이터를 식별자 조회와 확장 다운로드로 나누어 전달하는 설계를 판단할 수 있다.",
+      "concepts": [
+        "APNs 페이로드",
+        "Notification Service Extension"
+      ],
+      "facts": [
+        "F19",
+        "F23",
+        "F24",
+        "F25",
+        "F39",
+        "F41",
+        "F44"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "apns-priority, apns-expiration, apns-collapse-id 설정이 전달·보관·병합에 미치는 영향을 예측할 수 있다.",
+      "concepts": [
+        "APNs 헤더"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F32",
+        "F31"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "앱 상태(포그라운드·백그라운드·종료)별로 알림이 표시되는 방식과 호출되는 delegate 콜백을 예측할 수 있다.",
+      "concepts": [
+        "알림 수신 처리",
+        "UNUserNotificationCenter"
+      ],
+      "facts": [
+        "F15",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F56"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "종료 상태나 로그인 전에 알림을 탭한 상황에서 목적 화면까지 놓치지 않고 이동하는 라우팅 처리 방식을 판단할 수 있다.",
+      "concepts": [
+        "딥링크 라우팅",
+        "알림 탭 처리"
+      ],
+      "facts": [
+        "F50",
+        "F52",
+        "F53",
+        "F54",
+        "F57"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "푸시가 오지 않을 때 점검 순서와 APNs 응답 코드에 따라 원인을 판단하고 서버가 취할 대응을 고를 수 있다.",
+      "concepts": [
+        "푸시 문제 추적",
+        "APNs 응답 코드"
+      ],
+      "facts": [
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F75",
+        "F76"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "알림 탭 즉시 뷰 컨트롤러를 만들어 push하는 방식이 종료 상태에서 실패하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "알림 탭 처리"
+      ],
+      "facts": [
+        "F48",
+        "F50",
+        "F51"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "앱이 꺼져 있으면 서버는 앱에 직접 연결할 수 없고, 앱도 서버를 폴링할 수 없다."
+    },
+    {
+      "id": "F2",
+      "text": "로컬 알림의 발신 주체는 앱 자신이며 기기 안에서 예약하고, 네트워크가 필요 없다."
+    },
+    {
+      "id": "F3",
+      "text": "로컬 알림의 트리거는 시간 간격, 특정 날짜·시각, 위치 진입·이탈이다."
+    },
+    {
+      "id": "F4",
+      "text": "원격 푸시는 서버 → APNs → 기기 경로로 전달되며, 서버가 원하는 시점에 보낸다."
+    },
+    {
+      "id": "F5",
+      "text": "로컬 알림은 권한 요청만 있으면 되지만, 원격 푸시는 권한 요청, 디바이스 토큰 등록, 서버·APNs 인증 구성이 모두 필요하다."
+    },
+    {
+      "id": "F6",
+      "text": "로컬 알림과 원격 푸시 모두 UNUserNotificationCenter로 권한·표시·탭 처리를 통일해서 다룬다."
+    },
+    {
+      "id": "F7",
+      "text": "같은 identifier로 다시 add하면 기존 예약이 교체된다."
+    },
+    {
+      "id": "F8",
+      "text": "토큰 등록(①~③)과 발송(④~⑥)은 서로 다른 경로이며, 앱은 APNs에서 받은 토큰을 서버에 맡기고 서버는 그 토큰으로 APNs에 요청한다."
+    },
+    {
+      "id": "F9",
+      "text": "서버가 앱에 직접 보내는 길은 없다."
+    },
+    {
+      "id": "F10",
+      "text": "APNs 요청은 HTTP/2이고 apns-topic에 번들 ID를 넣는다."
+    },
+    {
+      "id": "F11",
+      "text": "디바이스 토큰은 캐시하지 않는다. 앱 실행마다 registerForRemoteNotifications()를 호출해 최신 값을 받고, 서버에 저장된 값과 다르면 다시 보낸다."
+    },
+    {
+      "id": "F12",
+      "text": "기기 백업 복원, 새 기기 설치, OS 재설치 때 새 토큰이 발급된다."
+    },
+    {
+      "id": "F13",
+      "text": "서버는 사용자 1명 : 토큰 N개로 저장한다."
+    },
+    {
+      "id": "F14",
+      "text": "APNs는 최선 노력(best-effort) 전달이므로 중요한 상태 변경은 앱 실행 시 서버 조회로 보완해야 한다."
+    },
+    {
+      "id": "F15",
+      "text": "UNUserNotificationCenter의 delegate는 실행 초기에 설정해야 한다."
+    },
+    {
+      "id": "F16",
+      "text": "registerForRemoteNotifications()는 알림 권한 요청과 별개다."
+    },
+    {
+      "id": "F17",
+      "text": "알림 권한이 거부돼도 토큰은 발급되며 사일런트 푸시를 받을 수 있다."
+    },
+    {
+      "id": "F18",
+      "text": "토큰 등록 없이 권한만 받으면 원격 푸시는 오지 않는다."
+    },
+    {
+      "id": "F19",
+      "text": "페이로드 크기 한계는 일반 알림 4KB(4096바이트), VoIP 알림 5KB(5120바이트)이며, 넘으면 APNs가 413 PayloadTooLarge로 거절한다."
+    },
+    {
+      "id": "F20",
+      "text": "aps의 badge는 앱 아이콘 배지 숫자이며 0이면 제거하고, 서버가 정확한 수를 계산해야 한다."
+    },
+    {
+      "id": "F21",
+      "text": "aps의 content-available이 1이면 사일런트 푸시다."
+    },
+    {
+      "id": "F22",
+      "text": "aps의 mutable-content가 1이면 Notification Service Extension이 표시 전에 내용을 수정한다."
+    },
+    {
+      "id": "F23",
+      "text": "4KB를 넘는 데이터는 페이로드에 route·id 같은 식별자와 짧은 요약만 넣고, 상세는 앱이 서버에서 조회한다."
+    },
+    {
+      "id": "F24",
+      "text": "이미지 같은 큰 첨부는 URL만 보내고 Service Extension에서 내려받아 붙인다."
+    },
+    {
+      "id": "F25",
+      "text": "확장의 시간 제한 안에 끝나지 않을 때 보여 줄 기본 문구도 페이로드에 넣어 둔다."
+    },
+    {
+      "id": "F26",
+      "text": "apns-push-type 헤더는 페이로드의 종류(alert, background, voip 등)를 선언한다."
+    },
+    {
+      "id": "F27",
+      "text": "apns-priority는 10이 즉시(생략 시 기본값), 5가 기기 전력 고려, 1이 기기를 깨우지 않음이다."
+    },
+    {
+      "id": "F28",
+      "text": "background 푸시에 apns-priority 10을 쓰면 오류가 나고, 5·1은 묶여서 늦게 도착할 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "apns-expiration이 0이면 APNs가 한 번만 시도하고 보관하지 않아 오프라인 기기가 알림을 유실하며, 0이 아니면 그 시각까지 재시도·보관한다."
+    },
+    {
+      "id": "F30",
+      "text": "apns-collapse-id는 같은 값의 알림을 하나로 병합하며 64바이트 이하여야 하고, 초과하면 BadCollapseId가 난다."
+    },
+    {
+      "id": "F31",
+      "text": "apns-topic이 틀리면 BadTopic, 토큰과 안 맞으면 DeviceTokenNotForTopic이 난다."
+    },
+    {
+      "id": "F32",
+      "text": "오프라인 기기에 대해 APNs는 알림을 최대 30일까지, apns-expiration이 허용하는 만큼 보관하며 번들 ID당 한 건만 저장한다."
+    },
+    {
+      "id": "F33",
+      "text": "사일런트 푸시의 aps에는 content-available: 1만 넣고 사용자에게 보이는 키는 넣지 않으며, 헤더는 apns-push-type: background, apns-priority: 5를 쓴다."
+    },
+    {
+      "id": "F34",
+      "text": "사일런트 푸시는 메인 앱이 백그라운드에서 깨어나 처리하며, 30초 안에 완료 핸들러를 호출해야 한다."
+    },
+    {
+      "id": "F35",
+      "text": "사일런트 푸시는 전달이 보장되지 않고 시스템이 제한할 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "사일런트 푸시를 받으려면 Background Modes의 Remote notifications를 켜야 한다."
+    },
+    {
+      "id": "F37",
+      "text": "Apple은 사일런트 푸시를 시간당 2~3건을 넘기지 말 것을 권한다."
+    },
+    {
+      "id": "F38",
+      "text": "시스템이 전달을 미뤄 둔 사일런트 푸시는 새 푸시가 오면 최신 1건만 남고, 사용자가 앱을 강제 종료하면 보류분이 버려진다."
+    },
+    {
+      "id": "F39",
+      "text": "Service Extension은 aps에 mutable-content: 1과 alert가 모두 있어야 동작한다."
+    },
+    {
+      "id": "F40",
+      "text": "Service Extension은 별도 프로세스라 메모리 한계가 낮다."
+    },
+    {
+      "id": "F41",
+      "text": "Service Extension은 이미지 첨부 다운로드, 본문 복호화, 다국어 처리처럼 페이로드 4KB에 담기 어렵거나 서버가 평문으로 보내면 안 되는 것을 표시 직전에 처리한다."
+    },
+    {
+      "id": "F42",
+      "text": "mutable-content가 빠지거나 alert가 없으면 확장은 호출되지 않고 원본이 그대로 표시된다."
+    },
+    {
+      "id": "F43",
+      "text": "Service Extension 처리가 실패해도 알림 자체는 원본으로 표시된다."
+    },
+    {
+      "id": "F44",
+      "text": "확장이 약 30초 안에 끝나지 않으면 시스템이 serviceExtensionTimeWillExpire()를 호출하며, 여기서 지금까지 만든 내용으로 contentHandler를 불러야 한다. 핸들러를 끝내 부르지 않으면 원본이 표시된다."
+    },
+    {
+      "id": "F45",
+      "text": "사일런트 푸시로는 알림 문구를 바꿀 수 없다. 표시되는 알림을 고치는 일은 mutable-content가 켜진 알림의 Service Extension만 한다."
+    },
+    {
+      "id": "F46",
+      "text": "포그라운드(Active) 상태에서는 기본적으로 배너를 표시하지 않고, willPresent에서 앱이 표시 여부를 결정한다."
+    },
+    {
+      "id": "F47",
+      "text": "백그라운드·Suspended 상태에서는 시스템이 배너·사운드·배지를 표시하고, 사용자가 탭하면 didReceive가 호출된다."
+    },
+    {
+      "id": "F48",
+      "text": "종료(Not Running) 상태에서는 시스템이 배너를 표시하고, 탭하면 앱 실행 후 didReceive가 호출된다."
+    },
+    {
+      "id": "F49",
+      "text": "willPresent에서 현재 화면과 알림의 대상이 같은지 판단해 표시를 생략하는 것이 채팅·알림 목록 화면의 기본 처리다."
+    },
+    {
+      "id": "F50",
+      "text": "탭 시점에 화면이 준비됐다면 바로 이동하고, 아니라면 목적지를 pending에 보관했다가 준비된 뒤에 꺼낸다."
+    },
+    {
+      "id": "F51",
+      "text": "탭 즉시 뷰 컨트롤러를 만들어 push하는 방식은 안티패턴이며, 종료 상태였다면 rootNav가 nil이거나 로그인 화면일 수 있다."
+    },
+    {
+      "id": "F52",
+      "text": "userInfo를 DeepLink 모델로 변환해 라우터에 위임하는 방식으로 개선한다."
+    },
+    {
+      "id": "F53",
+      "text": "종료 상태에서 탭했을 때 시스템이 didReceive를 이어서 호출하려면 didFinishLaunching에서 delegate를 설정해야 하며, 첫 화면 viewDidLoad에서 설정하면 놓친다."
+    },
+    {
+      "id": "F54",
+      "text": "로그인 전 진입이면 인증이 필요한 화면의 목적지를 pending에 두고 로그인 완료 후 flushIfNeeded()를 호출한다."
+    },
+    {
+      "id": "F55",
+      "text": "탭 후에는 해당 항목을 읽음 처리하고 서버 기준 수로 재계산해 setBadgeCount(iOS 16+)로 배지를 갱신한다."
+    },
+    {
+      "id": "F56",
+      "text": "category에 등록한 액션 버튼은 response.actionIdentifier로 구분해 화면 이동 없이 처리할 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "URL Scheme·Universal Link 진입과 같은 DeepLink 모델·라우터를 공유하면 진입 경로가 늘어도 처리 코드는 하나로 유지된다."
+    },
+    {
+      "id": "F58",
+      "text": "푸시가 오지 않을 때의 점검 순서는 권한 → 토큰 → 환경·인증 → APNs 응답 → 요청 내용 → 기기·앱 상태다."
+    },
+    {
+      "id": "F59",
+      "text": "앞 단계일수록 확인 비용이 싸고, 뒤 단계는 앞이 정상이어야 의미가 있다."
+    },
+    {
+      "id": "F60",
+      "text": "권한이 거부된 경우의 징후는 도착은 하지만 표시되지 않는 것이며, 사일런트 푸시는 도착한다."
+    },
+    {
+      "id": "F61",
+      "text": "APNs가 200을 돌려줘도 기기에 표시됐다는 뜻은 아니며, 4번(APNs 응답)까지 정상인데 안 보이면 6번(기기·앱 상태)을 본다."
+    },
+    {
+      "id": "F62",
+      "text": "400 BadDeviceToken은 토큰이 유효하지 않거나 환경이 맞지 않다는 뜻이며, 재시도 금지하고 토큰과 환경(sandbox·production)을 확인한다."
+    },
+    {
+      "id": "F63",
+      "text": "400 DeviceTokenNotForTopic은 토큰이 apns-topic의 앱 것이 아니라는 뜻이며, 재시도 금지하고 번들 ID·토큰 매핑을 확인한다."
+    },
+    {
+      "id": "F64",
+      "text": "403 InvalidProviderToken·ExpiredProviderToken은 JWT가 잘못됐거나 오래됐다는 뜻이며, JWT를 재생성한다."
+    },
+    {
+      "id": "F65",
+      "text": "410 Unregistered는 해당 토픽에서 토큰이 더 이상 활성 상태가 아니라는 뜻이며, 서버에서 토큰을 삭제하고 재시도하지 않는다."
+    },
+    {
+      "id": "F66",
+      "text": "429 TooManyRequests는 같은 토큰에 연속 요청이 너무 많다는 뜻이며, 지연 후 재시도한다."
+    },
+    {
+      "id": "F67",
+      "text": "5xx는 APNs 쪽 일시 장애이며 15분 뒤 백오프하며 재시도한다."
+    },
+    {
+      "id": "F68",
+      "text": "410은 오류 조건으로 치지 않는 토큰 정리 신호지만, BadDeviceToken 같은 4xx는 발송 처리량을 낮추고 오류가 많은 연결은 APNs가 끊는다."
+    },
+    {
+      "id": "F69",
+      "text": "APNs 서버 주소는 개발이 api.sandbox.push.apple.com, 운영이 api.push.apple.com이다."
+    },
+    {
+      "id": "F70",
+      "text": "앱 빌드의 aps-environment와 서버가 호출하는 환경이 다르면 BadDeviceToken이 나며, 예방책은 서버가 토큰 저장 시 빌드 환경도 함께 저장하고 그 환경의 엔드포인트로만 보내는 것이다."
+    },
+    {
+      "id": "F71",
+      "text": "팀 범위 키는 sandbox 또는 production 중 한쪽으로 제한할 수 있고, Apple은 환경별로 다른 키를 쓰길 권한다."
+    },
+    {
+      "id": "F72",
+      "text": "토큰 방식(.p8)은 요청마다 JWT를 실어 보내는 stateless 연결이라 인증서 방식보다 빠르고, 한 키로 팀의 여러 앱·여러 서버에 보낼 수 있다."
+    },
+    {
+      "id": "F73",
+      "text": "인증서 방식(.p12)은 유효기간이 1년이라 만료 전에 갱신해야 한다."
+    },
+    {
+      "id": "F74",
+      "text": "JWT는 20분 이상 60분 이하 간격으로 새로 만든다."
+    },
+    {
+      "id": "F75",
+      "text": "JWT는 1시간이 지나면 ExpiredProviderToken으로 거부되고, 같은 연결에서 20분 안에 다시 만들면 TooManyProviderTokenUpdates가 난다."
+    },
+    {
+      "id": "F76",
+      "text": "\"내 기기에서는 되는데 배포 빌드에서는 안 된다\"는 대부분 환경 불일치이며, 환경은 코드가 아니라 서명 구성과 서버 설정이 정한다."
+    },
+    {
+      "id": "F77",
+      "text": "aps의 thread-id 값이 같은 알림끼리 알림 센터에서 그룹화된다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O7"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F77"
+    ],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O7",
+        "accept": true,
+        "reason": "즉시 push가 실패하는 이유를 설명하는 문제와 탭 진입 상황의 처리 방식을 판단하는 문제는 유형이 다르므로, O7에는 핵심인 라우팅 처리를 남기고 이유 설명은 새 목표로 분리한다."
+      }
+    ]
+  },
+  "note_sha": "281e8b5ef349325a"
+}

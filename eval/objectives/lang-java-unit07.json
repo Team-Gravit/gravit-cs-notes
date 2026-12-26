@@ -1,0 +1,484 @@
+{
+  "note": "lang-java/unit07",
+  "unit_id": 192,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "표준 함수형 인터페이스의 시그니처를 보고 상황에 맞는 것을 구분해 고를 수 있다.",
+      "concepts": [
+        "함수형 인터페이스"
+      ],
+      "facts": [
+        "F1",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F13"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "지연 평가에 따라 중간 연산이 언제 실행되는지 예측할 수 있다.",
+      "concepts": [
+        "지연 평가",
+        "스트림 파이프라인"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F23",
+        "F24",
+        "F22",
+        "F25"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "원소 단위 수직 처리와 단락 연산이 있는 파이프라인의 실행·출력 순서를 예측할 수 있다.",
+      "concepts": [
+        "지연 평가",
+        "단락 연산"
+      ],
+      "facts": [
+        "F21",
+        "F24",
+        "F26",
+        "F27",
+        "F25",
+        "F31"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "sorted 같은 상태 있는 연산이 지연 평가에 미치는 영향을 설명할 수 있다.",
+      "concepts": [
+        "상태 있는 연산",
+        "지연 평가"
+      ],
+      "facts": [
+        "F20",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F26"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "변환 결과의 모양에 따라 map과 flatMap 중 알맞은 것을 판단해 고를 수 있다.",
+      "concepts": [
+        "flatMap"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "요구에 맞는 컬렉터(groupingBy, partitioningBy, toMap)를 비교해 고를 수 있다.",
+      "concepts": [
+        "Collectors",
+        "그룹핑"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "orElse와 orElseGet의 평가 시점 차이를 설명할 수 있다.",
+      "concepts": [
+        "Optional"
+      ],
+      "facts": [
+        "F4",
+        "F49",
+        "F50",
+        "F54",
+        "F51",
+        "F52"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "병렬 스트림이 오히려 느려지거나 틀린 결과를 내는 상황을 판단할 수 있다.",
+      "concepts": [
+        "병렬 스트림",
+        "commonPool"
+      ],
+      "facts": [
+        "F65",
+        "F66",
+        "F67",
+        "F70",
+        "F71",
+        "F72",
+        "F73",
+        "F74",
+        "F75",
+        "F76"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "람다가 지역 변수를 캡처하는 코드가 컴파일되는지 판단할 수 있다.",
+      "concepts": [
+        "람다 캡처",
+        "effectively final"
+      ],
+      "facts": [
+        "F11",
+        "F12"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "함수형 인터페이스는 추상 메서드가 정확히 하나인 인터페이스다."
+    },
+    {
+      "id": "F2",
+      "text": "람다식은 함수형 인터페이스의 인스턴스로 컴파일된다."
+    },
+    {
+      "id": "F3",
+      "text": "@FunctionalInterface를 붙이면 추상 메서드가 둘 이상일 때 컴파일 오류가 난다."
+    },
+    {
+      "id": "F4",
+      "text": "Supplier<T>는 () → T 시그니처이며 지연 생성과 orElseGet에 쓰인다."
+    },
+    {
+      "id": "F5",
+      "text": "Consumer<T>는 T → void 시그니처이며 forEach에 쓰인다."
+    },
+    {
+      "id": "F6",
+      "text": "Function<T, R>은 T → R 시그니처이며 map에 쓰인다."
+    },
+    {
+      "id": "F7",
+      "text": "Predicate<T>는 T → boolean 시그니처이며 filter, removeIf에 쓰인다."
+    },
+    {
+      "id": "F8",
+      "text": "UnaryOperator<T>는 T → T 시그니처이며 replaceAll에 쓰인다."
+    },
+    {
+      "id": "F9",
+      "text": "BinaryOperator<T>는 (T, T) → T 시그니처이며 reduce에 쓰인다."
+    },
+    {
+      "id": "F10",
+      "text": "BiFunction<T, U, R>은 (T, U) → R 시그니처이며 Map.merge에 쓰인다."
+    },
+    {
+      "id": "F11",
+      "text": "람다가 캡처하는 지역 변수는 effectively final이어야 한다."
+    },
+    {
+      "id": "F12",
+      "text": "람다는 캡처한 값을 복사해 가지며 스택 프레임이 사라진 뒤에도 실행될 수 있기 때문이다."
+    },
+    {
+      "id": "F13",
+      "text": "IntFunction, ToIntFunction, IntPredicate 같은 기본형 특화 인터페이스는 오토박싱 비용을 피하기 위해 존재한다."
+    },
+    {
+      "id": "F14",
+      "text": "람다의 this는 바깥 인스턴스를 가리키며 익명 클래스와 다르다."
+    },
+    {
+      "id": "F15",
+      "text": "람다는 컴파일 시 별도 클래스 파일을 만들지 않고 invokedynamic으로 런타임에 구현체를 만든다."
+    },
+    {
+      "id": "F16",
+      "text": "함수형 인터페이스는 Checked 예외를 선언하지 않으므로 람다 본문에서 IOException을 던지면 컴파일되지 않는다."
+    },
+    {
+      "id": "F17",
+      "text": "스트림은 소스 → 중간 연산(0개 이상) → 최종 연산(1개)으로 구성된다."
+    },
+    {
+      "id": "F18",
+      "text": "중간 연산은 새 스트림을 반환해 체이닝되고, 최종 연산이 호출되어야 파이프라인이 실행된다."
+    },
+    {
+      "id": "F19",
+      "text": "filter, map, flatMap, peek, mapToInt는 무상태 중간 연산이다."
+    },
+    {
+      "id": "F20",
+      "text": "sorted, distinct, limit, skip은 상태 있는 중간 연산이며 전체 또는 일부를 버퍼링한다."
+    },
+    {
+      "id": "F21",
+      "text": "findFirst, anyMatch, limit, allMatch는 결과가 확정되면 나머지 원소를 처리하지 않는 단락 연산이다."
+    },
+    {
+      "id": "F22",
+      "text": "최종 연산이 끝난 스트림을 다시 사용하면 IllegalStateException이 발생한다."
+    },
+    {
+      "id": "F23",
+      "text": "peek 같은 중간 연산은 최종 연산이 호출되기 전에는 실행되지 않는다."
+    },
+    {
+      "id": "F24",
+      "text": "최종 연산이 호출되면 파이프라인을 한 번에 융합(fusion)해 실행한다."
+    },
+    {
+      "id": "F25",
+      "text": "Stream.iterate 같은 무한 스트림은 limit나 findFirst와 결합하면 정상 동작한다."
+    },
+    {
+      "id": "F26",
+      "text": "스트림은 원소 하나가 파이프라인을 끝까지 통과한 뒤 다음 원소를 처리한다."
+    },
+    {
+      "id": "F27",
+      "text": "filter(길이>=2)→map→findFirst를 \"a\",\"bb\",\"ccc\",\"dddd\"에 적용하면 filter a, filter bb, map bb 순으로 출력된다."
+    },
+    {
+      "id": "F28",
+      "text": "sorted()와 distinct() 같은 상태 있는 연산은 배리어가 된다."
+    },
+    {
+      "id": "F29",
+      "text": "sorted().findFirst()는 전체를 정렬한 뒤에야 첫 원소를 낸다."
+    },
+    {
+      "id": "F30",
+      "text": "무한 스트림에 sorted()를 걸면 끝나지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "지연 평가의 이점을 살리려면 filter와 limit을 가능한 앞쪽에 두어야 한다."
+    },
+    {
+      "id": "F32",
+      "text": "map은 값 하나를 돌려주는 함수를 받아 원소 수가 그대로인 1:1 변환을 한다."
+    },
+    {
+      "id": "F33",
+      "text": "flatMap은 스트림을 돌려주는 함수를 받아 결과를 하나의 스트림으로 이어 붙이며 원소 수가 가변(0 가능)이다."
+    },
+    {
+      "id": "F34",
+      "text": "List<List<String>>에 map(List::stream)을 쓰면 Stream<Stream<String>>이 되고 flatMap(List::stream)을 쓰면 Stream<String>이 된다."
+    },
+    {
+      "id": "F35",
+      "text": "map에 Optional을 돌려주는 함수를 넘기면 Optional<Optional<T>>가 되고, flatMap은 한 겹만 남긴다."
+    },
+    {
+      "id": "F36",
+      "text": "flatMap은 원소마다 새 Stream을 만들고 내용을 옮긴 뒤 그 스트림을 닫는다."
+    },
+    {
+      "id": "F37",
+      "text": "Java 16의 mapMulti는 결과를 Consumer에 직접 넘겨 스트림 생성을 피한다."
+    },
+    {
+      "id": "F38",
+      "text": "mapMulti는 원소당 결과가 적은 경우와 스트림보다 명령형으로 만들기 쉬운 경우에 flatMap보다 낫다."
+    },
+    {
+      "id": "F39",
+      "text": "groupingBy(f)는 Map<K, List<T>>를 만들고 실제 등장한 키만 생긴다."
+    },
+    {
+      "id": "F40",
+      "text": "partitioningBy(p)는 Map<Boolean, List<T>>를 만들며 true와 false 키가 항상 존재한다."
+    },
+    {
+      "id": "F41",
+      "text": "partitioningBy는 빈 쪽도 빈 리스트로 채워져 get(true)가 null이 아니다."
+    },
+    {
+      "id": "F42",
+      "text": "groupingBy는 키 개수를 모를 때, partitioningBy는 조건 하나로 둘로 나눌 때 쓴다."
+    },
+    {
+      "id": "F43",
+      "text": "toMap(k, v, merge)는 키당 값 하나를 만들며 키가 겹치면 merge로 합친다."
+    },
+    {
+      "id": "F44",
+      "text": "toMap에 병합 함수 없이 중복 키가 있으면 IllegalStateException이 발생한다."
+    },
+    {
+      "id": "F45",
+      "text": "groupingBy의 두 번째 인자로 다운스트림 컬렉터를 주면 그룹별 값이 리스트 대신 집계 결과가 된다."
+    },
+    {
+      "id": "F46",
+      "text": "groupingBy(f, mapFactory, downstream)의 mapFactory로 Map 구현체를 정하며, 인자 하나짜리 groupingBy는 Map 구현체를 보장하지 않는다."
+    },
+    {
+      "id": "F47",
+      "text": "Optional은 값이 없을 수 있음을 반환 타입에 드러내 호출자가 빈 경우를 처리하게 만든다."
+    },
+    {
+      "id": "F48",
+      "text": "Javadoc은 Optional을 결과 없음 표현이 필요하고 null이 오류를 낳기 쉬운 반환 타입 용도로 설계했다고 밝힌다."
+    },
+    {
+      "id": "F49",
+      "text": "orElse(v)의 v는 값이 있어도 항상 평가된다."
+    },
+    {
+      "id": "F50",
+      "text": "orElseGet(supplier)는 값이 없을 때만 supplier를 호출하므로 비싼 계산에 적합하다."
+    },
+    {
+      "id": "F51",
+      "text": "orElseThrow()는 값이 없으면 NoSuchElementException을 던진다."
+    },
+    {
+      "id": "F52",
+      "text": "orElseThrow(supplier)는 값이 없으면 지정한 예외를 던진다."
+    },
+    {
+      "id": "F53",
+      "text": "ifPresentOrElse(a, b)는 값이 있으면 a, 없으면 b를 실행한다."
+    },
+    {
+      "id": "F54",
+      "text": "orElse(expensive())는 값이 있어도 expensive()를 실행해 DB 조회나 객체 생성이 낭비되거나 부수 효과가 난다."
+    },
+    {
+      "id": "F55",
+      "text": "get()을 바로 호출하면 비어 있을 때 NoSuchElementException이 나며 Javadoc은 orElseThrow()를 권장한다."
+    },
+    {
+      "id": "F56",
+      "text": "isPresent() 후 get()은 null 검사와 구조가 같아 안전성이 늘지 않고 체이닝도 못 하므로 map, flatMap, orElse로 대체한다."
+    },
+    {
+      "id": "F57",
+      "text": "Optional 변수는 절대 null이면 안 되며 Optional.empty()를 써야 한다."
+    },
+    {
+      "id": "F58",
+      "text": "Optional을 == Optional.empty()로 비교하면 안 되고 isEmpty()(Java 11)를 쓴다. 싱글톤 보장이 없기 때문이다."
+    },
+    {
+      "id": "F59",
+      "text": "Optional을 필드로 쓰면 래퍼 객체가 하나 더 생기고 필드 자체가 null일 위험은 그대로다."
+    },
+    {
+      "id": "F60",
+      "text": "Optional을 파라미터로 쓰면 호출자가 감싸야 하고 Optional 자체에 null을 넘길 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "Optional을 컬렉션 원소로 쓰면 없는 값은 넣지 않으면 되고 꺼낼 때마다 한 번 더 열어야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "람다 안에서 외부 리스트를 변경하는 forEach(result::add)는 부수 효과 안티패턴이며 collect나 toList로 대체한다."
+    },
+    {
+      "id": "F63",
+      "text": "Stream<Integer>의 reduce(0, Integer::sum)은 원소마다 언박싱·박싱이 일어나므로 mapToInt와 IntStream으로 박싱을 피한다."
+    },
+    {
+      "id": "F64",
+      "text": "단순 반복은 for 문이 더 명확하며 스트림은 변환·필터·집계가 연쇄되는 로직에 가치가 있다."
+    },
+    {
+      "id": "F65",
+      "text": "병렬 스트림은 소스를 Spliterator로 쪼개 청크마다 작업을 만들고 부분 결과를 합친다."
+    },
+    {
+      "id": "F66",
+      "text": "병렬 스트림 워커는 ForkJoinPool.commonPool() 소속이며 호출 스레드도 작업에 참여한다."
+    },
+    {
+      "id": "F67",
+      "text": "commonPool 크기는 시스템 프로퍼티가 없으면 max(1, CPU 코어 수 - 1)이고 JVM 전체가 하나를 공유한다."
+    },
+    {
+      "id": "F68",
+      "text": "commonPool 병렬도가 2 이상이면 Executor 없는 CompletableFuture *Async 메서드도 같은 풀을 쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "commonPool 병렬도가 2보다 작으면 CompletableFuture는 작업마다 새 스레드를 만든다."
+    },
+    {
+      "id": "F70",
+      "text": "병렬 스트림에서 블로킹 I/O를 하면 코어 수만큼밖에 없는 풀이 고갈되므로 병렬 스트림은 CPU 연산 전용이어야 한다."
+    },
+    {
+      "id": "F71",
+      "text": "LinkedList, Stream.iterate, BufferedReader.lines()는 분할 비용이 커서 병렬화에 불리하고 ArrayList, 배열, IntStream.range가 유리하다."
+    },
+    {
+      "id": "F72",
+      "text": "작은 데이터·가벼운 연산에서는 분할·스레드 전달·결합 오버헤드가 이득보다 커서 순차와 직접 측정해 비교해야 한다."
+    },
+    {
+      "id": "F73",
+      "text": "limit, findFirst, forEachOrdered는 병렬에서 순서 유지 비용이 들며 순서가 무의미하면 unordered()나 findAny를 쓴다."
+    },
+    {
+      "id": "F74",
+      "text": "병렬 스트림에서 forEach로 ArrayList에 추가하면 유실이나 예외가 생기므로 collect를 쓴다."
+    },
+    {
+      "id": "F75",
+      "text": "(a, b) -> a - b처럼 결합 법칙을 만족하지 않는 reduce는 병렬에서 틀린 답을 낸다."
+    },
+    {
+      "id": "F76",
+      "text": "병렬 스트림의 사용 조건은 분할이 쉬운 소스, CPU 바운드 연산, 충분한 데이터, 부수 효과 없음이며 하나라도 빠지면 순차 스트림이 낫다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "캡처 변수의 effectively final 규칙은 람다를 쓰는 학습자가 컴파일 가능 여부를 판단할 수 있어야 하는 핵심이라 목표를 더하되, 람다와 익명 클래스의 this 차이는 곁가지라 심화로 남긴다."
+      }
+    ]
+  },
+  "note_sha": "b09871fe102adadf"
+}

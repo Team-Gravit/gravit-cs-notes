@@ -1,0 +1,434 @@
+{
+  "note": "mobile-ios/unit04",
+  "unit_id": 180,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "모디파이어가 원본 뷰를 바꾸지 않고 감싼 새 뷰를 반환한다는 원리로 모디파이어의 동작과 적용 순서의 영향을 설명할 수 있다.",
+      "concepts": [
+        "뷰 모디파이어",
+        "ModifiedContent"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "padding·background·frame의 적용 순서가 주어졌을 때 배경이 칠해지는 영역의 크기를 계산할 수 있다.",
+      "concepts": [
+        "모디파이어 순서",
+        "레이아웃 크기 협상"
+      ],
+      "facts": [
+        "F4",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "cornerRadius와 border, shadow와 clipped, padding과 onTapGesture처럼 순서가 중요한 조합의 결과를 예측할 수 있다.",
+      "concepts": [
+        "모디파이어 순서",
+        "히트 테스트"
+      ],
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F3"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "상태·환경값 사용 여부에 따라 extension View 메서드와 ViewModifier 구조체 중 알맞은 쪽을 비교해 고를 수 있다.",
+      "concepts": [
+        "ViewModifier",
+        "커스텀 모디파이어"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "조건부 모디파이어(if/else, .if 확장, AnyView)가 정체성을 바꿔 상태를 초기화하고 애니메이션을 끊는 이유를 설명할 수 있다.",
+      "concepts": [
+        "조건부 모디파이어",
+        "뷰 정체성"
+      ],
+      "facts": [
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "환경값 모디파이어와 래퍼 모디파이어의 전파 차이를 바탕으로, 재사용 컴포넌트 안팎에서 어떤 값이 적용될지 예측할 수 있다.",
+      "concepts": [
+        "환경값 전파",
+        "재사용 컴포넌트"
+      ],
+      "facts": [
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "자식의 값을 부모가 알아야 하는 상황에서 Environment와 PreferenceKey 중 알맞은 쪽을 비교해 고를 수 있다.",
+      "concepts": [
+        "PreferenceKey",
+        "Environment"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "별도 struct, 계산 프로퍼티, @ViewBuilder 메서드의 재평가 범위 차이를 근거로 뷰를 어떻게 분리할지 판단할 수 있다.",
+      "concepts": [
+        "뷰 분리",
+        "body 재평가"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "뷰 모디파이어는 뷰를 수정하지 않고, 기존 뷰를 감싼 새로운 뷰를 반환한다."
+    },
+    {
+      "id": "F2",
+      "text": "모디파이어를 호출하면 ModifiedContent<원본, 모디파이어> 타입의 새 뷰가 반환되고, 원본 뷰는 바뀌지 않는다."
+    },
+    {
+      "id": "F3",
+      "text": "나중에 호출한 모디파이어일수록 바깥 상자가 된다."
+    },
+    {
+      "id": "F4",
+      "text": "레이아웃은 바깥에서 안쪽으로 크기를 제안하고 안쪽에서 바깥으로 보고하므로, 모디파이어 적용 순서가 곧 레이아웃 결과다."
+    },
+    {
+      "id": "F5",
+      "text": "`.background(.yellow)`는 Text의 배경색 속성을 바꾸는 것이 아니라, Text를 그대로 둔 채 그 뒤에 색을 깐 새 뷰로 감싼다."
+    },
+    {
+      "id": "F6",
+      "text": "`Text(\"A\").padding(16).background(.yellow)`는 배경이 여백까지 칠해진다."
+    },
+    {
+      "id": "F7",
+      "text": "`Text(\"B\").background(.yellow).padding(16)`은 배경이 글자 크기만큼만 칠해진다."
+    },
+    {
+      "id": "F8",
+      "text": "Text가 40×20을 쓸 때 `.padding(16).background()`는 padding이 16씩 더해 72×52가 되고, background가 그 72×52 크기에 맞춰져 72×52 전체에 색이 칠해진다."
+    },
+    {
+      "id": "F9",
+      "text": "Text가 40×20을 쓸 때 `.background().padding(16)`은 background가 자식 크기 그대로 40×20이고, 바깥 padding이 16씩 더해 72×52가 되지만 색은 40×20에만 칠해지고 여백은 투명하다."
+    },
+    {
+      "id": "F10",
+      "text": "`Text(\"C\").frame(width: 200, height: 80).background(.yellow)`는 배경이 200×80 전체를 채운다."
+    },
+    {
+      "id": "F11",
+      "text": "`Text(\"D\").background(.yellow).frame(width: 200, height: 80)`는 배경이 글자 크기이고, 그 배경이 200×80 프레임 안에 가운데 배치된다."
+    },
+    {
+      "id": "F12",
+      "text": "`.padding().background()` 조합은 배경이 여백을 포함한 영역을 채우며, 버튼·태그 형태의 칩 UI에 쓴다."
+    },
+    {
+      "id": "F13",
+      "text": "`.background().padding()` 조합은 배경이 콘텐츠에만 칠해지고 바깥 여백은 투명하며, 다른 뷰와의 간격 확보에 쓴다."
+    },
+    {
+      "id": "F14",
+      "text": "`.frame().background()` 조합은 배경이 프레임 전체를 채우며, 고정 크기 카드에 쓴다."
+    },
+    {
+      "id": "F15",
+      "text": "`cornerRadius`는 뷰를 둥근 프레임으로 잘라 내는 모디파이어다."
+    },
+    {
+      "id": "F16",
+      "text": "`.cornerRadius()` 뒤에 `.border()`를 붙이면, 잘린 뷰를 다시 감싼 border가 그 잘림의 영향을 받지 않아 테두리가 각진 채로 남는다."
+    },
+    {
+      "id": "F17",
+      "text": "둥근 테두리가 필요하면 `.overlay(RoundedRectangle().stroke())`를 쓴다."
+    },
+    {
+      "id": "F18",
+      "text": "`cornerRadius`는 deprecated이며 `clipShape(_:style:)` 또는 `fill(style:)`을 쓰라고 안내한다."
+    },
+    {
+      "id": "F19",
+      "text": "`.shadow()` 뒤에 `.clipped()`를 붙이면 clip이 레이아웃 경계 밖 내용을 숨기므로 그림자가 잘릴 수 있다."
+    },
+    {
+      "id": "F20",
+      "text": "그림자는 `.clipped()`(또는 `clipShape`) 뒤, 즉 clip보다 바깥에 `.shadow()`를 둔다."
+    },
+    {
+      "id": "F21",
+      "text": "제스처는 자기가 붙은 뷰의 영역에서만 반응한다."
+    },
+    {
+      "id": "F22",
+      "text": "`.onTapGesture{}.padding()`은 패딩이 제스처 바깥이라 여백이 탭에 반응하지 않는다."
+    },
+    {
+      "id": "F23",
+      "text": "`.padding().onTapGesture{}`는 여백까지 탭된다."
+    },
+    {
+      "id": "F24",
+      "text": "`VStack`·`HStack` 같은 스택의 빈 공간(콘텐츠가 없는 영역)은 기본적으로 탭을 받지 않는다."
+    },
+    {
+      "id": "F25",
+      "text": "빈 영역까지 탭을 받으려면 `.contentShape(Rectangle())`로 히트 테스트용 모양을 정한다."
+    },
+    {
+      "id": "F26",
+      "text": "같은 모디파이어 조합이 세 곳 이상 반복되면 `ViewModifier`로 추출하는 것이 실무 경험칙이다(공식 기준은 아니다)."
+    },
+    {
+      "id": "F27",
+      "text": "`ViewModifier`의 `body(content:)`에서 `content`가 원본 뷰다."
+    },
+    {
+      "id": "F28",
+      "text": "`extension View`의 메서드는 저장 프로퍼티를 둘 수 없어 `@State`를 소유할 수 없다."
+    },
+    {
+      "id": "F29",
+      "text": "`extension View`의 메서드는 저장 프로퍼티를 둘 수 없어 `@Environment`를 읽을 수 없다."
+    },
+    {
+      "id": "F30",
+      "text": "`ViewModifier` 구조체는 `@State`를 소유하고 `@Environment`를 읽을 수 있다."
+    },
+    {
+      "id": "F31",
+      "text": "모디파이어 안의 `@State`는 감싸진 뷰의 정체성에 매여, 그 뷰가 화면에 머무는 동안 유지되고 정체성이 바뀌면 새로 시작될 것으로 예상된다."
+    },
+    {
+      "id": "F32",
+      "text": "`v.modifier(Expandable())`처럼 모디파이어를 항상 적용하면 flag가 바뀌어도 `expanded`가 유지된다."
+    },
+    {
+      "id": "F33",
+      "text": "`v.modifier(Expandable(isOn: flag))`처럼 값만 조건으로 바꾸면 flag가 바뀌어도 `expanded`가 유지된다."
+    },
+    {
+      "id": "F34",
+      "text": "`if flag { v.modifier(Expandable()) } else { v }`는 두 분기가 다른 뷰이므로 flag가 바뀔 때 `expanded`가 초기화될 수 있다."
+    },
+    {
+      "id": "F35",
+      "text": "조건에 따라 뷰 타입이 갈라지는 `.if` 확장은 정체성이 바뀌는 안티패턴이다."
+    },
+    {
+      "id": "F36",
+      "text": "`if/else`는 두 분기를 서로 다른 뷰로 취급하므로 상태가 초기화될 수 있고 애니메이션이 끊긴다."
+    },
+    {
+      "id": "F37",
+      "text": "기본 원칙은 조건부로 감쌀지 말지를 정하지 않고 항상 감싸되 값만 조건부로 바꾸는 것이다(예: `.foregroundStyle(isHighlighted ? .red : .primary)`, `.opacity(isVisible ? 1 : 0)`)."
+    },
+    {
+      "id": "F38",
+      "text": "`AnyView`는 타입을 지워 컴파일만 통과시킬 뿐이며, 감싼 뷰의 타입이 바뀌면 이전 계층이 파괴되고 새 계층이 만들어진다."
+    },
+    {
+      "id": "F39",
+      "text": "`AnyView`로 감춰도 상태·애니메이션이 끊기는 문제는 그대로 남는다."
+    },
+    {
+      "id": "F40",
+      "text": "분기 결과가 다른 타입이면 `@ViewBuilder`, `Group`, 제네릭을 먼저 쓴다."
+    },
+    {
+      "id": "F41",
+      "text": "타입 지우기가 불가피한 경우는 런타임에 정해지는 서로 다른 뷰 타입을 하나의 변수·컬렉션에 담아야 할 때(라우팅 테이블, 플러그인 화면)로 좁으며, 분기가 자주 바뀌지 않는 곳에 한정한다."
+    },
+    {
+      "id": "F42",
+      "text": "`.font`, `.foregroundStyle`, `.environment` 같은 환경값 설정 모디파이어는 값이 환경에 실려 하위 뷰 전체로 내려간다."
+    },
+    {
+      "id": "F43",
+      "text": "`.padding`, `.background`, `.frame`, `.overlay` 같은 래퍼 모디파이어는 감싼 뷰 하나에만 적용되고 자식에게 내려가지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "`VStack { Text(\"a\"); Text(\"b\") }.font(.caption)`은 두 Text에 모두 적용되지만, 같은 곳에 `.padding()`을 쓰면 스택 전체에 한 번만 붙는다."
+    },
+    {
+      "id": "F45",
+      "text": "환경값은 가장 가까운 지정이 이기므로, 자식이 직접 지정하면 부모의 기본값을 덮어쓴다."
+    },
+    {
+      "id": "F46",
+      "text": "컴포넌트 안쪽 Text에 `.font(.headline)`을 박아 두면, 호출부가 바깥에서 `.font(.title)`을 줘도 안쪽 지정이 더 가까워서 이긴다."
+    },
+    {
+      "id": "F47",
+      "text": "호출부가 덮어쓰게 하려면 지정을 고정하지 말고 기본값만 제공한다: 매개변수 기본값, 커스텀 환경 키의 `defaultValue`, 또는 아무것도 지정하지 않고 시스템 기본을 따르는 방법이 있다."
+    },
+    {
+      "id": "F48",
+      "text": "스타일 옵션이 많아지면 매개변수 대신 환경값(`EnvironmentKey`)으로 전달해 하위 트리에 일관되게 적용할 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "`Environment`는 아래로만 흐르므로, 자식이 측정한 값을 부모가 알아야 할 때는 `PreferenceKey`를 쓴다."
+    },
+    {
+      "id": "F50",
+      "text": "`Environment`는 부모→자손 방향이고 여러 값 중 가장 가까운 값 하나가 이기며, `PreferenceKey`는 자식→조상 방향이고 형제들의 값을 `reduce`로 합친다."
+    },
+    {
+      "id": "F51",
+      "text": "`PreferenceKey`에 `reduce`가 있는 이유는 자식이 여러 개면 값도 여러 개이기 때문이며, 부모는 합쳐진 값 하나만 받는다."
+    },
+    {
+      "id": "F52",
+      "text": "별도 `struct` 뷰는 독립된 정체성을 갖고 `@State`를 소유할 수 있으며, 입력이 같으면 body를 건너뛴다."
+    },
+    {
+      "id": "F53",
+      "text": "계산 프로퍼티로 나눈 뷰는 부모의 일부라서 부모와 함께 항상 재평가된다."
+    },
+    {
+      "id": "F54",
+      "text": "`@ViewBuilder` 메서드로 나눈 뷰도 부모의 일부라서 부모와 함께 재평가된다."
+    },
+    {
+      "id": "F55",
+      "text": "계산 프로퍼티·메서드는 코드 정리일 뿐 렌더 단위를 나누지 않으므로, 재평가 범위를 줄이려면 별도 `struct`가 필요하다."
+    },
+    {
+      "id": "F56",
+      "text": "뷰가 자기만의 상태(`@State`, 포커스, 애니메이션 값)를 가질 때는 반드시 `struct`로 분리한다."
+    },
+    {
+      "id": "F57",
+      "text": "같은 UI가 두 곳 이상에서 쓰이거나, 프로파일링에서 무거운 하위 뷰가 함께 재평가되는 것이 확인되거나, `body`가 한 화면을 넘거나 타입 추론에 실패할 때도 뷰를 분리한다."
+    },
+    {
+      "id": "F58",
+      "text": "`query`를 `SearchField`가 소유하도록 분리하면 타이핑이 `DashboardView`의 body 재평가를 일으키지 않는다."
+    },
+    {
+      "id": "F59",
+      "text": "모디파이어를 한 번 붙일 때마다 `ModifiedContent`가 한 겹 중첩되어 타입이 깊어진다."
+    },
+    {
+      "id": "F60",
+      "text": "모디파이어 체인이 길고 삼항 연산자·리터럴이 섞이면 \"reasonable time 안에 타입 검사를 못 한다\"는 오류가 날 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "타입 검사 오류에는 `body`를 하위 뷰나 `ViewModifier`로 쪼개 한 식의 추론 부담을 줄이는 것이 흔히 도움이 된다."
+    },
+    {
+      "id": "F62",
+      "text": "런타임 비용은 체인 길이보다 어떤 상태가 바뀔 때 어디까지 재평가되느냐와 `shadow`·`blur` 같은 비싼 효과를 무엇에 붙이느냐에서 나온다."
+    },
+    {
+      "id": "F63",
+      "text": "재사용 컨테이너 뷰는 제네릭 `Content`와 `@ViewBuilder`로 내용을 주입받는다."
+    },
+    {
+      "id": "F64",
+      "text": "`ButtonStyle`·`LabelStyle` 같은 스타일 프로토콜은 구조는 두고 외형만 바꾸는 확장 지점이며, `ButtonStyle`은 `configuration.isPressed`로 눌림 상태를 받을 수 있다."
+    },
+    {
+      "id": "F65",
+      "text": "재사용 뷰의 API는 UIKit식 서브클래싱(상속)이 아니라 조합(composition)으로 설계한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "감싼 새 뷰를 반환한다는 원리는 노트 도입부·1절·흔한 오해 콜아웃에 있는 유닛의 핵심이고 적용 순서 외의 상황(원본 불변, 배경색 속성 오해)에도 같은 능력으로 적용되므로, 같은 ID로 문장을 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "dff45590ef54122b"
+}

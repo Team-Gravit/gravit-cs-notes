@@ -1,0 +1,379 @@
+{
+  "note": "lang-kotlin/unit08",
+  "unit_id": 203,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Kotlin 가시성 변경자(public·internal·protected·private)의 보이는 범위를 자바와 구분할 수 있다.",
+      "concepts": [
+        "가시성 변경자"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F15"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "public 함수가 낮은 가시성의 타입을 노출하는 코드가 컴파일 에러인 이유를 설명할 수 있다.",
+      "concepts": [
+        "가시성 변경자"
+      ],
+      "facts": [
+        "F12",
+        "F3",
+        "F1",
+        "F14"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "클래스와 멤버가 기본 final인 이유를 설명할 수 있다.",
+      "concepts": [
+        "상속 제어"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "val이 불변을 보장하지 않는 상황을 판단할 수 있다.",
+      "concepts": [
+        "val과 var",
+        "불변성"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F50"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "읽기 전용 List가 불변 컬렉션이 아닌 이유를 설명할 수 있다.",
+      "concepts": [
+        "읽기 전용 컬렉션",
+        "불변성"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "내부 가변 컬렉션을 노출하는 코드의 위험을 판단하고 방어적 복사나 불변 교체 방식을 골라 적용할 수 있다.",
+      "concepts": [
+        "방어적 복사",
+        "캡슐화"
+      ],
+      "facts": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F43",
+        "F25",
+        "F26",
+        "F38",
+        "F53"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 따라 List·toList()·PersistentList·unmodifiableList 중 알맞은 컬렉션을 비교해 고를 수 있다.",
+      "concepts": [
+        "불변 컬렉션"
+      ],
+      "facts": [
+        "F30",
+        "F38",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F39",
+        "F40",
+        "F41",
+        "F31",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "copy()가 얕은 복사라서 불변 객체의 약속이 깨지는 경우를 예측할 수 있다.",
+      "concepts": [
+        "얕은 복사",
+        "불변 객체 설계"
+      ],
+      "facts": [
+        "F44",
+        "F46",
+        "F42",
+        "F22",
+        "F47",
+        "F48",
+        "F49",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Kotlin의 기본 가시성은 public이다."
+    },
+    {
+      "id": "F2",
+      "text": "Kotlin에는 자바의 package-private이 없다."
+    },
+    {
+      "id": "F3",
+      "text": "internal은 같은 모듈 안에서만 보이는 가시성이다."
+    },
+    {
+      "id": "F4",
+      "text": "모듈은 함께 컴파일되는 단위(Gradle 소스 세트, IntelliJ 모듈 등)다."
+    },
+    {
+      "id": "F5",
+      "text": "internal 선언은 바이트코드에서 public이며, 자바에서 보면 public이 된다."
+    },
+    {
+      "id": "F6",
+      "text": "컴파일러는 internal 멤버의 이름을 맹글링해 다른 모듈에서 실수로 override하는 일을 막고 같은 시그니처의 오버로딩을 허용한다."
+    },
+    {
+      "id": "F7",
+      "text": "internal 클래스의 public 멤버 이름은 맹글링되지 않아 자바에서 그대로 호출된다."
+    },
+    {
+      "id": "F8",
+      "text": "protected는 선언한 클래스와 하위 클래스에서만 보이며 최상위 선언에는 사용할 수 없다."
+    },
+    {
+      "id": "F9",
+      "text": "Kotlin의 protected는 자바와 달리 같은 패키지의 다른 클래스에서 접근할 수 없다."
+    },
+    {
+      "id": "F10",
+      "text": "private은 클래스 멤버에서는 그 클래스 안, 최상위 선언에서는 같은 파일 안에서만 보인다."
+    },
+    {
+      "id": "F11",
+      "text": "최상위 private은 자바에 없는 개념이다."
+    },
+    {
+      "id": "F12",
+      "text": "public 함수의 반환 타입이 함수보다 가시성이 낮으면(예: internal 타입) 함수가 그 타입을 노출한다는 컴파일 에러가 난다."
+    },
+    {
+      "id": "F13",
+      "text": "확장 함수는 수신 객체의 private·protected 멤버에 접근할 수 없다."
+    },
+    {
+      "id": "F14",
+      "text": "컴파일러 옵션 -Xexplicit-api=strict(명시적 API 모드)를 켜면 가시성을 생략한 public 선언이 에러가 된다."
+    },
+    {
+      "id": "F15",
+      "text": "Kotlin에서는 바깥 클래스가 안쪽 클래스의 private 멤버를 볼 수 없다."
+    },
+    {
+      "id": "F16",
+      "text": "Kotlin의 클래스와 멤버는 기본이 final이며, 상속과 override를 허용하려면 open을 명시해야 한다."
+    },
+    {
+      "id": "F17",
+      "text": "기본이 final인 이유는 상속을 의도한 곳만 열어 기본 클래스를 고쳐도 하위 클래스가 깨지지 않게 하기 위해서다."
+    },
+    {
+      "id": "F18",
+      "text": "override하면서 가시성을 쓰지 않으면 원본과 같은 가시성을 이어받는다."
+    },
+    {
+      "id": "F19",
+      "text": "val은 재대입이 불가능한 참조(자바의 final)이고, var는 재대입 가능한 참조다."
+    },
+    {
+      "id": "F20",
+      "text": "val이어도 참조가 가리키는 객체 내부는 바뀔 수 있다 (예: val items = mutableListOf(1,2,3)에 add 가능)."
+    },
+    {
+      "id": "F21",
+      "text": "커스텀 getter가 있는 val은 접근할 때마다 값이 다를 수 있다."
+    },
+    {
+      "id": "F22",
+      "text": "진짜 불변은 참조가 val이고, 타입이 불변이며, 그 안의 모든 프로퍼티도 재귀적으로 불변일 때만 성립한다."
+    },
+    {
+      "id": "F23",
+      "text": "Kotlin의 List·Set·Map은 변경 메서드가 없는 인터페이스이고, MutableList 등은 이를 상속해 add·remove·set을 추가한 인터페이스다."
+    },
+    {
+      "id": "F24",
+      "text": "읽기 전용 컬렉션의 런타임 객체는 보통 java.util.ArrayList 같은 가변 자바 컬렉션 그대로다."
+    },
+    {
+      "id": "F25",
+      "text": "MutableList를 List 타입 변수로 참조하면 원본 변경이 List 참조에도 그대로 보인다."
+    },
+    {
+      "id": "F26",
+      "text": "List로 참조한 객체의 실제 타입이 ArrayList이면 MutableList로 다운캐스트가 성공하고 add할 수 있다."
+    },
+    {
+      "id": "F27",
+      "text": "JVM에서 listOf(1, 2, 3)은 java.util.Arrays$ArrayList를 돌려주며, add는 UnsupportedOperationException이 나지만 set은 통과한다."
+    },
+    {
+      "id": "F28",
+      "text": "자바 코드는 Kotlin List<E>를 java.util.List로 보므로 제약 없이 add를 호출할 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "내부 가변 리스트를 List 타입으로 그대로 반환하면 캐스트나 참조로 내부가 바뀔 수 있는 안티패턴이다."
+    },
+    {
+      "id": "F30",
+      "text": "toList()·toMap()은 항상 새 컬렉션을 만들어 원본과의 연결을 끊는 방어적 복사다."
+    },
+    {
+      "id": "F31",
+      "text": "상태를 불변 List로 유지하고 변경 시 items + item처럼 새 리스트로 교체하는 방식은 StateFlow와 궁합이 좋다."
+    },
+    {
+      "id": "F32",
+      "text": "_items/items 쌍은 내부는 가변, 외부는 읽기 전용을 나타내는 관용구지만, 같은 객체를 반환하면 내부 변경이 그대로 관찰된다."
+    },
+    {
+      "id": "F33",
+      "text": "kotlinx.collections.immutable은 JetBrains의 별도 라이브러리로 ImmutableList와 PersistentList를 제공한다."
+    },
+    {
+      "id": "F34",
+      "text": "ImmutableList는 변경 메서드가 없고 구현체도 불변이다."
+    },
+    {
+      "id": "F35",
+      "text": "PersistentList는 add·remove 시 원본을 그대로 두고 새 컬렉션을 반환하며, 새 컬렉션이 원본과 저장소를 공유할 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "ImmutableList·PersistentList는 MutableList를 구현하지 않아 다운캐스트로 뚫을 수 없다."
+    },
+    {
+      "id": "F37",
+      "text": "PersistentList는 0.3 버전부터 분기 계수 32의 비트 매핑 트라이로 구현되어 끝에 추가하거나 마지막 원소를 제거하는 연산이 O(1)이다."
+    },
+    {
+      "id": "F38",
+      "text": "toList() 방어적 복사는 복사본이 원본과 독립이지만 매번 전체를 복사한다."
+    },
+    {
+      "id": "F39",
+      "text": "Collections.unmodifiableList는 변경 시 예외가 나지만 원본 변경은 그대로 반영되며, 자바 API와의 경계에 적합하다."
+    },
+    {
+      "id": "F40",
+      "text": "Compose 컴파일러는 List·Set·Map 인터페이스가 정말 불변인지 알 수 없어 unstable로 표시하고, ImmutableList로 바꾸면 stable로 다룬다."
+    },
+    {
+      "id": "F41",
+      "text": "Kotlin 2.0.20부터 기본인 strong skipping에서는 같은 인스턴스를 넘기면 일반 List도 건너뛴다."
+    },
+    {
+      "id": "F42",
+      "text": "불변 객체 설계 원칙은 모든 프로퍼티를 val로 하고 타입도 불변으로 두는 것이다."
+    },
+    {
+      "id": "F43",
+      "text": "외부에서 받은 가변 컬렉션은 복사해서 저장해야 호출자가 나중에 원본을 바꿔도 영향받지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "불변 객체의 변경은 새 객체 생성으로 하며, data class의 copy()로 일부만 바꾼 새 객체를 만들 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "const val은 컴파일 타임 상수(기본 타입·String, 최상위 또는 object 안)로 인라인되고, val은 런타임에 결정되는 읽기 전용 값이다."
+    },
+    {
+      "id": "F46",
+      "text": "copy()는 얕은 복사라서 프로퍼티가 MutableList이면 원본과 복사본이 같은 리스트를 공유한다."
+    },
+    {
+      "id": "F47",
+      "text": "생성자를 private으로 막고 companion object의 팩토리 함수만 공개하면 객체 생성 경로를 한 곳으로 좁혀 입력 검증과 방어적 복사를 강제할 수 있다."
+    },
+    {
+      "id": "F48",
+      "text": "과거에는 data class의 생성자가 private이어도 생성된 copy()가 public이어서 검증 없이 객체를 만들 수 있었다."
+    },
+    {
+      "id": "F49",
+      "text": "Kotlin은 2.0.20부터 copy()의 가시성을 기본 생성자와 맞추는 방향으로 단계적으로 바꾸고 있으며, @ConsistentCopyVisibility를 붙이면 copy()도 생성자와 같은 가시성을 갖는다."
+    },
+    {
+      "id": "F50",
+      "text": "val은 객체까지 불변일 때만 스레드 간에 안전하게 공유할 수 있고, var는 공유할 때 동기화가 필요하다."
+    },
+    {
+      "id": "F51",
+      "text": "불변 객체는 equals/hashCode가 변하지 않아 컬렉션 키·캐시 키로 안전하다."
+    },
+    {
+      "id": "F52",
+      "text": "불변 객체는 변경마다 새 인스턴스를 만들어, 수만 건을 반복 갱신하는 핫 루프에서는 할당 비용이 눈에 띌 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "핫 루프에서는 지역 범위에서만 MutableList로 작업한 뒤 toList()로 봉인해 내보내는 '내부는 가변, 경계는 불변' 전략이 현실적이다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O4"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": false,
+        "reason": "const val과 val의 구분은 노트 7절에 한 문장으로만 나오는 곁가지라 가시성·불변성 핵심 목표로 올리지 않으며, O4에 잘못 묶여 있던 F45는 연결을 해제해 심화 사실로 남깁니다."
+      }
+    ]
+  },
+  "note_sha": "1c3452259e2b9be7"
+}

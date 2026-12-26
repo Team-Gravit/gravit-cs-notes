@@ -1,0 +1,469 @@
+{
+  "note": "be-django/unit04",
+  "unit_id": 135,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "atomic 사용 여부에 따라 여러 쿼리를 실행하는 도중 예외가 났을 때 어떤 변경이 DB에 남는지 예측할 수 있다.",
+      "concepts": [
+        "자동 커밋",
+        "트랜잭션 원자성"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "중첩된 atomic 블록에서 안쪽 또는 바깥쪽 예외가 났을 때 롤백 범위를 예측할 수 있다.",
+      "concepts": [
+        "세이브포인트",
+        "atomic 중첩"
+      ],
+      "facts": [
+        "F6",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "atomic 블록 안에서 DB 예외를 잡고 쿼리를 계속하면 TransactionManagementError가 나는 이유를 설명할 수 있다.",
+      "concepts": [
+        "세이브포인트",
+        "TransactionManagementError"
+      ],
+      "facts": [
+        "F20",
+        "F21",
+        "F22",
+        "F10",
+        "F11",
+        "F15"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "메일 발송·Celery 태스크 같은 되돌릴 수 없는 작업을 on_commit으로 미뤄야 하는 상황을 판단할 수 있다.",
+      "concepts": [
+        "on_commit",
+        "트랜잭션 사이드이펙트"
+      ],
+      "facts": [
+        "F24",
+        "F25",
+        "F26",
+        "F31",
+        "F67"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "동시 요청에서 get_or_create가 unique 제약 유무에 따라 어떻게 동작하는지 설명할 수 있다.",
+      "concepts": [
+        "get_or_create",
+        "unique 제약"
+      ],
+      "facts": [
+        "F23",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "ATOMIC_REQUESTS가 켜진 뷰에서 예외 처리 방식에 따라 롤백될지 커밋될지 예측할 수 있다.",
+      "concepts": [
+        "ATOMIC_REQUESTS",
+        "트랜잭션 롤백"
+      ],
+      "facts": [
+        "F53",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F6"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "ATOMIC_REQUESTS와 명시적 atomic의 장단점을 비교해 상황에 맞게 고를 수 있다.",
+      "concepts": [
+        "ATOMIC_REQUESTS",
+        "트랜잭션 범위"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F66",
+        "F65"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "외부 API 호출처럼 트랜잭션 안에 두면 안 되는 작업을 가려내 트랜잭션 범위를 판단할 수 있다.",
+      "concepts": [
+        "트랜잭션 범위",
+        "락 보유 시간"
+      ],
+      "facts": [
+        "F24",
+        "F58",
+        "F65",
+        "F66",
+        "F67"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "트랜잭션의 커밋·롤백 흐름에 따라 on_commit 콜백이 실행되는지와 언제 어떤 순서로 실행되는지 예측할 수 있다.",
+      "concepts": [
+        "on_commit",
+        "세이브포인트"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F64"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Django는 기본적으로 쿼리 하나하나를 즉시 커밋하는 자동 커밋(autocommit) 모드로 동작한다."
+    },
+    {
+      "id": "F2",
+      "text": "여러 쿼리를 하나의 작업 단위로 묶으려면 transaction.atomic을 명시해야 한다."
+    },
+    {
+      "id": "F3",
+      "text": "autocommit 모드에서는 save()·update()·delete()가 실행되는 즉시 각각 커밋된다."
+    },
+    {
+      "id": "F4",
+      "text": "atomic 없이 재고 차감과 주문 생성 쿼리를 나열하면, 중간에 예외가 나도 앞의 쿼리는 이미 반영된 상태가 된다."
+    },
+    {
+      "id": "F5",
+      "text": "atomic은 컨텍스트 매니저와 데코레이터 양쪽으로 사용할 수 있다."
+    },
+    {
+      "id": "F6",
+      "text": "atomic 블록이 정상 종료되면 커밋되고 예외가 빠져나가면 롤백되며, 예외는 삼켜지지 않고 그대로 다시 던져진다."
+    },
+    {
+      "id": "F7",
+      "text": "select_for_update()는 atomic 블록 안에서 평가해야 하며, 자동 커밋 모드에서 평가하면 TransactionManagementError가 발생한다."
+    },
+    {
+      "id": "F8",
+      "text": "select_for_update()의 락은 트랜잭션이 끝날 때 해제된다."
+    },
+    {
+      "id": "F9",
+      "text": "atomic을 중첩하면 가장 바깥 블록만 실제 트랜잭션(BEGIN/COMMIT)을 연다."
+    },
+    {
+      "id": "F10",
+      "text": "중첩된 안쪽 atomic 블록은 세이브포인트(SAVEPOINT)로 변환된다."
+    },
+    {
+      "id": "F11",
+      "text": "안쪽 atomic 블록의 예외는 ROLLBACK TO로 안쪽 블록만 취소하고, 바깥 트랜잭션은 계속 이어진다."
+    },
+    {
+      "id": "F12",
+      "text": "바깥 atomic 블록에서 예외가 발생하면 전체가 롤백된다."
+    },
+    {
+      "id": "F13",
+      "text": "안쪽 atomic에 들어갈 때마다 SAVEPOINT, 나갈 때마다 RELEASE(또는 ROLLBACK TO) 문장이 DB로 추가로 나간다."
+    },
+    {
+      "id": "F14",
+      "text": "atomic(savepoint=False)는 세이브포인트를 생략하므로, 안쪽에서 예외가 나면 첫 번째 상위 세이브포인트 블록(없으면 가장 바깥 트랜잭션)까지 롤백 예정 상태가 된다."
+    },
+    {
+      "id": "F15",
+      "text": "savepoint=False에서 실제 롤백은 해당 블록을 빠져나갈 때 일어나며, 그 전에 예외를 잡고 쿼리를 계속하면 TransactionManagementError가 난다."
+    },
+    {
+      "id": "F16",
+      "text": "공식 문서는 세이브포인트 오버헤드가 눈에 띌 때만 savepoint=False를 쓰라고 안내한다."
+    },
+    {
+      "id": "F17",
+      "text": "savepoint=False는 바깥 atomic에서는 의미가 없다."
+    },
+    {
+      "id": "F18",
+      "text": "atomic(durable=True)(Django 3.2+)는 그 블록이 반드시 가장 바깥 트랜잭션이어야 함을 강제한다."
+    },
+    {
+      "id": "F19",
+      "text": "durable=True 블록이 다른 atomic 안에서 호출되면 RuntimeError가 발생한다."
+    },
+    {
+      "id": "F20",
+      "text": "atomic 블록 안에서 IntegrityError 같은 DB 예외를 try/except로 잡고 계속 쿼리를 실행하면, 다음 쿼리에서 TransactionManagementError가 발생한다."
+    },
+    {
+      "id": "F21",
+      "text": "DB 입장에서 트랜잭션은 이미 실패 상태이고, Django도 블록이 끝날 때 롤백하도록 표시해 두기 때문에 이후 쿼리가 막힌다."
+    },
+    {
+      "id": "F22",
+      "text": "실패할 수 있는 구간을 안쪽 atomic(세이브포인트)으로 격리하고 예외를 잡으면, 세이브포인트까지만 롤백되어 이후 쿼리가 정상 동작한다."
+    },
+    {
+      "id": "F23",
+      "text": "get_or_create()는 내부에서 안쪽 atomic을 사용한다."
+    },
+    {
+      "id": "F24",
+      "text": "이메일 발송, 외부 API 호출, Celery 태스크 큐잉 같은 되돌릴 수 없는 사이드이펙트는 트랜잭션이 커밋된 뒤에 실행해야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "커밋 전에 Celery 태스크를 발행하면 워커가 아직 존재하지 않는 order_id를 조회할 수 있고, 롤백되면 존재하지 않는 주문에 메일이 발송된다."
+    },
+    {
+      "id": "F26",
+      "text": "transaction.on_commit(콜백)을 쓰면 커밋된 뒤에만 콜백이 실행된다."
+    },
+    {
+      "id": "F27",
+      "text": "on_commit 콜백은 가장 바깥 트랜잭션이 커밋된 직후 등록 순서대로 실행된다."
+    },
+    {
+      "id": "F28",
+      "text": "안쪽 세이브포인트가 롤백되면 그 안에서 등록된 on_commit 콜백은 버려진다."
+    },
+    {
+      "id": "F29",
+      "text": "트랜잭션 밖(자동 커밋 상태)에서 on_commit을 호출하면 콜백이 즉시 실행된다."
+    },
+    {
+      "id": "F30",
+      "text": "on_commit 콜백 안의 DB 작업은 새 트랜잭션이며, 콜백이 실패해도 원래 커밋은 되돌릴 수 없다."
+    },
+    {
+      "id": "F31",
+      "text": "워커가 DB에서 객체를 읽어야 하는 Celery 태스크는 예외 없이 on_commit으로 감싼다는 팀 규칙을 두는 것이 좋다."
+    },
+    {
+      "id": "F32",
+      "text": "on_commit 콜백이 예외를 던지면 같은 트랜잭션의 뒤 콜백이 실행되지 않는다."
+    },
+    {
+      "id": "F33",
+      "text": "on_commit(fn, robust=True)를 쓰면 콜백이 실패해도 나머지 콜백을 계속 실행한다."
+    },
+    {
+      "id": "F34",
+      "text": "커밋 직후 프로세스가 죽으면 on_commit 콜백 목록이 메모리에서 사라진다."
+    },
+    {
+      "id": "F35",
+      "text": "유실되면 안 되는 작업은 on_commit에 맡기지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "TestCase는 각 테스트를 트랜잭션으로 감싸고 끝나면 롤백하므로 커밋이 일어나지 않아 on_commit 콜백이 실행되지 않는다."
+    },
+    {
+      "id": "F37",
+      "text": "Django 3.2+의 captureOnCommitCallbacks(execute=True)로 on_commit 콜백을 수집하고 커밋을 흉내 내어 즉시 실행할 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "실제 커밋이 필요한 시나리오는 TransactionTestCase를 사용한다."
+    },
+    {
+      "id": "F39",
+      "text": "TestCase는 테스트를 atomic으로 감싸고 롤백해 격리하므로 빠르지만 commit/rollback을 관찰할 수 없다."
+    },
+    {
+      "id": "F40",
+      "text": "TransactionTestCase는 테스트 후 테이블을 비워(truncate) 격리하므로 느리지만 commit/rollback을 관찰할 수 있다."
+    },
+    {
+      "id": "F41",
+      "text": "동시 요청을 스레드로 재현하는 테스트는 스레드마다 별도 DB 연결을 쓰는데, TestCase에서는 미커밋 데이터를 다른 연결이 볼 수 없으므로 TransactionTestCase를 사용한다."
+    },
+    {
+      "id": "F42",
+      "text": "get_or_create()는 동시 요청 충돌을 DB의 unique 제약이 잡아 주는 것에 기대어 처리한다."
+    },
+    {
+      "id": "F43",
+      "text": "get_or_create()는 먼저 get()으로 조회하고, 있으면 (obj, False)를 반환한다."
+    },
+    {
+      "id": "F44",
+      "text": "get_or_create()는 객체가 없으면 안쪽 atomic(세이브포인트) 안에서 create()를 시도한다."
+    },
+    {
+      "id": "F45",
+      "text": "get_or_create()의 create()에서 다른 요청이 먼저 만들어 IntegrityError가 나면, 세이브포인트만 롤백하고 get()을 한 번 더 시도한다."
+    },
+    {
+      "id": "F46",
+      "text": "get_or_create()가 재시도에서도 객체를 못 찾으면 원래 IntegrityError를 그대로 던진다."
+    },
+    {
+      "id": "F47",
+      "text": "조회 조건에 unique 제약이 있으면 get_or_create()는 한쪽만 생성하고 다른 쪽은 재조회로 같은 행을 받는다."
+    },
+    {
+      "id": "F48",
+      "text": "조회 조건에 unique 제약이 없으면 동시 요청이 겹칠 때 중복 행이 생길 수 있고, 이후 get()은 MultipleObjectsReturned가 날 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "공식 문서는 get_or_create()가 DB가 유일성을 강제할 때만 원자적이라고 명시한다."
+    },
+    {
+      "id": "F50",
+      "text": "update_or_create()는 atomic 안에서 select_for_update().get_or_create()로 행을 먼저 잠근 뒤 값을 갱신하므로, 같은 행을 동시에 갱신하는 요청은 순서대로 대기한다."
+    },
+    {
+      "id": "F51",
+      "text": "MySQL의 기본 격리 수준 REPEATABLE READ에서는 IntegrityError 뒤의 재조회가 스냅샷 때문에 행을 못 볼 수 있다."
+    },
+    {
+      "id": "F52",
+      "text": "Django 문서는 데이터 손실 가능성을 이유로 MySQL에서 기본 격리 수준을 READ COMMITTED로 설정한다고 밝히고 있다."
+    },
+    {
+      "id": "F53",
+      "text": "ATOMIC_REQUESTS는 뷰 전체를 하나의 트랜잭션으로 감싸는 설정이며, DATABASES 설정에서 DB별로 지정한다."
+    },
+    {
+      "id": "F54",
+      "text": "@transaction.non_atomic_requests로 특정 뷰만 ATOMIC_REQUESTS 적용에서 제외할 수 있다."
+    },
+    {
+      "id": "F55",
+      "text": "ATOMIC_REQUESTS는 뷰 함수 실행만 감싸며 미들웨어에는 적용되지 않으므로, 미들웨어에서 실행한 쿼리는 별도로 커밋된다."
+    },
+    {
+      "id": "F56",
+      "text": "스트리밍 응답이 뷰 반환 뒤에 실행하는 코드도 ATOMIC_REQUESTS 트랜잭션 밖이다."
+    },
+    {
+      "id": "F57",
+      "text": "ATOMIC_REQUESTS는 빼먹을 일이 없어 단순한 CRUD 앱에 편리하다."
+    },
+    {
+      "id": "F58",
+      "text": "ATOMIC_REQUESTS는 뷰가 길면 트랜잭션·락 보유 시간이 늘고 외부 API 호출도 트랜잭션 안에 들어가는 단점이 있다."
+    },
+    {
+      "id": "F59",
+      "text": "ATOMIC_REQUESTS에서 뷰가 예외를 던지면 전체가 롤백되고 응답은 500이 된다."
+    },
+    {
+      "id": "F60",
+      "text": "ATOMIC_REQUESTS에서 뷰 안에서 예외를 잡아 정상 응답(예: 400)을 돌려주면 롤백되지 않고 커밋된다."
+    },
+    {
+      "id": "F61",
+      "text": "실패 응답을 돌려주면서 데이터를 되돌리려면 transaction.set_rollback(True)를 호출해야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "DRF의 기본 exception_handler는 APIException을 응답으로 바꿀 때 set_rollback()을 호출하므로, ATOMIC_REQUESTS가 켜진 DB의 atomic 블록 안이면 응답이 만들어져도 커밋되지 않는다."
+    },
+    {
+      "id": "F63",
+      "text": "뷰에서 직접 예외를 잡아 Response를 만들면 DRF exception_handler를 거치지 않아 커밋된다."
+    },
+    {
+      "id": "F64",
+      "text": "ATOMIC_REQUESTS를 켜면 on_commit 콜백은 뷰가 끝나고 커밋된 뒤 실행된다."
+    },
+    {
+      "id": "F65",
+      "text": "외부 API 호출·파일 업로드·긴 계산은 트랜잭션 밖으로 빼야 하며, 트랜잭션이 길수록 락 보유 시간과 MVCC 버전 유지 비용이 늘어난다."
+    },
+    {
+      "id": "F66",
+      "text": "트랜잭션 경계는 뷰가 아니라 place_order() 같은 서비스 함수에 @transaction.atomic으로 두면 재사용·테스트가 쉽고, 외부에서 다시 감싸이는 것을 막으려면 durable=True를 쓴다."
+    },
+    {
+      "id": "F67",
+      "text": "메일·푸시·Celery·캐시 무효화 같은 사이드이펙트는 커밋 이후(on_commit)에 실행한다."
+    },
+    {
+      "id": "F68",
+      "text": "재고·잔액처럼 경쟁이 있는 값은 select_for_update() 또는 F() 표현식으로 동시 갱신을 보호한다."
+    },
+    {
+      "id": "F69",
+      "text": "노트는 Django가 기본적으로 PostgreSQL과 MySQL 모두 READ COMMITTED로 동작하며 OPTIONS의 isolation_level로 변경할 수 있다고 설명한다."
+    },
+    {
+      "id": "F70",
+      "text": "READ COMMITTED 전제에서는 같은 트랜잭션에서 읽은 값이 그 사이 바뀔 수 있다는 가정으로 설계한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1",
+      "O4"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O4",
+        "accept": true,
+        "reason": "콜백의 실행 시점·순서·폐기를 예측하는 것은 노트 4절의 핵심이지만 미룰 상황을 판단하는 것과는 문제 유형이 다르므로, O4를 넓히지 않고 새 목표로 나눴다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "단일 atomic의 예외 롤백은 핵심이지만 '예외 뒤 DB에 남는 변경 예측'이라는 O1과 같은 유형이므로, 새 목표를 만들지 않고 O1을 atomic 사용 여부까지 넓혔다."
+      }
+    ]
+  },
+  "note_sha": "897015ecea293bfa"
+}

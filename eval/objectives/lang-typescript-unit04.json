@@ -1,0 +1,360 @@
+{
+  "note": "lang-typescript/unit04",
+  "unit_id": 208,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "any, unknown, never를 대입 가능 방향과 담긴 값으로 할 수 있는 일 기준으로 구분할 수 있다",
+      "concepts": [
+        "any·unknown·never",
+        "최상위·최하위 타입"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F20"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "any가 파생값으로 전염되는 경로와 전염이 끊기는 지점을 예측할 수 있다",
+      "concepts": [
+        "any 전염",
+        "타입 안전성"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "외부에서 들어온 값(JSON.parse, API 응답, catch 예외)을 unknown으로 받아 좁힌 뒤 써야 하는 이유를 설명할 수 있다",
+      "concepts": [
+        "unknown",
+        "타입 좁히기"
+      ],
+      "facts": [
+        "F7",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F12",
+        "F26",
+        "F47"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "never를 반환하는 함수와 void를 반환하는 함수를 구분할 수 있다",
+      "concepts": [
+        "never",
+        "void"
+      ],
+      "facts": [
+        "F27",
+        "F28",
+        "F29",
+        "F3"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "switch 완전성 검사에서 never 대입이 유니온 멤버 추가 시 누락을 잡는 원리를 설명할 수 있다",
+      "concepts": [
+        "완전성 검사",
+        "never"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F3",
+        "F8",
+        "F9",
+        "F36"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "유니온·교차 연산에서 unknown, never, any가 만드는 결과 타입을 계산할 수 있다",
+      "concepts": [
+        "유니온·교차 타입",
+        "최상위·최하위 타입"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F34",
+        "F36"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "유니온에 any가 섞일 때 검사가 사라지는 문제를 판단하고 막는 방법을 고를 수 있다",
+      "concepts": [
+        "any 전염",
+        "타입 안전성"
+      ],
+      "facts": [
+        "F39",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F19"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "상황에 따라 any, unknown, never, 제네릭 중 알맞은 타입을 비교해 고를 수 있다",
+      "concepts": [
+        "any·unknown·never",
+        "제네릭"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F26",
+        "F19",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "any, unknown, never는 TypeScript 타입 체계의 양 끝에 있는 특수 타입이다."
+    },
+    {
+      "id": "F2",
+      "text": "unknown은 모든 값을 포함하는 전체 집합(최상위 타입, Top Type)이다."
+    },
+    {
+      "id": "F3",
+      "text": "never는 값이 하나도 없는 공집합(최하위 타입, Bottom Type)이다."
+    },
+    {
+      "id": "F4",
+      "text": "any는 타입 계층 밖에서 검사를 끄는 탈출구로 동작한다."
+    },
+    {
+      "id": "F5",
+      "text": "never는 TypeScript 2.0, unknown은 TypeScript 3.0에서 추가됐다."
+    },
+    {
+      "id": "F6",
+      "text": "any는 다른 타입 어디에든 대입할 수 있고, 담긴 값으로 할 수 있는 일에 제한이 없다(검사 생략)."
+    },
+    {
+      "id": "F7",
+      "text": "unknown은 unknown과 any에만 대입할 수 있고, 좁히기 전에는 담긴 값으로 할 수 있는 일이 없다."
+    },
+    {
+      "id": "F8",
+      "text": "never는 어디에든 대입할 수 있다(공집합은 모든 집합의 부분집합이기 때문)."
+    },
+    {
+      "id": "F9",
+      "text": "무엇이든 unknown에 담을 수 있고, never에는 never 자신 말고는 담을 수 없다."
+    },
+    {
+      "id": "F10",
+      "text": "any 값은 어떤 멤버에 접근하든, 어디에 대입하든 오류가 나지 않는다."
+    },
+    {
+      "id": "F11",
+      "text": "any는 전염되어, any에서 파생된 값은 대부분 any가 된다."
+    },
+    {
+      "id": "F12",
+      "text": "JSON.parse의 반환값은 any이고, 그 프로퍼티 접근 결과(cfg.server.port)도 any다."
+    },
+    {
+      "id": "F13",
+      "text": "any는 프로퍼티 접근, 호출 결과, 객체 리터럴에 담기({ port: cfg.port }는 { port: any }), 제네릭 추론(T가 any로 추론), 반환 타입 추론을 통해 전염된다."
+    },
+    {
+      "id": "F14",
+      "text": "any의 전염은 타입을 명시한 변수나 반환 타입 자리에서 끊긴다."
+    },
+    {
+      "id": "F15",
+      "text": "any 값에 타입 표기만 붙이면 실제 값이 그 타입인지는 검사되지 않고 믿는 것이므로, 오류가 런타임으로 미뤄질 뿐이다."
+    },
+    {
+      "id": "F16",
+      "text": "any가 생기는 경로는 let x: any, noImplicitAny가 꺼진 상태의 타입 없는 매개변수, JSON.parse의 반환값, as any 단언이다."
+    },
+    {
+      "id": "F17",
+      "text": "noImplicitAny는 strict에 포함되며 암시적 any를 오류로 만든다."
+    },
+    {
+      "id": "F18",
+      "text": "unknown은 any와 달리 위로만 대입되어 전염되지 않는다."
+    },
+    {
+      "id": "F19",
+      "text": "any를 불가피하게 쓸 때는 한 줄로 범위를 최소화하고 eslint-disable-next-line 주석으로 의도를 남긴다."
+    },
+    {
+      "id": "F20",
+      "text": "unknown은 모든 값을 받지만 좁히기 없이는 아무것도 할 수 없다."
+    },
+    {
+      "id": "F21",
+      "text": "unknown 값은 typeof, instanceof, null 검사 같은 좁히기나 사용자 정의 타입 가드로 정체를 확인한 뒤에야 쓸 수 있다."
+    },
+    {
+      "id": "F22",
+      "text": "v is Record<string, unknown> 타입 가드는 외부에서 들어온 값이 객체인지 확인해 이후 키로 접근할 수 있게 해 준다."
+    },
+    {
+      "id": "F23",
+      "text": "API 응답과 JSON.parse 결과는 런타임에 구조가 보장되지 않으므로 unknown으로 받고 검증 후 사용한다."
+    },
+    {
+      "id": "F24",
+      "text": "catch의 예외 객체는 JS가 무엇이든 throw할 수 있기 때문에 unknown을 쓴다."
+    },
+    {
+      "id": "F25",
+      "text": "useUnknownInCatchVariables(TypeScript 4.4, strict에 포함)가 켜져 있으면 catch 변수는 기본으로 unknown이고, 끄면 any로 돌아간다."
+    },
+    {
+      "id": "F26",
+      "text": "면접 한 줄 답: 둘 다 무엇이든 담지만 unknown은 쓰기 전에 확인을 강제하고 any는 확인을 생략한다."
+    },
+    {
+      "id": "F27",
+      "text": "항상 예외를 던지거나 무한 루프에 빠지는 함수의 반환 타입은 never다."
+    },
+    {
+      "id": "F28",
+      "text": "void는 반환값이 없지만 정상 종료하는 함수의 반환 타입이고, never는 정상 종료 자체가 없다."
+    },
+    {
+      "id": "F29",
+      "text": "env.PORT ?? fail(...)처럼 never를 반환하는 함수와 결합하면 string | never가 string이 되어 raw는 string이다."
+    },
+    {
+      "id": "F30",
+      "text": "유니온의 모든 멤버를 분기로 처리하면 남은 타입은 never가 된다."
+    },
+    {
+      "id": "F31",
+      "text": "남은 타입을 never 변수에 대입해 두면 유니온에 멤버가 추가될 때 컴파일 오류로 누락을 알려 준다."
+    },
+    {
+      "id": "F32",
+      "text": "never는 유니온에서 사라진다(string | never는 string)."
+    },
+    {
+      "id": "F33",
+      "text": "never는 교차 타입에서 전체를 삼킨다(string & number는 never)."
+    },
+    {
+      "id": "F34",
+      "text": "never의 이 성질로 조건부 타입이 제외를 표현한다(Exclude<\"a\" | \"b\", \"a\">는 \"b\")."
+    },
+    {
+      "id": "F35",
+      "text": "프로퍼티를 never로 선언하면(password?: never) 그 프로퍼티에 값을 쓸 수 없게 만들 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "예상 못 한 곳에서 never가 보이면 모순되는 교차 타입이나 분기를 모두 소진한 좁히기가 원인이다."
+    },
+    {
+      "id": "F37",
+      "text": "string | unknown은 unknown이고 string & unknown은 string이다."
+    },
+    {
+      "id": "F38",
+      "text": "string | never는 string이고 string & never는 never다."
+    },
+    {
+      "id": "F39",
+      "text": "any는 집합이 아니므로 string | any와 string & any 모두 any가 된다."
+    },
+    {
+      "id": "F40",
+      "text": "TypeScript 3.0 릴리스 노트에는 교차에서는 모든 것이 unknown을 흡수하고, 유니온에서는 unknown이 모든 것을 흡수한다고 적혀 있다."
+    },
+    {
+      "id": "F41",
+      "text": "type Id = string | any는 any이고, Promise<User | any>는 Promise<any>와 같다."
+    },
+    {
+      "id": "F42",
+      "text": "유니온에 any가 섞이면 자동완성과 검사가 사라진다."
+    },
+    {
+      "id": "F43",
+      "text": "유니온에 any가 섞이는 것을 막으려면 가능한 타입을 직접 나열하거나, 모르는 부분을 unknown으로 받아 좁힌다."
+    },
+    {
+      "id": "F44",
+      "text": "린트 규칙 no-redundant-type-constituents는 | any처럼 다른 멤버를 덮는 유니온을 잡고, no-explicit-any는 명시적 any 사용 자체를 막는다."
+    },
+    {
+      "id": "F45",
+      "text": "매개변수와 반환에 any·unknown을 직접 쓰면 입력과 출력의 타입 정보가 사라지므로, 입력과 출력 타입이 이어져야 하면 T를 쓴다."
+    },
+    {
+      "id": "F46",
+      "text": "T extends any는 TypeScript 3.9 이전에는 T를 any처럼 취급해 멤버 접근이 오류 없이 통과했지만, 3.9부터는 extends unknown과 같게 자유롭게 접근할 수 없다."
+    },
+    {
+      "id": "F47",
+      "text": "외부에서 들어온 값(JSON, API, catch)에는 unknown을 쓴다."
+    },
+    {
+      "id": "F48",
+      "text": "JS 마이그레이션 중 임시 우회에는 any를 최소 범위로 쓴다."
+    },
+    {
+      "id": "F49",
+      "text": "입력을 받아 같은 타입으로 돌려주는 함수에는 제네릭 <T>를 쓴다."
+    },
+    {
+      "id": "F50",
+      "text": "pick<T, K extends keyof T>(obj: T, key: K): T[K]는 키를 keyof T로 제한하고 반환 타입을 T[K]로 이어 주어 오타와 타입 손실을 모두 막는다."
+    },
+    {
+      "id": "F51",
+      "text": "pickAny(obj: any, key: string): any는 안티패턴이다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "b522a26b1fa0c1df"
+}

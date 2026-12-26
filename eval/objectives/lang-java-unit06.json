@@ -1,0 +1,453 @@
+{
+  "note": "lang-java/unit06",
+  "unit_id": 191,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "raw 타입과 제네릭 코드를 비교해 잘못된 타입 삽입이 어느 시점(컴파일/런타임)에 드러나는지 설명할 수 있다.",
+      "concepts": [
+        "제네릭",
+        "타입 안전성"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "제네릭 코드가 타입 소거를 거친 뒤 어떤 타입으로 바뀌는지(무경계, 단일 경계, 다중 경계) 예측할 수 있다.",
+      "concepts": [
+        "타입 소거",
+        "한정 타입 매개변수"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "경계가 없는 타입 매개변수와 상한 경계가 있는 타입 매개변수 중 메서드 호출이 가능한 쪽을 판단할 수 있다.",
+      "concepts": [
+        "한정 타입 매개변수"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "타입 소거 때문에 컴파일되지 않는 코드(new T(), instanceof, 기본 타입 인자, 소거 후 같은 시그니처 오버로딩 등)를 판단할 수 있다.",
+      "concepts": [
+        "타입 소거",
+        "런타임 제약"
+      ],
+      "facts": [
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F2"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "배열은 공변이고 제네릭은 불공변인 차이와, 제네릭이 불공변인 이유를 설명할 수 있다.",
+      "concepts": [
+        "공변·불공변",
+        "타입 소거"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F2",
+        "F46"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "매개변수가 데이터를 내주는지 받는지에 따라 PECS 원칙으로 extends와 super 와일드카드를 비교해 고를 수 있다.",
+      "concepts": [
+        "와일드카드",
+        "PECS"
+      ],
+      "facts": [
+        "F50",
+        "F52",
+        "F53",
+        "F54",
+        "F56",
+        "F57",
+        "F58",
+        "F55"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "List<?>, List<? extends T>, List<? super T>에서 읽기·쓰기가 가능한지 판단할 수 있다.",
+      "concepts": [
+        "와일드카드"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49",
+        "F51",
+        "F52",
+        "F53",
+        "F55"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "raw 타입을 섞으면 힙 오염이 생기고 ClassCastException이 add 시점이 아니라 꺼내는 지점에서 터지는 이유를 설명할 수 있다.",
+      "concepts": [
+        "힙 오염",
+        "raw 타입"
+      ],
+      "facts": [
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F25",
+        "F2",
+        "F4"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "제네릭은 클래스·메서드가 다룰 타입을 매개변수화해 컴파일 시점에 타입 안전성을 검사하고 형변환을 없애 준다."
+    },
+    {
+      "id": "F2",
+      "text": "Java 제네릭은 하위 호환을 위해 타입 소거 방식으로 구현되어 런타임에는 타입 정보가 사라진다."
+    },
+    {
+      "id": "F3",
+      "text": "Java 5 이전에는 컬렉션이 Object를 담았기 때문에 꺼낼 때마다 형변환이 필요했다."
+    },
+    {
+      "id": "F4",
+      "text": "제네릭 이전의 raw 타입 List에는 잘못된 타입을 넣어도 컴파일이 통과하고, 런타임에 ClassCastException으로 드러난다."
+    },
+    {
+      "id": "F5",
+      "text": "List<String>에 42를 add하면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F6",
+      "text": "제네릭의 본질적 가치는 오류 발견 시점을 런타임에서 컴파일 타임으로 앞당기는 것이다."
+    },
+    {
+      "id": "F7",
+      "text": "List<String>에서 List는 제네릭 타입, String은 타입 인자, 선언부의 E는 타입 매개변수라고 부른다."
+    },
+    {
+      "id": "F8",
+      "text": "컴파일러는 제네릭 코드의 타입을 검사한 뒤 바이트코드에서 타입 매개변수를 한정 타입으로 바꾸고 필요한 곳에 형변환을 삽입한다."
+    },
+    {
+      "id": "F9",
+      "text": "Box<T>는 소거 후 value 필드가 Object가 되고, Box<String>의 get() 호출부에는 컴파일러가 (String) 형변환을 삽입한다."
+    },
+    {
+      "id": "F10",
+      "text": "소거 덕분에 제네릭 도입 전에 컴파일된 라이브러리와 이진 호환이 유지되었다."
+    },
+    {
+      "id": "F11",
+      "text": "소거 덕분에 타입 인자마다 클래스를 새로 만들지 않아 클래스 수가 늘지 않는다."
+    },
+    {
+      "id": "F12",
+      "text": "런타임에는 List<String>과 List<Integer>가 완전히 같은 타입이다."
+    },
+    {
+      "id": "F13",
+      "text": "경계가 없는 타입 매개변수는 Object의 메서드만 호출할 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "T extends Comparable<T>처럼 상한 경계를 두면 컴파일러가 T를 경계 타입의 능력을 가진 것으로 보아 경계 타입의 메서드를 T에서 호출할 수 있다."
+    },
+    {
+      "id": "F15",
+      "text": "경계가 없는 <T>인 메서드에서 a.compareTo(b)를 호출하면 T에 compareTo가 없어 컴파일 오류가 난다."
+    },
+    {
+      "id": "F16",
+      "text": "바이트코드에서 T는 가장 왼쪽 경계의 소거 타입으로 바뀌며, 경계가 없으면 Object다."
+    },
+    {
+      "id": "F17",
+      "text": "<T extends Comparable<T>>의 T는 소거 후 Comparable이 되고, 타입 인자 <T>도 함께 사라진다."
+    },
+    {
+      "id": "F18",
+      "text": "<T extends Number & Comparable<T>>처럼 다중 경계는 첫 번째 경계(Number)만 소거 결과가 된다."
+    },
+    {
+      "id": "F19",
+      "text": "다중 경계 A & B에서는 소거 결과가 A이므로, B의 메서드를 부르는 지점마다 컴파일러가 B로의 형변환을 넣어야 한다."
+    },
+    {
+      "id": "F20",
+      "text": "경계 순서(클래스는 맨 앞)가 소거 결과, 곧 메서드 시그니처를 바꾼다."
+    },
+    {
+      "id": "F21",
+      "text": "Collections.max는 <T extends Object & Comparable<? super T>>로 선언되어 첫 경계를 Object로 둔 예다."
+    },
+    {
+      "id": "F22",
+      "text": "제네릭 클래스를 상속하며 타입 인자를 구체화하면 소거된 시그니처와 재정의한 시그니처가 달라 다형성이 깨지므로, 컴파일러가 이를 잇는 브리지 메서드를 자동 생성한다."
+    },
+    {
+      "id": "F23",
+      "text": "StringBox extends Box<String>에서 set(String)을 재정의하면, 컴파일러는 set(Object)를 받아 set((String) value)를 호출하는 synthetic 브리지 메서드를 만든다."
+    },
+    {
+      "id": "F24",
+      "text": "리플렉션 getDeclaredMethods()에는 set(Object)와 set(String)이 둘 다 나오며 isBridge()·isSynthetic()로 구별할 수 있다."
+    },
+    {
+      "id": "F25",
+      "text": "raw 타입으로 StringBox의 set(42)를 호출하면 컴파일 때는 unchecked 경고만 나오고, 브리지의 (String) 형변환에서 ClassCastException이 난다."
+    },
+    {
+      "id": "F26",
+      "text": "스택 트레이스에는 브리지가 진짜 메서드로 위임하기 때문에 소스에 없는 메서드 프레임이 끼어 보일 수 있다."
+    },
+    {
+      "id": "F27",
+      "text": "new T()와 new T[10]처럼 타입 매개변수로 인스턴스를 만들 수 없으며, Class<T> 또는 Supplier<T>를 받아 생성하는 방식으로 우회한다."
+    },
+    {
+      "id": "F28",
+      "text": "List<int>처럼 기본 타입을 타입 인자로 쓸 수 없으며, List<Integer>를 써야 하고 이때 박싱 비용이 발생한다."
+    },
+    {
+      "id": "F29",
+      "text": "obj instanceof List<String>처럼 매개변수화 타입에는 instanceof를 쓸 수 없고, obj instanceof List<?>만 가능하다."
+    },
+    {
+      "id": "F30",
+      "text": "new List<String>[3]처럼 제네릭 배열은 생성할 수 없다."
+    },
+    {
+      "id": "F31",
+      "text": "static 문맥에서는 타입 매개변수를 쓸 수 없다(static T value;). T는 인스턴스마다 다르지만 static은 클래스당 하나이기 때문이다."
+    },
+    {
+      "id": "F32",
+      "text": "void f(List<String>)와 void f(List<Integer>)는 둘 다 f(List)로 소거되어 충돌하므로 오버로딩할 수 없다."
+    },
+    {
+      "id": "F33",
+      "text": "class MyEx<T> extends Exception처럼 제네릭 예외 클래스는 만들 수 없다. catch 절은 런타임 타입 검사가 필요하기 때문이다."
+    },
+    {
+      "id": "F34",
+      "text": "배열 생성식의 원소 타입은 런타임에도 완전히 알 수 있는 reifiable 타입이어야 한다(JLS §15.10.1)."
+    },
+    {
+      "id": "F35",
+      "text": "List<String>은 reifiable이 아니지만, 모든 타입 인자가 비한정 와일드카드인 List<?>는 reifiable이라 new List<?>[3]은 허용된다."
+    },
+    {
+      "id": "F36",
+      "text": "두 메서드가 같은 이름이고 서로 재정의 관계가 아닌데 소거한 시그니처가 같으면 컴파일러는 이름 충돌로 거부하며, 반환 타입이 달라도 소용없다."
+    },
+    {
+      "id": "F37",
+      "text": "이름 충돌의 해결은 메서드 이름을 나누거나(sumStrings/sumIntegers) 하나의 제네릭 메서드로 합치는 것이다."
+    },
+    {
+      "id": "F38",
+      "text": "소거는 완전한 삭제가 아니어서, 클래스·필드·메서드 선언의 제네릭 시그니처는 클래스 파일의 Signature 속성에 남아 리플렉션(getGenericSuperclass() 등)으로 읽을 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "Jackson의 TypeReference<List<User>>() {}는 익명 하위 클래스를 만들어 부모의 타입 인자를 읽어 내는 슈퍼 타입 토큰 기법이다."
+    },
+    {
+      "id": "F40",
+      "text": "소거로 사라지는 것은 인스턴스와 지역 변수의 타입 인자다."
+    },
+    {
+      "id": "F41",
+      "text": "Integer가 Number의 하위 타입이어도 List<Integer>는 List<Number>의 하위 타입이 아니다(불공변)."
+    },
+    {
+      "id": "F42",
+      "text": "배열은 Integer[]가 Number[]의 하위 타입인 공변이다."
+    },
+    {
+      "id": "F43",
+      "text": "Number[] nums = new Integer[2]; nums[0] = 3.14;는 컴파일을 통과하고 런타임에 ArrayStoreException이 난다."
+    },
+    {
+      "id": "F44",
+      "text": "List<Number> list = new ArrayList<Integer>();는 컴파일 오류다."
+    },
+    {
+      "id": "F45",
+      "text": "제네릭이 불공변인 이유는 소거 후 런타임 검사가 불가능하므로 컴파일 타임에 잘못된 삽입을 원천 차단해야 하기 때문이다."
+    },
+    {
+      "id": "F46",
+      "text": "불공변만으로는 Number의 모든 하위 타입 리스트를 받는 메서드를 만들 수 없어 와일드카드가 필요하다."
+    },
+    {
+      "id": "F47",
+      "text": "List<?>는 읽으면 Object로만 받고, null 외에는 쓸 수 없다."
+    },
+    {
+      "id": "F48",
+      "text": "List<? extends T>는 T로 안전하게 읽을 수 있지만 실제 타입을 모르므로 쓸 수 없다."
+    },
+    {
+      "id": "F49",
+      "text": "List<? super T>는 읽으면 Object로만 받고, T(및 하위 타입)를 안전하게 넣을 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "PECS(Producer-Extends, Consumer-Super): 매개변수가 데이터를 내주면 extends, 받아들이면 super를 쓴다."
+    },
+    {
+      "id": "F51",
+      "text": "List<?>는 size() 같은 타입에 무관한 연산에 쓴다."
+    },
+    {
+      "id": "F52",
+      "text": "sum(List<? extends Number> nums)는 List<Integer>를 받을 수 있고, 읽기는 Number로 안전하다."
+    },
+    {
+      "id": "F53",
+      "text": "fill(List<? super Integer> dst)는 ArrayList<Number>와 ArrayList<Object>를 모두 받을 수 있다."
+    },
+    {
+      "id": "F54",
+      "text": "Collections.copy(List<? super T> dest, List<? extends T> src)가 PECS의 교과서적 예시다."
+    },
+    {
+      "id": "F55",
+      "text": "읽고 쓰기를 모두 해야 하면 와일드카드 대신 타입 매개변수 <T>를 사용한다."
+    },
+    {
+      "id": "F56",
+      "text": "Comparable<T>의 compareTo(T)는 T를 받아들이는 소비자이므로 PECS에 따라 super가 맞다."
+    },
+    {
+      "id": "F57",
+      "text": "Apple이 Comparable<Fruit>을 구현한 Fruit를 상속하면 Comparable<Apple>이 아니므로 <T extends Comparable<T>> max1(apples)는 컴파일 오류이고, <T extends Comparable<? super T>> max2(apples)는 가능하다."
+    },
+    {
+      "id": "F58",
+      "text": "Collections.sort(List<T>)도 같은 이유로 <T extends Comparable<? super T>>로 선언되어 있다."
+    },
+    {
+      "id": "F59",
+      "text": "raw 타입은 타입 인자 없이 쓴 제네릭 타입(List)이다."
+    },
+    {
+      "id": "F60",
+      "text": "raw 참조로 호출하면 매개변수 타입이 소거된 채로 취급되어 컴파일러가 타입을 검사하지 못하고 unchecked 경고만 낸다."
+    },
+    {
+      "id": "F61",
+      "text": "raw 타입에서 잘못 넣은 값의 오류는 add 시점이 아니라 나중에 꺼내는 지점에서 터진다."
+    },
+    {
+      "id": "F62",
+      "text": "변수가 선언과 다른 타입의 객체를 가리키는 상태를 힙 오염(Heap Pollution)이라 한다."
+    },
+    {
+      "id": "F63",
+      "text": "힙 오염은 raw 타입 혼용, unchecked 형변환, 제네릭 가변 인자에서 발생한다."
+    },
+    {
+      "id": "F64",
+      "text": "raw 타입은 제네릭 이전 코드와의 호환을 위해 남아 있을 뿐이며 새 코드에서는 쓰면 안 된다."
+    },
+    {
+      "id": "F65",
+      "text": "unchecked 경고는 런타임 ClassCastException 가능성을 뜻하므로, 먼저 코드를 고쳐 경고를 없애는 것이 원칙이다."
+    },
+    {
+      "id": "F66",
+      "text": "가변 인자 List<String>...은 List<String>[]이고 소거되면 List[]가 되며, T...는 Object[](경계가 있으면 그 경계의 배열)가 된다."
+    },
+    {
+      "id": "F67",
+      "text": "제네릭 가변 인자 배열은 배열 공변 때문에 Object[]로 대입해 다른 타입(List<Integer>)을 넣을 수 있어 힙 오염과 ClassCastException이 생긴다."
+    },
+    {
+      "id": "F68",
+      "text": "가변 인자 배열에 아무것도 저장하지 않고 외부로 노출하지 않으면 안전하며, 그 경우 @SafeVarargs로 경고를 억제한다."
+    },
+    {
+      "id": "F69",
+      "text": "@SafeVarargs는 Java 7에 도입되었고 재정의될 수 없는 가변 인자 메서드·생성자에만 붙일 수 있다."
+    },
+    {
+      "id": "F70",
+      "text": "@SafeVarargs는 static·final 메서드와 생성자에 Java 7부터 붙일 수 있다."
+    },
+    {
+      "id": "F71",
+      "text": "@SafeVarargs는 private 인스턴스 메서드에 Java 9부터 붙일 수 있다(JEP 213)."
+    },
+    {
+      "id": "F72",
+      "text": "@SuppressWarnings(\"unchecked\")로 억제해도 되는 경우는 컴파일러가 증명하지 못하지만 작성자가 타입 안전을 직접 보장할 수 있을 때뿐이다."
+    },
+    {
+      "id": "F73",
+      "text": "@SuppressWarnings의 범위는 효과가 있는 가장 안쪽 요소에 붙이고 안전한 이유를 주석으로 남긴다."
+    },
+    {
+      "id": "F74",
+      "text": "@SuppressWarnings를 클래스 전체에 붙이면 그 안의 다른 경고까지 함께 가려진다."
+    },
+    {
+      "id": "F75",
+      "text": "raw.add(42) 같은 경고는 안전을 보장할 수 없으므로 억제가 아니라 코드 수정 대상이다."
+    },
+    {
+      "id": "F76",
+      "text": "Stack<E>의 (E[]) new Object[n] 형변환은 items가 private이고 E만 저장하며 밖으로 내보내지 않으므로 @SuppressWarnings(\"unchecked\")를 붙일 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "faaafae9c3c6c2db"
+}

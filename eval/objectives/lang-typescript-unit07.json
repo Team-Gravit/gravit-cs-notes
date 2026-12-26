@@ -1,0 +1,443 @@
+{
+  "note": "lang-typescript/unit07",
+  "unit_id": 211,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "타입 표기만 붙이고 검증하지 않은 코드가 컴파일은 통과하지만 런타임에 어떻게 동작하는지 예측할 수 있다.",
+      "concepts": [
+        "타입 소거"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F11",
+        "F54",
+        "F64"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "타입 소거 때문에 쓸 수 없는 런타임 검사(instanceof 인터페이스, typeof 사용자 타입, 제네릭 T 분기)와 그 대안을 비교해 고를 수 있다.",
+      "concepts": [
+        "타입 소거",
+        "런타임 타입 검사"
+      ],
+      "facts": [
+        "F1",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F15",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "as 단언이 값을 변환하지 않고 컴파일러의 판단만 덮어쓴다는 점을 설명할 수 있다.",
+      "concepts": [
+        "타입 단언"
+      ],
+      "facts": [
+        "F2",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "interface·type과 enum·const enum·namespace·매개변수 프로퍼티 중 런타임 코드를 남기는 문법을 구분할 수 있다.",
+      "concepts": [
+        "타입 소거",
+        "enum"
+      ],
+      "facts": [
+        "F2",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "import type, type 한정자, 일반 import가 verbatimModuleSyntax에서 JS로 어떻게 출력되는지 예측할 수 있다.",
+      "concepts": [
+        "import type",
+        "verbatimModuleSyntax"
+      ],
+      "facts": [
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "API 응답·사용자 입력 같은 외부 데이터가 신뢰 경계 바깥이라 런타임 검증이 필요한 이유를 설명할 수 있다.",
+      "concepts": [
+        "런타임 검증",
+        "신뢰 경계"
+      ],
+      "facts": [
+        "F4",
+        "F50",
+        "F51",
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 따라 as 단언, 타입 서술 함수, 스키마 라이브러리 중 알맞은 검증 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "런타임 검증",
+        "스키마 검증"
+      ],
+      "facts": [
+        "F13",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "declare·.d.ts·@types 선언이 실제 JS와 어긋날 때 생기는 문제를 설명할 수 있다.",
+      "concepts": [
+        "선언 파일",
+        "타입 소거"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "외부 데이터를 스키마 parse로 검증하는 코드가 런타임에 어떻게 동작하는지 예측할 수 있다.",
+      "concepts": [
+        "스키마 검증",
+        "런타임 검증"
+      ],
+      "facts": [
+        "F1",
+        "F59",
+        "F60"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "TypeScript의 타입은 컴파일 타임에만 존재하고 JavaScript로 변환되는 순간 모두 사라진다(타입 소거)."
+    },
+    {
+      "id": "F2",
+      "text": "tsc(또는 esbuild·swc·Babel)는 타입 표기·인터페이스·타입 별칭·제네릭·as 단언을 모두 제거하고 순수 JavaScript만 남긴다."
+    },
+    {
+      "id": "F3",
+      "text": "타입 검사는 변환 전에 한 번 수행될 뿐, 결과 코드에는 검사 로직이 들어가지 않는다."
+    },
+    {
+      "id": "F4",
+      "text": "JSON.parse('{\"id\": 1}') as User는 검사도 변환도 하지 않아 컴파일은 통과하고, greet 호출 시 런타임에 \"안녕하세요, undefined님\"이 출력된다."
+    },
+    {
+      "id": "F5",
+      "text": "TypeScript는 런타임에 타입을 검사하지 않으며, 정적 타입 검사기 + 변환기이다."
+    },
+    {
+      "id": "F6",
+      "text": "value instanceof SomeInterface는 인터페이스가 런타임에 없어 쓸 수 없고, 대안은 클래스로 정의하거나 타입 서술 함수를 쓰는 것이다."
+    },
+    {
+      "id": "F7",
+      "text": "typeof value === \"User\"는 typeof가 JS 원시 타입 문자열만 반환하므로 쓸 수 없고, 대안은 판별자 프로퍼티(kind) 비교이다."
+    },
+    {
+      "id": "F8",
+      "text": "제네릭 T는 실행 시 존재하지 않아 if (T === string) 같은 분기를 쓸 수 없으며, 생성자·판별자 같은 값을 인수로 넘겨 런타임에 판단해야 한다."
+    },
+    {
+      "id": "F9",
+      "text": "new Array<T>()는 요소 타입을 검사하지 않는다."
+    },
+    {
+      "id": "F10",
+      "text": "as는 컴파일러에게 하는 말일 뿐 값을 변환하지 않으며, 실제 변환에는 Number(x), String(x) 같은 변환 함수를 써야 한다."
+    },
+    {
+      "id": "F11",
+      "text": "\"42\" as unknown as number 뒤에 input + 1을 하면 컴파일은 number + number로 통과하지만 런타임 결과는 \"421\"이다."
+    },
+    {
+      "id": "F12",
+      "text": "as는 컴파일러의 판단을 덮어쓰는 도구이지 캐스팅이 아니다."
+    },
+    {
+      "id": "F13",
+      "text": "x as unknown as T 같은 이중 단언은 컴파일러가 완전히 손을 떼는 것이라, 실제로 T인지는 개발자의 책임이다."
+    },
+    {
+      "id": "F14",
+      "text": "단언이 필요한 지점은 대개 런타임 검증이 필요한 지점과 겹친다."
+    },
+    {
+      "id": "F15",
+      "text": "타입만으로는 기본값을 만들 수 없으며, 스키마(값)에서 타입을 파생하는 것이 대안이다."
+    },
+    {
+      "id": "F16",
+      "text": "enum은 양방향 매핑 객체(IIFE)를 생성하며, 값이므로 import가 실제 로드를 유발한다."
+    },
+    {
+      "id": "F17",
+      "text": "const enum은 사용처에 리터럴을 인라인하고 선언은 제거한다."
+    },
+    {
+      "id": "F18",
+      "text": "namespace는 IIFE 객체를 생성하지만, 타입만 담으면 소거된다."
+    },
+    {
+      "id": "F19",
+      "text": "매개변수 프로퍼티 constructor(public x)는 this.x = x 대입 코드를 생성한다."
+    },
+    {
+      "id": "F20",
+      "text": "데코레이터는 호출 코드를 생성한다."
+    },
+    {
+      "id": "F21",
+      "text": "TypeScript 5.0부터 데코레이터는 플래그 없이 표준(ECMAScript) 문법으로 동작한다."
+    },
+    {
+      "id": "F22",
+      "text": "표준 데코레이터는 --emitDecoratorMetadata와 호환되지 않고 매개변수 데코레이팅도 허용하지 않는다."
+    },
+    {
+      "id": "F23",
+      "text": "파일 하나만 보는 변환기는 다른 파일에 선언된 enum 값을 몰라 const enum을 인라인할 수 없다."
+    },
+    {
+      "id": "F24",
+      "text": "isolatedModules는 ambient const enum 멤버 참조를 오류로 막고, preserveConstEnums의 기본값을 true로 바꿔 선언을 JS에 남긴다."
+    },
+    {
+      "id": "F25",
+      "text": "enum은 런타임 객체라 Object.values(Role)로 목록을 얻을 수 있지만, 문자열 리터럴 유니온 type은 소거되어 런타임에 목록을 얻을 수 없다."
+    },
+    {
+      "id": "F26",
+      "text": "const ROLES = [...] as const와 (typeof ROLES)[number]로 런타임 목록과 타입을 함께 얻을 수 있다."
+    },
+    {
+      "id": "F27",
+      "text": "Node.js 타입 스트리핑은 타입만 지워서 TS 파일을 직접 실행하며, v22.6.0에서 도입되었다."
+    },
+    {
+      "id": "F28",
+      "text": "타입 스트리핑은 v22.18.0·v23.6.0부터 기본 활성이고, v24.12.0·v25.2.0에서 Stable이 되었다."
+    },
+    {
+      "id": "F29",
+      "text": "타입 스트리핑은 타입 검사를 하지 않고 타입을 공백으로 바꿀 뿐이라, enum·런타임 코드가 있는 namespace·매개변수 프로퍼티·데코레이터는 오류가 난다."
+    },
+    {
+      "id": "F30",
+      "text": "TypeScript 5.8의 erasableSyntaxOnly는 변환이 필요한 문법을 컴파일 단계에서 미리 금지한다."
+    },
+    {
+      "id": "F31",
+      "text": "기본 tsc는 값으로 쓰이지 않고 타입으로만 쓰인 import를 지운다(import elision)."
+    },
+    {
+      "id": "F32",
+      "text": "verbatimModuleSyntax에서 import type { A } from \"a\"는 통째로 삭제되어 모듈이 로드되지 않는다."
+    },
+    {
+      "id": "F33",
+      "text": "verbatimModuleSyntax에서 import { b, type c } from \"bcd\"는 import { b } from \"bcd\"로 출력되어 type 붙은 이름만 삭제된다."
+    },
+    {
+      "id": "F34",
+      "text": "verbatimModuleSyntax에서 import { type x } from \"x\"는 import {} from \"x\"로 출력되어 이름은 지우고 모듈 로드는 유지된다."
+    },
+    {
+      "id": "F35",
+      "text": "verbatimModuleSyntax에서 import { b } from \"bcd\"는 그대로 유지되며, b가 타입이면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F36",
+      "text": "verbatimModuleSyntax는 type 없는 import·export는 남기고 type이 붙은 것은 지워 어떤 도구로 변환해도 결과가 같게 한다."
+    },
+    {
+      "id": "F37",
+      "text": "importsNotUsedAsValues와 preserveValueImports는 verbatimModuleSyntax로 대체되며 deprecated이다."
+    },
+    {
+      "id": "F38",
+      "text": "esbuild·Babel 같은 파일 단위 변환기는 이름이 타입인지 값인지 알 수 없어 파일 안 사용 여부 휴리스틱으로 지울 대상을 정한다."
+    },
+    {
+      "id": "F39",
+      "text": "타입만 쓴 import가 사라지면 그 모듈의 부수효과(등록·폴리필)가 실행되지 않으며, import \"./register\" 또는 verbatimModuleSyntax로 대응한다."
+    },
+    {
+      "id": "F40",
+      "text": "export { T } from \"./types\"에서 T가 타입이면 JS에 없는 이름을 내보내려 하므로 export type { T }를 써야 하며, isolatedModules가 이를 강제한다."
+    },
+    {
+      "id": "F41",
+      "text": "type 없이 타입을 import하면 Node 타입 스트리핑에서 값 import로 취급되어 런타임 오류가 난다."
+    },
+    {
+      "id": "F42",
+      "text": "isolatedModules는 단일 파일 변환기가 처리할 수 없는 구문을 오류로 바꿔 줄 뿐, 출력 동작을 바꾸지는 않는다."
+    },
+    {
+      "id": "F43",
+      "text": "import type은 런타임 import가 아니므로 의존 관계를 만들지 않아 순환 참조에 참여하지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "type 없이 쓰고 verbatimModuleSyntax로 남긴 import는 실제 로드 순서에 들어가 순환이 터질 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "declare는 이름이 이미 어딘가에 존재한다고 컴파일러에게 알리는 키워드이며, JS 출력에는 아무것도 생기지 않는다."
+    },
+    {
+      "id": "F46",
+      "text": ".d.ts는 declare만 담은 선언 전용 파일이며, 컴파일러는 이를 믿기만 할 뿐 실제 JS와 대조하지 않는다."
+    },
+    {
+      "id": "F47",
+      "text": "declare const config를 선언만 하고 config.apiUrl을 쓰면 컴파일은 통과하고 런타임에 ReferenceError가 난다."
+    },
+    {
+      "id": "F48",
+      "text": "@types/*는 DefinitelyTyped가 라이브러리와 별도 패키지로 배포하며, 버전은 major.minor만 라이브러리와 맞추고 patch는 독립이다."
+    },
+    {
+      "id": "F49",
+      "text": "라이브러리가 package.json의 types(또는 typings) 필드로 자체 타입을 포함하면 @types는 필요 없고, 둘 다 설치하면 서로 다른 선언이 섞인다."
+    },
+    {
+      "id": "F50",
+      "text": "변수를 거친 대입은 초과 프로퍼티 검사가 걸리지 않아, User 타입으로 보이는 객체가 런타임에는 선언보다 더 많은 프로퍼티를 가질 수 있다."
+    },
+    {
+      "id": "F51",
+      "text": "Object.keys는 (keyof T)[]가 아니라 string[]을 돌려주며, 값이 T보다 많은 키를 가질 수 있기 때문에 의도된 설계이다."
+    },
+    {
+      "id": "F52",
+      "text": "Object.keys(obj) as Array<keyof T> 단언은 초과 키가 없다는 가정이 맞을 때만 정확하다."
+    },
+    {
+      "id": "F53",
+      "text": "타입만 믿고 객체를 그대로 응답으로 내보내거나 저장하면 타입에 없는 필드(예: passwordHash)가 새어 나갈 수 있으므로, 필요한 필드만 골라 새 객체를 만들어야 한다."
+    },
+    {
+      "id": "F54",
+      "text": "컴파일러가 보장하는 것은 내 코드 안에서 타입이 일관되게 쓰였는가뿐이다."
+    },
+    {
+      "id": "F55",
+      "text": "HTTP 요청 본문, API 응답 JSON, 환경 변수·설정 파일, localStorage·URL, 사용자 입력은 신뢰 경계 바깥 값으로 모양이 보장되지 않는다."
+    },
+    {
+      "id": "F56",
+      "text": "외부 데이터는 unknown으로 받아 검증을 통과한 뒤에만 내부 타입으로 취급한다."
+    },
+    {
+      "id": "F57",
+      "text": "타입 서술 함수는 의존성이 없고 가볍지만, 타입 정의와 검증 로직이 이중으로 존재해 필드 추가 시 한쪽을 빠뜨리기 쉽다."
+    },
+    {
+      "id": "F58",
+      "text": "타입 서술 함수의 본문은 컴파일러가 검증하지 않는다."
+    },
+    {
+      "id": "F59",
+      "text": "Zod·Valibot·io-ts는 런타임 스키마(값)를 먼저 정의하고 거기서 타입을 추론하므로, 검증과 타입이 한 원천(Single Source of Truth)에서 나온다."
+    },
+    {
+      "id": "F60",
+      "text": "Zod에서는 z.infer<typeof UserSchema>로 스키마에서 타입을 파생하고, parse는 실패 시 상세 오류와 함께 throw한다."
+    },
+    {
+      "id": "F61",
+      "text": "as 단언은 코드가 없는 대신 검증이 없어, 신뢰 가능한 내부 값에만 써야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "런타임 assert + JSDoc은 JS 프로젝트와 공존하고 점진적 마이그레이션에 적합하지만, JSDoc 타입과 assert를 따로 작성해 이중 관리해야 한다."
+    },
+    {
+      "id": "F63",
+      "text": "스키마 라이브러리는 번들 크기와 학습 비용이 한계이지만 API 경계·폼·환경 변수의 기본 선택이다."
+    },
+    {
+      "id": "F64",
+      "text": "esbuild·swc·Vite 같은 변환 전용 도구로만 빌드하면 타입 검사가 수행되지 않은 채 배포될 수 있으므로 CI에서 tsc --noEmit을 따로 실행해야 하며, 빌드 성공이 타입 오류 없음을 뜻하지 않는다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O7",
+        "accept": true,
+        "reason": "타입은 소거돼도 스키마는 값으로 남아 런타임에 검증하고 실패하면 throw한다는 동작은 노트 7-2절의 본론이지만, O7에 합치면 '고르기'와 '예측하기' 두 행동이 묶이므로 O7은 그대로 두고 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "f70b3c916076fa1f"
+}

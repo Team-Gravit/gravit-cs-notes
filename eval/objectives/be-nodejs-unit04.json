@@ -1,0 +1,488 @@
+{
+  "note": "be-nodejs/unit04",
+  "unit_id": 126,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "CJS와 ESM에서 내보낸 값을 바꾸는 함수를 호출한 뒤 가져온 쪽이 보는 값을 예측할 수 있다.",
+      "concepts": [
+        "라이브 바인딩",
+        "값 복사"
+      ],
+      "facts": [
+        "F5",
+        "F9",
+        "F26",
+        "F27",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "순환 참조에서 CJS와 ESM이 각각 어떻게 동작하는지, 어떤 경우에 오류가 나는지 설명할 수 있다.",
+      "concepts": [
+        "순환 참조",
+        "ESM 3단계 로딩"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "파일이 CJS와 ESM 중 어느 쪽으로 해석되는지 판단할 수 있다.",
+      "concepts": [
+        "모듈 시스템 판별",
+        "구문 감지"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F33",
+        "F70",
+        "F71"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "require()와 import 경로가 어떤 모듈로 해석되는지 탐색 순서에 따라 판단할 수 있다.",
+      "concepts": [
+        "모듈 해석 규칙",
+        "node_modules 탐색"
+      ],
+      "facts": [
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F71"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "package.json의 main과 exports 설정에서 특정 import가 성공할지 예측할 수 있다.",
+      "concepts": [
+        "package.json exports",
+        "듀얼 패키지"
+      ],
+      "facts": [
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F32"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "CJS와 ESM을 섞어 쓸 때 나는 오류의 원인을 파악하고 알맞은 해결 방법을 고를 수 있다.",
+      "concepts": [
+        "CJS/ESM 상호운용",
+        "동적 import()"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F6",
+        "F32",
+        "F69"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "ESM이 정적 구조여야 하는 이유를 트리 셰이킹과 연결해 설명할 수 있다.",
+      "concepts": [
+        "트리 셰이킹",
+        "정적 import"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F19"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "ESM에서 사라진 __dirname, require 같은 CJS 변수를 올바른 방식으로 대체할 수 있다.",
+      "concepts": [
+        "import.meta",
+        "module wrapper"
+      ],
+      "facts": [
+        "F7",
+        "F8",
+        "F15",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "ESM에서 import 선언의 위치와 의존 관계를 보고 모듈 본문의 실행 순서를 예측할 수 있다.",
+      "concepts": [
+        "import 호이스팅",
+        "ESM 3단계 로딩"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F20",
+        "F21"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Node.js에는 원래부터 있던 CommonJS(CJS)와 ECMAScript 표준인 ESM이 공존한다."
+    },
+    {
+      "id": "F2",
+      "text": "CJS의 require()는 함수 호출이라 코드를 실행해 봐야 의존 관계를 알 수 있어, 번들러가 안 쓰는 코드를 걷어 내기 어렵다."
+    },
+    {
+      "id": "F3",
+      "text": "ESM은 import/export 선언으로 의존 그래프를 실행 전에 확정한다."
+    },
+    {
+      "id": "F4",
+      "text": "CJS는 로딩이 동기이고 실행 중 어디서나 호출할 수 있으며, ESM은 로딩이 비동기이고 정적 선언이다(동적 로딩은 import())."
+    },
+    {
+      "id": "F5",
+      "text": "CJS의 바인딩은 값 복사이고, ESM의 바인딩은 라이브 바인딩(참조)이다."
+    },
+    {
+      "id": "F6",
+      "text": "최상위 await는 CJS에서 불가능하고 ESM에서 가능하다(Node 14.8+)."
+    },
+    {
+      "id": "F7",
+      "text": "Node.js는 CJS 파일을 함수로 감싸서(module wrapper) 실행한다."
+    },
+    {
+      "id": "F8",
+      "text": "module wrapper 함수의 인자는 exports, require, module, __filename, __dirname이다."
+    },
+    {
+      "id": "F9",
+      "text": "math.js가 `module.exports = { count, increment }`로 내보내고 app.js에서 increment() 호출 후 math.count를 출력하면 0이다. 내보낸 시점의 값이 복사되기 때문이다."
+    },
+    {
+      "id": "F10",
+      "text": "CJS의 require()는 파일을 읽고 실행한 뒤 module.exports를 즉시 반환하므로 조건문 안에서도 호출할 수 있다."
+    },
+    {
+      "id": "F11",
+      "text": "한 번 로드한 CJS 모듈은 require.cache에 저장되어 같은 객체를 돌려준다."
+    },
+    {
+      "id": "F12",
+      "text": "require.cache 때문에 CJS의 모듈 스코프는 사실상 싱글톤이 된다."
+    },
+    {
+      "id": "F13",
+      "text": "CJS의 exports는 module.exports를 가리키는 별칭 변수일 뿐이다."
+    },
+    {
+      "id": "F14",
+      "text": "`exports.foo = 1`은 동작하지만 `exports = { foo: 1 }`은 지역 변수만 바꾸므로, 객체 전체를 내보낼 때는 module.exports = {...}를 써야 한다."
+    },
+    {
+      "id": "F15",
+      "text": "ESM 모듈은 함수로 감싸지 않아 require·__dirname이 없고, 모듈 정보는 import.meta 객체가 준다."
+    },
+    {
+      "id": "F16",
+      "text": "ESM의 import는 파일 최상단에서 문자열 경로로만 선언할 수 있다."
+    },
+    {
+      "id": "F17",
+      "text": "ESM 로딩은 로딩, 링킹, 평가의 3단계로 진행된다."
+    },
+    {
+      "id": "F18",
+      "text": "로딩 단계에서는 구문 분석을 하고 import/export 선언을 모아 의존 그래프를 만들며, 본문은 아직 실행되지 않는다."
+    },
+    {
+      "id": "F19",
+      "text": "링킹 단계에서는 바인딩을 만들어 연결하고 함수 선언이 초기화되며, 없는 이름을 import하면 실행 전에 오류로 잡힌다."
+    },
+    {
+      "id": "F20",
+      "text": "평가 단계에서는 의존 모듈부터 차례로 본문이 실행되고 let/const/class가 이때 초기화된다."
+    },
+    {
+      "id": "F21",
+      "text": "모든 모듈이 링크된 뒤에야 평가가 시작되므로 import 선언은 코드 위치와 상관없이 호이스팅되고 의존 모듈이 먼저 평가된다."
+    },
+    {
+      "id": "F22",
+      "text": "순환 참조에서 CJS는 아직 채워지지 않은 exports 객체를 받아 값이 undefined로 보인다."
+    },
+    {
+      "id": "F23",
+      "text": "순환 참조에서 ESM은 초기화되지 않은 바인딩에 접근하는 순간 ReferenceError가 난다."
+    },
+    {
+      "id": "F24",
+      "text": "순환 참조 대상이 function 선언이면 링킹 때 이미 초기화되어 있어 ESM에서도 호출할 수 있다."
+    },
+    {
+      "id": "F25",
+      "text": "순환 참조 자체가 곧 오류는 아니며, 초기화 전에 값을 읽는 순간만 오류다."
+    },
+    {
+      "id": "F26",
+      "text": "ESM에서 import한 쪽은 내보낸 쪽 변수를 같이 보지만 읽기 전용이라 `count = 5`처럼 직접 바꿀 수 없다."
+    },
+    {
+      "id": "F27",
+      "text": "math.mjs가 `export let count`와 increment()를 내보내면 app.mjs에서 increment() 호출 후 count를 출력할 때 1이 나온다."
+    },
+    {
+      "id": "F28",
+      "text": "가까운 package.json이 아예 없으면 .js는 CommonJS다."
+    },
+    {
+      "id": "F29",
+      "text": "구문 감지: type이 없는 .js에서 CJS로는 오류가 나는 구문(import/export, import.meta, 최상위 await 등)을 만나면 ESM으로 다시 해석한다."
+    },
+    {
+      "id": "F30",
+      "text": "구문 감지는 21.1 / 20.10에서 플래그로 들어왔고 22.7 / 20.19부터 기본으로 켜져 있다."
+    },
+    {
+      "id": "F31",
+      "text": "동적 import()는 CJS에서도 유효한 문법이라 구문 감지 대상이 아니다."
+    },
+    {
+      "id": "F32",
+      "text": "패키지 제작자는 package.json의 exports에 import·require 조건을 두어 두 시스템에 각각 다른 진입점을 제공할 수 있고, 이를 듀얼 패키지라 한다."
+    },
+    {
+      "id": "F33",
+      "text": "TypeScript는 소스를 import로 써도 컴파일 결과가 CJS일 수 있으므로 출력물 기준으로 판단한다."
+    },
+    {
+      "id": "F34",
+      "text": "require('fs')는 node_modules/fs가 있어도 항상 내장 모듈을 돌려준다(코어 모듈이 가장 먼저 확인된다)."
+    },
+    {
+      "id": "F35",
+      "text": "require('./utils')는 ./utils 파일을 먼저, 그다음 ./utils/ 폴더를 시도한다."
+    },
+    {
+      "id": "F36",
+      "text": "ESM의 import는 상대·절대 경로에 확장자를 반드시 써야 하고, 폴더만 적어서 index.js를 찾아 주지도 않는다."
+    },
+    {
+      "id": "F37",
+      "text": "패키지 이름(bare specifier)은 ESM도 node_modules를 거슬러 올라가며 찾고 exports를 따른다."
+    },
+    {
+      "id": "F38",
+      "text": "모듈 탐색은 모듈 파일이 놓인 폴더부터 시작해 루트까지 올라가며 각 폴더의 node_modules를 확인한다."
+    },
+    {
+      "id": "F39",
+      "text": "상위 폴더로 거슬러 올라가는 공식 목적은 의존성을 로컬화해 서로 충돌하지 않게 하는 것이다."
+    },
+    {
+      "id": "F40",
+      "text": "앱은 lodash@4, 라이브러리 A는 lodash@3이 필요하면 두 버전이 각자 가까운 node_modules에 공존하며, A 안의 require('lodash')는 가장 가까운 3을 본다."
+    },
+    {
+      "id": "F41",
+      "text": "같은 패키지의 사본이 둘 이상 생기면 각각 따로 로드되어 모듈 상태가 둘로 갈리고, 한쪽에서 만든 객체를 다른 쪽 클래스로 instanceof 검사하면 false가 나올 수 있다."
+    },
+    {
+      "id": "F42",
+      "text": "package.json의 main은 진입점이 하나이고, exports는 하위 경로별·조건별로 여러 진입점을 둘 수 있다."
+    },
+    {
+      "id": "F43",
+      "text": "main은 pkg/lib/x.js처럼 경로를 알면 내부 파일에 접근할 수 있지만, exports는 목록에 없는 경로를 ERR_PACKAGE_PATH_NOT_EXPORTED로 막는다."
+    },
+    {
+      "id": "F44",
+      "text": "main과 exports가 둘 다 있으면 패키지 이름으로 불러올 때 exports가 우선한다."
+    },
+    {
+      "id": "F45",
+      "text": "exports는 공개할 경로만 열어 내부 구조를 숨기고, 내부 파일 이름을 바꿔도 사용자가 깨지지 않으며, import/require로 서로 다른 파일을 줄 수 있다."
+    },
+    {
+      "id": "F46",
+      "text": "exports의 조건은 위에서부터 먼저 맞는 것이 이기므로 가장 구체적인 조건을 앞에, default는 마지막에 둔다."
+    },
+    {
+      "id": "F47",
+      "text": "기존에 pkg/lib/x.js를 직접 가져다 쓰던 사용자는 exports 도입 순간 막히므로 호환성이 깨지는 변경으로 다뤄야 하며, package.json도 열어 두지 않으면 require('pkg/package.json')이 실패한다."
+    },
+    {
+      "id": "F48",
+      "text": "exports의 보호는 강하지 않아서 파일의 절대 경로로 직접 require하면 로드된다."
+    },
+    {
+      "id": "F49",
+      "text": "ESM에서 CJS 모듈을 import하면 module.exports 전체가 default export로 들어온다."
+    },
+    {
+      "id": "F50",
+      "text": "ESM의 이름 있는 import를 위해 Node.js는 CJS 소스를 정적으로 훑어 export 이름을 짐작하며, 반복문처럼 런타임에 계산되는 export는 놓쳐 `SyntaxError: Named export not found`가 나므로 default로 받아 구조 분해한다."
+    },
+    {
+      "id": "F51",
+      "text": "CJS에서 ESM을 불러오는 전통적 방법은 동적 import()이며, 비동기라 async 함수 안에서 쓴다."
+    },
+    {
+      "id": "F52",
+      "text": "Node 22.12 / 20.19 이상에서는 플래그 없이 require()로 ESM을 동기 로드할 수 있고, 모듈 그래프에 최상위 await가 하나라도 있으면 ERR_REQUIRE_ASYNC_MODULE이 나므로 그때는 import()를 쓴다."
+    },
+    {
+      "id": "F53",
+      "text": "22.12 / 20.19보다 낮은 버전에서 CJS가 ESM 전용 패키지를 require하면 ERR_REQUIRE_ESM이 발생한다."
+    },
+    {
+      "id": "F54",
+      "text": "상호운용 오류가 나면 먼저 package.json의 type, 파일 확장자, 패키지의 exports 조건을 확인하고, 그다음 Node 버전을 본다."
+    },
+    {
+      "id": "F55",
+      "text": "ESM에서 __filename과 __dirname은 import.meta.filename, import.meta.dirname으로 대체하며(20.11+ / 21.2+), 이전 버전은 fileURLToPath를 사용한다."
+    },
+    {
+      "id": "F56",
+      "text": "ESM에서 require는 module.createRequire(import.meta.url)로 대체한다."
+    },
+    {
+      "id": "F57",
+      "text": "ESM에서 JSON을 import하려면 `with { type: 'json' }` 속성이 필수이고 default export만 있다."
+    },
+    {
+      "id": "F58",
+      "text": "import.meta.url은 경로가 아니라 `file:///app/src/main.mjs` 같은 URL 문자열이다."
+    },
+    {
+      "id": "F59",
+      "text": "new URL(import.meta.url).pathname으로 경로를 얻으면 공백이 %20으로 남고, Windows에서는 C:\\...가 아니라 /C:/...가 된다."
+    },
+    {
+      "id": "F60",
+      "text": "fileURLToPath는 퍼센트 인코딩 해제와 플랫폼별 경로 변환을 해 준다."
+    },
+    {
+      "id": "F61",
+      "text": "트리 셰이킹은 번들러가 어떤 export가 어디서 쓰이는지 실행 없이 알아내 안 쓰는 코드를 지우는 최적화다."
+    },
+    {
+      "id": "F62",
+      "text": "`import { a } from './x'`는 파싱 시점에 의존 관계가 정해져, 번들러가 안 쓰는 export를 제거할 수 있다."
+    },
+    {
+      "id": "F63",
+      "text": "`require('./x')`는 함수가 실행될 때 의존 관계가 정해지며, if 안에서 호출되거나 인자가 변수일 수 있어 번들러가 단정할 수 없다."
+    },
+    {
+      "id": "F64",
+      "text": "import(경로 표현식)은 대상 파일을 특정할 수 없어 트리 셰이킹 같은 최적화 혜택이 사라진다."
+    },
+    {
+      "id": "F65",
+      "text": "CJS의 module.exports는 실행 중에 내용이 채워지는 객체 하나라서, 어떤 프로퍼티가 안 쓰이는지 증명하기 어렵다."
+    },
+    {
+      "id": "F66",
+      "text": "ESM이 정적이어야 하는 이유는 트리 셰이킹과 순환 참조 처리이며, 실행 전에 안 쓰는 export 제거, 순환 구조의 바인딩 사전 연결, 없는 이름 import 검출이 가능하기 때문이다."
+    },
+    {
+      "id": "F67",
+      "text": "import()는 함수처럼 호출하는 표현식으로 Promise를 반환하며 CJS·ESM 어디서나 쓸 수 있다."
+    },
+    {
+      "id": "F68",
+      "text": "import()의 쓰임은 지연 로딩(콜드 스타트 단축), 런타임 조건에 따른 선택적 로딩, CJS에서 ESM 전용 패키지 사용, 번들러의 코드 스플리팅 지점이다."
+    },
+    {
+      "id": "F69",
+      "text": "import()의 반환값은 모듈 네임스페이스 객체라 default를 명시적으로 꺼내야 한다."
+    },
+    {
+      "id": "F70",
+      "text": "`.js`가 항상 CommonJS인 것은 아니며, 가까운 package.json의 \"type\": \"module\"이면 ESM이고 type이 없어도 구문 감지로 ESM이 될 수 있다."
+    },
+    {
+      "id": "F71",
+      "text": "파일 종류는 확장자 → type → 구문 감지 순으로, 모듈 위치는 코어 → 경로 → node_modules 상향 탐색 순으로 정해진다."
+    },
+    {
+      "id": "F72",
+      "text": "ESM은 strict mode가 기본으로 항상 적용된다."
+    },
+    {
+      "id": "F73",
+      "text": "ESM 모듈의 최상위 this는 undefined다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F72",
+      "F73"
+    ],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O2",
+        "accept": true,
+        "reason": "import 호이스팅과 의존 모듈 우선 평가는 노트의 핵심이지만, 실행 순서를 예측하는 문제는 순환 참조를 설명하는 문제와 유형이 달라 O2를 넓히지 않고 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "b606329dd5a05569"
+}

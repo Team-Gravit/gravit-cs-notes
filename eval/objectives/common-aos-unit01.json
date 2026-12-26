@@ -1,0 +1,500 @@
+{
+  "note": "common-aos/unit01",
+  "unit_id": 92,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "안드로이드 앱에 단일 진입점이 없는데도 컴포넌트가 실행되는 이유를, 시스템의 인스턴스화와 인텐트 요청 구조로 설명할 수 있다.",
+      "concepts": [
+        "4대 컴포넌트",
+        "인텐트"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Service와 BroadcastReceiver의 콜백이 메인 스레드에서 실행된다는 점을 근거로, 오래 걸리는 작업을 어떻게 처리해야 하는지 판단할 수 있다.",
+      "concepts": [
+        "메인 스레드",
+        "BroadcastReceiver"
+      ],
+      "facts": [
+        "F6",
+        "F9",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F15"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "앱이 꺼져 있을 때의 수신 여부와 Android 8.0 암시적 브로드캐스트 제한을 근거로, 상황에 맞는 리시버 등록 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "BroadcastReceiver",
+        "암시적 브로드캐스트 제한"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F8"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "명시적 인텐트와 암시적 인텐트 중 주어진 상황(앱 내부 전환, 타 앱 기능 호출, 서비스 시작)에 맞는 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "명시적 인텐트",
+        "암시적 인텐트"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F47",
+        "F48",
+        "F65",
+        "F66",
+        "F12"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "인텐트와 인텐트 필터가 주어졌을 때 액션·카테고리·데이터 테스트와 DEFAULT 카테고리 규칙으로 매칭 결과를 예측할 수 있다.",
+      "concepts": [
+        "인텐트 필터"
+      ],
+      "facts": [
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F37"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "launchMode와 인텐트 플래그별로 백 스택에 쌓이는 결과와 onNewIntent() 호출 여부를 예측할 수 있다.",
+      "concepts": [
+        "launchMode",
+        "백 스택"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F63"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "다른 앱과 데이터를 공유할 때 외부 저장소 파일, 인텐트 엑스트라, ContentProvider 중 접근 제어와 데이터 특성에 맞는 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "ContentProvider",
+        "앱 간 데이터 공유"
+      ],
+      "facts": [
+        "F26",
+        "F30",
+        "F31",
+        "F32",
+        "F70",
+        "F75",
+        "F27"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "파일을 다른 앱에 넘길 때 file:// URI 대신 FileProvider를 쓰는 이유를 권한 범위 관점에서 설명할 수 있다.",
+      "concepts": [
+        "FileProvider",
+        "URI 임시 권한"
+      ],
+      "facts": [
+        "F76",
+        "F77",
+        "F78",
+        "F79",
+        "F73",
+        "F30"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "시작·종료 방식과 용도를 근거로, 주어진 상황에 맞는 서비스 종류(시작된·바인드·포그라운드)를 비교해 고를 수 있다.",
+      "concepts": [
+        "Service"
+      ],
+      "facts": [
+        "F12",
+        "F13",
+        "F14"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "안드로이드 앱에는 단일 진입점(main())이 없고, 매니페스트(AndroidManifest.xml)에 등록된 컴포넌트를 시스템이 직접 인스턴스화한다."
+    },
+    {
+      "id": "F2",
+      "text": "컴포넌트는 앱 밖에서도 실행된다. 다른 앱이 카메라 액티비티를 띄우거나, 시스템이 부팅 완료 브로드캐스트를 보내는 식이다."
+    },
+    {
+      "id": "F3",
+      "text": "호출자는 상대 컴포넌트의 객체를 만들 수도 참조할 수도 없다. 다른 앱의 컴포넌트는 다른 프로세스에 있고 그 인스턴스는 시스템이 만들기 때문이다."
+    },
+    {
+      "id": "F4",
+      "text": "요청을 직렬화 가능한 메시지인 인텐트로 시스템에 맡기면, 시스템이 대상을 찾아 프로세스를 띄우고 콜백을 호출한다."
+    },
+    {
+      "id": "F5",
+      "text": "런처 인텐트(MAIN + LAUNCHER)를 받는 액티비티가 진입점일 뿐, 브로드캐스트나 서비스 시작으로도 프로세스가 생성될 수 있다."
+    },
+    {
+      "id": "F6",
+      "text": "Activity, Service, BroadcastReceiver(onReceive)의 콜백은 메인 스레드에서 실행된다."
+    },
+    {
+      "id": "F7",
+      "text": "ContentProvider의 onCreate는 메인 스레드에서 실행되지만, 데이터 접근 메서드는 여러 스레드에서 호출될 수 있다."
+    },
+    {
+      "id": "F8",
+      "text": "네 컴포넌트 모두 매니페스트에 선언하는 것이 기본이며, 리시버만 registerReceiver로 코드 등록도 할 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "서비스는 UI가 없을 뿐 별도 스레드나 프로세스를 만들지 않으므로, 네트워크·DB 작업은 직접 코루틴이나 별도 스레드로 넘겨야 한다."
+    },
+    {
+      "id": "F10",
+      "text": "시스템은 액티비티를 백 스택으로 관리하며, 뒤로 가기를 누르면 스택 상단의 액티비티가 제거된다."
+    },
+    {
+      "id": "F11",
+      "text": "매니페스트에 선언되지 않은 액티비티를 시작하면 ActivityNotFoundException이 발생한다."
+    },
+    {
+      "id": "F12",
+      "text": "시작된 서비스(Started)는 startService()로 시작해 stopSelf() 또는 stopService()로 종료하며, 파일 다운로드·업로드에 쓴다."
+    },
+    {
+      "id": "F13",
+      "text": "바인드 서비스(Bound)는 bindService()로 시작해 모든 클라이언트가 unbindService()하면 종료된다."
+    },
+    {
+      "id": "F14",
+      "text": "포그라운드 서비스는 startForegroundService()로 시작하며, 알림 표시가 필수이고 명시적으로 중지해야 한다."
+    },
+    {
+      "id": "F15",
+      "text": "Android 8.0(API 26)부터 백그라운드 상태의 앱은 startService()로 서비스를 시작할 수 없고, 포그라운드 서비스 또는 WorkManager를 사용해야 한다."
+    },
+    {
+      "id": "F16",
+      "text": "매니페스트에 선언한 리시버는 설치 직후부터 수신할 수 있고, 앱이 꺼져 있으면 시스템이 앱 프로세스를 띄워 전달한다."
+    },
+    {
+      "id": "F17",
+      "text": "코드로 등록한 리시버는 등록부터 unregisterReceiver 호출 또는 context 소멸까지만 수신하며, 앱이 꺼져 있으면 수신하지 못한다."
+    },
+    {
+      "id": "F18",
+      "text": "대상 SDK 26 이상이면 특정 앱을 겨냥하지 않은 암시적 브로드캐스트는 대부분 매니페스트로 받을 수 없다."
+    },
+    {
+      "id": "F19",
+      "text": "암시적 브로드캐스트를 매니페스트로 받지 못하게 한 이유는, 선언한 앱이 많으면 이벤트 하나에 시스템이 수많은 앱을 한꺼번에 띄워 성능과 배터리에 큰 부담이 되기 때문이다."
+    },
+    {
+      "id": "F20",
+      "text": "암시적 브로드캐스트 제한의 대안은 앱이 실행 중일 때 쓰는 코드 등록, 또는 WorkManager 같은 예약 작업이다."
+    },
+    {
+      "id": "F21",
+      "text": "부팅 완료(BOOT_COMPLETED), 로케일 변경, 시간 변경처럼 드물게 오거나 대체 수단이 없는 일부 브로드캐스트는 계속 매니페스트로 받을 수 있다."
+    },
+    {
+      "id": "F22",
+      "text": "onReceive()는 메인 스레드에서 실행되므로 오래 걸리면 화면이 멈추고 ANR이 난다."
+    },
+    {
+      "id": "F23",
+      "text": "매니페스트 리시버만 있는 프로세스는 onReceive()가 끝나면 시스템이 종료할 수 있어, onReceive()에서 만든 스레드가 도중에 죽을 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "짧은 작업은 goAsync()로 브로드캐스트를 연장할 수 있지만, 그래도 10초 안에 끝내야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "goAsync()로도 처리할 수 없는 긴 작업은 WorkManager 같은 예약 작업으로 넘긴다."
+    },
+    {
+      "id": "F26",
+      "text": "ContentProvider는 앱의 데이터를 다른 앱에 표준화된 URI 인터페이스로 공개하는 컴포넌트이며, content://authority/path 형태의 URI로 접근한다."
+    },
+    {
+      "id": "F27",
+      "text": "ContentProvider는 query(), insert(), update(), delete() 등 CRUD 메서드를 구현하며, 밖에서는 테이블처럼 보이지만 내부 구현은 자유다."
+    },
+    {
+      "id": "F28",
+      "text": "ContentProvider의 데이터 접근 메서드는 여러 스레드가 동시에 호출할 수 있으므로 스레드 안전해야 한다."
+    },
+    {
+      "id": "F29",
+      "text": "ContentProvider는 앱 프로세스가 시작될 때 Application.onCreate()보다 먼저 초기화되어, 라이브러리 초기화 용도(App Startup)로도 활용된다."
+    },
+    {
+      "id": "F30",
+      "text": "외부 저장소 파일로 공유하면 파일 시스템 권한에 묶여 다른 앱이 읽을 수 있고, 읽기·쓰기를 앱 단위로 통제할 수 없다."
+    },
+    {
+      "id": "F31",
+      "text": "인텐트 엑스트라는 받는 쪽에 값을 통째로 복사해 넘기므로 큰 데이터나 계속 바뀌는 데이터에 부적합하다."
+    },
+    {
+      "id": "F32",
+      "text": "ContentProvider는 읽기·쓰기 권한 분리, URI 경로별 권한, 임시 권한을 지원하지만 구현과 manifest 설정이 필요하다."
+    },
+    {
+      "id": "F33",
+      "text": "데이터가 바뀌면 ContentResolver.notifyChange()로 알려 ContentObserver가 감지하게 할 수 있다."
+    },
+    {
+      "id": "F34",
+      "text": "인텐트는 의도를 담은 메시지 객체이며 startActivity, startService, sendBroadcast에 공통으로 사용된다."
+    },
+    {
+      "id": "F35",
+      "text": "인텐트의 컴포넌트 이름(대상 클래스)은 명시적 인텐트에서만 지정한다."
+    },
+    {
+      "id": "F36",
+      "text": "명시적 인텐트는 대상 컴포넌트의 클래스를 직접 지정하며, 같은 앱 내부의 화면 전환·서비스 시작에 사용한다."
+    },
+    {
+      "id": "F37",
+      "text": "암시적 인텐트는 대상 클래스를 지정하지 않고 액션·데이터·카테고리만 명시하며, 시스템이 매니페스트의 인텐트 필터와 대조해 처리할 컴포넌트를 찾는다."
+    },
+    {
+      "id": "F38",
+      "text": "인텐트 필터 매칭은 액션·카테고리·데이터 세 테스트를 모두 통과해야 한다."
+    },
+    {
+      "id": "F39",
+      "text": "액션 테스트는 인텐트의 액션이 필터의 액션 중 하나와 같아야 통과하며, 필터에 액션이 없으면 모든 인텐트가 실패한다."
+    },
+    {
+      "id": "F40",
+      "text": "카테고리 테스트는 인텐트의 카테고리가 전부 필터에 있어야 통과하며, 필터에 카테고리가 더 있어도 된다."
+    },
+    {
+      "id": "F41",
+      "text": "startActivity()는 암시적 인텐트에 CATEGORY_DEFAULT를 자동으로 붙이므로, 필터에 DEFAULT 카테고리가 없으면 어떤 인텐트도 매칭되지 않는다."
+    },
+    {
+      "id": "F42",
+      "text": "SEND + image/png 인텐트는 text/plain만 선언한 필터에서 MIME 타입이 필터에 없어 실패한다."
+    },
+    {
+      "id": "F43",
+      "text": "VIEW + text/plain 인텐트는 SEND 액션만 선언한 필터에서 액션이 필터에 없어 실패한다."
+    },
+    {
+      "id": "F44",
+      "text": "타입이 없는 SEND 인텐트는 필터가 MIME 타입을 요구하는데 인텐트에 데이터가 없어 실패한다."
+    },
+    {
+      "id": "F45",
+      "text": "필터에 MIME 타입만 있으면 content:·file: URI를 처리한다고 보므로, SEND + content://… + text/plain 인텐트는 통과한다."
+    },
+    {
+      "id": "F46",
+      "text": "여러 앱이 매칭되면 시스템은 선택 대화상자(Chooser)를 띄우거나 사용자가 지정한 기본 앱으로 보낸다."
+    },
+    {
+      "id": "F47",
+      "text": "명시적 인텐트는 인텐트 필터가 불필요하고, 암시적 인텐트는 수신 측에 인텐트 필터가 필수다."
+    },
+    {
+      "id": "F48",
+      "text": "처리할 앱이 없으면 startActivity()는 ActivityNotFoundException을 던지며, intent.resolveActivity(packageManager) != null로 사전 확인할 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "targetSdk 30(Android 11) 이상에서는 패키지 가시성 때문에 resolveActivity()·queryIntentActivities()가 <queries>에 선언하지 않은 다른 앱을 보지 못할 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "ACTION_VIEW·ACTION_SEND가 자동으로 보이는 예외라는 규칙은 없다. 자동으로 보이는 앱은 자기 앱, 일부 시스템 패키지, 내 앱을 설치한 앱 등으로 정해져 있다."
+    },
+    {
+      "id": "F51",
+      "text": "startActivity()는 대상 앱이 보이는지와 무관하게 실행되므로, 사전 확인이 꼭 필요하지 않다면 ActivityNotFoundException을 잡는 편이 가장 간단하다."
+    },
+    {
+      "id": "F52",
+      "text": "standard launchMode에서는 같은 액티비티를 또 열면 항상 새 인스턴스가 쌓인다."
+    },
+    {
+      "id": "F53",
+      "text": "singleTop은 대상 액티비티가 스택 맨 위에 있으면 재사용하고, 맨 위가 아니면 새로 쌓는다."
+    },
+    {
+      "id": "F54",
+      "text": "singleTask는 태스크에 인스턴스가 있으면 재사용하고 그 위의 액티비티를 모두 제거한다."
+    },
+    {
+      "id": "F55",
+      "text": "singleInstance는 singleTask와 같되, 그 태스크에는 이 액티비티 하나만 둔다."
+    },
+    {
+      "id": "F56",
+      "text": "재사용된 인스턴스는 새 인텐트를 onCreate()가 아니라 onNewIntent()로 받는다."
+    },
+    {
+      "id": "F57",
+      "text": "onNewIntent()에서 setIntent(intent)를 호출해야 getIntent()도 새 인텐트를 가리킨다."
+    },
+    {
+      "id": "F58",
+      "text": "FLAG_ACTIVITY_SINGLE_TOP은 singleTop, FLAG_ACTIVITY_NEW_TASK는 singleTask와 같은 동작이다."
+    },
+    {
+      "id": "F59",
+      "text": "FLAG_ACTIVITY_CLEAR_TOP(대상 위를 제거)은 매니페스트에 대응하는 launchMode 값이 없다."
+    },
+    {
+      "id": "F60",
+      "text": "매니페스트 launchMode와 호출 쪽 인텐트 플래그가 충돌하면 호출 쪽 플래그가 이긴다."
+    },
+    {
+      "id": "F61",
+      "text": "매니페스트 launchMode는 누가 열어도 같은 방식으로 적용되고, 인텐트 플래그는 그 호출 지점에만 적용된다."
+    },
+    {
+      "id": "F62",
+      "text": "singleTask·singleInstance는 새 태스크를 시작하므로 MAIN+LAUNCHER 필터가 있는 액티비티에만 쓴다."
+    },
+    {
+      "id": "F63",
+      "text": "singleTask는 재사용 시 위의 액티비티를 파괴하므로 그 화면의 상태가 사라진다."
+    },
+    {
+      "id": "F64",
+      "text": "targetSdk 31(Android 12) 이상에서 인텐트 필터가 있는 액티비티·서비스·리시버는 android:exported를 명시하지 않으면 빌드가 실패한다."
+    },
+    {
+      "id": "F65",
+      "text": "서비스는 명시적 인텐트로만 시작해야 하며, Android 5.0(API 21)부터 암시적 인텐트로 bindService()를 호출하면 예외가 난다."
+    },
+    {
+      "id": "F66",
+      "text": "암시적 인텐트는 필터만 맞으면 어떤 앱이든 받을 수 있으므로, 민감한 값은 암시적 브로드캐스트에 싣지 말고 setPackage()나 권한으로 대상을 제한한다."
+    },
+    {
+      "id": "F67",
+      "text": "PendingIntent는 다른 앱(알림, 알람 매니저)이 내 앱의 권한으로 인텐트를 나중에 실행하도록 위임하는 토큰이다."
+    },
+    {
+      "id": "F68",
+      "text": "targetSdk 31 이상이면 PendingIntent에 FLAG_IMMUTABLE 또는 FLAG_MUTABLE을 반드시 지정해야 한다."
+    },
+    {
+      "id": "F69",
+      "text": "exported=\"true\"인 컴포넌트가 받는 인텐트는 임의의 앱이 보낼 수 있으므로, 엑스트라 값으로 파일 경로·URL을 구성하려면 반드시 검증해야 한다."
+    },
+    {
+      "id": "F70",
+      "text": "프로바이더에 권한을 설정하지 않으면 기본적으로 모든 앱이 읽고 쓸 수 있다."
+    },
+    {
+      "id": "F71",
+      "text": "프로바이더 권한 설정은 범위가 좁은 것이 우선한다. permission < readPermission/writePermission < path-permission 순으로 우선한다."
+    },
+    {
+      "id": "F72",
+      "text": "grantUriPermissions가 true면 전체 URI에 임시 권한을 줄 수 있고, false면 <grant-uri-permission>으로 지정한 URI만 줄 수 있다."
+    },
+    {
+      "id": "F73",
+      "text": "임시 권한은 인텐트에 FLAG_GRANT_READ_URI_PERMISSION·FLAG_GRANT_WRITE_URI_PERMISSION을 달아 보내면 받는 앱이 그 URI에 접근할 수 있다."
+    },
+    {
+      "id": "F74",
+      "text": "selection을 SQL에 그대로 이어 붙이면 SQL 인젝션이 가능하므로 selectionArgs로 바인딩한다."
+    },
+    {
+      "id": "F75",
+      "text": "외부 저장소 파일은 provider 권한으로 보호되지 않으므로, provider가 쓰는 파일과 DB는 앱 전용 저장소에 두어야 한다."
+    },
+    {
+      "id": "F76",
+      "text": "file:// URI로 파일을 넘기면 그 파일의 시스템 권한을 풀어야 해서 모든 앱에 열리고, 바꾸기 전까지 유지된다."
+    },
+    {
+      "id": "F77",
+      "text": "FileProvider는 content:// URI를 만들어 받는 앱 하나에만, 필요한 동안만 권한을 준다."
+    },
+    {
+      "id": "F78",
+      "text": "FileProvider를 선언할 때 exported=\"false\"여도 grantUriPermissions=\"true\"라서 URI를 받은 앱은 파일을 열 수 있다."
+    },
+    {
+      "id": "F79",
+      "text": "FileProvider는 file_paths.xml에 적은 디렉터리의 파일만 URI로 만들 수 있고, 범위 밖 파일은 IllegalArgumentException이 발생한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "서비스 종류별 시작·종료 방식과 용도는 4대 컴포넌트를 다루는 이 유닛의 본론이고(unit06에는 포그라운드 서비스의 시작 조건과 대안만 넘김), 기존 목표 중 이 선택 능력을 확인하는 것이 없어 목표를 더한다."
+      }
+    ]
+  },
+  "note_sha": "332b104242a3e837"
+}

@@ -1,0 +1,583 @@
+{
+  "note": "lang-java/unit04",
+  "unit_id": 189,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "HashMap이 키의 hashCode로부터 버킷 인덱스를 계산하는 과정을 용량이 2의 거듭제곱인 이유와 함께 설명할 수 있다.",
+      "concepts": [
+        "HashMap 버킷 인덱스",
+        "해시 함수"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "HashMap의 리사이징 시점과 확장 후 용량·노드 위치를 계산할 수 있다.",
+      "concepts": [
+        "리사이징",
+        "로드 팩터"
+      ],
+      "facts": [
+        "F9",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F12",
+        "F10",
+        "F32"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "HashMap에서 초기 용량을 지정해 리사이징 비용을 피하는 이유를 설명하고, 예상 개수에 맞는 초기 용량 식을 고를 수 있다.",
+      "concepts": [
+        "리사이징",
+        "초기 용량"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F27",
+        "F38"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "해시 충돌이 생긴 버킷이 연결 리스트로 남을지 트리로 바뀔지 임계값(8, 64, 6)을 적용해 판단할 수 있다.",
+      "concepts": [
+        "해시 충돌",
+        "트리화"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F31",
+        "F26"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "요구 사항(순서·정렬·인덱스 접근·양 끝 연산·우선순위)에 맞는 컬렉션 구현체를 비교해 고를 수 있다.",
+      "concepts": [
+        "컬렉션 구현체 선택",
+        "ArrayList와 LinkedList"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F53",
+        "F54",
+        "F55",
+        "F73",
+        "F88",
+        "F89",
+        "F90",
+        "F91",
+        "F92",
+        "F45"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "순회 중 컬렉션을 수정하는 코드가 ConcurrentModificationException을 던질지 예측할 수 있다.",
+      "concepts": [
+        "fail-fast",
+        "ConcurrentModificationException"
+      ],
+      "facts": [
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F70",
+        "F72",
+        "F71"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "순회 중 수정이 필요한 상황에서 Iterator.remove, removeIf, 새 컬렉션, CopyOnWriteArrayList 중 목적에 맞는 방법을 비교해 고를 수 있다.",
+      "concepts": [
+        "fail-fast",
+        "순회 중 수정"
+      ],
+      "facts": [
+        "F61",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69",
+        "F71",
+        "F72",
+        "F62"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "PriorityQueue의 순회 결과와 poll 결과가 어떻게 다른지 예측할 수 있다.",
+      "concepts": [
+        "PriorityQueue",
+        "이진 힙"
+      ],
+      "facts": [
+        "F73",
+        "F74",
+        "F75",
+        "F76",
+        "F80",
+        "F81",
+        "F82",
+        "F77"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "컬렉션 구현체의 내부 자료구조를 근거로 그 구현체의 순서 보장 여부와 연산별 시간 복잡도를 설명할 수 있다.",
+      "concepts": [
+        "컬렉션 내부 구조",
+        "시간 복잡도"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F5",
+        "F6",
+        "F41",
+        "F42",
+        "F43",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Java 컬렉션 프레임워크는 List·Set·Map·Queue 인터페이스와 구현체들로 이루어져 있다."
+    },
+    {
+      "id": "F2",
+      "text": "같은 인터페이스라도 구현체마다 내부 자료구조와 시간 복잡도가 다르다."
+    },
+    {
+      "id": "F3",
+      "text": "HashMap은 키에서 배열 인덱스를 바로 계산해 평균 O(1)로 찾는다."
+    },
+    {
+      "id": "F4",
+      "text": "Map은 Collection을 상속하지 않지만 컬렉션 프레임워크의 일부로 취급한다."
+    },
+    {
+      "id": "F5",
+      "text": "HashSet은 내부에 HashMap을 두고 키만 사용한다."
+    },
+    {
+      "id": "F6",
+      "text": "TreeSet은 내부에 TreeMap을 사용한다."
+    },
+    {
+      "id": "F7",
+      "text": "Vector와 Hashtable은 모든 메서드에 synchronized가 걸린 레거시 구현체다."
+    },
+    {
+      "id": "F8",
+      "text": "HashMap은 Node<K,V>[] table이라는 버킷 배열을 가지며, 키의 해시 값으로 배열 인덱스를 계산해 저장한다."
+    },
+    {
+      "id": "F9",
+      "text": "HashMap의 기본 초기 용량은 16이다."
+    },
+    {
+      "id": "F10",
+      "text": "HashMap의 용량은 항상 2의 거듭제곱으로 유지된다."
+    },
+    {
+      "id": "F11",
+      "text": "HashMap.hash()는 key.hashCode()의 상위 16비트를 하위 비트에 XOR로 섞는다."
+    },
+    {
+      "id": "F12",
+      "text": "버킷 인덱스는 (table.length - 1) & hash로 계산한다."
+    },
+    {
+      "id": "F13",
+      "text": "배열 길이가 2의 거듭제곱이면 (n - 1) & hash가 hash % n과 같은 결과를 훨씬 싸게 낸다."
+    },
+    {
+      "id": "F14",
+      "text": "인덱스에 해시의 하위 비트만 쓰기 때문에, 상위 비트를 XOR로 섞어 충돌을 줄인다."
+    },
+    {
+      "id": "F15",
+      "text": "null 키는 해시 0으로 항상 0번 버킷에 저장되며 하나만 허용된다."
+    },
+    {
+      "id": "F16",
+      "text": "서로 다른 키가 같은 버킷 인덱스를 얻는 것을 해시 충돌이라 한다."
+    },
+    {
+      "id": "F17",
+      "text": "HashMap은 분리 연결법(Separate Chaining)으로 같은 버킷의 노드를 연결 리스트로 잇는다."
+    },
+    {
+      "id": "F18",
+      "text": "Java 8부터는 버킷의 리스트가 길어지면 레드-블랙 트리로 바꾼다."
+    },
+    {
+      "id": "F19",
+      "text": "TREEIFY_THRESHOLD는 8이며, 한 버킷에 노드가 8개를 넘으면(9번째 노드를 붙일 때) 트리 변환을 시도한다."
+    },
+    {
+      "id": "F20",
+      "text": "MIN_TREEIFY_CAPACITY는 64이며, 용량이 64 미만이면 트리화 대신 리사이징을 먼저 수행한다."
+    },
+    {
+      "id": "F21",
+      "text": "UNTREEIFY_THRESHOLD는 6이며, 리사이징으로 버킷이 6개 이하로 줄면 다시 연결 리스트로 되돌린다."
+    },
+    {
+      "id": "F22",
+      "text": "트리화로 최악의 조회가 O(n)에서 O(log n)으로 개선된다."
+    },
+    {
+      "id": "F23",
+      "text": "트리화는 해시가 같은 키를 대량 삽입하는 해시 플러딩(Hash DoS) 공격에 대한 대응이기도 하다."
+    },
+    {
+      "id": "F24",
+      "text": "트리 안에서는 해시 값으로 먼저 정렬하고, 해시가 같으면 Comparable 비교를, 그것도 안 되면 클래스 이름·identityHashCode로 순서를 정하므로 Comparable을 구현한 키가 유리하다."
+    },
+    {
+      "id": "F25",
+      "text": "무작위 해시에서 버킷 크기는 푸아송 분포를 따르며, 버킷에 노드가 8개일 확률은 0.00000006이다."
+    },
+    {
+      "id": "F26",
+      "text": "트리화가 자주 일어난다면 키의 hashCode 구현이 잘못된 것이다."
+    },
+    {
+      "id": "F27",
+      "text": "노드 수가 용량 × 로드 팩터(기본 0.75)를 넘으면 배열을 2배로 늘리고 노드를 다시 배치한다."
+    },
+    {
+      "id": "F28",
+      "text": "용량 16이면 임계값은 12이고, 13번째 노드를 넣을 때 32로 확장된다."
+    },
+    {
+      "id": "F29",
+      "text": "리사이징으로 용량이 2배가 되면 노드를 재해싱하지 않고 새로 추가된 비트(hash & 16)만 검사하며, 0이면 같은 번호의 버킷에 남는다."
+    },
+    {
+      "id": "F30",
+      "text": "새로 추가된 비트가 0이 아니면 노드는 '원래 인덱스 + 기존 용량'(예: 5 + 16 = 21) 버킷으로 간다."
+    },
+    {
+      "id": "F31",
+      "text": "정수 키 5, 21, 37은 용량 16에서 모두 5번 버킷에 연결 리스트로 쌓인다."
+    },
+    {
+      "id": "F32",
+      "text": "리사이징은 모든 노드를 순회하므로 O(n)이고, 큰 맵에서는 순간적인 지연이 생긴다."
+    },
+    {
+      "id": "F33",
+      "text": "저장할 개수를 알면 초기 용량을 지정해 리사이징을 피한다."
+    },
+    {
+      "id": "F34",
+      "text": "10만 건을 기본 용량으로 넣으면 용량 16에서 262,144까지 14번 2배 확장된다(131,072 × 0.75 = 98,304 < 100,000이라 262,144가 필요하다)."
+    },
+    {
+      "id": "F35",
+      "text": "Java 19+에서는 HashMap.newHashMap(예상 개수)로 대체로 리사이징 없이 담을 수 있는 용량의 맵을 만든다."
+    },
+    {
+      "id": "F36",
+      "text": "Java 18 이하에서는 new HashMap<>((int) Math.ceil(예상 개수 / 0.75))로 초기 용량을 직접 계산한다."
+    },
+    {
+      "id": "F37",
+      "text": "new HashMap<>(expectedSize / 0.75 + 1)은 double이라 int 생성자에 넘길 수 없어 컴파일 오류가 나므로 캐스팅이 필요하다."
+    },
+    {
+      "id": "F38",
+      "text": "로드 팩터를 높이면 메모리는 아끼지만 충돌이 늘고, 낮추면 그 반대이며, 0.75는 시간·공간의 절충값이다."
+    },
+    {
+      "id": "F39",
+      "text": "Java 7까지는 여러 스레드가 동시에 리사이징하면 연결 리스트에 순환이 생겨 get()이 무한 루프에 빠지는 버그가 있었다."
+    },
+    {
+      "id": "F40",
+      "text": "Java 8에서 삽입 방식을 바꿔 순환은 사라졌지만 HashMap은 여전히 스레드 안전하지 않아 데이터 유실이 발생하므로, 동시 접근에는 ConcurrentHashMap을 써야 한다."
+    },
+    {
+      "id": "F41",
+      "text": "HashMap/HashSet은 순서가 보장되지 않고 조회·삽입이 평균 O(1)이며, 순서가 무의미한 일반적인 키-값 저장에 적합하다."
+    },
+    {
+      "id": "F42",
+      "text": "LinkedHashMap/LinkedHashSet은 해시와 이중 연결 리스트로 삽입 순서(또는 접근 순서)를 유지하며 평균 O(1)이고, accessOrder=true로 LRU 캐시에 쓴다."
+    },
+    {
+      "id": "F43",
+      "text": "TreeMap/TreeSet은 레드-블랙 트리로 키 정렬 순서를 유지하며 O(log n)이고, 범위 검색(subMap, ceilingKey)과 정렬 순회에 적합하다."
+    },
+    {
+      "id": "F44",
+      "text": "TreeMap은 키가 Comparable이거나 생성자에 Comparator를 넘겨야 하며 null 키를 허용하지 않는다."
+    },
+    {
+      "id": "F45",
+      "text": "HashMap의 순회 순서는 리사이징 후 바뀔 수 있으므로 순서에 의존하는 코드는 버그다."
+    },
+    {
+      "id": "F46",
+      "text": "인덱스 접근 get(i)는 ArrayList가 O(1), LinkedList가 O(n)이다."
+    },
+    {
+      "id": "F47",
+      "text": "끝에 추가하는 add(e)는 ArrayList가 분할 상환 O(1)(용량 초과 시 복사), LinkedList가 O(1)이다."
+    },
+    {
+      "id": "F48",
+      "text": "중간 삽입·삭제는 ArrayList가 뒤 원소를 모두 이동시켜 O(n)이고, LinkedList도 위치를 찾는 순회 비용 때문에 O(n)이다(노드 연결 자체는 O(1))."
+    },
+    {
+      "id": "F49",
+      "text": "이터레이터로 순회 중 삭제하면 ArrayList는 O(n), LinkedList는 O(1)이다."
+    },
+    {
+      "id": "F50",
+      "text": "LinkedList는 원소당 노드 객체(참조 3개)를 써서 메모리 오버헤드가 크다."
+    },
+    {
+      "id": "F51",
+      "text": "ArrayList는 연속 메모리라 캐시 지역성이 매우 좋고, LinkedList는 노드가 힙에 흩어져 캐시 지역성이 나쁘다."
+    },
+    {
+      "id": "F52",
+      "text": "new ArrayList<>()의 내부 배열은 비어 있고(지연 할당), 처음 add 시 용량 10이 되며 이후 약 1.5배씩 확장된다(10 → 15 → 22 → 33 → …)."
+    },
+    {
+      "id": "F53",
+      "text": "실무에서는 거의 항상 ArrayList를 쓰며, LinkedList가 이론상 유리한 중간 삽입·삭제도 실제로는 ArrayList가 빠른 경우가 많다."
+    },
+    {
+      "id": "F54",
+      "text": "양 끝 삽입·삭제가 핵심인 큐·스택 용도에는 LinkedList보다 ArrayDeque가 빠르고 메모리 효율도 좋으며, Stack 클래스는 레거시라 사용하지 않는다."
+    },
+    {
+      "id": "F55",
+      "text": "LinkedList가 남는 자리는 ListIterator로 순회하면서 그 자리에서 삽입·삭제를 반복해야 할 때 정도다."
+    },
+    {
+      "id": "F56",
+      "text": "Arrays.asList는 배열을 감싼 고정 크기 리스트로, set()은 가능하고(원본 배열도 바뀜) add()/remove()는 불가능하다."
+    },
+    {
+      "id": "F57",
+      "text": "List.of는 Java 9+의 완전 불변 리스트로, 모든 변경 연산이 불가능하고 null 원소를 넣을 수 없으며, 변경하면 UnsupportedOperationException이 난다."
+    },
+    {
+      "id": "F58",
+      "text": "Collections.unmodifiableList는 뷰(view)라서 원본이 바뀌면 함께 바뀐다."
+    },
+    {
+      "id": "F59",
+      "text": "Stream.toList()(Java 16+)는 불변 리스트를 반환하므로, 결과를 수정하려면 Collectors.toCollection(ArrayList::new)를 쓴다."
+    },
+    {
+      "id": "F60",
+      "text": "fail-fast 이터레이터는 컬렉션의 구조 변경 횟수(modCount)를 이터레이터 생성 시의 expectedModCount와 next()마다 비교해, 다르면 ConcurrentModificationException을 던진다."
+    },
+    {
+      "id": "F61",
+      "text": "Iterator.remove()는 요소를 지운 뒤 이터레이터 자신의 expectedModCount를 modCount에 다시 맞추기 때문에 예외가 나지 않는다."
+    },
+    {
+      "id": "F62",
+      "text": "for-each 순회 중 컬렉션의 remove()를 직접 호출하면 ConcurrentModificationException이 난다."
+    },
+    {
+      "id": "F63",
+      "text": "fail-fast는 최선의 노력(best-effort)이라 보장되지 않으며, 프로그램의 정확성을 이 예외에 의존하면 안 되고 버그를 찾는 용도로만 써야 한다."
+    },
+    {
+      "id": "F64",
+      "text": "리스트의 끝에서 두 번째 원소를 for-each 중에 지우면 hasNext()(cursor != size)가 먼저 false가 되어 예외 없이 마지막 원소를 건너뛴다."
+    },
+    {
+      "id": "F65",
+      "text": "순회 중 조건부 삭제를 단일 스레드에서 할 때는 Iterator.remove()를 쓴다."
+    },
+    {
+      "id": "F66",
+      "text": "removeIf(조건)는 ArrayList에서 조건을 한 번 훑고 남길 원소를 한꺼번에 당겨 채우며, 조건만 있으면 가장 간단하고 빠르다."
+    },
+    {
+      "id": "F67",
+      "text": "원본을 보존해야 하거나 변환까지 함께 할 때는 필터링한 결과를 새 컬렉션에 모은다(stream().filter() 등)."
+    },
+    {
+      "id": "F68",
+      "text": "읽기가 쓰기보다 훨씬 많은 멀티스레드 환경에서는 CopyOnWriteArrayList를 쓰며, 쓸 때마다 배열 전체를 복사하고 이터레이터는 생성 시점의 스냅샷이다."
+    },
+    {
+      "id": "F69",
+      "text": "ArrayList에서 Iterator.remove()를 원소마다 부르면 뒤 원소를 매번 당기므로 O(n²)이 될 수 있고, removeIf는 한 번에 처리한다."
+    },
+    {
+      "id": "F70",
+      "text": "list.set(i, x)는 구조 변경이 아니어서 modCount가 변하지 않으므로 순회 중에도 안전하다."
+    },
+    {
+      "id": "F71",
+      "text": "CopyOnWriteArrayList의 이터레이터는 remove·set·add를 지원하지 않고 UnsupportedOperationException을 던지며, 순회 중 일어난 변경은 이터레이터에 보이지 않고, 쓰기가 잦으면 맞지 않는다."
+    },
+    {
+      "id": "F72",
+      "text": "ConcurrentHashMap의 이터레이터는 약한 일관성(weakly consistent)이라 ConcurrentModificationException을 던지지 않는다."
+    },
+    {
+      "id": "F73",
+      "text": "PriorityQueue는 FIFO 큐가 아니라 우선순위가 가장 높은(비교 결과 가장 작은) 원소를 먼저 꺼내는 큐다."
+    },
+    {
+      "id": "F74",
+      "text": "PriorityQueue는 내부적으로 Object[] 배열에 이진 힙을 저장하며, 인덱스 i의 자식은 2i+1, 2i+2이고 부모는 (i-1)/2다."
+    },
+    {
+      "id": "F75",
+      "text": "offer(e)는 배열 맨 끝에 넣고 부모보다 작으면 올려 보내며(sift-up) O(log n)이다."
+    },
+    {
+      "id": "F76",
+      "text": "poll()은 루트를 꺼내고 마지막 원소를 루트에 놓은 뒤 내려 보내며(sift-down) O(log n)이다."
+    },
+    {
+      "id": "F77",
+      "text": "peek()은 루트(queue[0])만 읽으며 O(1)이다."
+    },
+    {
+      "id": "F78",
+      "text": "PriorityQueue의 remove(Object)와 contains는 배열을 선형 탐색하므로 O(n)이다."
+    },
+    {
+      "id": "F79",
+      "text": "PriorityQueue(Collection) 생성자는 일반 컬렉션을 배열로 복사한 뒤 한 번에 힙으로 만들며(heapify) O(n)이고, SortedSet·PriorityQueue는 기존 순서를 그대로 사용한다."
+    },
+    {
+      "id": "F80",
+      "text": "PriorityQueue의 for-each·iterator()·toString()은 배열을 앞에서부터 읽으므로 정렬된 순서가 아니며, 5, 3, 8, 1, 4를 넣으면 [1, 3, 8, 5, 4]가 나온다."
+    },
+    {
+      "id": "F81",
+      "text": "힙은 '부모 ≤ 자식'만 지키고 형제 사이의 순서는 정하지 않으며, 문서도 이터레이터의 순회 순서를 보장하지 않는다."
+    },
+    {
+      "id": "F82",
+      "text": "PriorityQueue에서 정렬된 순서가 필요하면 큐를 비우며 poll()을 반복하고, 이는 O(n log n)이다."
+    },
+    {
+      "id": "F83",
+      "text": "PriorityQueue의 기본 우선순위는 Comparable의 자연 순서(작은 값 우선)이고, 반대 순서나 다른 기준은 Comparator로 지정한다(예: Comparator.reverseOrder())."
+    },
+    {
+      "id": "F84",
+      "text": "우선순위가 같은 원소의 순서는 임의이며, 넣은 순서(FIFO)를 지키려면 순번 필드를 비교 기준에 추가한다."
+    },
+    {
+      "id": "F85",
+      "text": "PriorityQueue에는 null을 넣을 수 없고, Comparable도 Comparator도 없는 객체를 넣으면 ClassCastException이 날 수 있다."
+    },
+    {
+      "id": "F86",
+      "text": "큐에 들어간 뒤 비교 기준 필드를 바꿔도 sift-up·sift-down은 offer/poll/remove 같은 변경 연산과 heapify 안에서만 실행되므로 재정렬되지 않아, 이후 poll()이 잘못된 순서로 꺼내거나 최솟값이 아닌 원소를 줄 수 있다."
+    },
+    {
+      "id": "F87",
+      "text": "PriorityQueue의 우선순위를 바꾸려면 remove(Object)(O(n))로 뺀 뒤 값을 바꿔 다시 offer하거나, 비교 기준 필드를 불변으로 두고 새 원소를 넣는다."
+    },
+    {
+      "id": "F88",
+      "text": "PriorityQueue는 정렬 순회가 불가능하고 비교 결과가 같아도 모두 보관하며 임의 원소 삭제가 O(n)이다."
+    },
+    {
+      "id": "F89",
+      "text": "TreeSet/TreeMap은 항상 정렬 상태라 정렬 순회가 가능하고, 비교 결과가 같으면 같은 원소로 보고 하나만 유지하며, 임의 원소 삭제가 O(log n)이다."
+    },
+    {
+      "id": "F90",
+      "text": "최솟값·최댓값만 반복해서 꺼내는 작업(다익스트라, 작업 스케줄링, Top-K)은 PriorityQueue가 더 가볍고, 정렬 순회·범위 검색·임의 삭제가 필요하면 TreeSet/TreeMap을 쓴다."
+    },
+    {
+      "id": "F91",
+      "text": "삽입 순서 유지나 LRU 캐시가 필요하면 LinkedHashMap을 쓰며 removeEldestEntry를 활용한다."
+    },
+    {
+      "id": "F92",
+      "text": "인덱스 접근·순회 위주 리스트에는 ArrayList를, 양 끝 삽입·삭제에는 ArrayDeque를 쓴다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O5",
+        "accept": true,
+        "reason": "내부 구조에서 순서·조회 복잡도·인덱스 접근 비용을 판별하는 것은 이 유닛의 본론이지만 요구 사항에 맞춰 고르는 O5와는 문제 유형이 다르므로, O5 문장을 넓히지 않고 O5는 유지한 채 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "6c77cf6cf1ecd707"
+}

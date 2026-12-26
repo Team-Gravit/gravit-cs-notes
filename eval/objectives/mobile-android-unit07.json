@@ -1,0 +1,425 @@
+{
+  "note": "mobile-android/unit07",
+  "unit_id": 173,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "화면 회전 같은 상황에서 스코프에 따라 객체가 유지·공유되는지 새로 만들어지는지 예측할 수 있다.",
+      "concepts": [
+        "Hilt 스코프",
+        "컴포넌트 수명"
+      ],
+      "facts": [
+        "F11",
+        "F12",
+        "F14",
+        "F15",
+        "F18",
+        "F19",
+        "F20",
+        "F56"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "객체의 성격(상태 유무, 생성 비용, 공유 범위)에 따라 적절한 스코프를 비교해 고를 수 있다.",
+      "concepts": [
+        "Hilt 스코프",
+        "싱글턴"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F35",
+        "F56",
+        "F57",
+        "F59"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "인터페이스 연결과 생성 로직이 필요한 객체에 대해 @Binds와 @Provides 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "@Provides와 @Binds"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F58"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "같은 타입의 구현이 둘 이상일 때 한정자가 필요한 이유와 올바른 적용 방식을 설명할 수 있다.",
+      "concepts": [
+        "한정자"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "@HiltViewModel이 ViewModel을 생성하는 과정과 ViewModel이 회전을 넘는 방식을 설명할 수 있다.",
+      "concepts": [
+        "Hilt ViewModel 주입"
+      ],
+      "facts": [
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F42",
+        "F43"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "런타임에 정해지는 값을 ViewModel에 전달할 때 SavedStateHandle과 @AssistedInject 중 상황에 맞는 방식을 판단할 수 있다.",
+      "concepts": [
+        "SavedStateHandle",
+        "AssistedInject"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Missing binding 오류의 원인을 로그와 설정에서 찾아 해결 방법을 판단할 수 있다.",
+      "concepts": [
+        "Missing binding",
+        "@InstallIn"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F54",
+        "F55",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "순환 의존성에서 Lazy·Provider가 빌드만 통과시킬 뿐 근본 해결이 아닌 이유를 설명할 수 있다.",
+      "concepts": [
+        "순환 의존성"
+      ],
+      "facts": [
+        "F51",
+        "F52",
+        "F53",
+        "F7"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "Hilt 스코프별 컴포넌트의 수명 범위를 구분할 수 있다.",
+      "concepts": [
+        "Hilt 스코프",
+        "컴포넌트 수명"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "의존성 주입(DI)은 객체가 필요한 협력 객체를 직접 만들지 않고 외부에서 받는 설계 원칙이다."
+    },
+    {
+      "id": "F2",
+      "text": "Hilt는 안드로이드 컴포넌트의 생명주기에 맞춘 표준 컨테이너·스코프를 제공하는 Jetpack의 공식 DI 라이브러리다."
+    },
+    {
+      "id": "F3",
+      "text": "클래스 안에서 의존 객체를 직접 생성하면 생성 방법·수명·교체가 그 클래스에 묶인다."
+    },
+    {
+      "id": "F4",
+      "text": "의존 객체를 직접 생성하면 같은 객체를 여러 곳에서 각각 만들어 메모리·설정이 중복될 수 있다."
+    },
+    {
+      "id": "F5",
+      "text": "DI는 생성의 책임을 컨테이너로 옮기고 클래스가 인터페이스에만 의존하게 만들어 결합도를 낮춘다."
+    },
+    {
+      "id": "F6",
+      "text": "Hilt는 컴파일 타임에 코드를 생성하는 Dagger 위에 안드로이드 전용 규칙(컴포넌트·스코프·진입점)을 얹은 것이다."
+    },
+    {
+      "id": "F7",
+      "text": "Dagger가 빌드 때 의존성 그래프를 검증하고 객체 생성 클래스를 만들기 때문에, 의존성 누락과 순환은 빌드 시점에 드러난다."
+    },
+    {
+      "id": "F8",
+      "text": "Hilt는 안드로이드 클래스별로 컴포넌트를 미리 정의해 두며, 자식 컴포넌트는 부모의 바인딩을 물려받는다."
+    },
+    {
+      "id": "F9",
+      "text": "모듈은 @InstallIn(컴포넌트::class)로 어느 컴포넌트에 설치할지 지정한다."
+    },
+    {
+      "id": "F10",
+      "text": "컴포넌트 계층에서 아래로 갈수록 수명이 짧고, 의존은 자식에서 부모로만 가능하다."
+    },
+    {
+      "id": "F11",
+      "text": "@Singleton 컴포넌트의 수명은 Application#onCreate부터 프로세스 종료까지이며, 추가 기본 바인딩은 Application이다."
+    },
+    {
+      "id": "F12",
+      "text": "@ActivityRetainedScoped 컴포넌트의 수명은 첫 Activity#onCreate부터 마지막 Activity#onDestroy까지다."
+    },
+    {
+      "id": "F13",
+      "text": "@ViewModelScoped 컴포넌트의 수명은 ViewModel 생성부터 소멸까지이며, 기본 바인딩으로 SavedStateHandle과 ViewModelLifecycle을 제공한다."
+    },
+    {
+      "id": "F14",
+      "text": "@ActivityScoped 컴포넌트의 수명은 Activity#onCreate부터 onDestroy까지다."
+    },
+    {
+      "id": "F15",
+      "text": "@FragmentScoped 컴포넌트의 수명은 Fragment#onAttach부터 onDestroy까지다."
+    },
+    {
+      "id": "F16",
+      "text": "@ServiceScoped 컴포넌트의 수명은 Service#onCreate부터 onDestroy까지다."
+    },
+    {
+      "id": "F17",
+      "text": "각 컴포넌트는 조상 컴포넌트의 기본 바인딩도 함께 쓴다(예: ActivityComponent에서 Application 주입)."
+    },
+    {
+      "id": "F18",
+      "text": "스코프를 붙이면 그 컴포넌트 인스턴스당 객체가 한 번만 만들어져 공유되며, @FragmentScoped 객체는 Fragment마다 따로다."
+    },
+    {
+      "id": "F19",
+      "text": "스코프가 없는 바인딩은 주입할 때마다 새 인스턴스를 만든다(기본 동작)."
+    },
+    {
+      "id": "F20",
+      "text": "화면 회전 시 @Singleton 객체는 앱 전체에서 하나로 유지되고, @ActivityScoped 객체는 Activity 인스턴스가 바뀌면 새로 만들어진다."
+    },
+    {
+      "id": "F21",
+      "text": "무조건 @Singleton을 붙이면 상태가 있는 객체가 앱 전역에서 공유되어 상태 공유 버그가 생기고, 객체가 컴포넌트가 사라질 때까지 메모리에 남는다."
+    },
+    {
+      "id": "F22",
+      "text": "공식 문서는 스코프 사용을 최소화하라고 하며, 내부 상태가 있어 같은 인스턴스가 필요하거나 동기화가 필요하거나 생성 비용이 크다고 측정된 경우에 쓰는 것이 적절하다고 한다."
+    },
+    {
+      "id": "F23",
+      "text": "@Provides는 빌더·외부 라이브러리처럼 생성 로직이 필요한 객체에 쓰며, 본문이 있는 일반 함수이고 object 모듈이 권장된다."
+    },
+    {
+      "id": "F24",
+      "text": "@Binds는 인터페이스와 구현체를 연결하며, 본문 없는 abstract 함수이고 abstract class 또는 interface 모듈에 두며, 매개변수는 구현체 정확히 1개다."
+    },
+    {
+      "id": "F25",
+      "text": "의존성 제공 방식 선택 순서는 ① 생성자에 @Inject를 붙일 수 있으면 모듈 없이 생성자 주입, ② 인터페이스 연결은 @Binds, ③ 빌더·서드파티·설정값은 @Provides다."
+    },
+    {
+      "id": "F26",
+      "text": "같은 타입에 구현이 둘 이상이면 Hilt가 고를 수 없으므로, @Qualifier 한정자를 제공하는 쪽과 주입받는 쪽 양쪽에 붙인다."
+    },
+    {
+      "id": "F27",
+      "text": "한정자를 하나라도 쓰면 그 타입의 모든 제공 경로에 한정자를 붙여야 하며, 한정자 없는 기본 구현을 남기면 엉뚱한 구현이 주입되기 쉽다."
+    },
+    {
+      "id": "F28",
+      "text": "@Named(\"io\")는 문자열 값을 가진 표준(JSR-330) 한정자로 문자열 오타가 바인딩 없음 오류로 나타나고, 커스텀 @Qualifier는 오타가 컴파일 오류로 바로 잡히며 IDE 사용처 찾기·이름 변경이 가능하다."
+    },
+    {
+      "id": "F29",
+      "text": "Dispatchers.IO를 코드에 박아 두면 테스트에서 바꿀 수 없지만, 주입받으면 테스트에서 TestDispatcher를 넣을 수 있고 스레드 정책이 한 모듈에 모인다."
+    },
+    {
+      "id": "F30",
+      "text": "Dispatcher 주입은 테스트 대상인 Repository·UseCase 같은 클래스에만 필요하며, 모든 곳에 주입하면 한정자와 모듈만 늘어난다."
+    },
+    {
+      "id": "F31",
+      "text": "ViewModel은 시스템(ViewModelProvider)이 만들기 때문에 일반 생성자 주입이 안 되며, @HiltViewModel을 붙이면 Hilt가 ViewModel용 팩토리를 생성해 생성 과정이 그래프에 연결된다."
+    },
+    {
+      "id": "F32",
+      "text": "by viewModels() 또는 Compose의 hiltViewModel()이 ViewModel을 요청하면, Hilt 팩토리가 ViewModelComponent를 만들고 생성자 의존성을 그래프에서 채운다."
+    },
+    {
+      "id": "F33",
+      "text": "Hilt가 만든 ViewModel은 ViewModelStore에 보관되어 회전을 넘는다."
+    },
+    {
+      "id": "F34",
+      "text": "Compose의 hiltViewModel()은 기본적으로 LocalViewModelStoreOwner를 소유자로 삼으며, 내비게이션 목적지 안에서는 가장 가까운 NavBackStackEntry이므로 화면마다 ViewModel이 따로 만들어진다."
+    },
+    {
+      "id": "F35",
+      "text": "@ViewModelScoped 바인딩은 ViewModel 인스턴스마다 하나이므로 다른 ViewModel과 공유되지 않으며, 여러 ViewModel이 공유하려면 @ActivityRetainedScoped나 @Singleton을 쓴다."
+    },
+    {
+      "id": "F36",
+      "text": "ViewModel은 Dagger에 직접 요청할 수 없고 ViewModelProvider로만 얻는다."
+    },
+    {
+      "id": "F37",
+      "text": "화면 인자·아이템 ID처럼 런타임에 정해지는 값은 그래프에 없으므로 SavedStateHandle 또는 @AssistedInject 중 하나로 받는다."
+    },
+    {
+      "id": "F38",
+      "text": "SavedStateHandle은 이미 핸들에 들어 있는 값(내비게이션 인자 등)을 키로 읽으며, 프로세스 종료 후에도 저장된 값이 복원되고, 화면 인자·ID의 기본 선택이다."
+    },
+    {
+      "id": "F39",
+      "text": "@AssistedInject는 호출 코드가 직접 넘기는 값을 @Assisted 매개변수와 @AssistedFactory로 받으며, 값이 저장되지 않아 프로세스 종료 후 사라진다."
+    },
+    {
+      "id": "F40",
+      "text": "hiltViewModel의 creationCallback은 ViewModel이 처음 생성될 때만 쓰이므로, ViewModel이 살아 있는 동안 값이 바뀌어도 반영되지 않는다."
+    },
+    {
+      "id": "F41",
+      "text": "팩토리에 Activity·Fragment·View처럼 ViewModel보다 수명이 짧은 객체를 넘기지 않는다."
+    },
+    {
+      "id": "F42",
+      "text": "직접 ViewModelProvider.Factory를 쓰면 ViewModel마다 create() 안에서 의존성을 직접 조립하고 의존성 추가 시 팩토리와 호출부를 함께 수정해야 하지만, Hilt는 생성자에 @Inject만 붙이면 팩토리가 생성되고 생성자 매개변수만 추가하면 된다."
+    },
+    {
+      "id": "F43",
+      "text": "Hilt ViewModel 주입에는 @AndroidEntryPoint가 필요하고, ViewModelComponent와 그 부모의 바인딩만 주입할 수 있다(Activity·Fragment는 불가)."
+    },
+    {
+      "id": "F44",
+      "text": "@AndroidEntryPoint를 붙일 수 없는 클래스(ContentProvider, 서드파티가 만드는 객체 등)는 @EntryPoint 인터페이스로 컴포넌트의 바인딩을 직접 꺼낼 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "@EntryPoint의 @InstallIn 컴포넌트와 fromApplication·fromActivity 같은 접근자가 일치해야 한다."
+    },
+    {
+      "id": "F46",
+      "text": "@EntryPoint는 서비스 로케이터처럼 의존성이 코드에 숨으므로 주입이 불가능한 경계에서만 쓴다."
+    },
+    {
+      "id": "F47",
+      "text": "빌드 로그의 [Dagger/MissingBinding]은 이 타입을 만드는 방법을 모른다는 뜻이며, 에러에 나온 타입과 그 타입을 요구하는 경로를 읽고 원인을 확인한다."
+    },
+    {
+      "id": "F48",
+      "text": "Missing binding의 원인과 해결은 인터페이스에 구현 연결이 없으면 @Binds 추가, 한정자 불일치면 양쪽에 같은 한정자, @InstallIn이 너무 좁으면 요구하는 쪽을 포함하는 컴포넌트로 모듈 이동, 서드파티·빌더 객체에 @Provides가 없으면 @Provides 추가다."
+    },
+    {
+      "id": "F49",
+      "text": "@InstallIn은 이 바인딩을 쓰는 쪽 중 가장 긴 수명을 가진 컴포넌트에 맞춘다."
+    },
+    {
+      "id": "F50",
+      "text": "ActivityComponent에 설치된 모듈의 Foo를 @Singleton 클래스가 요구하면, Singleton 쪽에서 Activity 바인딩이 보이지 않아 [Dagger/MissingBinding]이 난다."
+    },
+    {
+      "id": "F51",
+      "text": "A가 B를, B가 A를 생성자로 요구하면 [Dagger/DependencyCycle]로 빌드가 실패하며, Lazy<B>나 Provider<B>로 주입하면 생성이 get() 시점으로 미뤄져 빌드는 통과한다."
+    },
+    {
+      "id": "F52",
+      "text": "Lazy나 Provider로 순환을 우회해도 두 클래스가 서로를 알아야 하는 설계는 그대로여서, 호출 순서에 따라 get() 시점의 상태가 달라지는 숨은 결합이 남는다."
+    },
+    {
+      "id": "F53",
+      "text": "순환 의존성의 근본 해결은 책임 분리로, 공통 로직을 제3의 클래스로 빼서 A → C ← B로 만들거나 한쪽이 인터페이스·콜백만 받게 해 의존 방향을 한쪽으로 만든다."
+    },
+    {
+      "id": "F54",
+      "text": "Hilt의 코드 생성은 Application을 컴파일하는 Gradle 모듈에서 일어나므로, 앱 모듈이 모든 Hilt 모듈과 @Inject 클래스를 (전이 포함) 의존성으로 가져야 한다."
+    },
+    {
+      "id": "F55",
+      "text": "어떤 라이브러리 모듈이 앱 모듈의 의존성에 없으면 그 모듈의 @Binds가 그래프에 없어 Missing binding이 나며, 모듈 간 바인딩이 안 보이면 먼저 앱 모듈의 의존성 선언을 확인한다."
+    },
+    {
+      "id": "F56",
+      "text": "스코프가 없으면 싱글턴이라는 것은 오해이며, 스코프 없는 바인딩은 주입할 때마다 새로 만들고 @Provides 본문도 그때마다 실행된다."
+    },
+    {
+      "id": "F57",
+      "text": "Activity Context를 @Singleton 객체에 주입하면 Activity가 종료돼도 싱글턴이 붙들어 누수되므로 @ApplicationContext를 쓴다."
+    },
+    {
+      "id": "F58",
+      "text": "@Binds 메서드에 본문을 쓰거나 매개변수를 2개 두면 컴파일 오류이며, 생성 로직이 필요하면 @Provides로 전환한다."
+    },
+    {
+      "id": "F59",
+      "text": "OkHttpClient, Room DB 같은 무거운 객체를 스코프 없이 매번 생성하면 커넥션 풀·캐시가 분리되므로 @Singleton이 적절하다."
+    },
+    {
+      "id": "F60",
+      "text": "테스트에서 @TestInstallIn(replaces = [...])으로 가짜 모듈을 설치하지 않으면 실제 네트워크를 타게 된다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": false,
+        "reason": "@EntryPoint는 @AndroidEntryPoint를 붙일 수 없는 경계에서만 쓰는 예외적 수단이고 노트 도입부의 핵심 항목에도 없어, 절 하나를 차지하거나 관련 문제가 있다는 이유만으로 핵심에 올리지 않고 심화로 둔다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O1",
+        "accept": true,
+        "reason": "스코프별 수명 범위를 구분하는 문제와 회전 같은 상황에서 객체의 유지 여부를 예측하는 문제는 유형이 달라, 예측은 O1에 두고 구분은 새 목표로 나눈다."
+      }
+    ]
+  },
+  "note_sha": "631866db0d6bf4b8"
+}

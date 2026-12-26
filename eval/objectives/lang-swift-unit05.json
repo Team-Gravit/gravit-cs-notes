@@ -1,0 +1,442 @@
+{
+  "note": "lang-swift/unit05",
+  "unit_id": 224,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "제네릭이 Any나 타입별 중복 함수보다 나은 이유를 설명할 수 있다",
+      "concepts": [
+        "제네릭",
+        "타입 안전성"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "제약 조건(프로토콜 준수, where 절, same-type)을 걸어 제네릭 함수가 필요한 능력을 얻도록 작성할 수 있다",
+      "concepts": [
+        "제네릭 제약",
+        "where 절"
+      ],
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F15",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "타입 인자와 호출 지점의 제약을 보고 조건부 extension의 메서드나 조건부 준수의 프로토콜 기능을 쓸 수 있는지 판단할 수 있다",
+      "concepts": [
+        "조건부 준수",
+        "조건부 extension"
+      ],
+      "facts": [
+        "F14",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "여러 연관 타입 요구사항이 있을 때 컴파일러의 연관 타입 추론 결과와 실패 여부를 예측할 수 있다",
+      "concepts": [
+        "associatedtype",
+        "연관 타입 추론"
+      ],
+      "facts": [
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "공개 API의 채택에서 typealias를 명시해야 하는 이유를 설명할 수 있다",
+      "concepts": [
+        "연관 타입 추론",
+        "associatedtype"
+      ],
+      "facts": [
+        "F34",
+        "F36",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "some과 any의 타입 정체성과 호출 방식의 차이를 구분할 수 있다",
+      "concepts": [
+        "불투명 타입",
+        "existential 타입"
+      ],
+      "facts": [
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F52"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 따라 some, 제네릭, any 중 적절한 것을 비교해 고를 수 있다",
+      "concepts": [
+        "불투명 타입",
+        "existential 타입"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F63",
+        "F48",
+        "F47",
+        "F49"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "any P 값끼리 ==로 비교할 수 없는 이유를 설명할 수 있다",
+      "concepts": [
+        "existential 타입",
+        "Self 요구사항"
+      ],
+      "facts": [
+        "F61",
+        "F26",
+        "F27",
+        "F44",
+        "F45",
+        "F62"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "기본 연관 타입 표기(some P<T>, any P<T>)가 뜻하는 제약과 사용할 수 있는 위치를 판단할 수 있다",
+      "concepts": [
+        "기본 연관 타입",
+        "associatedtype"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "제네릭(Generics)은 타입을 매개변수화해 어떤 타입이든 같은 로직으로 처리하면서 컴파일 타임 타입 안전성을 유지하는 기법이다."
+    },
+    {
+      "id": "F2",
+      "text": "associatedtype은 프로토콜 쪽의 제네릭이다."
+    },
+    {
+      "id": "F3",
+      "text": "Any로 값을 받아 swap하는 함수는 호출부에서 캐스팅이 필요해 타입 안전성을 버린다."
+    },
+    {
+      "id": "F4",
+      "text": "`func swapValues<T>(_ a: inout T, _ b: inout T)`에서 T는 타입 매개변수이며 호출부의 인자로부터 추론된다."
+    },
+    {
+      "id": "F5",
+      "text": "제네릭이 Any보다 나은 이유는 컴파일 타임 타입 검사가 유지된다는 것이다."
+    },
+    {
+      "id": "F6",
+      "text": "제네릭이 Any보다 나은 이유는 캐스팅이 필요 없다는 것이다."
+    },
+    {
+      "id": "F7",
+      "text": "제네릭이 Any보다 나은 이유는 컴파일러가 실제 사용된 타입별로 코드를 생성하는 특수화를 수행할 수 있어, 박스와 위트니스 테이블을 거치는 간접 호출을 피할 여지가 있다는 것이다."
+    },
+    {
+      "id": "F8",
+      "text": "Array<Element>, Dictionary<Key, Value>, Optional<Wrapped> 등 표준 라이브러리 컬렉션은 모두 제네릭 타입이다."
+    },
+    {
+      "id": "F9",
+      "text": "제약이 없는 T로는 비교·해싱·연산을 할 수 없고, 제약을 걸어야 그 능력을 쓸 수 있다."
+    },
+    {
+      "id": "F10",
+      "text": "`<T: Comparable>` 제약을 걸면 T에 <, max(), sorted() 등을 쓸 수 있다."
+    },
+    {
+      "id": "F11",
+      "text": "where 절은 `where A.Element == B.Element, A.Element: Equatable`처럼 더 복잡한 관계를 표현한다."
+    },
+    {
+      "id": "F12",
+      "text": "`<T: UIView>`는 T가 UIView 또는 그 서브클래스여야 한다는 클래스 상속 제약이다."
+    },
+    {
+      "id": "F13",
+      "text": "`where A.Element == B.Element`는 두 연관 타입이 같은 구체 타입이어야 한다는 연관 타입 동일성 제약이다."
+    },
+    {
+      "id": "F14",
+      "text": "`where Element == String`은 조건부 extension에서 Element를 특정 구체 타입으로 고정한다."
+    },
+    {
+      "id": "F15",
+      "text": "필요한 최소 제약만 거는 것이 재사용성을 높인다."
+    },
+    {
+      "id": "F16",
+      "text": "조건부 extension(`extension Stack where Element: Numeric`)은 조건이 맞을 때 메서드·프로퍼티를 추가한다."
+    },
+    {
+      "id": "F17",
+      "text": "조건부 준수(`extension Stack: Equatable where Element: Equatable`)는 조건이 맞을 때 프로토콜을 채택하며 SE-0143으로 도입되었다."
+    },
+    {
+      "id": "F18",
+      "text": "Array<Element>는 Element가 Equatable일 때만 Equatable을 채택한다."
+    },
+    {
+      "id": "F19",
+      "text": "조건부 준수가 없다면 `[[Int]] == [[Int]]` 같은 중첩 배열 비교가 컴파일되지 않는다."
+    },
+    {
+      "id": "F20",
+      "text": "조건부 준수는 Equatable을 요구하는 모든 제네릭 코드(contains(_:), firstIndex(of:) 등)에 해당 타입을 넘길 수 있게 하므로 조건부 extension보다 쓰임이 넓다."
+    },
+    {
+      "id": "F21",
+      "text": "프로토콜 준수는 타입당 한 번만 가능하며, 조건이 `Wrapped == Int`와 `Wrapped == String`처럼 겹치지 않아도 두 번째 선언은 오류다."
+    },
+    {
+      "id": "F22",
+      "text": "조건부 준수가 중복될 때의 대응은 요소 타입들이 공통으로 따르는 프로토콜을 만들어 그 프로토콜을 조건으로 거는 것이다."
+    },
+    {
+      "id": "F23",
+      "text": "제약이 다른 extension에는 같은 이름의 메서드를 둘 수 있고, 어느 쪽이 불리는지는 호출 지점에서 보이는 제약으로 컴파일 시점에 정해진다."
+    },
+    {
+      "id": "F24",
+      "text": "`func show<T>(_ s: Stack<T>)` 안에서는 T가 Int인지 알 수 없어 `Element == Int` extension의 메서드를 부를 수 없다."
+    },
+    {
+      "id": "F25",
+      "text": "프로토콜은 `<T>` 문법 대신 associatedtype으로 채택 타입이 나중에 정할 타입 자리를 선언한다."
+    },
+    {
+      "id": "F26",
+      "text": "Self 요구사항(예: Equatable의 ==)도 구체 타입이 정해져야 의미 있는 요구사항이다."
+    },
+    {
+      "id": "F27",
+      "text": "연관 타입이 있는 프로토콜을 값의 타입으로 쓰는 것은 Swift 5.7 전까지 금지되었다."
+    },
+    {
+      "id": "F28",
+      "text": "연관 타입에는 `associatedtype Item: Hashable`처럼 제약을 걸 수 있고, 채택 타입은 그 제약을 만족하는 타입만 지정할 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "연관 타입에 제약이 있으면 사용 쪽에서 추가 where 없이 해당 기능을 쓸 수 있다."
+    },
+    {
+      "id": "F30",
+      "text": "`associatedtype Key: Hashable = String`처럼 기본값을 주면 채택 타입이 지정하지 않을 때 기본값이 쓰인다."
+    },
+    {
+      "id": "F31",
+      "text": "연관 타입 선언에 where 절을 붙여 연관 타입 사이의 관계를 프로토콜 수준에서 고정할 수 있다."
+    },
+    {
+      "id": "F32",
+      "text": "same-type 제약(`A.Item == B.Item`)은 서로 다른 두 제네릭 값의 연관 타입을 맞춰야 할 때 쓴다."
+    },
+    {
+      "id": "F33",
+      "text": "제약을 `where A.Item == Int`처럼 구체 타입으로 고정하면 제네릭의 이점이 사라지고 Int 컨테이너 전용 함수가 된다."
+    },
+    {
+      "id": "F34",
+      "text": "컴파일러는 typealias가 없어도 구현한 요구사항의 시그니처에서 연관 타입을 역산해 추론한다."
+    },
+    {
+      "id": "F35",
+      "text": "`append(_ item: Int)`의 매개변수가 Item 자리이면 Item = Int로 추론된다."
+    },
+    {
+      "id": "F36",
+      "text": "`append(Int)`와 `subscript -> String`처럼 추론 후보가 충돌하면 프로토콜 준수가 컴파일 오류로 실패한다."
+    },
+    {
+      "id": "F37",
+      "text": "Item이 등장하는 구현이 하나도 없으면 추론에 실패하지만, 기본값이 있으면 기본값을 사용한다."
+    },
+    {
+      "id": "F38",
+      "text": "추론에 기대면 시그니처 변경이 연관 타입을 조용히 바꾸고, 오류는 수정한 곳이 아니라 사용하는 곳에서 난다."
+    },
+    {
+      "id": "F39",
+      "text": "typealias를 명시하면 어긋나는 시점에 채택 선언 위치에서 오류가 나므로, 공개 API 타입이나 요구사항이 많은 프로토콜의 채택에서는 명시하는 편이 안전하다."
+    },
+    {
+      "id": "F40",
+      "text": "Swift 5.7(SE-0346)부터 `protocol Container<Item>`처럼 기본 연관 타입을 선언하면 `Container<Int>`로 특정할 수 있다."
+    },
+    {
+      "id": "F41",
+      "text": "`some Container<Int>`는 where 절 없이 Item == Int 제약을 표현한다."
+    },
+    {
+      "id": "F42",
+      "text": "`Container<Int>`는 제네릭 타입 인스턴스화가 아니라 `where C.Item == Int`의 축약 표현이며, 반드시 some 또는 any 뒤에서 사용해야 한다."
+    },
+    {
+      "id": "F43",
+      "text": "기본 연관 타입을 선언해도 프로토콜은 타입 매개변수를 갖지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "`any P` 값은 값 버퍼, 메타데이터, 프로토콜 위트니스 테이블(PWT)을 담은 런타임 박스(existential container)다."
+    },
+    {
+      "id": "F45",
+      "text": "`any P`는 값을 박싱하며 컴파일 타임의 구체 타입 정체성이 사라진다."
+    },
+    {
+      "id": "F46",
+      "text": "`some P`는 구체 타입이 하나로 고정되며, 컴파일러는 알지만 호출자에게는 숨긴다."
+    },
+    {
+      "id": "F47",
+      "text": "`some P`는 타입 정체성(Self·연관 타입 관계)이 유지되어 정적 디스패치와 특수화가 가능하다."
+    },
+    {
+      "id": "F48",
+      "text": "`any P`는 위트니스 테이블을 통한 간접 호출과 박스 비용이 따른다."
+    },
+    {
+      "id": "F49",
+      "text": "`[some P]`의 요소는 모두 같은 타입이어야 하고, `[any P]`에는 서로 다른 타입을 섞을 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "`some`은 반환 위치가 Swift 5.1(SE-0244), 매개변수 위치가 5.7(SE-0341)에서 도입되었다."
+    },
+    {
+      "id": "F51",
+      "text": "`any`는 Swift 5.6(SE-0335)에서 도입되었고, 모든 프로토콜에 사용 가능해진 것은 5.7(SE-0309)이다."
+    },
+    {
+      "id": "F52",
+      "text": "매개변수 위치의 `some Collection<String>`은 `<C: Collection<String>>` 제네릭의 축약 표현이다."
+    },
+    {
+      "id": "F53",
+      "text": "SwiftUI의 `var body: some View`는 구체 타입이 너무 길어 적을 수 없지만 항상 같은 하나의 타입이므로 some으로 숨긴 것이다."
+    },
+    {
+      "id": "F54",
+      "text": "body에서 if 분기로 서로 다른 뷰를 반환하면 하나의 타입 조건이 깨져 컴파일 오류가 나고, @ViewBuilder나 AnyView가 필요해진다."
+    },
+    {
+      "id": "F55",
+      "text": "한 함수 안에서 타입이 하나로 정해지면 some 또는 제네릭을 쓰며, 타입 관계가 보존되고 박스가 없다."
+    },
+    {
+      "id": "F56",
+      "text": "서로 다른 타입을 한 컬렉션에 담을 때는 any를 쓴다."
+    },
+    {
+      "id": "F57",
+      "text": "런타임에 구현을 교체해 프로퍼티에 저장하는 의존성 주입에는 `let repository: any UserRepository`처럼 any를 쓴다."
+    },
+    {
+      "id": "F58",
+      "text": "Swift 5.7의 암묵적 existential 열기(SE-0352) 덕분에 any P 값을 some P 매개변수 함수에 그대로 넘길 수 있다."
+    },
+    {
+      "id": "F59",
+      "text": "any 키워드 생략을 오류로 만드는 변경은 미래 언어 모드로 미뤄져, Swift 6 언어 모드에서도 any 생략은 허용된다."
+    },
+    {
+      "id": "F60",
+      "text": "`-enable-upcoming-feature ExistentialAny`로 any 명시를 강제할 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "any P 값끼리는 Equatable이 Self 요구사항이기 때문에 ==로 비교할 수 없다(SE-0309)."
+    },
+    {
+      "id": "F62",
+      "text": "any 값을 비교해야 하면 제네릭(some)으로 받거나 AnyHashable 같은 타입 소거 래퍼를 쓴다."
+    },
+    {
+      "id": "F63",
+      "text": "some이 기본이고, any는 이질성이 필요할 때 쓴다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O3"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "기본 연관 타입은 3-2절과 면접 체크포인트에서 다루는 associatedtype의 본론이고, some/any 뒤의 제약 축약을 읽고 쓰는 일은 학습자가 반드시 해야 하는 적용이므로 목표를 더한다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O3",
+        "accept": true,
+        "reason": "타입 인자에 따라 어떤 기능이 열리는지 판단하는 것이 2-1절의 핵심 능력이므로, 두 문법의 구분에 그치지 않게 O3의 문장을 같은 ID로 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "2c4e9855befb1a53"
+}

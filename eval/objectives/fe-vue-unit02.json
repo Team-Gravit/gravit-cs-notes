@@ -1,0 +1,408 @@
+{
+  "note": "fe-vue/unit02",
+  "unit_id": 152,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "`ref`가 `.value`를 요구하는 이유를 Proxy의 제약과 연결해 설명할 수 있다.",
+      "concepts": [
+        "ref",
+        "Proxy"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "스크립트·템플릿·reactive 객체·배열 등 주어진 상황에서 ref에 `.value`가 필요한지 판단할 수 있다.",
+      "concepts": [
+        "ref 언박싱"
+      ],
+      "facts": [
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "reactive 객체를 구조 분해하거나 값을 인자로 넘기면 반응성이 끊기는 이유를 설명할 수 있다.",
+      "concepts": [
+        "반응성 손실",
+        "구조 분해"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "구조 분해 후에도 반응성을 유지하려면 `toRefs`/`toRef`를 써야 하는 상황을 판단할 수 있다.",
+      "concepts": [
+        "toRefs"
+      ],
+      "facts": [
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F21",
+        "F34"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "reactive 변수에 새 객체를 재할당했을 때 일어나는 일을 예측할 수 있다.",
+      "concepts": [
+        "reactive 재할당"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F33"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "reactive 객체의 속성 하나를 감시할 때 올바른 watch 소스(getter)를 판단할 수 있다.",
+      "concepts": [
+        "watch 소스",
+        "getter"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F19"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 따라 `ref`와 `reactive` 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "ref",
+        "reactive"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "서버 응답 갱신, 단일 항목 수정, 참조 공유 같은 상황에서 내부 변경·통째 교체·제자리 덮어쓰기 중 알맞은 방식을 고를 수 있다.",
+      "concepts": [
+        "객체 갱신 방식"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F29"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "`shallowRef`·`shallowReactive`로 만든 상태를 갱신하는 코드가 화면에 반영되는지 예측할 수 있다.",
+      "concepts": [
+        "얕은 반응성",
+        "shallowRef"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F55"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Proxy는 객체만 감쌀 수 있으며, `new Proxy(1, {})`는 에러다."
+    },
+    {
+      "id": "F2",
+      "text": "숫자·문자열·불리언 같은 원시값을 반응형으로 만들려면 객체로 한 번 감싸야 하고, 그 역할을 하는 것이 `ref`다."
+    },
+    {
+      "id": "F3",
+      "text": "`reactive(obj)`는 객체를 Proxy로 감싸 반환하며, 원시값은 감쌀 수 없다."
+    },
+    {
+      "id": "F4",
+      "text": "`ref(value)`는 `{ value }` 형태의 RefImpl 객체를 만들고, `value` 속성의 getter/setter에서 추적·트리거한다."
+    },
+    {
+      "id": "F5",
+      "text": "`ref`에 객체를 넣으면 내부적으로 `reactive()`로 변환해 보관한다."
+    },
+    {
+      "id": "F6",
+      "text": "원시값은 참조가 아니라 값으로 복사되므로, 값을 가리키는 상자(ref)를 만들어 주고받아야 변경을 추적할 수 있다."
+    },
+    {
+      "id": "F7",
+      "text": "`<script>` 안에서 ref에 접근할 때는 `.value`가 필요하다."
+    },
+    {
+      "id": "F8",
+      "text": "`computed`·`watch` 콜백 안에서 ref에 접근할 때는 `.value`가 필요하다."
+    },
+    {
+      "id": "F9",
+      "text": "`watch`의 소스 자리에는 `.value` 없이 ref 자체를 전달한다."
+    },
+    {
+      "id": "F10",
+      "text": "템플릿의 최상위 ref는 `.value` 없이 자동 언박싱된다."
+    },
+    {
+      "id": "F11",
+      "text": "템플릿에서 일반 객체 속성으로 들어 있는 중첩 ref는 표현식 안에서 연산할 때는 `.value`가 필요하고, 보간의 최종 값(`{{ obj.count }}`)이면 자동으로 풀린다."
+    },
+    {
+      "id": "F12",
+      "text": "`reactive` 객체의 속성으로 담긴 ref는 자동 언박싱된다(`state.count`)."
+    },
+    {
+      "id": "F13",
+      "text": "`shallowReactive`에서는 속성으로 담긴 ref가 자동 언박싱되지 않는다."
+    },
+    {
+      "id": "F14",
+      "text": "`reactive` 배열·Map 안의 ref는 자동 언박싱되지 않아 `list[0].value`처럼 `.value`가 필요하다."
+    },
+    {
+      "id": "F15",
+      "text": "`reactive({ count })`처럼 ref를 reactive 안에 넣으면 `state.count`와 `count.value`는 같은 ref를 공유하므로 `state.count++`가 `count.value`에도 반영된다."
+    },
+    {
+      "id": "F16",
+      "text": "템플릿에서 `reactive`가 아닌 일반 객체 안의 ref를 `{{ obj.count + 1 }}`처럼 연산하면 `[object Object]1`이 된다."
+    },
+    {
+      "id": "F17",
+      "text": "템플릿 표현식 안에서는 최상위 ref만 언박싱된다."
+    },
+    {
+      "id": "F18",
+      "text": "`const { count } = obj`로 ref 자체를 최상위로 꺼내면 일반 객체 안 ref의 템플릿 연산 문제가 해결된다."
+    },
+    {
+      "id": "F19",
+      "text": "반응성은 Proxy를 통해 속성에 접근하는 행위를 가로채서 동작한다."
+    },
+    {
+      "id": "F20",
+      "text": "`reactive` 객체를 구조 분해하면 Proxy 접근이 딱 한 번 실행되고, 그 결과가 일반 변수에 복사된다."
+    },
+    {
+      "id": "F21",
+      "text": "구조 분해 이후에는 Proxy를 거치지 않으므로 추적도 트리거도 일어나지 않는다."
+    },
+    {
+      "id": "F22",
+      "text": "`let { count } = state; count++`는 일반 변수만 증가시키며, `state.count`는 그대로이고 화면도 갱신되지 않는다."
+    },
+    {
+      "id": "F23",
+      "text": "`useCount(state.count)`처럼 함수 인자로 넘기면 그 시점의 값 복사본만 전달된다."
+    },
+    {
+      "id": "F24",
+      "text": "`toRefs(state)`는 reactive 객체의 각 속성을 원본과 양방향으로 연결된 ref로 변환한다."
+    },
+    {
+      "id": "F25",
+      "text": "`toRef(state, 'name')`은 특정 속성 하나만 원본과 연결된 ref로 만든다."
+    },
+    {
+      "id": "F26",
+      "text": "`toRefs`가 만든 ref는 내부적으로 `get value() { return state.count }`처럼 원본 Proxy를 다시 읽는 구조라서 연결이 유지된다."
+    },
+    {
+      "id": "F27",
+      "text": "컴포저블에서 `reactive` 객체를 반환할 때 `toRefs`로 감싸는 이유는 구조 분해해도 반응성을 유지하기 위해서다."
+    },
+    {
+      "id": "F28",
+      "text": "`reactive` 객체 전체를 `state = reactive({...})`로 재할당하면 변수만 새 Proxy를 가리키고, 템플릿이 붙잡고 있던 옛 Proxy는 그대로여서 연결이 끊긴다."
+    },
+    {
+      "id": "F29",
+      "text": "`reactive` 객체의 내용을 교체해야 하면 `Object.assign(state, newObj)`를 쓰거나 처음부터 `ref`로 감싼다."
+    },
+    {
+      "id": "F30",
+      "text": "`watch(state.count, ...)`는 `state.count`가 호출 시점에 평가되어 숫자 `0`이 넘어가므로 추적할 통로가 없어 동작하지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "getter `() => state.count`를 `watch`에 넘기면 `watch`가 그 함수를 직접 실행하면서 안의 Proxy 접근을 의존성으로 기록한다."
+    },
+    {
+      "id": "F32",
+      "text": "`ref`는 원시값·객체·배열 등 모든 값을 감쌀 수 있고, `reactive`는 객체·배열·Map·Set만 감쌀 수 있다."
+    },
+    {
+      "id": "F33",
+      "text": "`ref`는 `x.value = newObj`로 전체 재할당이 가능하지만, `reactive`는 전체 재할당이 불가능하다(연결이 끊긴다)."
+    },
+    {
+      "id": "F34",
+      "text": "`ref`는 ref 자체를 꺼내면 구조 분해가 안전하지만, `reactive`는 구조 분해하면 반응성이 끊겨 `toRefs`가 필요하다."
+    },
+    {
+      "id": "F35",
+      "text": "타입 추론은 `ref`가 `Ref<T>`로 명확하고, `reactive`는 원본 타입 그대로다."
+    },
+    {
+      "id": "F36",
+      "text": "`ref`는 단일 값이나 API 응답처럼 교체되는 데이터에 적합하고, `reactive`는 폼 상태처럼 서로 묶여 다니는 필드 집합에 적합하다."
+    },
+    {
+      "id": "F37",
+      "text": "공식 문서는 `ref()`를 기본 API로 권장한다."
+    },
+    {
+      "id": "F38",
+      "text": "`reactive`의 한계는 원시값 불가, 객체 교체 불가, 구조 분해 불가이며, 이것이 `ref`를 기본으로 권장하는 이유다."
+    },
+    {
+      "id": "F39",
+      "text": "`reactive`는 여러 필드를 한 덩어리로 다루는 로컬 상태(폼 입력, 좌표 등)에서 `.value`를 줄여 가독성을 높이고 싶을 때 사용한다."
+    },
+    {
+      "id": "F40",
+      "text": "팀에서 `ref`와 `reactive`를 섞어 쓰면 `.value`가 필요한 때를 매번 판단해야 하므로, 하나로 통일하는 것이 실수를 줄인다."
+    },
+    {
+      "id": "F41",
+      "text": "기본 `ref`는 deep이라 담긴 객체·배열의 내부 변경도 감지한다."
+    },
+    {
+      "id": "F42",
+      "text": "객체·배열을 갱신하는 세 방식(내부 변경, 통째 교체, 제자리 덮어쓰기)의 차이는 기존 객체의 참조가 유지되는가이다."
+    },
+    {
+      "id": "F43",
+      "text": "내부 변경(`items.value.push(x)`, `user.value.age = 21`)은 같은 객체를 유지하며 변경한 부분만 추적에 걸린다."
+    },
+    {
+      "id": "F44",
+      "text": "통째 교체(`items.value = data`)는 `.value` 대입을 감지하며, 옛 객체를 쥔 변수는 낡은 값을 가리킨다."
+    },
+    {
+      "id": "F45",
+      "text": "제자리 덮어쓰기(`Object.assign(state, data)`, `list.splice(0, list.length, ...data)`)는 객체를 유지하며, `Object.assign`은 속성별 대입이라 사라진 키를 지우지 않는다."
+    },
+    {
+      "id": "F46",
+      "text": "서버 응답으로 목록·객체 전체를 갱신할 때는 통째 교체가 적합하다. 한 줄이고, 응답에서 빠진 항목이 남는 실수가 없으며, `shallowRef`에도 그대로 통한다."
+    },
+    {
+      "id": "F47",
+      "text": "한 항목만 바꾸는 사용자 조작에는 전체를 다시 만들 필요가 없는 내부 변경이 적합하다."
+    },
+    {
+      "id": "F48",
+      "text": "`reactive` 객체이거나 다른 곳이 참조를 공유 중일 때는 제자리 덮어쓰기가 적합하다."
+    },
+    {
+      "id": "F49",
+      "text": "실제 DOM 비용은 갱신 방식이 아니라 `key`와 diff가 좌우한다."
+    },
+    {
+      "id": "F50",
+      "text": "기본 `ref`·`reactive`는 중첩된 객체까지 모두 Proxy로 감싸는 깊은(deep) 반응성이라 데이터가 크면 비용이 든다."
+    },
+    {
+      "id": "F51",
+      "text": "`shallowRef`는 `.value` 교체만 추적하며, 대용량 리스트나 외부 라이브러리 인스턴스 보관에 적합하다."
+    },
+    {
+      "id": "F52",
+      "text": "`shallowRef`에서 `rows.value.push(row)` 같은 내부 변경은 추적되지 않지만, 새 배열로 교체하거나 `triggerRef(rows)`를 호출하면 갱신된다."
+    },
+    {
+      "id": "F53",
+      "text": "`shallowReactive`는 최상위 속성 변경만 추적한다."
+    },
+    {
+      "id": "F54",
+      "text": "`markRaw`는 객체에 절대 반응형으로 만들지 말라고 표시하며, 차트·지도 인스턴스처럼 내부 상태가 방대한 객체에 사용한다."
+    },
+    {
+      "id": "F55",
+      "text": "얕은 반응성은 성능 최적화 수단이지 기본값이 아니며, 화면이 안 바뀌는 원인이 `shallowRef`인 경우가 종종 있다."
+    },
+    {
+      "id": "F56",
+      "text": "Vue 2에는 `ref`·`reactive`가 없고 `data()`가 반환한 객체 전체가 자동으로 반응형이 되므로 언박싱 개념이 없었다."
+    },
+    {
+      "id": "F57",
+      "text": "Vue 2.7은 Composition API가 백포트되어 `ref`·`reactive`를 쓸 수 있지만, 내부 구현은 `Object.defineProperty`라서 감지 한계가 그대로 적용된다."
+    },
+    {
+      "id": "F58",
+      "text": "Vue 3의 `reactive`는 원본과 다른 Proxy를 반환하지만, Vue 2의 `data`는 원본 객체 자체를 변환하므로 `state === raw` 비교 결과가 다르다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "얕은 반응성에서 어떤 갱신이 화면에 반영되는지는 ref의 `.value` 추적 원리를 바로 적용하는 것이고, 7절과 면접 체크포인트에 근거가 있으며 `shallowRef` 때문에 화면이 안 바뀌는 상황은 학습자가 판단할 수 있어야 하므로 목표를 더한다."
+      }
+    ]
+  },
+  "note_sha": "9ba747eb91478606"
+}

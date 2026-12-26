@@ -1,0 +1,473 @@
+{
+  "note": "be-spring/unit11",
+  "unit_id": 122,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "요청 하나가 톰캣 스레드와 DB 커넥션을 각각 언제부터 언제까지 점유하는지, 두 풀이 가득 찼을 때 어떻게 동작하는지 구분할 수 있다.",
+      "concepts": [
+        "스레드 풀",
+        "커넥션 풀"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F67",
+        "F23"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "CPU는 놀고 있는데 서버가 느려지는 증상과 스레드 덤프의 대기 지점을 보고 커넥션 고갈인지 타임아웃 미설정인지 판단할 수 있다.",
+      "concepts": [
+        "커넥션 풀 고갈"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12",
+        "F15",
+        "F7",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "트랜잭션 안의 외부 호출, REQUIRES_NEW 중첩, OSIV 각각이 커넥션 풀을 고갈시키는 이유와 해결 방향을 설명할 수 있다.",
+      "concepts": [
+        "커넥션 풀 고갈",
+        "OSIV"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F25",
+        "F16",
+        "F17",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F49",
+        "F3"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "풀 크기와 동시 요청 수, 스레드당 최대 커넥션 수가 주어졌을 때 REQUIRES_NEW 중첩에서 풀 데드락이 생기는지 계산할 수 있다.",
+      "concepts": [
+        "풀 데드락"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "@Async나 parallelStream으로 다른 스레드에서 실행되면 트랜잭션과 컨텍스트가 사라지는 이유를 ThreadLocal 관점에서 설명할 수 있다.",
+      "concepts": [
+        "ThreadLocal",
+        "트랜잭션 스레드 경계"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F37"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "풀 스레드 재사용 환경에서 직접 만든 ThreadLocal과 MDC를 누가 언제 비워야 하는지 판단할 수 있다.",
+      "concepts": [
+        "ThreadLocal"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F29",
+        "F38"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "ThreadPoolTaskExecutor의 core·큐·max 설정이 주어졌을 때 작업이 어떻게 확장되는지 예측할 수 있다.",
+      "concepts": [
+        "@Async",
+        "스레드 풀"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "타임아웃 없는 재시도가 과부하에서 부하를 증폭시키는 이유를 설명할 수 있다.",
+      "concepts": [
+        "재시도 증폭",
+        "타임아웃"
+      ],
+      "facts": [
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F61",
+        "F52"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "@Async 작업에서 컨텍스트 누락, 예외 유실, 커밋 전 실행 같은 문제가 생긴 상황에 맞는 대응을 비교해 고를 수 있다.",
+      "concepts": [
+        "@Async"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "커넥션 고갈이나 대기 지연 상황에서 풀 크기·스레드 수·connection-timeout을 어떻게 조정할지 판단할 수 있다.",
+      "concepts": [
+        "커넥션 풀",
+        "타임아웃"
+      ],
+      "facts": [
+        "F44",
+        "F45",
+        "F48",
+        "F50",
+        "F53"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "스프링 부트 애플리케이션의 처리량은 톰캣 스레드 풀과 DB 커넥션 풀이라는 두 유한 자원을 얼마나 효율적으로 쓰느냐에 달려 있다."
+    },
+    {
+      "id": "F2",
+      "text": "스레드는 블로킹 I/O(DB·외부 API) 중에도 놓지 못하므로, 느린 I/O가 많을수록 스레드가 빨리 소진된다."
+    },
+    {
+      "id": "F3",
+      "text": "커넥션은 트랜잭션 시작 시 획득하고 종료 시 반환하는 것이 원칙이라, 트랜잭션이 길면 커넥션도 오래 묶인다."
+    },
+    {
+      "id": "F4",
+      "text": "톰캣 워커 스레드의 스프링 부트 기본값은 server.tomcat.threads.max=200, min-spare=10이다."
+    },
+    {
+      "id": "F5",
+      "text": "톰캣 스레드가 모두 차면 accept-count(기본 100) 큐에서 대기하고, 큐도 가득 차면 연결이 거부된다."
+    },
+    {
+      "id": "F6",
+      "text": "HikariCP의 기본값은 maximum-pool-size=10, connection-timeout=30000(ms)이다."
+    },
+    {
+      "id": "F7",
+      "text": "HikariCP에서 커넥션을 30초 기다려도 얻지 못하면 SQLTransientConnectionException이 발생한다."
+    },
+    {
+      "id": "F8",
+      "text": "@Async의 기본 실행기 applicationTaskExecutor는 core 8, 큐 무제한이다."
+    },
+    {
+      "id": "F9",
+      "text": "기본 실행기는 8개가 차면 작업이 큐에 쌓일 뿐 max-size로 늘지 않으며, 지연과 메모리만 증가한다."
+    },
+    {
+      "id": "F10",
+      "text": "\"서버가 느려지는데 CPU는 놀고 있다\"는 증상은 대개 스레드가 I/O 대기로 묶여 있거나 커넥션 획득을 기다리는 상태다."
+    },
+    {
+      "id": "F11",
+      "text": "스레드 덤프에서 HikariPool.getConnection 대기가 보이면 커넥션 고갈을 의심한다."
+    },
+    {
+      "id": "F12",
+      "text": "스레드 덤프에서 외부 소켓 읽기 대기가 보이면 타임아웃 미설정을 의심한다."
+    },
+    {
+      "id": "F13",
+      "text": "트랜잭션 안에서 외부 호출을 하면 외부 응답을 기다리는 동안 커넥션을 쥐고 있어 커넥션 풀이 고갈된다."
+    },
+    {
+      "id": "F14",
+      "text": "트랜잭션 안의 외부 호출은 트랜잭션 범위를 DB 작업으로만 줄이고 외부 호출을 트랜잭션 밖으로 빼서 해결한다."
+    },
+    {
+      "id": "F15",
+      "text": "외부 호출에 타임아웃이 없으면 상대 시스템의 장애가 그대로 이쪽 커넥션 풀 고갈로 번진다."
+    },
+    {
+      "id": "F16",
+      "text": "REQUIRES_NEW를 중첩하면 바깥 트랜잭션이 쥔 커넥션을 놓지 않은 채 안쪽 커넥션을 또 요청해 풀이 고갈된다."
+    },
+    {
+      "id": "F17",
+      "text": "풀 크기가 10이고 동시 요청이 10개면, 모두 바깥 트랜잭션으로 커넥션을 하나씩 쥔 채 안쪽 REQUIRES_NEW의 커넥션을 기다리고, connection-timeout(30초)이 지나서야 전부 실패한다."
+    },
+    {
+      "id": "F18",
+      "text": "HikariCP 위키의 데드락 회피 기준은 풀 크기 ≥ Tn × (Cm − 1) + 1이다."
+    },
+    {
+      "id": "F19",
+      "text": "공식에서 Tn은 동시에 활성인 최대 스레드 수, Cm은 스레드 하나가 동시에 잡는 최대 커넥션 수다."
+    },
+    {
+      "id": "F20",
+      "text": "이 공식은 데드락을 피하는 최소 크기일 뿐 최적값이 아니다."
+    },
+    {
+      "id": "F21",
+      "text": "REQUIRES_NEW 중첩의 근본 해결은 REQUIRES_NEW를 줄이거나 이벤트로 분리하는 것이다."
+    },
+    {
+      "id": "F22",
+      "text": "spring.jpa.open-in-view=true(기본)에서는 트랜잭션 종료 후 컨트롤러·직렬화 단계에서 지연 로딩이 발생하면 커넥션을 다시 획득하고 요청이 끝날 때까지 유지될 수 있다."
+    },
+    {
+      "id": "F23",
+      "text": "OSIV로 점유 시간이 늘면 풀 10개가 빨리 차고, 새 요청이 30초 대기하며 톰캣 스레드 200개가 소진되고, accept-count 큐까지 차면 연결이 거부되어 조회와 무관한 API까지 멈춘다."
+    },
+    {
+      "id": "F24",
+      "text": "OSIV를 끄면 트랜잭션 밖의 지연 로딩이 LazyInitializationException이 되므로, 서비스 계층에서 fetch join이나 DTO 변환으로 필요한 데이터를 트랜잭션 안에서 꺼내야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "외부 HTTP 호출·메시지 발행에는 반드시 연결·읽기 타임아웃을 설정한다."
+    },
+    {
+      "id": "F26",
+      "text": "스프링 트랜잭션은 커넥션·EntityManager를 ThreadLocal(TransactionSynchronizationManager)에 바인딩하므로 트랜잭션은 스레드 하나의 범위를 넘지 못한다."
+    },
+    {
+      "id": "F27",
+      "text": "다른 스레드는 호출 스레드의 ThreadLocal을 볼 수 없어 트랜잭션 없이 실행되므로(자동 커밋 또는 예외), 호출 스레드가 롤백해도 그 스레드의 저장은 되돌려지지 않아 원자성이 깨진다."
+    },
+    {
+      "id": "F28",
+      "text": "자식 스레드에서 지연 로딩을 하면 EntityManager가 없어 LazyInitializationException이 난다."
+    },
+    {
+      "id": "F29",
+      "text": "SecurityContextHolder, MDC 로그 컨텍스트, RequestContextHolder도 새 스레드에서는 비어 있다."
+    },
+    {
+      "id": "F30",
+      "text": "@Transactional 안에서 parallelStream으로 저장하면 ForkJoinPool 스레드는 트랜잭션 밖에서 실행된다."
+    },
+    {
+      "id": "F31",
+      "text": "병렬 처리가 꼭 필요하면 작업마다 독립 트랜잭션으로 설계하고 실패 보상을 명시적으로 처리한다."
+    },
+    {
+      "id": "F32",
+      "text": "톰캣 스레드와 실행기 스레드는 요청이 끝나도 죽지 않고 재사용되므로, ThreadLocal을 비우지 않으면 다음 요청이 앞 요청의 값(다른 사용자의 인증 정보, 엉뚱한 traceId)을 본다."
+    },
+    {
+      "id": "F33",
+      "text": "ThreadLocal 값을 비우지 않으면 스레드가 살아 있는 동안 값이 계속 참조되어 메모리 누수가 된다."
+    },
+    {
+      "id": "F34",
+      "text": "트랜잭션 바인딩은 트랜잭션이 끝날 때 스프링이 해제하고, SecurityContext는 시큐리티 필터가 요청 끝에 비운다."
+    },
+    {
+      "id": "F35",
+      "text": "MDC와 직접 만든 ThreadLocal은 개발자가 직접 finally에서 MDC.clear(), remove()로 비워야 한다."
+    },
+    {
+      "id": "F36",
+      "text": "@Async가 동기로 실행되는 원인은 self-invocation, private 메서드, 빈이 아닌 객체이며, 별도 빈으로 분리해 대응한다."
+    },
+    {
+      "id": "F37",
+      "text": "@Async 메서드는 다른 스레드이므로 호출자 트랜잭션에 참여하지 않고, 비동기 메서드 안에서 새 트랜잭션이 시작된다."
+    },
+    {
+      "id": "F38",
+      "text": "@Async에서 인증·MDC 정보가 사라지는 문제는 TaskDecorator나 DelegatingSecurityContextAsyncTaskExecutor로 전파해 대응한다."
+    },
+    {
+      "id": "F39",
+      "text": "void를 반환하는 @Async 메서드의 예외는 호출자에게 전파되지 않으므로 AsyncUncaughtExceptionHandler를 등록하거나 CompletableFuture를 반환한다."
+    },
+    {
+      "id": "F40",
+      "text": "@Async 작업이 커밋보다 먼저 실행되는 문제는 @TransactionalEventListener(AFTER_COMMIT)와 @Async를 조합해 해결한다."
+    },
+    {
+      "id": "F41",
+      "text": "ThreadPoolTaskExecutor는 core → 큐 → max 순서로 확장한다."
+    },
+    {
+      "id": "F42",
+      "text": "큐가 무제한이면 풀이 늘어나지 않으므로 max 설정은 의미가 없다."
+    },
+    {
+      "id": "F43",
+      "text": "이름 없는 @Async는 기본 applicationTaskExecutor로 가므로, 용도별 실행기를 분리해야 한 작업의 지연이 다른 작업을 막지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "HikariCP maximum-pool-size는 무조건 키우지 않고, PostgreSQL 쪽 출발점 공식 '코어 수 × 2 + 유효 디스크 수'에서 시작해 부하 테스트로 조정한다."
+    },
+    {
+      "id": "F45",
+      "text": "connection-timeout 기본 30초는 장애 전파 시간이 길어, 수 초 수준으로 낮춰 빠르게 실패하고 알리도록 한다."
+    },
+    {
+      "id": "F46",
+      "text": "leak-detection-threshold는 기본 0(꺼짐)이며 최소값은 2000ms이다."
+    },
+    {
+      "id": "F47",
+      "text": "max-lifetime은 기본 30분이며, DB·인프라의 연결 시간 제한보다 몇 초 짧게 설정한다."
+    },
+    {
+      "id": "F48",
+      "text": "톰캣 threads.max만 늘리면 커넥션 대기만 증가한다."
+    },
+    {
+      "id": "F49",
+      "text": "@Transactional(timeout)으로 긴 트랜잭션에 상한을 두어 커넥션 점유 시간을 제한할 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "풀 크기를 200으로 키워 고갈을 해결하려 하면 DB 쪽 컨텍스트 스위칭만 늘려 처리량이 오히려 떨어지며, 고갈의 원인은 대부분 커넥션 점유 시간이다."
+    },
+    {
+      "id": "F51",
+      "text": "타임아웃은 정상 요청을 몇 % 잘라도 되는지로 정하며, 오탐 0.1%를 허용하면 p99.9를 기준으로 삼는다."
+    },
+    {
+      "id": "F52",
+      "text": "외부 호출 읽기 타임아웃이 너무 짧으면 느릴 뿐인 정상 응답을 실패로 보고 재시도를 부르고, 너무 길면 스레드·커넥션을 오래 점유해 풀이 고갈된다."
+    },
+    {
+      "id": "F53",
+      "text": "connection-timeout이 너무 짧으면 순간 피크에도 정상 요청이 실패하고, 너무 길면 스레드가 대기에 묶여 장애가 전파된다."
+    },
+    {
+      "id": "F54",
+      "text": "재시도는 과부하에서 부하를 더해, 타임아웃 난 요청이 다시 몰려 더 많은 요청이 타임아웃 나는 악순환(retry storm)을 만든다."
+    },
+    {
+      "id": "F55",
+      "text": "재시도가 계층마다 쌓이면 증폭이 곱셈이 되어, 5개 계층이 각각 3번씩 재시도하면 맨 아래 DB 부하는 243배(3⁵)가 된다."
+    },
+    {
+      "id": "F56",
+      "text": "지수 백오프는 재시도 간격을 늘리고 상한과 횟수를 제한한다."
+    },
+    {
+      "id": "F57",
+      "text": "지터는 대기 시간에 무작위성을 더해 재시도가 한꺼번에 몰리지 않게 한다."
+    },
+    {
+      "id": "F58",
+      "text": "재시도 예산은 토큰이 남아 있을 때만 재시도해 증폭을 제한한다."
+    },
+    {
+      "id": "F59",
+      "text": "비용이 낮은 호출에서는 스택 전체에서 재시도 계층을 한 지점으로 제한한다."
+    },
+    {
+      "id": "F60",
+      "text": "서킷 브레이커는 오류율이 임계치를 넘으면 호출 자체를 차단하지만, 동작 모드가 늘어 테스트가 어렵다."
+    },
+    {
+      "id": "F61",
+      "text": "재시도는 멱등하게 설계된 요청이어야 안전하게 걸 수 있다."
+    },
+    {
+      "id": "F62",
+      "text": "Spring Boot 3.2 + Java 21부터 spring.threads.virtual.enabled=true로 톰캣 요청 처리와 @Async용 applicationTaskExecutor가 가상 스레드를 쓴다."
+    },
+    {
+      "id": "F63",
+      "text": "가상 스레드를 켜면 server.tomcat.threads.max는 효과가 없고, applicationTaskExecutor는 SimpleAsyncTaskExecutor가 되어 spring.task.execution.pool.*도 적용되지 않는다."
+    },
+    {
+      "id": "F64",
+      "text": "가상 스레드는 블로킹 I/O 시 캐리어 스레드를 반납해 스레드 200개 한계는 사실상 사라지지만, DB 커넥션 풀 한계는 그대로다."
+    },
+    {
+      "id": "F65",
+      "text": "JDK 21에서는 synchronized 블록 안의 블로킹이 캐리어 스레드를 고정(pinning)하며, JDK 24의 JEP 491이 이를 해결했다."
+    },
+    {
+      "id": "F66",
+      "text": "ThreadLocal 기반 컨텍스트는 가상 스레드에서도 동일하게 동작하지만, 수백만 개의 가상 스레드가 각자 ThreadLocal을 가지면 메모리 부담이 된다."
+    },
+    {
+      "id": "F67",
+      "text": "요청 하나는 톰캣 스레드 1개를 처리 내내, DB 커넥션 1개를 트랜잭션 동안 점유한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "@Async의 컨텍스트 누락·void 예외 유실·커밋 전 실행 대응은 §4의 본론이고 기존 목표로는 다 확인되지 않아 목표를 더하되, self-invocation 등 프록시 원인은 unit02 담당이라 제외한다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "풀을 키우기 전에 점유 시간을 줄이고 빠르게 실패시키는 설정 판단은 노트 §5와 체크포인트의 핵심이라 목표를 더하되, max-lifetime과 leak-detection-threshold 같은 세부 설정값은 심화로 남긴다."
+      }
+    ]
+  },
+  "note_sha": "27481902da729602"
+}

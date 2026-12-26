@@ -1,0 +1,459 @@
+{
+  "note": "fe-vue/unit04",
+  "unit_id": 154,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Options API의 옵션(data, computed, methods, watch, 생명주기)을 대응하는 Composition API 도구로 짝지을 수 있다.",
+      "concepts": [
+        "Options API",
+        "Composition API"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F2",
+        "F9",
+        "F43"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Options API에서 컴포넌트가 커질 때 기능의 코드가 여러 블록에 흩어지는 이유를 설명할 수 있다.",
+      "concepts": [
+        "관심사 분리",
+        "Options API"
+      ],
+      "facts": [
+        "F1",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F3"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "mixin 병합 규칙(data, methods, 훅, 컴포넌트 우선)을 적용해 충돌 결과 값을 예측할 수 있다.",
+      "concepts": [
+        "mixin",
+        "병합 규칙"
+      ],
+      "facts": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "mixin의 문제(이름 충돌, 출처 불명확, 암묵적 결합)를 컴포저블이 해결하는 방식을 설명할 수 있다.",
+      "concepts": [
+        "mixin",
+        "컴포저블"
+      ],
+      "facts": [
+        "F21",
+        "F29",
+        "F31",
+        "F32",
+        "F33",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "컴포저블의 작성 관례(use 이름, 인자·반환, ref 객체 반환, 정리 책임)에 맞게 설계를 판단할 수 있다.",
+      "concepts": [
+        "컴포저블"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F40",
+        "F41",
+        "F42",
+        "F48",
+        "F49",
+        "F50",
+        "F45"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "await 뒤나 콜백에서 컴포저블을 호출할 때 동작 여부를 활성 인스턴스 개념으로 예측할 수 있다.",
+      "concepts": [
+        "활성 인스턴스",
+        "컴포저블"
+      ],
+      "facts": [
+        "F44",
+        "F45",
+        "F46",
+        "F47"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "<script setup>과 setup()의 차이를 구분할 수 있다.",
+      "concepts": [
+        "script setup",
+        "setup 함수"
+      ],
+      "facts": [
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "프로젝트 상황에 맞춰 Options API와 Composition API 중 적절한 쪽을 비교해 고를 수 있다.",
+      "concepts": [
+        "Options API",
+        "Composition API"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F18",
+        "F19",
+        "F20",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F34",
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "mixin을 쓰는 코드 상황의 증상을 보고 어떤 문제(이름 충돌, 출처 불명확, 암묵적 결합, 타입 추론 어려움)인지 구분할 수 있다.",
+      "concepts": [
+        "mixin"
+      ],
+      "facts": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Options API는 data·methods·computed 같은 옵션 블록으로 코드를 나눈다."
+    },
+    {
+      "id": "F2",
+      "text": "Composition API는 setup 안에서 함수 조합으로 로직을 구성한다."
+    },
+    {
+      "id": "F3",
+      "text": "두 방식의 차이는 문법이 아니라 로직을 어떻게 재사용하고 어디에 모으느냐에 있다."
+    },
+    {
+      "id": "F4",
+      "text": "Options API의 data는 Composition API에서 ref()·reactive()로 바뀐다."
+    },
+    {
+      "id": "F5",
+      "text": "Options API의 computed는 Composition API에서 computed()로 바뀐다."
+    },
+    {
+      "id": "F6",
+      "text": "Options API의 methods는 Composition API에서 등록 없이 변수로 선언하는 일반 함수가 된다."
+    },
+    {
+      "id": "F7",
+      "text": "Options API의 watch는 Composition API에서 watch()·watchEffect()로 바뀐다."
+    },
+    {
+      "id": "F8",
+      "text": "Options API의 mounted 등 생명주기 옵션은 Composition API에서 onMounted() 등으로 바뀐다."
+    },
+    {
+      "id": "F9",
+      "text": "Options API의 this는 data·computed·methods·props를 한 객체로 모은 프록시다."
+    },
+    {
+      "id": "F10",
+      "text": "Options API에서 모든 옵션이 이름 공간 하나를 공유하므로 TypeScript는 옵션 객체 전체를 읽어야 this의 타입을 만들 수 있다."
+    },
+    {
+      "id": "F11",
+      "text": "Options API에서 this 타입 추론이 동작하려면 defineComponent()로 감싸야 한다."
+    },
+    {
+      "id": "F12",
+      "text": "Composition API의 상태는 함수 안의 지역 변수(클로저)이며, 변수 선언 자체에 타입이 붙어 별도 장치 없이 추론된다."
+    },
+    {
+      "id": "F13",
+      "text": "Vue 공식 문서는 Options API가 타입 추론을 고려하지 않고 설계되었으며 TypeScript와는 Composition API 조합을 권장한다."
+    },
+    {
+      "id": "F14",
+      "text": "Composition API는 Vue 3의 기본 스타일이며 Vue 2.7에 백포트되었다."
+    },
+    {
+      "id": "F15",
+      "text": "Vue 2.6 이하에서 Composition API를 쓰려면 @vue/composition-api 플러그인이 필요하다."
+    },
+    {
+      "id": "F16",
+      "text": "Options API는 코드를 데이터인가 메서드인가 같은 종류로 나누기 때문에, 컴포넌트가 커지면 기능 하나의 코드가 여러 블록에 흩어진다."
+    },
+    {
+      "id": "F17",
+      "text": "흩어진 기능을 고치려면 여러 블록을 오가야 하고, 다른 컴포넌트로 옮기려면 블록마다 조각을 뜯어내야 한다."
+    },
+    {
+      "id": "F18",
+      "text": "작은 컴포넌트에서는 Options API의 정해진 자리에 정해진 코드가 오히려 읽기 쉽다."
+    },
+    {
+      "id": "F19",
+      "text": "Composition API의 이점은 컴포넌트가 커지고 기능이 여러 개 섞일 때 드러난다."
+    },
+    {
+      "id": "F20",
+      "text": "Vue 공식 문서는 Options API를 저·중 복잡도 시나리오에서 여전히 좋은 선택으로 설명한다."
+    },
+    {
+      "id": "F21",
+      "text": "mixin은 Vue 2에서 옵션 블록을 다른 컴포넌트에 병합해 로직을 재사용하는 방식이다."
+    },
+    {
+      "id": "F22",
+      "text": "mixin의 data가 충돌하면 최상위 키 단위로 뒤에 병합된 쪽이 대체한다."
+    },
+    {
+      "id": "F23",
+      "text": "mixin의 data 병합은 Vue 3에서는 얕은 병합, Vue 2에서는 깊은 병합이다."
+    },
+    {
+      "id": "F24",
+      "text": "mixin의 methods·computed는 한 객체로 병합되고 키가 겹치면 뒤쪽이 승리한다."
+    },
+    {
+      "id": "F25",
+      "text": "mixin의 생명주기 훅은 덮어쓰지 않고 배열로 합쳐 모두 실행된다."
+    },
+    {
+      "id": "F26",
+      "text": "병합 순서는 mixins 배열 순서 다음에 컴포넌트 자신의 옵션이며, 컴포넌트 자신이 항상 마지막이라 mixin을 이긴다."
+    },
+    {
+      "id": "F27",
+      "text": "mixinA의 user가 {name, id}이고 컴포넌트의 user가 {id: 2}이면, Vue 3에서는 user가 통째로 대체되어 name이 사라진다."
+    },
+    {
+      "id": "F28",
+      "text": "같은 조건에서 Vue 2에서는 user가 { name: 'Kim', id: 2 }가 된다."
+    },
+    {
+      "id": "F29",
+      "text": "mixinB와 mixinC가 같은 이름의 reset 메서드를 가지면 뒤의 C의 reset이 쓰이고 B의 reset은 호출할 방법이 사라진다."
+    },
+    {
+      "id": "F30",
+      "text": "mixin의 덮어쓰기는 런타임 병합 규칙이라 빌드 시점에는 걸러지지 않고 값이 바뀐 결과로만 드러난다."
+    },
+    {
+      "id": "F31",
+      "text": "mixin은 this.page가 어느 mixin에서 왔는지 컴포넌트 코드만 봐서는 알 수 없는 출처 불명확 문제가 있고, mixin이 많을수록 추적 비용이 증가한다."
+    },
+    {
+      "id": "F32",
+      "text": "여러 mixin이 서로 협력하려면 공유 속성 키에 의존해야 해서 암묵적으로 결합된다."
+    },
+    {
+      "id": "F33",
+      "text": "여러 mixin이 병합된 this의 타입은 TypeScript가 정확히 따라가기 어렵다."
+    },
+    {
+      "id": "F34",
+      "text": "Vue 3에도 mixins 옵션은 남아 있지만 공식 문서는 마이그레이션과 익숙함을 위해서만 유지한다고 밝히며 신규 코드에는 컴포저블을 권장한다."
+    },
+    {
+      "id": "F35",
+      "text": "컴포저블은 반응형 상태와 로직을 캡슐화한 일반 함수이며, 관례상 use로 시작한다."
+    },
+    {
+      "id": "F36",
+      "text": "컴포저블은 인자를 명시적으로 받고 값을 명시적으로 반환한다."
+    },
+    {
+      "id": "F37",
+      "text": "컴포저블 사용 시 출처는 import와 구조 분해 이름으로 추적할 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "컴포저블은 구조 분해 때 page: resultPage처럼 이름을 바꿔 이름 충돌을 피할 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "컴포저블은 의존성을 인자로 받아 시그니처에 드러내지만, mixin은 this.xxx가 있다고 가정한다."
+    },
+    {
+      "id": "F40",
+      "text": "컴포저블은 함수 안에서 ref를 새로 만들기 때문에 호출한 컴포넌트 인스턴스마다 자기 상태 사본을 가진다."
+    },
+    {
+      "id": "F41",
+      "text": "컴포저블이 reactive 객체를 반환하면 호출부에서 구조 분해할 때 반응성이 끊긴다."
+    },
+    {
+      "id": "F42",
+      "text": "컴포저블은 ref들을 담은 일반 객체를 반환하거나, reactive를 쓸 경우 toRefs()로 감싸 반환하는 것이 관례다."
+    },
+    {
+      "id": "F43",
+      "text": "Composition API에는 this가 없어서 라우터나 스토어는 this.$router 대신 useRouter() 같은 useXxx() 함수를 setup에서 호출해 얻는다."
+    },
+    {
+      "id": "F44",
+      "text": "Vue는 setup 실행 동안 현재 활성 인스턴스를 기억해 두며, 훅 등록과 watch 연결은 이 인스턴스에 붙고 언마운트 때 함께 정리된다."
+    },
+    {
+      "id": "F45",
+      "text": "컴포저블은 <script setup>이나 setup()에서 동기적으로 호출해야 한다."
+    },
+    {
+      "id": "F46",
+      "text": "setTimeout·.then 콜백, 일반 setup()의 await 뒤에서는 활성 인스턴스가 비어 있어 훅이 어디에도 붙지 않고 inject()도 조상의 제공값을 찾지 못한다."
+    },
+    {
+      "id": "F47",
+      "text": "<script setup>의 최상위 await는 컴파일러가 await 뒤에 활성 인스턴스를 복원해 주므로 그 뒤에서도 컴포저블을 호출할 수 있다."
+    },
+    {
+      "id": "F48",
+      "text": "컴포저블은 useXxx로 이름 짓고 composables/ 폴더에 둔다."
+    },
+    {
+      "id": "F49",
+      "text": "입력이 ref·getter일 수 있으면 toValue()(3.3 이상)로 정규화한다."
+    },
+    {
+      "id": "F50",
+      "text": "onMounted에서 등록한 리스너·타이머는 같은 컴포저블의 onUnmounted에서 정리해야 호출하는 컴포넌트가 신경 쓰지 않는다."
+    },
+    {
+      "id": "F51",
+      "text": "<script setup>은 Composition API를 SFC에서 쓰기 위한 컴파일 타임 문법 설탕이다."
+    },
+    {
+      "id": "F52",
+      "text": "setup()은 템플릿에 노출하려면 객체를 return해야 하지만, <script setup>은 최상위 선언이 자동 노출된다."
+    },
+    {
+      "id": "F53",
+      "text": "setup()은 props·emits 옵션으로 선언하고, <script setup>은 defineProps·defineEmits로 선언한다."
+    },
+    {
+      "id": "F54",
+      "text": "setup()의 템플릿은 인스턴스 프록시를 거치고, <script setup>의 템플릿은 같은 스코프의 렌더 함수로 컴파일된다."
+    },
+    {
+      "id": "F55",
+      "text": "<script setup>은 부모의 접근에 대해 기본적으로 닫혀 있다."
+    },
+    {
+      "id": "F56",
+      "text": "<script setup>의 장점은 적은 보일러플레이트와 더 나은 런타임 성능, 타입만으로 props·이벤트를 선언할 수 있다는 점이다."
+    },
+    {
+      "id": "F57",
+      "text": "<script setup>은 템플릿이 인스턴스 프록시 없이 변수를 직접 읽고 변수명을 안전하게 줄일 수 있어 런타임 성능이 더 낫다."
+    },
+    {
+      "id": "F58",
+      "text": "defineProps·defineEmits는 import 없이 쓰는 컴파일러 매크로다."
+    },
+    {
+      "id": "F59",
+      "text": "props·emit의 런타임 선언과 타입 선언은 하나만 골라야 한다."
+    },
+    {
+      "id": "F60",
+      "text": "Options API 번들에는 Options API 지원 코드가 기본 포함되고, Composition API만 쓴다면 빌드 설정으로 Options API 코드를 뺄 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "Options API는 학습 곡선이 낮고, Composition API는 반응성 원리(ref·.value) 이해가 필요하다."
+    },
+    {
+      "id": "F62",
+      "text": "신규 Vue 3 프로젝트라면 Composition API + <script setup> + TypeScript가 사실상 표준이다."
+    },
+    {
+      "id": "F63",
+      "text": "Vue 2 레거시를 유지보수하거나 컴포넌트가 작고 팀이 Options API에 익숙하다면 Options API도 충분하다."
+    },
+    {
+      "id": "F64",
+      "text": "두 스타일을 섞으면 리뷰·온보딩 비용이 커지므로 하나로 통일하고, 점진적 이전 시에는 새 컴포넌트부터 Composition API로 작성한다."
+    },
+    {
+      "id": "F65",
+      "text": "Options API 컴포넌트 안의 setup() 옵션은 Composition API 기반 라이브러리를 붙일 때의 용도다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O4",
+        "accept": true,
+        "reason": "노트 3절의 본론인 mixin 문제를 증상으로 식별하는 것은 컴포저블의 해결 방식 설명과 문제 유형이 다르므로, O4를 넓혀 두 행동을 묶지 않고 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "4bbbbc462e44bee4"
+}

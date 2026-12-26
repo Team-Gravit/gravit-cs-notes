@@ -1,6 +1,6 @@
 ---
 name: improve-notes
-description: 그래빗 개념노트 개선 파이프라인의 지도이자 실행 버튼. 노트 개선이 어떤 단계·로봇·파일로 돌아가는지 설명하거나, 과목·노트를 일괄 개선하거나 진행 현황을 볼 때 쓴다. 노트 하나를 대화하며 직접 고칠 때는 /improve-unit.
+description: 그래빗 개념노트에 관한 모든 작업의 입구. 과목·노트를 하네스로 일괄 개선할 때, 노트 한 장을 대화하며 직접 고칠 때, 새 유닛 노트를 쓸 때, 노트 품질을 재거나 진행 현황을 볼 때, 하네스가 어떤 단계·로봇·파일로 돌아가는지 설명할 때 쓴다.
 ---
 
 ## 개념노트 개선 파이프라인
@@ -8,12 +8,20 @@ description: 그래빗 개념노트 개선 파이프라인의 지도이자 실�
 노트 한 장을 **로봇 네 명**이 나눠 고치고 검사한다. 순서와 통과 조건은 코드가 강제한다.
 이 폴더(`.claude`)만 봐도 흐름을 알 수 있게 정리했다. 모든 것이 이 레포 안에 있다.
 
+| **할 일** | **볼 곳** |
+| --- | --- |
+| 과목·노트를 하네스로 개선, 진행 현황 | §5 실행 |
+| 노트 한 장을 대화하며 직접 고치기 | §6 직접 고치기 |
+| 새 유닛 노트 쓰기 | [write.md](write.md) |
+| 노트 품질 재기 | §7 측정 |
+| 문제 점검 결과 받아들이기 | §8 학습 목표·사실 |
+
 | **위치** | **담긴 것** |
 | --- | --- |
-| `.claude/skills/improve-notes/` | 이 문서, 코드(`scripts/pipeline.py` 순서·통과 조건, `scripts/run.py` 측정기), 측정용 지시문 `prompts/`, 진단 루브릭 `rubric/`, 블라인드 비교 생성기 `compare/` |
+| `.claude/skills/improve-notes/` | 이 문서, 새 노트 작성 절차 `write.md`, 코드(`scripts/pipeline.py` 순서·통과 조건, `scripts/run.py` 측정기), 측정용 지시문 `prompts/`, 진단 루브릭 `rubric/`, 블라인드 비교 생성기 `compare/` |
 | `.claude/agents/` | 로봇 네 명의 지시문·모델·도구 |
 | `images/` | 노트 그림 PNG `images/<과목>/unitNN/<이름>.png` (12-25 `gravit-images` 레포에서 합침). SVG 원본은 `tools/diagram/src/`, `render.py`가 여기로 저장한다. 노트와 같은 커밋에 담는다. 합치기 전 커밋의 노트는 옛 레포 주소를 쓴다 |
-| `eval/` | (로컬 전용, git 제외) **데이터만**: 숨긴 질문 `questions/`, 힌트 질문 `questions-hint/`, 사람 판단 `golden/`, 노트별 작업 기록 `pipeline/<노트>/`, 측정 결과 `results/`, 표본 `samples/` |
+| `eval/` | **데이터만**. `objectives/`·`ontology/`는 커밋(문제 레포가 태그로 읽음), 나머지는 로컬 전용(git 제외): 숨긴 질문 `questions/`, 힌트 질문 `questions-hint/`, 사람 판단 `golden/`, 노트별 작업 기록 `pipeline/<노트>/`, 측정 결과 `results/`, 표본 `samples/` |
 | `notes/` | 개념노트 `notes/<과목>/unitNN.md` (12-23 루트에서 옮김). 진행 기록·목표 파일의 노트 ID는 `<과목>/unitNN` 그대로이고, `run.note_file()`이 경로로 바꾼다. 옮기기 전 커밋(notes-v4까지)은 `run.git_show()`가 루트에서 찾는다 |
 
 <br>
@@ -157,7 +165,24 @@ python3 $H/compare/build.py --out /tmp/compare <과목/unitNN...>        # 블�
 
 <br>
 
-### 6. 측정 (`scripts/run.py`)
+### 6. 노트 한 장을 직접 고치기
+
+틀린 문장 수정이나 작은 보완은 하네스를 돌리지 않고 대화에서 바로 고친다. 노트를 크게 다시 써야 하면 §5로 돌린다.
+
+1. 노트와 `CLAUDE.md` §3–§9를 읽는다. 사실을 고치거나 더할 때는 공식 문서로 확인한다
+2. 필요한 곳만 Edit로 고친다. 맞는 내용을 지우거나 뜻을 바꾸지 않고, 분량을 늘리는 것을 목표로 삼지 않는다
+3. 형식 검사를 돌리고 결과를 본다 (AI 호출 없음). 점수는 참고만 하고, `CLAUDE.md` §8 최소 기준을 본다
+4. 학습 목표·사실을 바뀐 노트에 맞춘다 (AI 호출, 12-23 실측 노트 3개 $0.17). 그림 주소·오탈자처럼 뜻이 그대로인 수정도 해시가 바뀌므로 대상이 된다
+
+```bash
+H=.claude/skills/improve-notes/scripts
+python3 $H/run.py form --run edit <과목>/unitNN.md && cat eval/results/edit/form.json
+python3 $H/objectives.py --sync <과목>/unitNN.md
+```
+
+<br>
+
+### 7. 측정 (`scripts/run.py`)
 
 개선과 별개로 노트 품질을 잰다. 결과는 `eval/results/<run>/report.md`.
 
@@ -181,7 +206,7 @@ python3 $R calibrate --pairs holdout.json --rubric v2 --run hold-v2-pairwise   #
 
 <br>
 
-### 7. 학습 목표·사실과 문제 점검 (2026-12-21)
+### 8. 학습 목표·사실과 문제 점검 (2026-12-21)
 
 노트를 다 고친 뒤 기존 문제 6,646개를 노트에 맞춰 점검한다. 노트 쪽은 기준(학습 목표·사실)을 만들고, 문제 레포(`gravit-learning-contents-generator`, 스킬 `audit-problems`)가 판정한다.
 

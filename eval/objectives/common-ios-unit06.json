@@ -1,0 +1,499 @@
+{
+  "note": "common-ios/unit06",
+  "unit_id": 107,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "화면 코드가 URLSession을 직접 호출할 때 생기는 문제를 설명할 수 있다.",
+      "concepts": [
+        "네트워크 계층 분리"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F7"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "상황에 맞는 URLSession 구성(default·ephemeral·background)을 비교해 고를 수 있다.",
+      "concepts": [
+        "URLSessionConfiguration"
+      ],
+      "facts": [
+        "F9",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F11"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "error가 nil인데도 요청을 실패로 처리해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "HTTP 상태 코드 검사"
+      ],
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "HTTP 메서드의 멱등성과 실패 유형에 따라 재시도 가능 여부를 판단할 수 있다.",
+      "concepts": [
+        "멱등성",
+        "재시도"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "POST 재시도에서 멱등 키가 중복 처리를 막는 방식을 설명할 수 있다.",
+      "concepts": [
+        "멱등 키"
+      ],
+      "facts": [
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F26"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "서버 응답 변경이 구버전 앱의 디코딩에 미치는 영향을 예측할 수 있다.",
+      "concepts": [
+        "Codable 디코딩",
+        "API 하위 호환성"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 맞게 범위를 최소화한 ATS 예외 설정을 비교해 고를 수 있다.",
+      "concepts": [
+        "ATS"
+      ],
+      "facts": [
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Cache-Control·ETag 헤더와 요청별 cachePolicy에 따른 캐시 동작을 예측할 수 있다.",
+      "concepts": [
+        "HTTP 캐시",
+        "URLCache"
+      ],
+      "facts": [
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "주어진 네트워크 연결이 ATS에 의해 차단되는지 판단할 수 있다.",
+      "concepts": [
+        "ATS"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "keyDecodingStrategy와 CodingKeys 설정에 따른 JSON 키 매핑의 성공 여부를 예측할 수 있다.",
+      "concepts": [
+        "Codable 디코딩"
+      ],
+      "facts": [
+        "F35",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "화면 코드가 URLSession을 직접 부르면 상태 코드 검사와 디코딩이 화면마다 복사된다."
+    },
+    {
+      "id": "F2",
+      "text": "화면 코드가 URLSession을 직접 부르면 토큰 헤더·타임아웃 같은 공통 정책을 바꿀 때 모든 호출부를 고쳐야 한다."
+    },
+    {
+      "id": "F3",
+      "text": "화면 코드가 URLSession을 직접 부르면 테스트가 실제 서버에 묶인다."
+    },
+    {
+      "id": "F4",
+      "text": "요청 보내기·검증·디코딩을 한 계층으로 모으면 위 세 문제가 한 곳에서 해결된다."
+    },
+    {
+      "id": "F5",
+      "text": "호출부는 HTTPClient 같은 프로토콜만 알고, 운영에서는 URLSession 구현을, 테스트에서는 가짜 구현을 주입한다."
+    },
+    {
+      "id": "F6",
+      "text": "URLProtocol 서브클래스로 세션 수준에서 응답을 가로챌 수 있다."
+    },
+    {
+      "id": "F7",
+      "text": "프로토콜 주입은 호출부를 바꾸지 않고 구현만 교체하므로 단위 테스트에 가볍다."
+    },
+    {
+      "id": "F8",
+      "text": "URLProtocol은 실제 URLSession 설정(캐시·리다이렉트)까지 통과시켜 보고 싶을 때 쓴다."
+    },
+    {
+      "id": "F9",
+      "text": "URLSessionConfiguration으로 타임아웃, 헤더, 캐시 정책, 쿠키 저장소 등을 설정한다."
+    },
+    {
+      "id": "F10",
+      "text": "dataTask는 응답을 메모리로 수신하며 JSON API에 쓴다."
+    },
+    {
+      "id": "F11",
+      "text": "downloadTask는 응답을 파일로 저장하며 대용량·백그라운드 전송에 쓴다."
+    },
+    {
+      "id": "F12",
+      "text": "uploadTask는 파일·멀티파트 본문을 업로드한다."
+    },
+    {
+      "id": "F13",
+      "text": "default 구성은 디스크 캐시·쿠키·자격 증명을 영구 저장하며 일반 API 호출에 적합하다."
+    },
+    {
+      "id": "F14",
+      "text": "ephemeral 구성은 캐시·쿠키·자격 증명을 메모리에만 보관하고 세션 종료 시 폐기한다."
+    },
+    {
+      "id": "F15",
+      "text": "background 구성은 별도 시스템 프로세스가 전송을 대행하므로 앱이 정지·종료돼도 전송이 계속된다."
+    },
+    {
+      "id": "F16",
+      "text": "URLSession.shared는 편의용 싱글턴이라 델리게이트를 지정할 수 없다."
+    },
+    {
+      "id": "F17",
+      "text": "인증 챌린지·리다이렉트·진행률·백그라운드 완료 콜백은 델리게이트로 받으므로 필요하면 직접 세션을 만든다."
+    },
+    {
+      "id": "F18",
+      "text": "세션은 같은 호스트로 가는 연결을 재사용하며, 요청마다 새로 만들면 이 재사용이 사라지고 연결·TLS 핸드셰이크를 다시 치른다."
+    },
+    {
+      "id": "F19",
+      "text": "백그라운드 세션은 앱 종료 후 전송이 끝나면 시스템이 앱을 깨워 application(_:handleEventsForBackgroundURLSession:completionHandler:)를 호출한다."
+    },
+    {
+      "id": "F20",
+      "text": "completion handler는 백그라운드 큐에서 호출되므로 UI 갱신 전에 메인으로 돌아와야 한다."
+    },
+    {
+      "id": "F21",
+      "text": "Task { @MainActor in }의 클로저는 메인 액터에 격리되어 await가 끝나면 메인 액터에서 재개되며, 대기 중에는 메인 스레드가 막히지 않는다."
+    },
+    {
+      "id": "F22",
+      "text": "error가 nil이어도 HTTP 4xx·5xx는 성공 콜백으로 들어오므로 전송 오류와 HTTP 오류는 별개이며 상태 코드를 직접 검사해야 한다."
+    },
+    {
+      "id": "F23",
+      "text": "Task를 취소하면 await session.data(for:)도 취소된다."
+    },
+    {
+      "id": "F24",
+      "text": "콜백 방식의 dataTask는 resume()을 호출해야 시작되며, 이를 빠뜨리면 요청이 나가지 않는다."
+    },
+    {
+      "id": "F25",
+      "text": "async 버전 data(for:)는 호출 즉시 시작되어 resume() 누락 실수가 사라진다."
+    },
+    {
+      "id": "F26",
+      "text": "멱등이란 같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같은 성질이다."
+    },
+    {
+      "id": "F27",
+      "text": "RFC 9110은 GET·PUT·DELETE를 멱등으로, POST를 멱등이 아닌 것으로 정의한다."
+    },
+    {
+      "id": "F28",
+      "text": "멱등 메서드는 응답이 유실돼도 그대로 재시도할 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "4xx는 요청 자체가 잘못됐다는 응답이라 같은 요청을 다시 보내도 같은 결과이므로 재시도하지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "타임아웃·연결 끊김·5xx만 지수 백오프로 재시도한다."
+    },
+    {
+      "id": "F31",
+      "text": "POST는 멱등이 아니라서 응답이 유실된 채 재시도하면 주문이 두 번 생길 수 있다."
+    },
+    {
+      "id": "F32",
+      "text": "POST 재시도 해법은 앱이 요청마다 고유한 멱등 키를 Idempotency-Key 헤더로 보내고, 서버가 키와 결과를 저장해 같은 키의 재시도에 저장된 결과를 돌려주는 것이다."
+    },
+    {
+      "id": "F33",
+      "text": "Idempotency-Key 헤더는 IETF 초안이며 아직 RFC가 아니다."
+    },
+    {
+      "id": "F34",
+      "text": "멱등 키는 재시도 간에 같아야 하므로 요청 객체를 만들 때 한 번 생성하고, 새로운 주문일 때만 새 키를 만든다."
+    },
+    {
+      "id": "F35",
+      "text": "keyDecodingStrategy를 .convertFromSnakeCase로 두면 snake_case JSON 키가 camelCase 프로퍼티로 매핑된다."
+    },
+    {
+      "id": "F36",
+      "text": "dateDecodingStrategy = .iso8601은 ISO 8601 날짜 문자열을 Date로 디코딩한다."
+    },
+    {
+      "id": "F37",
+      "text": "JSON 키와 이름이 전혀 다른 필드만 CodingKeys로 직접 지정한다."
+    },
+    {
+      "id": "F38",
+      "text": "keyDecodingStrategy와 CodingKeys를 함께 쓰면 전략이 먼저 JSON 키를 변환한 뒤 CodingKeys의 원시값과 비교한다."
+    },
+    {
+      "id": "F39",
+      "text": "convertFromSnakeCase 상태에서 CodingKeys를 \"avatar_url\"로 지정하면 JSON 키가 이미 avatarUrl로 바뀌어 매칭에 실패한다."
+    },
+    {
+      "id": "F40",
+      "text": "필드가 가끔 누락되면 옵셔널 프로퍼티로 대응한다."
+    },
+    {
+      "id": "F41",
+      "text": "날짜 형식이 다양하면 dateDecodingStrategy = .custom으로 여러 포맷을 시도한다."
+    },
+    {
+      "id": "F42",
+      "text": "서버가 숫자를 문자열로 보내면 init(from:)을 직접 구현해 두 타입을 모두 수용한다."
+    },
+    {
+      "id": "F43",
+      "text": "응답이 { \"data\": ... }로 감싸지면 제네릭 래퍼 Envelope<T: Decodable>로 받는다."
+    },
+    {
+      "id": "F44",
+      "text": "DecodingError는 어느 키에서 어떤 타입 불일치로 실패했는지 담고 있으며, 케이스별로 받아 context.codingPath와 함께 기록한다."
+    },
+    {
+      "id": "F45",
+      "text": "JSONDecoder는 모델에 없는 키를 무시하므로 서버의 필드 추가는 구버전 앱에 안전하다."
+    },
+    {
+      "id": "F46",
+      "text": "서버가 필드를 삭제하거나 타입을 바꾸면 디코딩 전체가 실패해 화면이 빈다."
+    },
+    {
+      "id": "F47",
+      "text": "없어도 되는 필드는 옵셔널로, 열거형은 알 수 없는 값을 받을 unknown 케이스를 둔다."
+    },
+    {
+      "id": "F48",
+      "text": "서버가 호환되지 않는 변경을 해야 할 때는 버전을 나눠 구버전 앱을 계속 지원한다."
+    },
+    {
+      "id": "F49",
+      "text": "ATS는 iOS 9 SDK 이상으로 링크한 앱에 기본 적용되며 HTTPS와 현대적인 TLS 설정을 강제한다."
+    },
+    {
+      "id": "F50",
+      "text": "ATS 하에서 평문 HTTP 요청은 기본적으로 차단되어 오류로 실패한다."
+    },
+    {
+      "id": "F51",
+      "text": "ATS는 서버 인증서가 RSA 2048비트 이상 또는 ECC 256비트 이상 키를 쓰고 SHA-256 이상의 SHA-2로 서명될 것을 요구한다."
+    },
+    {
+      "id": "F52",
+      "text": "ATS는 TLS 1.2 이상, AES-128 또는 AES-256 대칭 암호, ECDHE 키 교환(순방향 비밀성)을 요구한다."
+    },
+    {
+      "id": "F53",
+      "text": "ATS는 WKWebView를 포함한 URL 로딩 시스템에 적용되며, Network 프레임워크나 CFNetwork 같은 저수준 API로 직접 연결하면 관여하지 않는다."
+    },
+    {
+      "id": "F54",
+      "text": "ATS 예외는 Info.plist의 NSAppTransportSecurity 아래에 선언하며, 원칙은 NSExceptionDomains 아래 도메인 단위 예외이다."
+    },
+    {
+      "id": "F55",
+      "text": "NSExceptionAllowsInsecureHTTPLoads는 해당 도메인의 평문을 허용하고 NSIncludesSubdomains는 하위 도메인을 포함한다."
+    },
+    {
+      "id": "F56",
+      "text": "NSAllowsArbitraryLoads는 모든 연결에서 ATS를 끈다."
+    },
+    {
+      "id": "F57",
+      "text": "NSAllowsArbitraryLoadsInWebContent는 WKWebView 안의 콘텐츠만 예외로 한다."
+    },
+    {
+      "id": "F58",
+      "text": "NSAllowsLocalNetworking은 로컬 네트워크(IoT 기기 등)의 평문을 허용한다."
+    },
+    {
+      "id": "F59",
+      "text": "NSAllowsArbitraryLoads는 App Store 제출 시 사유를 설명해야 하며 추가 심사를 받을 수 있다."
+    },
+    {
+      "id": "F60",
+      "text": "NSAllowsArbitraryLoads를 배포에 남기지 않도록 Debug 구성에서만 예외를 적용하게 Info.plist를 빌드 구성별로 분리하거나 로컬 서버에 HTTPS를 쓴다."
+    },
+    {
+      "id": "F61",
+      "text": "자체 서명 인증서는 코드로 신뢰를 넓힐 수 없고 기기에 신뢰 루트로 설치해야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "URLSession은 별도 코드 없이도 HTTP 표준 캐시 규칙을 따르는 URLCache를 쓰며 서버가 보내는 헤더가 동작을 결정한다."
+    },
+    {
+      "id": "F63",
+      "text": "캐시 예시: Cache-Control: max-age=60, ETag \"v1\"로 저장된 응답은 30초 뒤 만료 전이므로 네트워크 없이 캐시에서 응답한다."
+    },
+    {
+      "id": "F64",
+      "text": "캐시 예시: 90초 뒤 만료되면 If-None-Match: \"v1\"로 조건부 요청을 보내고, 서버가 304 Not Modified를 주면 본문 없이 캐시 본문을 재사용한다."
+    },
+    {
+      "id": "F65",
+      "text": "저장 여부와 기간은 Cache-Control(max-age, no-cache, no-store), Expires, ETag, Last-Modified가 결정한다."
+    },
+    {
+      "id": "F66",
+      "text": "캐시 용량은 URLCache(memoryCapacity:diskCapacity:)로 정해 세션 구성에 넣는다."
+    },
+    {
+      "id": "F67",
+      "text": "응답 캐시는 사실상 GET 대상이며, POST 응답은 명시적 신선도 정보와 POST 대상 URI와 같은 Content-Location을 모두 가질 때만 캐시 가능하다."
+    },
+    {
+      "id": "F68",
+      "text": "useProtocolCachePolicy는 HTTP 헤더 규칙대로 동작하는 기본값이다."
+    },
+    {
+      "id": "F69",
+      "text": "reloadIgnoringLocalCacheData는 캐시를 무시하고 항상 네트워크를 쓰며 당겨서 새로고침·결제 상태 조회에 쓴다."
+    },
+    {
+      "id": "F70",
+      "text": "returnCacheDataElseLoad는 캐시를 먼저 시도하고 없을 때만 네트워크를 쓰며 변경이 드문 정적 리소스에 쓴다."
+    },
+    {
+      "id": "F71",
+      "text": "returnCacheDataDontLoad는 캐시만 사용하고 없으면 실패하며 오프라인 모드에 쓴다."
+    },
+    {
+      "id": "F72",
+      "text": "URLCache는 HTTP 응답 캐시이지 이미지 디코딩 결과 캐시가 아니며, 스크롤 성능에는 디코딩된 UIImage를 NSCache에 두는 2단 캐시가 일반적이다."
+    },
+    {
+      "id": "F73",
+      "text": "인증 토큰이 포함된 개인화 응답이 디스크 캐시에 남지 않도록 서버가 Cache-Control: no-store를 보내는지 확인한다."
+    },
+    {
+      "id": "F74",
+      "text": "401 응답 시 리프레시 토큰으로 재발급한 뒤 원 요청을 1회 재시도하며, 동시 다발 401은 단일 갱신 작업을 공유해 중복 갱신을 막는다."
+    },
+    {
+      "id": "F75",
+      "text": "NWPathMonitor로 연결 여부·셀룰러 여부를 관찰해 대용량 다운로드를 Wi-Fi에서만 수행하도록 제어할 수 있다."
+    },
+    {
+      "id": "F76",
+      "text": "Cache-Control: private은 프록시·CDN 같은 공유 캐시 저장만 막고, 기기 안의 URLCache 저장은 허용한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O7"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [
+      "F73"
+    ],
+    "new_facts": [
+      "F76"
+    ],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O7",
+        "accept": true,
+        "reason": "연결이 ATS에 차단되는지 판단하는 것(TLS·인증서 요건과 적용 범위)과 상황에 맞는 예외 키를 고르는 것은 문제 유형이 달라, O7은 예외 선택으로 두고 차단 판단은 새 목표로 나눴다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "키 매핑은 Codable 디코딩의 본론이고 keyDecodingStrategy와 CodingKeys를 함께 쓸 때의 매칭 실패는 노트가 경고로 강조한 실무 함정이라, 매핑 결과를 예측하는 목표를 추가했다."
+      }
+    ]
+  },
+  "note_sha": "6d7d802b87d7229e"
+}

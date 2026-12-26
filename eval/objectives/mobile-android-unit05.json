@@ -1,0 +1,380 @@
+{
+  "note": "mobile-android/unit05",
+  "unit_id": 171,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "컴포저블 본문에 부수효과를 직접 쓰면 왜 문제가 되는지 재구성과 컴포지션 취소의 관점에서 설명할 수 있다.",
+      "concepts": [
+        "부수효과",
+        "재구성"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F26"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "상황(suspend 호출, 리스너 등록·해제, 외부 객체 동기화, 콜백 내 코루틴)에 맞는 부수효과 API를 비교해 고를 수 있다.",
+      "concepts": [
+        "부수효과 API 선택"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F11",
+        "F12",
+        "F13",
+        "F16",
+        "F21",
+        "F25",
+        "F27",
+        "F28",
+        "F10",
+        "F33"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "LaunchedEffect의 key 변경과 컴포지션 이탈에 따른 코루틴 시작·취소 동작을 예측할 수 있다.",
+      "concepts": [
+        "LaunchedEffect",
+        "key"
+      ],
+      "facts": [
+        "F6",
+        "F14",
+        "F15",
+        "F18",
+        "F19",
+        "F20",
+        "F17",
+        "F51"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "DisposableEffect에서 onDispose와 key 누락이 해제·재등록에 미치는 영향을 설명할 수 있다.",
+      "concepts": [
+        "DisposableEffect"
+      ],
+      "facts": [
+        "F7",
+        "F21",
+        "F22",
+        "F23",
+        "F20"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "rememberCoroutineScope로 시작한 작업이 컴포저블 이탈 시 취소됨을 근거로 어떤 작업을 viewModelScope나 WorkManager에 맡길지 판단할 수 있다.",
+      "concepts": [
+        "rememberCoroutineScope",
+        "코루틴 스코프"
+      ],
+      "facts": [
+        "F9",
+        "F28",
+        "F29",
+        "F52",
+        "F12",
+        "F53"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "effect가 시작 시점의 값을 캡처하는 상황에서 rememberUpdatedState로 재시작 없이 최신 값을 쓰도록 구성할 수 있다.",
+      "concepts": [
+        "rememberUpdatedState"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F19"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "produceState에서 key 변경 시 이전 값 잔존과 요청 취소 동작을 예측하고, 사용할 범위를 판단할 수 있다.",
+      "concepts": [
+        "produceState"
+      ],
+      "facts": [
+        "F10",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "snapshotFlow가 State 변화를 Flow로 방출하는 동작을 LaunchedEffect 안의 State 직접 읽기와의 차이를 포함해 설명할 수 있다.",
+      "concepts": [
+        "snapshotFlow"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "부수효과(Side Effect)는 컴포저블 함수 범위 밖에서 관찰되는 상태 변화이다(API 호출, 로그 전송, 스낵바 표시, 콜백 등록, 전역 변수 변경)."
+    },
+    {
+      "id": "F2",
+      "text": "컴포저블 함수는 재구성마다 다시 실행되고 실행 횟수·순서가 보장되지 않는다."
+    },
+    {
+      "id": "F3",
+      "text": "컴포저블 본문에 직접 쓴 부수효과는 재구성 횟수만큼 반복된다."
+    },
+    {
+      "id": "F4",
+      "text": "컴포지션은 화면 이탈이나 조건부 UI 제거로 취소·폐기될 수 있어, 정리 없이 시작한 작업은 누수나 죽은 화면 갱신으로 이어진다."
+    },
+    {
+      "id": "F5",
+      "text": "Compose의 해결책은 부수효과를 컴포지션 진입·이탈 시점과 key 변경 시점에 묶어 실행하는 것이다."
+    },
+    {
+      "id": "F6",
+      "text": "LaunchedEffect(key)는 진입 시 코루틴을 시작하고, 이탈하거나 key가 바뀌면 코루틴을 취소한다."
+    },
+    {
+      "id": "F7",
+      "text": "DisposableEffect(key)는 진입·key 변경 시 실행되고, 이탈·key 변경 시 onDispose가 호출된다."
+    },
+    {
+      "id": "F8",
+      "text": "SideEffect는 성공한 재구성마다 실행되며 정리 개념이 없다."
+    },
+    {
+      "id": "F9",
+      "text": "rememberCoroutineScope는 콜백에서 직접 launch하며, 컴포지션을 벗어나면 스코프가 취소된다."
+    },
+    {
+      "id": "F10",
+      "text": "produceState는 LaunchedEffect와 시작·정리 시점이 같고, 외부 데이터 소스를 State로 변환하는 데 쓴다."
+    },
+    {
+      "id": "F11",
+      "text": "LaunchedEffect와 produceState의 블록은 코루틴이라 suspend 함수를 호출할 수 있다."
+    },
+    {
+      "id": "F12",
+      "text": "rememberCoroutineScope는 scope.launch { } 안에서 suspend 함수를 호출할 수 있다."
+    },
+    {
+      "id": "F13",
+      "text": "DisposableEffect와 SideEffect의 블록은 코루틴이 아니므로 suspend 함수를 호출할 수 없다."
+    },
+    {
+      "id": "F14",
+      "text": "LaunchedEffect의 key가 바뀐 채 재구성되면 실행 중인 코루틴을 취소하고 새 코루틴으로 다시 시작한다."
+    },
+    {
+      "id": "F15",
+      "text": "LaunchedEffect의 key가 같으면 재구성되어도 아무 일도 일어나지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "showSnackbar는 suspend 함수라서 컴포저블 본문에서 직접 호출하면 컴파일되지 않는다."
+    },
+    {
+      "id": "F17",
+      "text": "스낵바 메시지를 LaunchedEffect(state.errorMessage)에서 표시하고 onErrorShown()으로 상태를 비우면 재표시를 막는다."
+    },
+    {
+      "id": "F18",
+      "text": "LaunchedEffect(Unit)과 LaunchedEffect(true)는 호출 지점의 생명주기를 따르며, 앱 전체에서 한 번이 아니라 컴포지션에 들어올 때마다 실행된다."
+    },
+    {
+      "id": "F19",
+      "text": "key에 매 재구성마다 달라지는 값(매번 새로 만든 람다 등)을 넣으면 재구성마다 취소·재시작이 반복된다."
+    },
+    {
+      "id": "F20",
+      "text": "key는 \"이 값이 바뀌면 작업을 다시 해야 하는가\"를 기준으로 정한다."
+    },
+    {
+      "id": "F21",
+      "text": "DisposableEffect는 LifecycleObserver, 브로드캐스트 수신, 센서 리스너, 뒤로 가기 콜백처럼 등록과 해제가 짝을 이루는 작업에 쓴다."
+    },
+    {
+      "id": "F22",
+      "text": "DisposableEffect 블록은 마지막에 onDispose { }를 반드시 반환해야 하며, 빠뜨리면 빌드 오류가 난다."
+    },
+    {
+      "id": "F23",
+      "text": "DisposableEffect 블록에서 쓰는 lifecycleOwner 같은 값을 key로 넣지 않으면, 값이 바뀌어도 효과가 재시작되지 않아 옛 객체에 등록된 채 남는다."
+    },
+    {
+      "id": "F24",
+      "text": "SideEffect는 컴포지션이 성공적으로 적용된 직후 매번 실행된다."
+    },
+    {
+      "id": "F25",
+      "text": "SideEffect는 Compose가 관리하지 않는 외부 객체(분석 SDK 등)에 현재 상태를 반영할 때 쓴다."
+    },
+    {
+      "id": "F26",
+      "text": "본문에 직접 쓴 부수효과는 성공이 보장되기 전에 실행될 수 있지만, SideEffect는 적용이 확정된 뒤에만 실행된다."
+    },
+    {
+      "id": "F27",
+      "text": "SideEffect에는 가볍고 멱등한 작업만 넣고, 네트워크 요청이나 한 번만 해야 하는 작업은 LaunchedEffect로 옮긴다."
+    },
+    {
+      "id": "F28",
+      "text": "LaunchedEffect는 컴포저블 본문에서만 호출할 수 있으므로, 클릭 같은 콜백 안에서 코루틴을 시작하려면 rememberCoroutineScope를 쓴다."
+    },
+    {
+      "id": "F29",
+      "text": "rememberCoroutineScope의 작업은 컴포저블이 이탈하면 함께 취소되므로, 화면이 사라져도 끝나야 하는 작업(저장·업로드·결제 요청)은 viewModelScope나 WorkManager에서 실행한다."
+    },
+    {
+      "id": "F30",
+      "text": "effect 블록은 시작 시점의 값을 캡처한다."
+    },
+    {
+      "id": "F31",
+      "text": "effect 안에서 쓰는 값을 key에 넣으면 값이 바뀔 때 재시작되고, 넣지 않으면 옛 값을 쓰는 딜레마가 생긴다."
+    },
+    {
+      "id": "F32",
+      "text": "rememberUpdatedState는 State로 값을 감싸 코루틴을 재시작하지 않고 호출 시점의 최신 값을 읽게 한다."
+    },
+    {
+      "id": "F33",
+      "text": "produceState는 외부 데이터 소스를 State로 바꾸고, snapshotFlow는 Compose State를 Flow로 바꾼다."
+    },
+    {
+      "id": "F34",
+      "text": "produceState는 내부적으로 remember { mutableStateOf(initialValue) }로 State를 만들고 LaunchedEffect(key) 안에서 값을 채운다."
+    },
+    {
+      "id": "F35",
+      "text": "produceState의 key가 바뀌면 진행 중인 producer 코루틴이 취소되고 새 key로 다시 시작되며, 취소된 이전 요청의 결과는 반영되지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "produceState가 반환한 State는 remember로 보관되어 key가 바뀌어도 초기화되지 않으므로, 이전 key의 값이 남는다."
+    },
+    {
+      "id": "F37",
+      "text": "produceState에서 key가 바뀔 때 이전 값을 지우려면 producer 첫 줄에서 value를 Loading으로 되돌린다."
+    },
+    {
+      "id": "F38",
+      "text": "produceState에서 같은 값을 다시 대입해도 재구성은 일어나지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "produceState는 결과가 컴포지션에 묶여 화면 회전 때 다시 요청되므로, 이미지 로딩처럼 그 컴포저블에만 속한 가벼운 단건 로딩에 쓴다."
+    },
+    {
+      "id": "F40",
+      "text": "로딩·에러를 포함한 화면의 핵심 데이터는 ViewModel에서 불러 상태로 내려보낸다."
+    },
+    {
+      "id": "F41",
+      "text": "snapshotFlow { }는 블록 안에서 읽은 State를 기록하는 콜드 Flow이다."
+    },
+    {
+      "id": "F42",
+      "text": "snapshotFlow는 수집이 시작되면 블록을 실행해 값을 방출하고, 읽은 State가 바뀌어 새 스냅샷이 적용될 때마다 블록을 다시 실행한다."
+    },
+    {
+      "id": "F43",
+      "text": "snapshotFlow는 결과가 이전 방출값과 같으면 방출하지 않는다(distinctUntilChanged와 같은 동작)."
+    },
+    {
+      "id": "F44",
+      "text": "snapshotFlow 블록은 읽기 전용 스냅샷에서 실행되어 State를 수정하면 예외가 난다."
+    },
+    {
+      "id": "F45",
+      "text": "snapshotFlow는 변경이 빠르게 이어지면 중간 값을 건너뛸 수 있고 같은 입력에 여러 번 실행될 수 있으므로, 블록은 부수효과 없이 멱등하게 쓴다."
+    },
+    {
+      "id": "F46",
+      "text": "LaunchedEffect 안에서 State를 직접 읽으면 그 순간의 값을 한 번 읽을 뿐 변화를 구독하지 않는다."
+    },
+    {
+      "id": "F47",
+      "text": "LaunchedEffect 안에서 값 변화에 반응하려면 그 값을 key로 넣어 코루틴 전체를 취소·재시작해야 한다."
+    },
+    {
+      "id": "F48",
+      "text": "snapshotFlow는 코루틴을 한 번 시작해 두고 값이 바뀔 때마다 이어서 받으며, debounce·filter 같은 Flow 연산자를 쓸 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "스크롤 위치를 분석 이벤트로 보낼 때는 snapshotFlow에 debounce(500)를 써서 500ms 동안 새 값이 없을 때만 이벤트를 보낸다."
+    },
+    {
+      "id": "F50",
+      "text": "스낵바·화면 이동 같은 일회성 이벤트는 상태를 보고 한 번 처리한 뒤 비우는 방식이 안전하다."
+    },
+    {
+      "id": "F51",
+      "text": "스낵바 표시 도중 회전하면 showSnackbar가 취소되어 onErrorShown()이 호출되지 않지만, 메시지가 상태에 남아 있어 새 컴포지션이 다시 표시한다(유실 대신 재표시)."
+    },
+    {
+      "id": "F52",
+      "text": "rememberCoroutineScope 작업은 끝까지 간다는 것은 오해이며, 컴포저블 이탈 시 취소된다."
+    },
+    {
+      "id": "F53",
+      "text": "부수효과 API는 컴포지션 생명주기에 맞춰 무언가를 시작·정리하는 장치이며, 무엇을 할지는 ViewModel·저장소 계층이 결정한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O8"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O8",
+        "accept": true,
+        "reason": "콜드 Flow, 같은 값 방출 생략, 읽기 전용 스냅샷 등은 노트 6-2절의 snapshotFlow 본론이고 직접 읽기와의 비교만으로는 담기지 않으므로, 같은 ID를 유지한 채 동작 설명 전반으로 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "1aa0d76b6eb0c7dd"
+}
