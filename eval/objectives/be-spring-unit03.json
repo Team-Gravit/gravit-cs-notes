@@ -1,0 +1,400 @@
+{
+  "note": "be-spring/unit03",
+  "unit_id": 114,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "요청이 톰캣 스레드에서 DispatcherServlet을 거쳐 컨트롤러까지 처리되는 흐름과 톰캣·스프링 컨테이너의 역할 분담을 설명할 수 있다.",
+      "concepts": [
+        "DispatcherServlet",
+        "프런트 컨트롤러"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "HandlerMapping과 HandlerAdapter의 역할을 구분할 수 있다.",
+      "concepts": [
+        "HandlerMapping",
+        "HandlerAdapter"
+      ],
+      "facts": [
+        "F2",
+        "F16",
+        "F20",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F62",
+        "F17",
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "컨트롤러 파라미터와 반환값 처리에서 각 단계(ArgumentResolver, HttpMessageConverter, ReturnValueHandler)가 맡는 일을 구분할 수 있다.",
+      "concepts": [
+        "ArgumentResolver",
+        "HttpMessageConverter"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "@RestController와 뷰 반환 @Controller에서 문자열 반환을 섞어 썼을 때 일어나는 일을 예측할 수 있다.",
+      "concepts": [
+        "@ResponseBody",
+        "ViewResolver"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F55",
+        "F47"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "postHandle에서 응답 본문을 바꿀 수 없는 이유와 afterCompletion이 항상 실행되는 이유를 설명할 수 있다.",
+      "concepts": [
+        "HandlerInterceptor",
+        "postHandle"
+      ],
+      "facts": [
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F47"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "매칭 실패 상황(HTTP 메서드 불일치, 지원하지 않는 Content-Type, 핸들러 없음)에서 응답 상태 코드를 예측할 수 있다.",
+      "concepts": [
+        "HandlerMapping",
+        "HTTP 상태 코드"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "같은 요청 조건의 매핑이 중복될 때 실패하는 시점과 이유를 설명할 수 있다.",
+      "concepts": [
+        "Ambiguous mapping",
+        "RequestMappingHandlerMapping"
+      ],
+      "facts": [
+        "F21",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "하고 싶은 일에 맞는 MVC 확장 지점(Filter, HandlerInterceptor, ArgumentResolver, HttpMessageConverter 등)을 비교해 고를 수 있다.",
+      "concepts": [
+        "MVC 확장 지점"
+      ],
+      "facts": [
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "스프링 MVC는 DispatcherServlet이라는 단일 서블릿이 모든 HTTP 요청을 받는 프런트 컨트롤러(Front Controller) 패턴으로 동작한다."
+    },
+    {
+      "id": "F2",
+      "text": "DispatcherServlet은 HandlerMapping으로 컨트롤러를 찾고, HandlerAdapter로 호출하고, 결과를 응답으로 변환한다."
+    },
+    {
+      "id": "F3",
+      "text": "톰캣 같은 서블릿 컨테이너가 소켓 연결, 스레드 할당, HttpServletRequest/Response 생성을 맡는다."
+    },
+    {
+      "id": "F4",
+      "text": "DispatcherServlet은 HttpServlet을 상속한 하나의 서블릿이고, 실제 처리는 컨트롤러 빈에 위임한다."
+    },
+    {
+      "id": "F5",
+      "text": "스프링 부트에서 DispatcherServlet은 자동 설정으로 기본 `/` 경로에 매핑되고, 경로는 `spring.mvc.servlet.path`로 바꿀 수 있다."
+    },
+    {
+      "id": "F6",
+      "text": "톰캣은 요청 처리에 쓸 스레드와 Request/Response를 제공하고, 스프링 컨테이너(ApplicationContext)는 DispatcherServlet이 찾아 호출하는 빈을 제공한다."
+    },
+    {
+      "id": "F7",
+      "text": "스레드는 톰캣이 소유하고, 스프링은 그 스레드 위에서 동작한다."
+    },
+    {
+      "id": "F8",
+      "text": "요청 하나는 톰캣 스레드 풀의 스레드 하나가 Filter → DispatcherServlet → 컨트롤러까지 메서드 호출로 이어서 처리하며, 호출이 반환돼야 응답이 완성되므로 동기 처리다."
+    },
+    {
+      "id": "F9",
+      "text": "동시에 처리할 수 있는 요청 수는 스레드 풀 크기가 상한이고, DB·외부 API를 기다리는 동안에도 스레드가 묶인다."
+    },
+    {
+      "id": "F10",
+      "text": "`doDispatch()`는 요청 처리 순서를 코드로 구현한 메서드이고, 각 단계는 인터페이스에 위임돼 있어 구현체를 바꿀 수 있다."
+    },
+    {
+      "id": "F11",
+      "text": "`afterCompletion`은 핸들러에서 예외가 나도 실행된다."
+    },
+    {
+      "id": "F12",
+      "text": "`afterCompletion`이 예외와 무관하게 실행되는 것은 락·MDC 같은 리소스 정리를 보장하려는 설계다."
+    },
+    {
+      "id": "F13",
+      "text": "`@ResponseBody` 응답은 ReturnValueHandler가 본문을 이미 기록한 뒤에 `postHandle`이 호출된다."
+    },
+    {
+      "id": "F14",
+      "text": "`@ResponseBody` 응답에서는 `postHandle`에서 응답 본문을 바꾸려 해도 늦다."
+    },
+    {
+      "id": "F15",
+      "text": "뷰 렌더링은 `postHandle` 이후(⑥)에 일어나므로, 뷰 방식에서는 모델을 `postHandle`에서 바꿀 수 있다."
+    },
+    {
+      "id": "F16",
+      "text": "HandlerMapping은 요청(URL·HTTP 메서드·헤더 등)을 보고 처리할 핸들러 객체를 반환하며, 여러 구현체가 우선순위 순서로 등록돼 먼저 매칭된 것이 요청을 처리한다."
+    },
+    {
+      "id": "F17",
+      "text": "RequestMappingHandlerMapping은 `@RequestMapping` 계열 애노테이션을 기준으로 매핑하고, 대표 대상은 `@Controller`·`@RestController` 메서드(HandlerMethod)다."
+    },
+    {
+      "id": "F18",
+      "text": "BeanNameUrlHandlerMapping은 빈 이름이 URL 패턴(`/hello`)인 경우를 매핑하고, 대표 대상은 레거시 `Controller` 인터페이스 구현체다."
+    },
+    {
+      "id": "F19",
+      "text": "SimpleUrlHandlerMapping은 명시적으로 지정한 URL을 핸들러에 매핑하며, 대표 대상은 정적 리소스(`ResourceHttpRequestHandler`) 등이다."
+    },
+    {
+      "id": "F20",
+      "text": "HandlerMapping의 반환값은 핸들러 하나가 아니라 HandlerExecutionChain이며, 매칭된 인터셉터 목록이 함께 들어 있다."
+    },
+    {
+      "id": "F21",
+      "text": "RequestMappingHandlerMapping은 기동 시 모든 `@RequestMapping` 메서드를 스캔해 `RequestMappingInfo → HandlerMethod` 맵을 만들고, 요청마다 클래스를 훑는 대신 이 맵에서 찾는다."
+    },
+    {
+      "id": "F22",
+      "text": "컨트롤러와 정적 리소스는 같은 HandlerMapping 목록에서 경쟁하며, 각 매핑의 `order`가 작을수록 먼저 매칭되고 앞선 쪽이 이긴다."
+    },
+    {
+      "id": "F23",
+      "text": "기본 `order`는 RequestMappingHandlerMapping이 0, 정적 리소스 매핑이 `Integer.MAX_VALUE-1`이라 컨트롤러가 먼저 매칭되고 정적 리소스는 마지막 후보다."
+    },
+    {
+      "id": "F24",
+      "text": "`/**` 같은 넓은 컨트롤러 매핑을 두면 정적 파일 요청이 컨트롤러로 가 버린다."
+    },
+    {
+      "id": "F25",
+      "text": "같은 요청 조건(경로 + HTTP 메서드 + 조건)이 두 메서드에 중복 선언되면 애플리케이션 시작 시점에 `IllegalStateException: Ambiguous mapping`으로 실패한다."
+    },
+    {
+      "id": "F26",
+      "text": "중복 매핑은 컴파일러가 애노테이션 값의 의미를 모르므로 컴파일 시점에는 드러나지 않는다."
+    },
+    {
+      "id": "F27",
+      "text": "등록 시점에는 같지 않지만 한 요청에 두 패턴이 똑같이 잘 맞는 경우는 요청 시점에 `Ambiguous handler methods mapped for`로 실패할 수 있다."
+    },
+    {
+      "id": "F28",
+      "text": "경로 매칭은 Spring 5.3에서 도입된 `PathPatternParser`가 Boot 2.6부터 기본값이며, 이전의 `AntPathMatcher`와 달리 `**`는 패턴 끝에만 허용된다."
+    },
+    {
+      "id": "F29",
+      "text": "예전 경로 매칭 방식은 `spring.mvc.pathmatch.matching-strategy=ant-path-matcher`로 되돌린다."
+    },
+    {
+      "id": "F30",
+      "text": "URL은 있는데 HTTP 메서드가 맞지 않으면 `HttpRequestMethodNotSupportedException`이 던져지고 `DefaultHandlerExceptionResolver`가 405로 바꾼다."
+    },
+    {
+      "id": "F31",
+      "text": "본문 `Content-Type`을 처리할 컨버터가 없으면 `HttpMediaTypeNotSupportedException`이 던져지고 415가 된다."
+    },
+    {
+      "id": "F32",
+      "text": "매칭되는 핸들러가 없으면 기본적으로 404 응답이 나간다."
+    },
+    {
+      "id": "F33",
+      "text": "Spring 6.1부터 `throwExceptionIfNoHandlerFound`가 기본 `true`라서 핸들러가 없으면 `NoHandlerFoundException`, 정적 리소스가 없으면 `NoResourceFoundException`이 던져지고 둘 다 기본 404로 처리되며 `@ExceptionHandler`로 잡을 수 있다."
+    },
+    {
+      "id": "F34",
+      "text": "Spring 6.1 이전에는 `spring.mvc.throw-exception-if-no-handler-found=true`를 설정해야 `NoHandlerFoundException`을 받을 수 있었다."
+    },
+    {
+      "id": "F35",
+      "text": "핸들러의 형태가 제각각이라 DispatcherServlet이 직접 호출하지 않고, 어댑터 패턴으로 등록된 어댑터를 순회해 `supports(handler)`가 `true`인 것을 골라 `handle()`을 호출한다."
+    },
+    {
+      "id": "F36",
+      "text": "핸들러 종류가 늘어도 DispatcherServlet 코드는 바뀌지 않는다."
+    },
+    {
+      "id": "F37",
+      "text": "RequestMappingHandlerAdapter는 `HandlerMethod`를 지원하는 애노테이션 컨트롤러 전용 어댑터이며 가장 복잡하고 중요하다."
+    },
+    {
+      "id": "F38",
+      "text": "HttpRequestHandlerAdapter는 `HttpRequestHandler`(정적 리소스, 서블릿 스타일 핸들러)를 지원한다."
+    },
+    {
+      "id": "F39",
+      "text": "SimpleControllerHandlerAdapter는 레거시 `Controller`를 지원하며 `ModelAndView`를 반환한다."
+    },
+    {
+      "id": "F40",
+      "text": "`handle()`은 등록된 ArgumentResolver를 순회하며 파라미터마다 처리할 수 있는 것을 골라 인자를 조립하고, 조립이 끝나면 컨트롤러 메서드를 리플렉션으로 호출한다."
+    },
+    {
+      "id": "F41",
+      "text": "컨트롤러 메서드의 반환값은 ReturnValueHandler를 골라 처리한다."
+    },
+    {
+      "id": "F42",
+      "text": "`@PathVariable`은 `PathVariableMethodArgumentResolver`가 담당한다."
+    },
+    {
+      "id": "F43",
+      "text": "`@RequestParam`은 `RequestParamMethodArgumentResolver`가 담당한다."
+    },
+    {
+      "id": "F44",
+      "text": "`@RequestBody`는 `RequestResponseBodyMethodProcessor`가 담당하며 HttpMessageConverter를 사용한다."
+    },
+    {
+      "id": "F45",
+      "text": "`@Valid` 검증은 컨트롤러 메서드에 도달하기 전 ArgumentResolver 내부에서 수행되고, 실패하면 `MethodArgumentNotValidException`이 던져진다."
+    },
+    {
+      "id": "F46",
+      "text": "`@RequestBody` JSON 변환의 실제 주체는 HttpMessageConverter(`MappingJackson2HttpMessageConverter`)이며, 요청의 `Content-Type`과 파라미터 타입을 보고 컨버터를 고른다."
+    },
+    {
+      "id": "F47",
+      "text": "`@ResponseBody`/`@RestController`에서는 ReturnValueHandler가 반환값을 즉시 응답 본문에 기록하고, 변환 주체는 HttpMessageConverter(JSON·XML·문자열)다."
+    },
+    {
+      "id": "F48",
+      "text": "`@ResponseBody` 응답의 Content-Type은 `Accept` 헤더와 컨버터의 협상(Content Negotiation)으로 정해진다."
+    },
+    {
+      "id": "F49",
+      "text": "뷰 이름을 반환하는 `@Controller`는 `ModelAndView`를 DispatcherServlet에 전달하고, ViewResolver → `View.render()`로 변환하며, Content-Type은 템플릿 엔진이 결정한다(`text/html`)."
+    },
+    {
+      "id": "F50",
+      "text": "ViewResolver는 논리 뷰 이름(`\"order/detail\"`)을 실제 `View` 객체로 해석하고, View는 모델을 받아 응답(HTML 등)을 렌더링한다."
+    },
+    {
+      "id": "F51",
+      "text": "`@ResponseBody`가 붙으면 ReturnValueHandler가 컨버터로 본문을 직접 쓰고 `ModelAndView`를 만들지 않으므로 ViewResolver 단계는 실행되지 않고, REST API 서버는 ViewResolver 설정이 필요 없다."
+    },
+    {
+      "id": "F52",
+      "text": "`@RestController`에서 `\"order/detail\"`을 반환하면 뷰 이름이 아니라 문자열 본문으로 응답에 기록된다."
+    },
+    {
+      "id": "F53",
+      "text": "`@Controller`에서 `@ResponseBody` 없이 문자열을 반환하면 뷰 이름으로 취급되어 ViewResolver가 해석을 시도하고, 대응하는 뷰가 없으면 오류가 난다."
+    },
+    {
+      "id": "F54",
+      "text": "`ResponseEntity.created(URI)`로 201 상태 코드와 `Location` 헤더를 지정하고 본문을 담아 응답할 수 있다."
+    },
+    {
+      "id": "F55",
+      "text": "`@RestController`는 `@Controller + @ResponseBody`의 조합일 뿐 별도의 처리 경로가 아니며, 같은 HandlerMapping·HandlerAdapter를 거치고 ReturnValueHandler만 달라진다."
+    },
+    {
+      "id": "F56",
+      "text": "요청/응답 본문 감싸기, 인코딩, 로깅은 `Filter`로 확장하며 `FilterRegistrationBean`이나 `@Component`로 등록한다."
+    },
+    {
+      "id": "F57",
+      "text": "컨트롤러 호출 전후 공통 처리는 `HandlerInterceptor`로 확장하며 `WebMvcConfigurer.addInterceptors()`로 등록한다."
+    },
+    {
+      "id": "F58",
+      "text": "컨트롤러 파라미터에 커스텀 객체를 주입하려면 `HandlerMethodArgumentResolver`를 `WebMvcConfigurer.addArgumentResolvers()`로 등록한다."
+    },
+    {
+      "id": "F59",
+      "text": "JSON 직렬화 방식을 바꾸려면 `HttpMessageConverter`를 `WebMvcConfigurer.configureMessageConverters()`로 등록한다."
+    },
+    {
+      "id": "F60",
+      "text": "예외를 응답으로 변환하는 확장 지점은 `HandlerExceptionResolver`이며 `@ControllerAdvice` + `@ExceptionHandler`로 쓴다."
+    },
+    {
+      "id": "F61",
+      "text": "CORS 정책은 `CorsConfiguration`으로 설정하며 `WebMvcConfigurer.addCorsMappings()`로 등록한다."
+    },
+    {
+      "id": "F62",
+      "text": "HandlerMapping은 \"누가 처리할지\"(핸들러 + 인터셉터 체인)를 정하고, HandlerAdapter는 \"어떻게 호출할지\"를 정한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "751027511c3f032c"
+}

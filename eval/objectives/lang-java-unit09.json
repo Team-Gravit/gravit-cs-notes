@@ -1,0 +1,590 @@
+{
+  "note": "lang-java/unit09",
+  "unit_id": 194,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "ThreadPoolExecutor에 작업이 계속 들어올 때 스레드 생성·큐 적재·거부가 일어나는 순서를 따라가, 주어진 설정에서 특정 번째 작업의 처리 결과와 수용 가능한 작업 수를 계산할 수 있다.",
+      "concepts": [
+        "스레드 풀",
+        "ThreadPoolExecutor 동작 순서"
+      ],
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F6"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Executors 팩토리 메서드로 만든 풀이 운영 환경에서 장애를 일으키는 이유를 설명할 수 있다.",
+      "concepts": [
+        "스레드 풀",
+        "작업 큐"
+      ],
+      "facts": [
+        "F20",
+        "F21",
+        "F22",
+        "F15",
+        "F11",
+        "F12",
+        "F2"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Future.get()이 던지는 예외 네 가지를 원인별로 구분할 수 있다.",
+      "concepts": [
+        "Future",
+        "ExecutionException"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "get(timeout)이 TimeoutException을 던진 뒤 작업이 어떻게 되는지, cancel(false)와 cancel(true)에서 작업이 어떻게 되는지 예측할 수 있다.",
+      "concepts": [
+        "Future 취소",
+        "인터럽트"
+      ],
+      "facts": [
+        "F26",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F96"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "shutdown()과 shutdownNow()가 대기 중 작업과 실행 중 작업에 미치는 영향을 구분할 수 있다.",
+      "concepts": [
+        "스레드 풀 종료"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "락과 CAS(Atomic 클래스)의 동작 방식과 경쟁 수준별 특성을 비교해, 상황에 맞는 방식을 고를 수 있다.",
+      "concepts": [
+        "CAS",
+        "락과 CAS 비교"
+      ],
+      "facts": [
+        "F56",
+        "F57",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F66"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "ConcurrentHashMap에서 containsKey 후 put/get으로 갱신하는 코드가 갱신을 유실하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "동시성 컬렉션",
+        "check-then-act"
+      ],
+      "facts": [
+        "F80",
+        "F73",
+        "F74"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "CountDownLatch·CyclicBarrier·Semaphore 중 상황에 맞는 동기화 도구를 비교해 고를 수 있다.",
+      "concepts": [
+        "동기화 도구",
+        "CountDownLatch와 CyclicBarrier"
+      ],
+      "facts": [
+        "F85",
+        "F86",
+        "F87",
+        "F88",
+        "F89",
+        "F90",
+        "F91",
+        "F92",
+        "F93"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "여러 스레드가 같은 원자 변수를 CAS로 동시에 갱신할 때 각 시도의 성공·실패·재시도를 따라가 결과 값을 예측할 수 있다.",
+      "concepts": [
+        "CAS",
+        "원자 클래스"
+      ],
+      "facts": [
+        "F57",
+        "F58",
+        "F59"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "플랫폼 스레드는 생성마다 OS 스레드와 스택 메모리(Linux x64 기본 1MB)를 할당한다."
+    },
+    {
+      "id": "F2",
+      "text": "요청마다 new Thread()를 하면 생성 비용과 무제한 스레드 수가 문제가 되며, 부하가 몰리면 스레드 수천 개로 OOM(unable to create native thread)이 날 수 있다."
+    },
+    {
+      "id": "F3",
+      "text": "Executor는 작업 제출과 실행을 분리해 스레드를 재사용하고 개수를 제한한다."
+    },
+    {
+      "id": "F4",
+      "text": "Executor 인터페이스는 execute(Runnable) 하나만 가지며 '실행 방식'을 추상화한다."
+    },
+    {
+      "id": "F5",
+      "text": "ExecutorService는 submit·invokeAll·shutdown 등 생명주기와 결과(Future) 관리를 담당한다."
+    },
+    {
+      "id": "F6",
+      "text": "ThreadPoolExecutor는 실제 스레드 풀 구현이며 코어·최대 크기, 큐, 거부 정책을 직접 설정한다."
+    },
+    {
+      "id": "F7",
+      "text": "ScheduledExecutorService는 지연·주기 실행을 담당하며 Timer의 대체다."
+    },
+    {
+      "id": "F8",
+      "text": "ForkJoinPool은 작업 훔치기(work-stealing) 기반이며 병렬 스트림과 CompletableFuture의 기본 풀이다."
+    },
+    {
+      "id": "F9",
+      "text": "ThreadPoolExecutor는 현재 스레드 수가 코어 수 미만이면 스레드를 새로 만든다."
+    },
+    {
+      "id": "F10",
+      "text": "ThreadPoolExecutor는 코어 수 이상이면 작업을 큐에 넣는다."
+    },
+    {
+      "id": "F11",
+      "text": "ThreadPoolExecutor는 큐에 넣지 못할 때만 maximumPoolSize까지 스레드를 만든다."
+    },
+    {
+      "id": "F12",
+      "text": "큐도 가득 차고 스레드도 max에 도달하면 작업을 거부한다."
+    },
+    {
+      "id": "F13",
+      "text": "core 8, max 32, 큐 200 설정에서 작업이 계속 들어오고 하나도 끝나지 않으면, 9번째 작업은 스레드를 만들지 않고 큐로 간다."
+    },
+    {
+      "id": "F14",
+      "text": "core 8, max 32, 큐 200 설정에서 작업이 하나도 끝나지 않으면 232개까지 받아 둘 수 있고 233번째 작업부터 거부된다."
+    },
+    {
+      "id": "F15",
+      "text": "작업 큐가 무한이면 코어 초과 스레드 생성이 영원히 일어나지 않아 maximumPoolSize가 무의미하고, 스레드는 코어 수를 넘지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "AbortPolicy(기본)는 RejectedExecutionException을 던진다."
+    },
+    {
+      "id": "F17",
+      "text": "CallerRunsPolicy는 작업을 제출한 스레드가 직접 실행하며, 제출 속도가 느려지는 자연스러운 배압이 된다."
+    },
+    {
+      "id": "F18",
+      "text": "DiscardPolicy는 거부된 작업을 조용히 버린다."
+    },
+    {
+      "id": "F19",
+      "text": "DiscardOldestPolicy는 큐에서 가장 오래된 작업을 버리고 재시도하며, 문서도 거의 허용되지 않는다고 경고한다."
+    },
+    {
+      "id": "F20",
+      "text": "Executors.newFixedThreadPool은 무한 큐를 쓰므로 작업이 쌓이면 메모리가 고갈된다."
+    },
+    {
+      "id": "F21",
+      "text": "Executors.newCachedThreadPool은 직접 핸드오프 큐를 쓰고 스레드 상한이 없어 부하 시 스레드가 폭증한다."
+    },
+    {
+      "id": "F22",
+      "text": "운영 코드에서는 ThreadPoolExecutor를 직접 생성해 유한 큐와 거부 정책을 명시한다."
+    },
+    {
+      "id": "F23",
+      "text": "CPU 바운드 작업의 풀 크기는 코어 수 ± 1에서 출발한다."
+    },
+    {
+      "id": "F24",
+      "text": "I/O 바운드 작업의 풀 크기는 코어 수 × (1 + 대기 시간 / 계산 시간)에서 출발해 측정으로 조정한다."
+    },
+    {
+      "id": "F25",
+      "text": "Future.get()의 ExecutionException은 작업이 예외를 던졌다는 뜻이며 원래 예외는 getCause()로 얻는다."
+    },
+    {
+      "id": "F26",
+      "text": "Future.get(timeout)의 TimeoutException은 대기 시간이 지났다는 뜻이며 작업의 성공·실패와는 무관하다."
+    },
+    {
+      "id": "F27",
+      "text": "Future.get()의 CancellationException은 작업이 취소됐다는 뜻이다."
+    },
+    {
+      "id": "F28",
+      "text": "Future.get()의 InterruptedException은 기다리던 호출 스레드가 인터럽트됐다는 뜻이다."
+    },
+    {
+      "id": "F29",
+      "text": "작업 안의 예외는 풀 스레드에서 발생해 호출 스레드의 스택으로 던질 수 없으므로, Future가 보관했다가 get()에서 ExecutionException으로 감싸 전달한다."
+    },
+    {
+      "id": "F30",
+      "text": "TimeoutException은 기다림만 끝낼 뿐 작업을 취소하지 않으며, 취소하려면 cancel을 호출해야 한다."
+    },
+    {
+      "id": "F31",
+      "text": "cancel(false)는 아직 시작하지 않은 작업만 막고 실행 중인 작업은 끝까지 둔다."
+    },
+    {
+      "id": "F32",
+      "text": "cancel(true)는 실행 중인 스레드에 인터럽트를 보낸다."
+    },
+    {
+      "id": "F33",
+      "text": "인터럽트는 요청일 뿐이라 작업 코드가 인터럽트를 확인해야 실제로 멈춘다."
+    },
+    {
+      "id": "F34",
+      "text": "submit으로 낸 작업의 예외는 Future에 저장되며, get()을 부르지 않으면 예외가 조용히 사라진다."
+    },
+    {
+      "id": "F35",
+      "text": "execute로 낸 작업의 예외는 run() 밖으로 전파되어 스레드의 미처리 예외 핸들러가 처리하고, 그 스레드는 종료되며 풀은 새 스레드로 대체한다."
+    },
+    {
+      "id": "F36",
+      "text": "invokeAll은 모든 작업이 끝나면 Future 리스트를 반환하며, 개별 Future는 정상 종료와 예외 종료가 모두 가능하다."
+    },
+    {
+      "id": "F37",
+      "text": "invokeAny는 예외 없이 끝난 하나의 결과만 반환하고 나머지는 취소한다."
+    },
+    {
+      "id": "F38",
+      "text": "풀의 코어 스레드는 shutdown 전까지 살아 있고, 기본 스레드 팩토리는 비데몬 스레드를 만든다."
+    },
+    {
+      "id": "F39",
+      "text": "풀을 종료하지 않으면 main이 끝나도 JVM이 내려가지 않는다."
+    },
+    {
+      "id": "F40",
+      "text": "shutdown()과 shutdownNow()는 둘 다 새 작업을 거부하고 종료를 기다리지 않고 바로 반환한다."
+    },
+    {
+      "id": "F41",
+      "text": "shutdown()은 대기 중인 작업과 실행 중인 작업을 모두 끝까지 실행한다."
+    },
+    {
+      "id": "F42",
+      "text": "shutdownNow()는 대기 중인 작업을 실행하지 않고 리스트로 반환하며, 실행 중인 작업에는 인터럽트를 시도한다(best-effort)."
+    },
+    {
+      "id": "F43",
+      "text": "shutdownNow도 보장이 없어서, 인터럽트에 반응하지 않는 작업은 영원히 끝나지 않을 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "표준 종료 절차는 shutdown → awaitTermination → false면 shutdownNow → 다시 awaitTermination이며, 마지막도 false면 로그로 남긴다."
+    },
+    {
+      "id": "F45",
+      "text": "Java 19+의 ExecutorService.close()는 shutdown 후 종료까지 대기하는 같은 절차이며, 대기 중 인터럽트되면 shutdownNow처럼 동작한다."
+    },
+    {
+      "id": "F46",
+      "text": "Future.get()은 블로킹만 가능하지만, CompletableFuture(Java 8)는 완료 시 실행할 후속 작업을 체이닝하고 여러 비동기 결과를 조합할 수 있다."
+    },
+    {
+      "id": "F47",
+      "text": "CompletableFuture.orTimeout(Java 9+)은 시간 초과도 예외로 완료시킨다."
+    },
+    {
+      "id": "F48",
+      "text": "exceptionally가 orTimeout보다 앞에 있으면 타임아웃 예외를 잡지 못하므로, 시간 제한을 먼저 걸고 예외 처리를 뒤에 둔다."
+    },
+    {
+      "id": "F49",
+      "text": "CompletableFuture에 실행기를 넘기지 않으면 ForkJoinPool.commonPool()에서 실행되므로, 블로킹 I/O 작업은 전용 풀을 지정한다."
+    },
+    {
+      "id": "F50",
+      "text": "가상 스레드(Java 21 정식)는 JVM이 관리하는 경량 스레드로, 블로킹 시 캐리어 스레드를 놓아 주므로 수십만 개를 동시에 만들 수 있다."
+    },
+    {
+      "id": "F51",
+      "text": "I/O 대기가 많은 작업은 풀링하지 않고 Executors.newVirtualThreadPerTaskExecutor()로 작업당 스레드 하나를 쓴다."
+    },
+    {
+      "id": "F52",
+      "text": "newVirtualThreadPerTaskExecutor는 스레드 수가 무제한이므로 동시 호출 수 제한은 Semaphore로 건다."
+    },
+    {
+      "id": "F53",
+      "text": "가상 스레드는 CPU 바운드 작업에는 이점이 없다."
+    },
+    {
+      "id": "F54",
+      "text": "Java 21~23에서는 synchronized 블록 안에서 블로킹하면 가상 스레드가 캐리어를 붙잡는 피닝이 일어난다."
+    },
+    {
+      "id": "F55",
+      "text": "JDK 24(JEP 491)에서 synchronized 안 블로킹과 Object.wait()는 더는 캐리어를 붙잡지 않지만, 네이티브 프레임(JNI·FFM)은 여전히 붙잡는다."
+    },
+    {
+      "id": "F56",
+      "text": "AtomicInteger·AtomicLong·AtomicReference 등은 락 대신 CPU의 CAS 명령으로 원자성을 보장한다."
+    },
+    {
+      "id": "F57",
+      "text": "CAS는 메모리 값이 기대한 값이면 새 값으로 바꾸는 연산을 하드웨어 수준에서 원자적으로 수행한다."
+    },
+    {
+      "id": "F58",
+      "text": "incrementAndGet()은 CAS를 성공할 때까지 반복하는 루프다."
+    },
+    {
+      "id": "F59",
+      "text": "두 스레드가 value=5에서 동시에 증가시키면 한쪽은 CAS(5→6)에 성공하고, 다른 쪽은 CAS가 실패해 6을 다시 읽고 재시도하여 7이 되므로 증가가 유실되지 않는다."
+    },
+    {
+      "id": "F60",
+      "text": "락은 먼저 잠그고 실행하는 비관적 방식이고, CAS는 일단 시도하고 충돌 시 재시도하는 낙관적 방식이다."
+    },
+    {
+      "id": "F61",
+      "text": "락은 대기 스레드가 블로킹(컨텍스트 스위칭)되고, CAS는 블로킹 없이 스핀 재시도한다."
+    },
+    {
+      "id": "F62",
+      "text": "경쟁이 낮을 때 CAS는 재시도가 거의 없어 매우 빠르고, 락은 획득·해제 오버헤드가 상대적으로 크다."
+    },
+    {
+      "id": "F63",
+      "text": "경쟁이 높을 때 CAS는 재시도 폭증으로 CPU를 낭비하므로 LongAdder를 고려하고, 락은 대기 후 순차 처리되어 안정적이다."
+    },
+    {
+      "id": "F64",
+      "text": "CAS는 단일 변수의 갱신에 적용되고, 락은 여러 변수·복합 로직에 적용된다."
+    },
+    {
+      "id": "F65",
+      "text": "ABA 문제는 값이 A → B → A로 바뀌면 CAS가 변화를 감지하지 못하는 것이며, 참조 타입에서 문제가 되면 AtomicStampedReference로 버전을 함께 비교한다."
+    },
+    {
+      "id": "F66",
+      "text": "LongAdder(Java 8)는 여러 셀에 갱신을 분산해 높은 경쟁에서 처리량이 크게 높지만 공간을 더 쓰며, 낮은 경쟁에서는 AtomicLong과 비슷하다."
+    },
+    {
+      "id": "F67",
+      "text": "LongAdder의 sum()은 원자적 스냅샷이 아니라서 동시 갱신 중에는 일부가 빠질 수 있다."
+    },
+    {
+      "id": "F68",
+      "text": "ReentrantLock 같은 Lock은 synchronized로 부족할 때(타임아웃, 인터럽트 가능 대기, 공정성, 조건 변수 여러 개) 쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "synchronized는 블록을 벗어나면 자동 해제되지만 Lock은 unlock()을 빠뜨리면 영원히 잠기므로 반드시 finally에서 해제한다."
+    },
+    {
+      "id": "F70",
+      "text": "ReadWriteLock은 읽기끼리는 동시 허용하고 쓰기는 배타적이어서 읽기가 압도적으로 많을 때 유리하다."
+    },
+    {
+      "id": "F71",
+      "text": "락 두 개를 서로 다른 순서로 잡으면 데드락이 생기며, 예방책은 모든 코드가 같은 순서로 락을 획득하는 것이고 어려우면 tryLock(timeout)으로 대기에 상한을 둔다."
+    },
+    {
+      "id": "F72",
+      "text": "jstack 스레드 덤프에는 JVM이 감지한 데드락과 각 스레드가 기다리는 락이 표시된다."
+    },
+    {
+      "id": "F73",
+      "text": "ConcurrentHashMap은 빈 버킷에는 CAS, 비어 있지 않은 버킷에는 첫 노드에 synchronized를 쓴다(Java 8+)."
+    },
+    {
+      "id": "F74",
+      "text": "ConcurrentHashMap은 읽기에 락을 쓰지 않으며 null 키·값을 허용하지 않는다."
+    },
+    {
+      "id": "F75",
+      "text": "CopyOnWriteArrayList는 쓰기마다 배열 전체를 복사하고 읽기는 스냅샷을 쓰므로, 읽기가 압도적이고 쓰기가 드문 경우에 적합하며 쓰기가 많으면 최악이다."
+    },
+    {
+      "id": "F76",
+      "text": "ConcurrentLinkedQueue는 CAS 기반 무락 큐이며 비블로킹이고 크기 제한이 없고 size()는 O(n)이다."
+    },
+    {
+      "id": "F77",
+      "text": "BlockingQueue 구현체는 put/take가 가득 찼거나 비었을 때 대기하며 생산자-소비자 패턴의 표준이고 스레드 풀의 작업 큐로도 쓴다."
+    },
+    {
+      "id": "F78",
+      "text": "ArrayBlockingQueue는 유한 큐, LinkedBlockingQueue는 상한 선택 가능, PriorityBlockingQueue는 무한이며 우선순위 순이다."
+    },
+    {
+      "id": "F79",
+      "text": "ConcurrentSkipListMap은 스킵 리스트 기반의 정렬된 동시성 맵으로 TreeMap을 대체한다."
+    },
+    {
+      "id": "F80",
+      "text": "ConcurrentHashMap에서 containsKey 후 put/get으로 갱신하는 check-then-act는 두 연산 사이에 다른 스레드가 끼어들어 갱신이 유실되므로, merge·compute·computeIfAbsent 같은 원자적 복합 연산을 쓴다."
+    },
+    {
+      "id": "F81",
+      "text": "Collections.synchronizedMap()은 모든 메서드를 하나의 락으로 동기화하므로 읽기도 서로 기다리고, 순회할 때는 호출자가 직접 동기화해야 한다."
+    },
+    {
+      "id": "F82",
+      "text": "동시성 컬렉션의 이터레이터는 약한 일관성이라 순회 중 수정돼도 ConcurrentModificationException을 던지지 않으며, 이후 변경은 반영될 수도 있고 아닐 수도 있다."
+    },
+    {
+      "id": "F83",
+      "text": "ConcurrentHashMap의 size()·isEmpty()는 동시 갱신 중에는 모니터링용 추정값이며 프로그램 제어에 쓰면 안 된다."
+    },
+    {
+      "id": "F84",
+      "text": "ConcurrentHashMap이 null을 허용하지 않는 이유는 get이 null일 때 containsKey로 다시 확인하는 사이 상태가 바뀔 수 있어 '키 없음'과 '값이 null'을 구분할 수 없기 때문이다."
+    },
+    {
+      "id": "F85",
+      "text": "CountDownLatch는 N개의 이벤트가 끝날 때까지 대기하는 도구이며 카운트를 되돌릴 수 없어 재사용이 불가능하다."
+    },
+    {
+      "id": "F86",
+      "text": "CyclicBarrier는 N개 스레드가 모두 지점에 도달하면 함께 진행하는 도구이며 라운드마다 자동 리셋되어 재사용할 수 있다."
+    },
+    {
+      "id": "F87",
+      "text": "Semaphore는 동시에 자원을 쓸 수 있는 스레드 수를 제한하며(DB 커넥션·외부 API), permit을 빌리고 반납한다."
+    },
+    {
+      "id": "F88",
+      "text": "Phaser는 참여 스레드 수가 변하는 등 단계가 동적으로 바뀌는 배리어이며 재사용할 수 있다."
+    },
+    {
+      "id": "F89",
+      "text": "CountDownLatch는 카운트가 줄기만 하고 0이 되면 대기 스레드를 모두 풀어 주며, 리셋이 필요하면 CyclicBarrier를 쓴다."
+    },
+    {
+      "id": "F90",
+      "text": "CountDownLatch에서 countDown하는 쪽과 await하는 쪽은 서로 다른 주체여도 된다."
+    },
+    {
+      "id": "F91",
+      "text": "CyclicBarrier는 도착한 모든 스레드가 서로를 기다린다."
+    },
+    {
+      "id": "F92",
+      "text": "같은 N개 스레드가 라운드를 반복하며 매번 서로 기다리는 상황에는 CyclicBarrier가 기본 선택이다."
+    },
+    {
+      "id": "F93",
+      "text": "반복하지만 호출자가 라운드마다 한 번만 기다리면 되는 경우에는 라운드마다 새 CountDownLatch를 만들어도 된다."
+    },
+    {
+      "id": "F94",
+      "text": "Semaphore의 acquire()는 try 밖에서 호출하고(획득 실패 시 release하면 안 됨) release()는 finally에서 호출해 예외가 나도 반납한다."
+    },
+    {
+      "id": "F95",
+      "text": "release()가 빠지면 예외마다 permit이 새어 나가 permit이 0이 되면 이후 모든 호출이 acquire()에서 영원히 대기하며, 예외 없이 스레드만 묶이므로 원인 찾기가 어렵고, 대기 상한이 필요하면 tryAcquire(timeout)을 쓴다."
+    },
+    {
+      "id": "F96",
+      "text": "인터럽트는 스레드를 강제 종료하는 것이 아니라 '멈춰 달라'는 협력적 신호다."
+    },
+    {
+      "id": "F97",
+      "text": "sleep·wait·BlockingQueue.take 등은 인터럽트되면 InterruptedException을 던지고 인터럽트 상태를 지운다."
+    },
+    {
+      "id": "F98",
+      "text": "블로킹 호출이 없는 계산 루프는 isInterrupted()를 스스로 확인해야 멈춘다."
+    },
+    {
+      "id": "F99",
+      "text": "InterruptedException을 catch하고 삼키면 shutdownNow를 해도 스레드가 멈추지 않으므로, Thread.currentThread().interrupt()로 상태를 복원하고 return한다."
+    },
+    {
+      "id": "F100",
+      "text": "synchronized 진입을 기다리는 스레드는 인터럽트로 깨어나지 않으며, 인터럽트에 반응하는 대기가 필요하면 lockInterruptibly()나 tryLock(timeout)을 쓴다."
+    },
+    {
+      "id": "F101",
+      "text": "ThreadLocal은 스레드마다 독립된 값을 갖는 변수로 요청 컨텍스트(인증 정보, 트랜잭션, 로깅 MDC) 전달에 쓴다."
+    },
+    {
+      "id": "F102",
+      "text": "스레드 풀에서는 스레드가 재사용되므로 ThreadLocal을 remove()하지 않으면 다음 요청이 이전 값을 읽거나 메모리 누수가 생기며, try-finally로 정리한다."
+    },
+    {
+      "id": "F103",
+      "text": "가상 스레드는 수가 많아 ThreadLocal이 메모리 부담이 되므로 대안으로 ScopedValue가 있으며, Java 21에서는 프리뷰(JEP 446)였고 Java 25(JEP 506)에서 정식이 되었다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O6"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O6",
+        "accept": true,
+        "reason": "CAS 재시도 추적(F58·F59)은 원자 클래스의 핵심 동작이고 방식 선택과는 문제 유형이 달라 O6을 넓히지 않고 새 목표로 분리하며, ABA(F65)는 CAS의 예외적인 경우라 심화로 남깁니다."
+      }
+    ]
+  },
+  "note_sha": "6fb56c9c6fb36b7d"
+}

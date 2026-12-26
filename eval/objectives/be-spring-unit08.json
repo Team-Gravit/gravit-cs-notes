@@ -1,0 +1,436 @@
+{
+  "note": "be-spring/unit08",
+  "unit_id": 119,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "ID를 직접 할당하는 엔티티를 save()할 때 INSERT에 SELECT가 추가되는 이유를 isNew 판단 순서로 설명할 수 있다.",
+      "concepts": [
+        "save()의 isNew 판단",
+        "merge"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Persistable을 구현해 새 엔티티 여부를 직접 알려 주면 해결되는 상황을 판단할 수 있다.",
+      "concepts": [
+        "Persistable",
+        "save()의 isNew 판단"
+      ],
+      "facts": [
+        "F7",
+        "F8",
+        "F9",
+        "F3",
+        "F2"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "벌크 update 직후 같은 영속성 컨텍스트에서 조회하면 낡은 값이 반환되는 상황을 예측할 수 있다.",
+      "concepts": [
+        "벌크 연산",
+        "1차 캐시"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "@Modifying의 flushAutomatically와 clearAutomatically가 각각 막는 문제를 구분할 수 있다.",
+      "concepts": [
+        "벌크 연산",
+        "영속성 컨텍스트 flush/clear"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F12",
+        "F10"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "식별자 생성 전략(IDENTITY·SEQUENCE·UUID)을 ID 확정 시점과 INSERT 시점, 배치 가능 여부로 비교할 수 있다.",
+      "concepts": [
+        "식별자 생성 전략",
+        "배치 INSERT"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F23",
+        "F29",
+        "F32",
+        "F30",
+        "F22",
+        "F24"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "IDENTITY 전략에서 JDBC 배치 INSERT가 불가능한 이유를 설명할 수 있다.",
+      "concepts": [
+        "식별자 생성 전략",
+        "쓰기 지연"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F29",
+        "F30",
+        "F32",
+        "F20"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "부모-자식 관계에서 Cascade ALL과 orphanRemoval을 적용할 수 있는지 판단할 수 있다.",
+      "concepts": [
+        "영속성 전이",
+        "고아 객체 제거"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F49",
+        "F50",
+        "F48",
+        "F51"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "부모·자식 삭제 시 DELETE 발생 시점과 FK 제약 위반 여부를 예측할 수 있다.",
+      "concepts": [
+        "엔티티 삭제",
+        "영속성 전이"
+      ],
+      "facts": [
+        "F52",
+        "F54",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F47",
+        "F53",
+        "F55",
+        "F60"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Spring Data JPA의 SimpleJpaRepository.save()는 엔티티가 새 것인지(isNew) 판단해 persist() 또는 merge()를 호출한다."
+    },
+    {
+      "id": "F2",
+      "text": "isNew는 Persistable 구현 → @Version 필드 → @Id 필드 순으로 차례로 검사하며, 앞 조건이 해당하면 뒤는 보지 않는다."
+    },
+    {
+      "id": "F3",
+      "text": "Persistable<ID>를 구현한 엔티티는 isNew()의 반환값이 true이면 새 엔티티다."
+    },
+    {
+      "id": "F4",
+      "text": "@Version 필드가 래퍼 타입이면 값이 null일 때 새 엔티티다."
+    },
+    {
+      "id": "F5",
+      "text": "@Id 필드는 참조형이면 null, 기본형(long)이면 0일 때 새 엔티티로 판단한다."
+    },
+    {
+      "id": "F6",
+      "text": "기본형 @Version(long version)은 첫 버전이 0이라서 새 것 판단에 쓰이지 않고, 이 경우 @Id 검사로 넘어간다."
+    },
+    {
+      "id": "F7",
+      "text": "래퍼 타입 @Version 없이 ID를 직접 할당하면(UUID·문자열·주문번호) @Id가 항상 non-null이라 새 엔티티도 merge 경로로 간다."
+    },
+    {
+      "id": "F8",
+      "text": "merge는 영속성 컨텍스트에 없으면 DB에서 조회하므로, INSERT 한 건에 SELECT가 추가될 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "Persistable을 구현하고 isNew()를 직접 정의하면(예: createdAt == null) 저장 전 엔티티를 persist로 유도해 불필요한 SELECT를 피할 수 있다."
+    },
+    {
+      "id": "F10",
+      "text": "JPQL의 update/delete 벌크 연산은 영속성 컨텍스트를 거치지 않고 DB에 바로 실행된다."
+    },
+    {
+      "id": "F11",
+      "text": "1차 캐시에 이미 올라온 엔티티는 벌크 연산 결과를 모르며, 벌크 후 findById를 다시 호출해도 1차 캐시에 있으면 SELECT가 나가지 않아 낡은 값을 돌려준다."
+    },
+    {
+      "id": "F12",
+      "text": "옵션 없는 @Modifying은 영속성 컨텍스트를 그대로 둔다."
+    },
+    {
+      "id": "F13",
+      "text": "@Modifying(flushAutomatically = true)는 벌크 전에 flush해서, 아직 DB에 안 나간 변경이 벌크 연산과 엇갈리거나 덮이는 것을 막는다."
+    },
+    {
+      "id": "F14",
+      "text": "@Modifying(clearAutomatically = true)는 벌크 후 컨텍스트를 비워 1차 캐시의 낡은 엔티티를 막고, 이후 조회는 DB에서 새로 읽게 한다."
+    },
+    {
+      "id": "F15",
+      "text": "clear()는 관리 중인 엔티티를 모두 준영속으로 만들기 때문에, 그 전에 조회해 둔 엔티티 변수를 수정해도 DB에 반영되지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "벌크 연산에는 엔티티 생명주기 콜백, @Version 증가, Cascade가 적용되지 않는다."
+    },
+    {
+      "id": "F17",
+      "text": "벌크 연산으로 처리할 수 없는 부가 동작이 필요하면 엔티티를 조회해 변경 감지로 처리해야 한다."
+    },
+    {
+      "id": "F18",
+      "text": "IDENTITY 전략은 DB가 INSERT 때 ID를 부여(AUTO_INCREMENT)하므로 persist() 즉시 INSERT가 실행된다."
+    },
+    {
+      "id": "F19",
+      "text": "IDENTITY 전략은 INSERT를 해야 ID를 알 수 있어서 배치 INSERT가 불가능하다."
+    },
+    {
+      "id": "F20",
+      "text": "SEQUENCE 전략은 persist 때 시퀀스에서 ID를 받고, INSERT는 flush 시점에 나가므로 쓰기 지연이 유지된다."
+    },
+    {
+      "id": "F21",
+      "text": "SEQUENCE 전략은 배치 INSERT가 가능하며, allocationSize로 DB 왕복을 줄인다."
+    },
+    {
+      "id": "F22",
+      "text": "TABLE 전략은 키 전용 테이블로 시퀀스를 흉내 내며 INSERT는 flush 시 나가고 배치도 가능하지만, 락 경합으로 느리다."
+    },
+    {
+      "id": "F23",
+      "text": "UUID 전략은 애플리케이션이 객체 생성 시점에 ID를 만들고, INSERT는 flush 시 나가며 배치가 가능하다."
+    },
+    {
+      "id": "F24",
+      "text": "UUID는 분산 환경에 유리하지만 인덱스 크기와 정렬에는 불리하다."
+    },
+    {
+      "id": "F25",
+      "text": "JPA 3.1의 GenerationType.UUID는 Hibernate 6.2부터 지원된다."
+    },
+    {
+      "id": "F26",
+      "text": "AUTO 전략은 ID 타입이 UUID이면 UUID를 생성한다."
+    },
+    {
+      "id": "F27",
+      "text": "AUTO 전략에서 ID 타입이 숫자(Long·Integer)이면 시퀀스 지원 DB에서는 SEQUENCE를, 시퀀스 미지원 DB에서는 시퀀스를 흉내 낸 테이블을 사용한다."
+    },
+    {
+      "id": "F28",
+      "text": "allocationSize(기본 50)는 DB 시퀀스의 INCREMENT BY와 일치해야 하며, 다르면 ID 충돌이나 큰 공백이 생긴다."
+    },
+    {
+      "id": "F29",
+      "text": "IDENTITY는 ID를 얻으려면 INSERT를 바로 실행해야 해서 쓰기 지연이 깨지고, Hibernate가 INSERT를 JDBC 배치로 묶을 수 없다."
+    },
+    {
+      "id": "F30",
+      "text": "영속성 컨텍스트는 ID를 키로 엔티티를 관리하므로 persist 시점에 ID가 필요하다."
+    },
+    {
+      "id": "F31",
+      "text": "IDENTITY로 대량 INSERT가 필요하면 JDBC batchUpdate나 UUID·직접 채번을 검토한다."
+    },
+    {
+      "id": "F32",
+      "text": "IDENTITY와 SEQUENCE의 차이는 ID를 아는 시점이 달라 INSERT 시점이 다르고, 그래서 배치 INSERT 가능 여부가 갈린다는 것이다."
+    },
+    {
+      "id": "F33",
+      "text": "InnoDB 같은 DB는 PK 순서로 행을 저장하는 클러스터드 인덱스를 쓰므로, 랜덤 UUID PK는 삽입 위치가 흩어져 페이지 분할과 단편화가 잦고 인덱스 캐시 적중률이 떨어진다."
+    },
+    {
+      "id": "F34",
+      "text": "UUID를 36자 문자열로 저장하면 16바이트짜리 값을 36바이트 이상 쓰므로 PK와 모든 보조 인덱스가 커진다."
+    },
+    {
+      "id": "F35",
+      "text": "UUID를 BINARY(16)으로 저장하면 문자열 저장의 크기 문제를 해결할 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "시간 순서가 앞에 오는 UUID를 쓰면 삽입 위치가 뒤쪽으로 모여 순차 PK와 비슷해진다."
+    },
+    {
+      "id": "F37",
+      "text": "DB가 ID를 부여하는 전략(IDENTITY·SEQUENCE·TABLE)에서는 persist() 전까지 ID가 null이라, ID 기반 hashCode가 저장 전후로 바뀌고 null ID끼리 equals가 true가 된다."
+    },
+    {
+      "id": "F38",
+      "text": "UUID처럼 생성 시점에 ID가 정해지면 ID 기반 equals/hashCode의 null ID 문제가 없다."
+    },
+    {
+      "id": "F39",
+      "text": "엔티티 비교 코드는 getClass() 대신 instanceof와 getter를 쓴다. 지연 로딩 프록시가 엔티티의 서브클래스이고 필드가 비어 있기 때문이다."
+    },
+    {
+      "id": "F40",
+      "text": "hibernate.jdbc.batch_size는 JDBC 배치 크기이고, order_inserts: true는 같은 테이블 INSERT를 모아 배치 효율을 높인다."
+    },
+    {
+      "id": "F41",
+      "text": "MySQL은 rewriteBatchedStatements=true가 없으면 배치 SQL을 한 건씩 전송하며, 이 옵션을 켜면 여러 INSERT를 다중 VALUES로 재작성한다."
+    },
+    {
+      "id": "F42",
+      "text": "대량 삽입 루프에서는 batch_size 단위로 flush()와 clear()를 호출해 1차 캐시를 비운다."
+    },
+    {
+      "id": "F43",
+      "text": "Cascade는 부모 엔티티에 대한 영속성 작업(persist·remove 등)을 연관된 자식에게 전파하는 기능이다."
+    },
+    {
+      "id": "F44",
+      "text": "CascadeType PERSIST·REMOVE·MERGE는 부모에 한 persist()·remove()·merge()를 자식에게도 그대로 수행한다."
+    },
+    {
+      "id": "F45",
+      "text": "CascadeType.ALL은 부모가 자식의 생명주기를 완전히 소유할 때만 사용한다."
+    },
+    {
+      "id": "F46",
+      "text": "orphanRemoval=true는 컬렉션에서 제거된 자식을 DELETE하며, Cascade와 별개 옵션이다."
+    },
+    {
+      "id": "F47",
+      "text": "CascadeType.REMOVE는 부모 삭제 시 전파되고, orphanRemoval은 참조가 끊길 때 동작한다."
+    },
+    {
+      "id": "F48",
+      "text": "cascade PERSIST가 걸려 있으면 부모만 save()해도 자식까지 INSERT된다."
+    },
+    {
+      "id": "F49",
+      "text": "자식이 부모 없이는 의미가 없고 다른 엔티티가 자식을 참조하지 않을 때만 ALL + orphanRemoval을 사용한다."
+    },
+    {
+      "id": "F50",
+      "text": "자식이 여러 부모에서 공유되거나 독립적인 생명주기를 가지면 Cascade를 쓰지 않는다."
+    },
+    {
+      "id": "F51",
+      "text": "Cascade는 연관관계 주인과 무관해서 mappedBy 쪽에 걸어도 전파되지만, 자식의 FK(item.setOrder(this))를 세팅하지 않으면 FK가 null인 채 INSERT된다."
+    },
+    {
+      "id": "F52",
+      "text": "em.remove(entity)는 엔티티를 삭제(removed) 상태로 바꿀 뿐 DELETE를 바로 보내지 않고, DELETE는 쓰기 지연 저장소에 쌓였다가 flush·커밋 시점에 나간다."
+    },
+    {
+      "id": "F53",
+      "text": "준영속 엔티티는 remove()할 수 없어서, Spring Data의 delete(entity)가 먼저 merge로 영속 상태로 만든 뒤 remove한다."
+    },
+    {
+      "id": "F54",
+      "text": "같은 flush 안에서 SQL은 INSERT → UPDATE → DELETE 순으로 나간다."
+    },
+    {
+      "id": "F55",
+      "text": "같은 unique 값을 가진 행을 지우고 새로 넣으면 INSERT가 먼저 나가 unique 위반이 날 수 있으며, 이때는 remove() 뒤에 flush()를 직접 호출한다."
+    },
+    {
+      "id": "F56",
+      "text": "FK 제약 때문에 자식 행이 부모보다 먼저 지워져야 한다."
+    },
+    {
+      "id": "F57",
+      "text": "자식이 남은 채 부모만 remove()하면 flush 때 FK 제약 위반 예외가 난다."
+    },
+    {
+      "id": "F58",
+      "text": "cascade = REMOVE이면 자식 DELETE가 먼저, 부모 DELETE가 나중에 나간다."
+    },
+    {
+      "id": "F59",
+      "text": "컬렉션에서 자식을 제거하고 orphanRemoval이 설정되어 있으면 그 자식만 DELETE된다."
+    },
+    {
+      "id": "F60",
+      "text": "DB의 ON DELETE CASCADE에 맡기면 JPA는 이를 모르므로 1차 캐시에 삭제된 자식이 남는다."
+    },
+    {
+      "id": "F61",
+      "text": "CascadeType.REMOVE·orphanRemoval은 자식을 하나씩 조회해 DELETE하므로 대량 삭제 시 성능에 주의해야 한다."
+    },
+    {
+      "id": "F62",
+      "text": "deleteById(id)는 findById 후 있으면 delete()를 호출하므로 SELECT + DELETE가 나가며, 엔티티가 없으면 Spring Data 3.0부터 조용히 무시하고 2.x는 EmptyResultDataAccessException을 던진다."
+    },
+    {
+      "id": "F63",
+      "text": "deleteAll()은 전체 조회 후 하나씩 remove()하므로 Cascade가 동작한다."
+    },
+    {
+      "id": "F64",
+      "text": "deleteAllInBatch()는 delete from 엔티티명 x를 한 번 실행하며 Cascade와 1차 캐시 갱신이 없어 자식 정리는 직접 해야 한다."
+    },
+    {
+      "id": "F65",
+      "text": "@Modifying delete는 JPQL 벌크 삭제이며 삭제 건수를 반환하고 clearAutomatically 사용이 권장된다."
+    },
+    {
+      "id": "F66",
+      "text": "merge()의 반환값이 영속 객체다."
+    },
+    {
+      "id": "F67",
+      "text": "merge()에 인자로 넘긴 객체는 준영속 상태로 남는다."
+    },
+    {
+      "id": "F68",
+      "text": "merge()는 null 필드까지 덮어쓴다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F66",
+      "F67",
+      "F68"
+    ],
+    "decisions": []
+  },
+  "note_sha": "f8dbcb48dcf12672"
+}

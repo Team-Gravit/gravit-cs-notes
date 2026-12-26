@@ -1,0 +1,505 @@
+{
+  "note": "lang-java/unit05",
+  "unit_id": 190,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "예외 계층에서 Error, Checked 예외, Unchecked 예외를 구분할 수 있다",
+      "concepts": [
+        "예외 계층",
+        "Checked 예외"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "호출자의 복구 가능 여부에 따라 Checked와 Unchecked 중 무엇을 던질지 판단할 수 있다",
+      "concepts": [
+        "Checked 예외",
+        "Unchecked 예외"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F20",
+        "F70"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "기술 예외를 도메인 Unchecked 예외로 번역하면서 cause를 보존하는 방법을 설명할 수 있다",
+      "concepts": [
+        "예외 번역",
+        "원인 체이닝"
+      ],
+      "facts": [
+        "F18",
+        "F20",
+        "F21",
+        "F22",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "오버라이딩한 메서드에 선언할 수 있는 throws를 판단할 수 있다",
+      "concepts": [
+        "오버라이딩 throws 규칙",
+        "리스코프 치환 원칙"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "예외가 비싼 이유와 제어 흐름에 쓰면 안 되는 이유를 설명할 수 있다",
+      "concepts": [
+        "예외 처리 비용",
+        "스택 트레이스"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F64"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "finally의 return이 try의 예외에 미치는 영향을 예측할 수 있다",
+      "concepts": [
+        "finally"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "try-with-resources에서 자원 해제 순서와 억제 예외의 처리를 예측할 수 있다",
+      "concepts": [
+        "try-with-resources",
+        "억제 예외"
+      ],
+      "facts": [
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F59"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "실패와 값 없음을 표현할 때 예외, null, Optional, Result 중 알맞은 방법을 비교해 고를 수 있다",
+      "concepts": [
+        "실패 표현 방식",
+        "Optional"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F64",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F36"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "Spring 선언적 트랜잭션의 기본 설정에서 던져진 예외 종류에 따라 롤백 여부를 판단할 수 있다",
+      "concepts": [
+        "트랜잭션 롤백 규칙",
+        "Checked 예외"
+      ],
+      "facts": [
+        "F49",
+        "F72",
+        "F73",
+        "F74"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "커스텀 예외 계층에 하나의 루트 Unchecked 예외를 두는 이유를 설명할 수 있다",
+      "concepts": [
+        "커스텀 예외 계층",
+        "전역 예외 처리"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F48"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "오류 코드를 반환값으로 돌려주는 방식은 호출자가 값을 검사하지 않으면 실패가 조용히 지나간다."
+    },
+    {
+      "id": "F2",
+      "text": "오류 코드를 반환값으로 돌려주는 방식은 정상 값과 오류 값이 한 반환값에 섞인다."
+    },
+    {
+      "id": "F3",
+      "text": "Java의 예외는 실패를 정상 흐름에서 분리하고 호출 스택을 따라 자동으로 전파하며, 스택 트레이스로 원인 위치를 남긴다."
+    },
+    {
+      "id": "F4",
+      "text": "Error는 Throwable의 하위이고 Exception이 아니며, 컴파일러가 검사하지 않고 잡아서 복구하지 않는다."
+    },
+    {
+      "id": "F5",
+      "text": "OutOfMemoryError, StackOverflowError, NoClassDefFoundError는 Error의 예시이다."
+    },
+    {
+      "id": "F6",
+      "text": "Checked 예외는 Exception의 하위이면서 RuntimeException의 하위가 아닌 예외이며, catch 또는 throws가 강제된다."
+    },
+    {
+      "id": "F7",
+      "text": "IOException, SQLException, InterruptedException은 Checked 예외의 예시이다."
+    },
+    {
+      "id": "F8",
+      "text": "Unchecked 예외는 RuntimeException과 그 하위이며, catch나 throws가 강제되지 않는다."
+    },
+    {
+      "id": "F9",
+      "text": "NullPointerException, IllegalArgumentException, IllegalStateException, IndexOutOfBoundsException, UnsupportedOperationException은 Unchecked 예외의 예시이다."
+    },
+    {
+      "id": "F10",
+      "text": "Exception은 애플리케이션이 처리할 수 있는 문제를 나타내고, Error는 JVM 수준의 문제이다."
+    },
+    {
+      "id": "F11",
+      "text": "Exception 아래에서 RuntimeException 가지만 Unchecked이고 나머지는 모두 Checked이다."
+    },
+    {
+      "id": "F12",
+      "text": "catch (Throwable t)로 Error까지 삼키면 안 된다."
+    },
+    {
+      "id": "F13",
+      "text": "Checked 예외는 호출자가 복구할 수 있는 상황을 위한 설계이고, Unchecked 예외는 프로그래밍 오류나 전제 조건 위반을 위한 설계이다."
+    },
+    {
+      "id": "F14",
+      "text": "Checked 예외는 모든 중간 계층 메서드 시그니처에 throws가 번지고, Unchecked 예외는 시그니처 오염 없이 상위로 전파된다."
+    },
+    {
+      "id": "F15",
+      "text": "표준 함수형 인터페이스 메서드는 throws를 선언하지 않아, 람다 안에서 Checked 예외를 쓰면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F16",
+      "text": "호출자가 받아서 다른 행동을 할 수 있으면 Checked를, 로그를 남기고 실패 응답을 주는 것뿐이면 Unchecked를 선택한다."
+    },
+    {
+      "id": "F17",
+      "text": "Spring, Hibernate 같은 프레임워크는 Unchecked 예외 계층을 채택한다."
+    },
+    {
+      "id": "F18",
+      "text": "Spring은 SQLException 같은 Checked 예외를 Unchecked인 DataAccessException 계층으로 번역해 던진다."
+    },
+    {
+      "id": "F19",
+      "text": "람다 안에서 Checked 예외를 만나면 UncheckedIOException 같은 Unchecked 예외로 감싸 던지는 것이 기본이다."
+    },
+    {
+      "id": "F20",
+      "text": "Checked 예외가 시그니처를 타고 서비스 계층까지 올라가면 서비스 계층이 JDBC에 종속된다."
+    },
+    {
+      "id": "F21",
+      "text": "하위 기술 예외를 도메인 Unchecked 예외로 번역할 때 원인(cause)을 함께 넘겨 보존한다."
+    },
+    {
+      "id": "F22",
+      "text": "cause를 넘기면 출력된 트레이스에 원래 예외가 Caused by:로 이어 붙고, cause를 빼면 SQLException이 어디서 났는지 사라진다."
+    },
+    {
+      "id": "F23",
+      "text": "재정의하는 메서드는 부모 메서드가 선언한 Checked 예외의 같은 타입이나 하위 타입만 던질 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "재정의 메서드가 아무 예외도 선언하지 않는 것은 항상 허용되고, Unchecked 예외에는 제한이 없다."
+    },
+    {
+      "id": "F25",
+      "text": "부모가 throws IOException인 메서드를 자식이 throws Exception으로 재정의하면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F26",
+      "text": "호출자는 컴파일 시점 타입의 시그니처만 보고 예외를 처리하므로, 자식이 더 넓은 Checked 예외를 던지면 처리되지 않은 Checked 예외가 새어 나온다."
+    },
+    {
+      "id": "F27",
+      "text": "던지는 예외 종류도 메서드 계약의 일부라서, 하위 타입이 이를 넓히면 리스코프 치환 원칙을 위반한다."
+    },
+    {
+      "id": "F28",
+      "text": "재정의 메서드가 예외를 더 좁히거나 아예 던지지 않는 것은 부모 계약 안에 들어가므로 허용된다."
+    },
+    {
+      "id": "F29",
+      "text": "Unchecked 예외는 호출자가 처리를 약속하지 않으므로 메서드 계약에 들어가지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "예외는 던질 때보다 만들 때 비싸다."
+    },
+    {
+      "id": "F31",
+      "text": "예외 생성자가 fillInStackTrace()를 호출해 현재 스레드의 스택 프레임 정보를 기록하므로 생성 비용이 든다."
+    },
+    {
+      "id": "F32",
+      "text": "예외를 throw하면 스택을 거슬러 올라가며 프레임마다 예외 테이블을 조회해 맞는 catch를 찾고, 지나는 프레임의 finally를 실행한다."
+    },
+    {
+      "id": "F33",
+      "text": "정상 경로에서는 try 진입에 별도 비용이 없는데, 처리 위치가 예외 테이블에 기록되어 예외가 던져질 때만 조회하기 때문이다."
+    },
+    {
+      "id": "F34",
+      "text": "HotSpot은 JVM이 직접 던지는 NullPointerException, ArrayIndexOutOfBoundsException이 JIT 컴파일된 코드(C2)에서 자주 반복되면 스택 트레이스 없는 미리 만들어 둔 예외 객체로 바꿔 던진다(OmitStackTraceInFastThrow, 기본 켜짐)."
+    },
+    {
+      "id": "F35",
+      "text": "-XX:-OmitStackTraceInFastThrow로 OmitStackTraceInFastThrow를 끌 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "존재 여부 확인에 예외를 쓰는 것은 안티패턴이며, Optional이나 boolean을 반환하는 API로 개선한다."
+    },
+    {
+      "id": "F37",
+      "text": "반복 종료를 ArrayIndexOutOfBoundsException으로 처리하거나 숫자 여부를 Integer.parseInt 예외로 판별하는 것도 같은 안티패턴이다."
+    },
+    {
+      "id": "F38",
+      "text": "정말 필요한 경우 fillInStackTrace()를 재정의해 this를 반환하거나 Throwable의 4개 인자 생성자에 writableStackTrace=false를 넘겨 스택 캡처를 끈다."
+    },
+    {
+      "id": "F39",
+      "text": "스택이 없으면 원인 추적이 불가능하므로 진짜 오류에는 스택 캡처 끄기를 적용하지 않는다."
+    },
+    {
+      "id": "F40",
+      "text": "\"예외가 느리니 쓰지 말라\"가 아니라 \"예외적인 상황에만 쓰라\"는 뜻이다."
+    },
+    {
+      "id": "F41",
+      "text": "커스텀 예외 계층은 하나의 루트 Unchecked 예외를 두고 그 아래를 원인별로 나눈다."
+    },
+    {
+      "id": "F42",
+      "text": "루트 예외가 있으면 전역 처리기에서 \"우리 예외\"와 \"예상 못 한 예외\"를 한 번에 구분하고, 루트가 들고 있는 에러 코드와 HTTP 상태로 응답을 만든다."
+    },
+    {
+      "id": "F43",
+      "text": "설계 원칙: 서비스 계층이 SQLException을 노출하지 않도록 하위 예외를 상위 개념으로 번역한다."
+    },
+    {
+      "id": "F44",
+      "text": "설계 원칙: 번역할 때 cause를 넘겨 원래 스택 트레이스를 보존한다."
+    },
+    {
+      "id": "F45",
+      "text": "설계 원칙: 예외 메시지에 어떤 값으로 무엇을 하다 실패했는지(id=42) 진단 정보를 포함한다."
+    },
+    {
+      "id": "F46",
+      "text": "빈 catch, 또는 로그만 남기고 정상 진행하는 예외 삼키기는 장애를 숨기고 트랜잭션도 어긋나게 한다."
+    },
+    {
+      "id": "F47",
+      "text": "인자 오류는 IllegalArgumentException, 상태 오류는 IllegalStateException 같은 표준 예외를 재사용한다."
+    },
+    {
+      "id": "F48",
+      "text": "컨트롤러마다 try-catch를 두지 않고 전역 처리기로 일괄 응답 변환한다."
+    },
+    {
+      "id": "F49",
+      "text": "도메인 예외를 Unchecked로 통일하는 이유에는 시그니처 오염 회피 외에 트랜잭션 롤백 기본 규칙과 맞추려는 이유가 있다."
+    },
+    {
+      "id": "F50",
+      "text": "finally가 return 같은 급작스러운 종료로 끝나면 try 문 전체가 그 이유로 종료되고 try에서 던진 예외는 버려진다."
+    },
+    {
+      "id": "F51",
+      "text": "try에서 예외를 던지고 finally에서 return 1을 하는 메서드는 1을 반환하고 예외는 어디에도 나타나지 않는다."
+    },
+    {
+      "id": "F52",
+      "text": "javac는 finally의 return 패턴을 -Xlint:finally를 켜야만 경고하며 기본으로는 조용하다."
+    },
+    {
+      "id": "F53",
+      "text": "finally에서는 return, throw를 쓰지 않는다."
+    },
+    {
+      "id": "F54",
+      "text": "Java 7부터 AutoCloseable 자원을 try (...)에 선언하면 블록이 끝날 때 자동으로 close()가 호출된다."
+    },
+    {
+      "id": "F55",
+      "text": "try-with-resources는 자원을 선언의 역순으로 닫는다."
+    },
+    {
+      "id": "F56",
+      "text": "try-with-resources에서 본문 예외가 있는 상태에서 close()가 던진 예외는 본문 예외에 억제 예외(suppressed)로 붙는다."
+    },
+    {
+      "id": "F57",
+      "text": "try-finally에서 finally의 close() 예외는 try의 예외를 덮어쓴다."
+    },
+    {
+      "id": "F58",
+      "text": "Java 9+는 try-with-resources에서 이미 선언된 effectively final 변수도 사용할 수 있다."
+    },
+    {
+      "id": "F59",
+      "text": "자원 a, b를 열고 본문과 두 close()가 모두 예외를 던지면, 순서는 open a, open b, 본문 예외, close b, close a이고 잡힌 예외는 본문이며 getSuppressed()는 close-b, close-a이다."
+    },
+    {
+      "id": "F60",
+      "text": "멀티 캐치(catch (IOException | SQLException e))의 e는 암묵적으로 final이다."
+    },
+    {
+      "id": "F61",
+      "text": "InterruptedException을 잡았다면 Thread.currentThread().interrupt()로 인터럽트 상태를 복원한다."
+    },
+    {
+      "id": "F62",
+      "text": "catch는 구체적인 타입부터 나열해야 하며, 상위 타입을 먼저 쓰면 아래 catch는 도달 불가능해 컴파일 오류가 난다."
+    },
+    {
+      "id": "F63",
+      "text": "catch (Exception e)는 전역 처리기 같은 마지막 방어선에서만 쓴다."
+    },
+    {
+      "id": "F64",
+      "text": "예외는 호출자가 정상 경로에서 기대하지 않는 실패(장애, 전제 위반)에 쓰며, 흔한 분기에 쓰면 비용과 가독성 문제가 생긴다."
+    },
+    {
+      "id": "F65",
+      "text": "null은 클래스 내부나 관례가 굳은 API(Map.get)에 쓰며, 호출자가 검사를 빠뜨리면 NPE가 나고 의미가 불분명하다."
+    },
+    {
+      "id": "F66",
+      "text": "Optional은 반환값이 없는 것이 정상인 조회의 반환 타입에 쓰며, 실패 이유는 담을 수 없다."
+    },
+    {
+      "id": "F67",
+      "text": "Result 타입은 실패가 흔하고 이유를 값으로 돌려줘야 할 때 쓰며, 표준 라이브러리에 없어 직접 정의해야 한다."
+    },
+    {
+      "id": "F68",
+      "text": "실패 표현 선택 질문 ①: 실패가 정상 흐름의 일부가 아니면 예외를 쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "실패 표현 선택 질문 ②: 실패 이유를 호출자가 알아야 하면 Result, 아니면 Optional을 쓴다."
+    },
+    {
+      "id": "F70",
+      "text": "실패 표현 선택 질문 ③: 호출자가 복구할 수 있으면 Checked, 아니면 Unchecked 예외를 쓴다."
+    },
+    {
+      "id": "F71",
+      "text": "Result는 sealed interface와 record로 직접 만들 수 있다."
+    },
+    {
+      "id": "F72",
+      "text": "Spring 선언적 트랜잭션은 기본 설정에서 RuntimeException과 Error일 때만 롤백 표시를 한다."
+    },
+    {
+      "id": "F73",
+      "text": "Spring 선언적 트랜잭션은 기본 설정에서 Checked 예외가 발생하면 롤백하지 않고 커밋한다."
+    },
+    {
+      "id": "F74",
+      "text": "도메인 예외를 처음부터 RuntimeException 하위로 두면 트랜잭션 기본 규칙과 일치해 일부 변경만 커밋되는 일을 피할 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O3"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "노트가 트랜잭션과의 관계를 유닛 범위로 명시하고 7절에서 기본 롤백 규칙을 직접 설명하며, 롤백 여부 판단은 O3의 예외 번역과 문제 유형이 달라 새 목표로 분리하고 관련 사실을 O3에서 옮긴다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "예외 계층 설계는 노트가 밝힌 유닛 범위이고, 루트 Unchecked 예외를 두는 이유(4-1절)는 그 본론인데 이를 확인할 목표가 없다."
+      }
+    ]
+  },
+  "note_sha": "85fe0e98b3597e6f"
+}

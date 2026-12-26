@@ -1,0 +1,436 @@
+{
+  "note": "lang-typescript/unit02",
+  "unit_id": 206,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "any·unknown 대신 제네릭을 써야 하는 이유를 입력과 출력 타입 관계의 보존 측면에서 설명할 수 있다.",
+      "concepts": [
+        "제네릭",
+        "타입 관계 보존"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F7"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "extends 제약이 필요한 상황을 판단하고, 필요한 최소 구조로 제약을 작성할 수 있다.",
+      "concepts": [
+        "제네릭 제약",
+        "extends"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F65",
+        "F66"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "keyof와 인덱스 접근 타입을 조합한 함수 시그니처에서 허용되는 키와 반환 타입을 예측할 수 있다.",
+      "concepts": [
+        "keyof",
+        "인덱스 접근 타입"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "분산 조건부 타입에 유니온을 넣었을 때의 결과 타입을 예측할 수 있다.",
+      "concepts": [
+        "조건부 타입",
+        "분산 조건부 타입"
+      ],
+      "facts": [
+        "F24",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "infer를 사용한 조건부 타입이 추출하는 부분 타입을 예측할 수 있다.",
+      "concepts": [
+        "infer",
+        "조건부 타입"
+      ],
+      "facts": [
+        "F33",
+        "F34",
+        "F35"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "타입 매개변수를 클래스·인터페이스에 둘지 메서드에 둘지 판단할 수 있다.",
+      "concepts": [
+        "제네릭 클래스",
+        "타입 매개변수 위치"
+      ],
+      "facts": [
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F45"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "new T()를 쓸 수 없는 이유와 생성자 시그니처·팩토리 함수 대안의 차이를 설명할 수 있다.",
+      "concepts": [
+        "타입 소거",
+        "팩토리 함수"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "res.json() as T 형태의 fetch 함수가 위험한 이유를 설명하고 파서 인수로 안전하게 바꿀 수 있다.",
+      "concepts": [
+        "타입 단언",
+        "런타임 검증"
+      ],
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "제네릭은 타입을 매개변수로 받아 여러 타입에서 동작하되 타입 정보는 잃지 않는 코드를 만드는 도구다."
+    },
+    {
+      "id": "F2",
+      "text": "any를 쓰면 들어간 타입과 나오는 타입의 관계가 끊긴다."
+    },
+    {
+      "id": "F3",
+      "text": "firstAny(arr: any[]): any의 반환값 a는 any 타입이라 이후 오타나 잘못된 호출을 잡지 못한다."
+    },
+    {
+      "id": "F4",
+      "text": "first<T>(arr: T[]): T | undefined에서 first([1, 2, 3])의 결과는 number | undefined로 추론된다."
+    },
+    {
+      "id": "F5",
+      "text": "T는 호출 시점에 인수로부터 추론되므로 first<number>(...)처럼 명시할 필요가 거의 없다."
+    },
+    {
+      "id": "F6",
+      "text": "제네릭은 함수뿐 아니라 인터페이스·타입 별칭·클래스에도 적용된다."
+    },
+    {
+      "id": "F7",
+      "text": "unknown은 안전하지만 반환값을 매번 좁혀야 하고, any는 검사를 아예 포기한다."
+    },
+    {
+      "id": "F8",
+      "text": "제약이 없는 타입 매개변수 T는 어떤 타입이든 될 수 있는 값으로 취급되어 value.length 같은 멤버 접근이 오류가 된다."
+    },
+    {
+      "id": "F9",
+      "text": "T extends X는 T가 최소한 X의 구조를 갖는다는 약속이다."
+    },
+    {
+      "id": "F10",
+      "text": "logLengthSafe<T extends { length: number }>는 문자열과 배열은 허용하고 number(42)는 오류로 막는다."
+    },
+    {
+      "id": "F11",
+      "text": "제약은 구조적 타이핑으로 판단되므로 { length: number }만 만족하면 어떤 타입이든 통과한다."
+    },
+    {
+      "id": "F12",
+      "text": "본문 안에서 T는 제약 타입의 멤버만 쓸 수 있지만, 반환 타입을 T로 두면 호출부에서 원래 타입이 그대로 유지된다."
+    },
+    {
+      "id": "F13",
+      "text": "제약과 반환을 모두 X로 두면 제네릭의 의미가 없으므로 매개변수 타입을 X로 선언하면 된다."
+    },
+    {
+      "id": "F14",
+      "text": "<T extends object>는 원시값을 제외하고 객체·배열·함수는 통과시킨다."
+    },
+    {
+      "id": "F15",
+      "text": "<T = string>의 기본값은 제약이 아니며, 타입 인수를 생략했거나 추론 후보가 없을 때 쓰인다."
+    },
+    {
+      "id": "F16",
+      "text": "기본값은 제약이 있으면 그 제약을 만족해야 한다."
+    },
+    {
+      "id": "F17",
+      "text": "기본값이 있는 타입 매개변수 뒤에는 필수 타입 매개변수를 둘 수 없다(<T = string, U>는 오류)."
+    },
+    {
+      "id": "F18",
+      "text": "keyof T는 객체 타입 T의 프로퍼티 이름들의 유니온을 만든다."
+    },
+    {
+      "id": "F19",
+      "text": "T[K](인덱스 접근 타입)는 그 키에 해당하는 프로퍼티의 타입을 꺼낸다."
+    },
+    {
+      "id": "F20",
+      "text": "getProp<T, K extends keyof T>(obj: T, key: K): T[K]에서 K는 T의 키 중 하나여야 하고 반환 타입은 그 키의 값 타입이다."
+    },
+    {
+      "id": "F21",
+      "text": "getProp(user, \"age\")처럼 keyof User에 없는 키는 호출 시점에 오류가 난다."
+    },
+    {
+      "id": "F22",
+      "text": "인덱스 시그니처 [key: string]: T를 가진 타입에서 keyof는 string | number가 된다."
+    },
+    {
+      "id": "F23",
+      "text": "문자열 키만 필요하면 keyof T & string으로 교차시킨다."
+    },
+    {
+      "id": "F24",
+      "text": "조건부 타입 T extends U ? X : Y는 T가 U에 대입 가능하면 X, 아니면 Y로 평가되는 타입 수준의 삼항 연산자다."
+    },
+    {
+      "id": "F25",
+      "text": "IsString<\"hello\">는 \"yes\", IsString<number>는 \"no\"가 된다."
+    },
+    {
+      "id": "F26",
+      "text": "검사 대상 T가 단독 타입 매개변수이고 유니온이 들어오면 조건부 타입은 유니온의 각 멤버에 개별 적용된 뒤 결과가 유니온으로 합쳐진다."
+    },
+    {
+      "id": "F27",
+      "text": "내장 Exclude·Extract는 분산 조건부 타입의 성질로 구현되어 있다."
+    },
+    {
+      "id": "F28",
+      "text": "ToArray<string | number>는 string[] | number[]로 분산된다."
+    },
+    {
+      "id": "F29",
+      "text": "[T] extends [unknown]처럼 튜플로 감싸면 분산되지 않아 ToArrayNonDist<string | number>는 (string | number)[]가 된다."
+    },
+    {
+      "id": "F30",
+      "text": "MyExclude<\"a\" | \"b\" | \"c\", \"a\">는 \"b\" | \"c\"이며, never는 유니온에서 사라진다."
+    },
+    {
+      "id": "F31",
+      "text": "분산 조건부 타입에 never가 들어오면 결과도 never가 된다."
+    },
+    {
+      "id": "F32",
+      "text": "IsNever<T> = T extends never ? true : false에서 IsNever<never>는 true가 아니라 never가 되고(IsNever<string>은 false), [T] extends [never]로 감싸 써야 의도대로 동작한다."
+    },
+    {
+      "id": "F33",
+      "text": "조건부 타입의 extends 절에서 infer R을 쓰면 매칭되는 위치의 타입을 변수 R로 잡아낼 수 있다."
+    },
+    {
+      "id": "F34",
+      "text": "MyReturnType<typeof fetchUser>는 함수의 반환 타입 { id: number; name: string }이 된다."
+    },
+    {
+      "id": "F35",
+      "text": "ElementOf<T> = T extends (infer E)[] ? E : T에서 string[]은 string, number는 배열이 아니므로 number 그대로다."
+    },
+    {
+      "id": "F36",
+      "text": "함수 제네릭은 호출마다 T가 정해지고, 클래스·인터페이스 제네릭은 인스턴스 하나가 같은 T를 끝까지 공유한다."
+    },
+    {
+      "id": "F37",
+      "text": "여러 멤버가 같은 T를 공유해야 하면 클래스·인터페이스에 T를 두고, 한 호출 안에서만 입력과 출력을 이으면 메서드에 둔다."
+    },
+    {
+      "id": "F38",
+      "text": "시그니처에 T가 한 번만 등장하거나 아무것도 잇지 않으면 타입 매개변수를 두지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "Repository의 메서드마다 findById<T>(id): Promise<T>처럼 T를 새로 두면 T가 반환에만 나와 호출자의 주장이 되므로, 엔티티 타입은 클래스에 한 번 고정하는 쪽이 안전하다."
+    },
+    {
+      "id": "F40",
+      "text": "static 멤버는 클래스의 T를 쓸 수 없어 필요하면 자기 타입 매개변수를 따로 둔다."
+    },
+    {
+      "id": "F41",
+      "text": "T는 타입일 뿐 값이 아니고 타입은 컴파일 후 지워지므로 런타임에 T에 해당하는 값이 없어 new T()를 쓸 수 없다."
+    },
+    {
+      "id": "F42",
+      "text": "인스턴스가 필요하면 생성자 시그니처(new () => T)나 팩토리 함수(() => T)로 생성 방법을 값으로 받는다."
+    },
+    {
+      "id": "F43",
+      "text": "생성자 시그니처 방식은 클래스 이름만 넘기면 T가 추론되지만, 생성자 매개변수 모양이 고정되고 클래스만 가능하다."
+    },
+    {
+      "id": "F44",
+      "text": "팩토리 함수 방식은 인수·초기화가 자유롭고 클래스가 아니어도 되지만, 호출부마다 생성 코드를 직접 작성해야 한다."
+    },
+    {
+      "id": "F45",
+      "text": "서버 응답 형태가 고정이고 data만 달라지면 ApiResponse<T>처럼 래퍼에 T를 둔다."
+    },
+    {
+      "id": "F46",
+      "text": "fetchJsonUnsafe<T>(url): Promise<T>는 T가 반환에만 등장해 호출자가 User라고 믿겠다고 선언할 뿐이며, 컴파일러는 <User>를 그대로 믿는다."
+    },
+    {
+      "id": "F47",
+      "text": "타입 단언 as T는 런타임 검사를 추가하지 않고 컴파일러에게 하는 약속일 뿐이다."
+    },
+    {
+      "id": "F48",
+      "text": "서버가 필드를 빼먹거나 타입을 바꿔도 fetch 지점에서는 오류가 없고, fetch에서 멀리 떨어진 곳에서 TypeError로 드러난다."
+    },
+    {
+      "id": "F49",
+      "text": "id가 문자열로 와도 예외 없이 잘못된 값이 저장·표시될 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "반환에만 쓰이는 T를 두지 않고 unknown을 반환하는 것이 기본 대안이다."
+    },
+    {
+      "id": "F51",
+      "text": "검증하는 파서를 인수로 넘기면(fetchJson<T>(url, parse: (raw: unknown) => T)) T가 파서의 반환과 fetchJson의 반환 두 곳을 잇는다."
+    },
+    {
+      "id": "F52",
+      "text": "파서를 넘기면 <User> 없이 T = User로 추론되고, 검증 실패가 fetch 지점에서 즉시 예외로 드러난다."
+    },
+    {
+      "id": "F53",
+      "text": "제네릭 타입 간 대입 가능 여부는 T가 타입 안에서 어디에 쓰이는가로 정해진다."
+    },
+    {
+      "id": "F54",
+      "text": "T가 출력에만 쓰이면 공변이라 Getter<Dog>를 Getter<Animal>에 대입할 수 있다."
+    },
+    {
+      "id": "F55",
+      "text": "T가 입력에만 쓰이면 반공변이라 Setter<Animal>을 Setter<Dog>에 대입할 수 있고 반대는 오류다."
+    },
+    {
+      "id": "F56",
+      "text": "T가 입력과 출력 모두에 쓰이면 불변이라 T가 같을 때만 대입된다."
+    },
+    {
+      "id": "F57",
+      "text": "함수 타입의 매개변수가 반공변으로 검사되는 것은 strictFunctionTypes가 켜져 있을 때다."
+    },
+    {
+      "id": "F58",
+      "text": "Array<T>는 T를 push(입력)와 pop(출력) 모두에 쓰므로 원칙대로면 불변이어야 한다."
+    },
+    {
+      "id": "F59",
+      "text": "TypeScript는 메서드 표기의 매개변수를 반공변 검사에서 제외하므로 Array<Dog>가 Array<Animal>에 대입된다."
+    },
+    {
+      "id": "F60",
+      "text": "Dog[]를 Animal[]에 대입한 뒤 Cat을 push하면 컴파일은 통과하지만 dogs[1].bark() 호출 시 런타임 TypeError가 난다."
+    },
+    {
+      "id": "F61",
+      "text": "T를 읽기에만 쓰는 ReadonlyArray<T>는 출력에만 쓰이므로 공변이 안전하다."
+    },
+    {
+      "id": "F62",
+      "text": "TypeScript 4.7부터 변성 주석 in/out을 직접 적을 수 있고, 실제 사용과 어긋나면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F63",
+      "text": "타입 매개변수는 시그니처 안의 두 곳 이상을 연결할 때만 가치가 있다."
+    },
+    {
+      "id": "F64",
+      "text": "<T>(x: T): void처럼 T가 한 번만 등장하면 제네릭을 제거하고 제약 타입·unknown·구체 타입으로 선언한다."
+    },
+    {
+      "id": "F65",
+      "text": "<T extends User>(u: T): User처럼 제약과 반환이 같은 타입이면 제네릭 의미가 없으므로 반환을 T로 돌려 호출부 타입을 보존한다."
+    },
+    {
+      "id": "F66",
+      "text": "제약 없이 멤버에 접근해야 하면 필요한 최소 구조만 제약한다(T extends { length: number })."
+    },
+    {
+      "id": "F67",
+      "text": "TypeScript 5.0+의 const 타입 매개변수 <const T>는 리터럴 타입이 string[]으로 넓혀지는 것을 막아 readonly 튜플 리터럴로 추론하게 한다."
+    },
+    {
+      "id": "F68",
+      "text": "const 타입 매개변수는 호출에 직접 쓴 리터럴 표현식에만 작용하며, 미리 만든 const arr 변수를 넘기면 string[] 그대로다."
+    },
+    {
+      "id": "F69",
+      "text": "제약이 string[]처럼 가변 배열이면 readonly 후보가 맞지 않아 제약으로 되돌아가므로 readonly string[]로 써야 한다."
+    },
+    {
+      "id": "F70",
+      "text": "TypeScript 5.4+의 NoInfer<C>는 보조 인수(defaultColor 등)가 타입 매개변수 추론의 후보가 되는 것을 막는다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "b22cc2f2f0043c5a",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-23",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F32"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
+}

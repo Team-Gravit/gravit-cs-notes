@@ -1,0 +1,444 @@
+{
+  "note": "be-django/unit07",
+  "unit_id": 138,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "여러 오류가 섞인 입력이 들어왔을 때 is_valid()의 단계별 실행 순서에 따라 응답에 어떤 오류가 나올지 예측할 수 있다.",
+      "concepts": [
+        "Serializer 검증 흐름"
+      ],
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F73",
+        "F21"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "PUT과 PATCH 요청에서 required 누락, default 적용, validate()의 attrs가 어떻게 달라지는지 설명할 수 있다.",
+      "concepts": [
+        "PUT과 PATCH",
+        "partial 검증"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F20",
+        "F12",
+        "F31"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "클라이언트가 바꾸면 안 되는 값(소유자·생성일 등)을 read_only와 save(**kwargs)로 처리하는 방법을 상황에 맞게 골라 판단할 수 있다.",
+      "concepts": [
+        "read_only 필드",
+        "save() 값 주입"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F31",
+        "F32",
+        "F33",
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "입력 오류와 저장 시점 DB 상태에 의존하는 비즈니스 규칙 위반을 구분해, 각각 시리얼라이저 400과 서비스의 APIException(409 등)으로 처리해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "검증 오류와 비즈니스 규칙 위반",
+        "APIException"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F36"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "raise_exception=True와 EXCEPTION_HANDLER로 에러 응답 포맷을 한 곳에 모으는 이유를 설명할 수 있다.",
+      "concepts": [
+        "DRF 예외 처리",
+        "에러 응답 포맷"
+      ],
+      "facts": [
+        "F34",
+        "F35",
+        "F37",
+        "F38",
+        "F39",
+        "F36"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "ModelSerializer가 자동으로 해주지 않는 것(Model.clean() 호출, 중첩 쓰기, depth 쓰기)과 그 이유를 설명할 수 있다.",
+      "concepts": [
+        "ModelSerializer 한계",
+        "중첩 쓰기"
+      ],
+      "facts": [
+        "F45",
+        "F48",
+        "F49",
+        "F55",
+        "F50",
+        "F51",
+        "F52",
+        "F56",
+        "F57"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "직렬화 단계에서 N+1이 생기는 필드를 찾고, 뷰의 get_queryset()에서 해결해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "직렬화 N+1",
+        "select_related"
+      ],
+      "facts": [
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F53"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "상황에 따라 Serializer와 ModelSerializer, 서비스 함수 분리를 비교해 고를 수 있다.",
+      "concepts": [
+        "Serializer와 ModelSerializer 선택",
+        "서비스 계층 분리"
+      ],
+      "facts": [
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F72",
+        "F58",
+        "F45",
+        "F50"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "출력(직렬화) 시에는 필드마다 to_representation()이 사용된다."
+    },
+    {
+      "id": "F2",
+      "text": "입력 검증 시에는 필드마다 to_internal_value()가 사용된다."
+    },
+    {
+      "id": "F3",
+      "text": "Serializer(instance)는 출력용이다."
+    },
+    {
+      "id": "F4",
+      "text": "Serializer(data=request.data)는 입력용이다."
+    },
+    {
+      "id": "F5",
+      "text": "instance와 data를 둘 다 넘기면 수정(update)용이다."
+    },
+    {
+      "id": "F6",
+      "text": "data=로 만든 시리얼라이저에서 is_valid() 전에 .data를 읽으면 AssertionError가 난다."
+    },
+    {
+      "id": "F7",
+      "text": "검증 전의 원본 입력은 .initial_data로 읽는다."
+    },
+    {
+      "id": "F8",
+      "text": "context={\"request\": request}로 뷰의 요청 정보를 시리얼라이저에 넘길 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "is_valid()는 내부에서 run_validation(data)를 호출한다."
+    },
+    {
+      "id": "F10",
+      "text": "검증은 필드 단위 → 시리얼라이저 단위 순서로 진행된다."
+    },
+    {
+      "id": "F11",
+      "text": "앞 단계에서 오류가 나면 뒤 단계는 실행되지 않는다."
+    },
+    {
+      "id": "F12",
+      "text": "validate()는 모든 필드가 통과해 타입 변환까지 끝난 값을 받는다는 전제로 쓰이며, 필드 검증이 실패한 상태로 호출하면 attrs[\"ends_at\"]가 없어 KeyError가 날 수 있다."
+    },
+    {
+      "id": "F13",
+      "text": "같은 단계 안에서는 필드별 오류를 모아 한 번에 돌려준다."
+    },
+    {
+      "id": "F14",
+      "text": "capacity=0과 시간 역전이 동시에 들어오면 validate_capacity가 실패해 validate()는 실행되지 않고 capacity 오류만 응답에 나온다."
+    },
+    {
+      "id": "F15",
+      "text": "capacity=5와 시간 역전이 들어오면 필드 훅은 통과하고 validate()가 실패해 ends_at 오류가 응답에 나온다."
+    },
+    {
+      "id": "F16",
+      "text": "validate_<필드명>은 변환된 값을 받는다."
+    },
+    {
+      "id": "F17",
+      "text": "validate_<필드명>은 값을 반환해야 하며, 반환을 빼먹으면 validated_data에 None이 들어간다."
+    },
+    {
+      "id": "F18",
+      "text": "validate()의 attrs는 DRF 3.15 이전에는 OrderedDict, 3.15.0부터는 일반 dict이다."
+    },
+    {
+      "id": "F19",
+      "text": "validate()에서 특정 필드에 오류를 붙이려면 {\"필드명\": \"메시지\"} 형태로 ValidationError를 던진다."
+    },
+    {
+      "id": "F20",
+      "text": "partial=True면 attrs에 보낸 키만 있으므로 attrs.get()을 쓰거나 self.instance 값과 합쳐 판단해야 한다."
+    },
+    {
+      "id": "F21",
+      "text": "필드 오류와 교차 검증 오류를 한 번에 모두 보여 달라는 요구는 DRF 기본 흐름과 맞지 않는다."
+    },
+    {
+      "id": "F22",
+      "text": "save()는 self.instance 유무에 따라 create(validated_data) 또는 update(instance, validated_data)를 호출한다."
+    },
+    {
+      "id": "F23",
+      "text": "save(**kwargs)로 넘긴 값은 검증을 거치지 않고 validated_data에 합쳐진다."
+    },
+    {
+      "id": "F24",
+      "text": "save(**kwargs)는 요청자·서버 시각처럼 클라이언트가 정해선 안 되는 값을 주입하는 표준 방법이다."
+    },
+    {
+      "id": "F25",
+      "text": "PUT은 partial=False, PATCH는 partial=True로 갈린다."
+    },
+    {
+      "id": "F26",
+      "text": "PUT에서는 required 필드가 누락되면 400(\"필수 항목\")이 난다."
+    },
+    {
+      "id": "F27",
+      "text": "PATCH에서는 required 필드가 누락돼도 건너뛰며(SkipField) 검사하지 않는다."
+    },
+    {
+      "id": "F28",
+      "text": "PUT에서는 누락된 필드에 default가 적용된다."
+    },
+    {
+      "id": "F29",
+      "text": "PATCH에서는 default가 적용되지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "PUT의 validate() attrs에는 모든 필드가 있고, PATCH의 attrs에는 보낸 필드만 있다."
+    },
+    {
+      "id": "F31",
+      "text": "read_only 필드는 입력 파싱 대상에서 빠지므로 PUT·PATCH 어느 쪽에서든 오류 없이 조용히 무시된다."
+    },
+    {
+      "id": "F32",
+      "text": "모델에서 editable=False인 필드와 AutoField는 ModelSerializer가 자동으로 읽기 전용으로 만든다."
+    },
+    {
+      "id": "F33",
+      "text": "read_only 필드를 무시하지 않고 400으로 거절하려면 validate()에서 self.initial_data의 키를 확인한다."
+    },
+    {
+      "id": "F34",
+      "text": "검증이 실패하면 is_valid(raise_exception=True)가 ValidationError를 던지고 DRF 예외 핸들러가 400 응답으로 바꾼다."
+    },
+    {
+      "id": "F35",
+      "text": "오류 응답 본문은 필드 이름을 키로, 메시지 리스트를 값으로 한다."
+    },
+    {
+      "id": "F36",
+      "text": "validate()에서 문자열로 던진 오류처럼 특정 필드에 속하지 않는 오류는 non_field_errors 키에 담긴다."
+    },
+    {
+      "id": "F37",
+      "text": "serializer.errors를 직접 확인해 분기하면 뷰마다 Response(errors, 400)를 반복하게 되고 형식이 어긋나기 쉬우며, raise_exception=True는 실패 처리를 예외 핸들러 한 곳으로 모은다."
+    },
+    {
+      "id": "F38",
+      "text": "직접 분기가 맞는 경우는 목록 일괄 등록처럼 일부 실패를 허용하거나 400이 아닌 처리가 필요할 때다."
+    },
+    {
+      "id": "F39",
+      "text": "서비스 전체의 에러 형식은 EXCEPTION_HANDLER 설정에 (exc, context)를 받아 Response를 돌려주는 핸들러를 지정해 한 번에 맞춘다."
+    },
+    {
+      "id": "F40",
+      "text": "입력 자체가 틀린 경우(타입·범위·필드 간 모순)는 시리얼라이저가 400으로 막는다."
+    },
+    {
+      "id": "F41",
+      "text": "재고 부족처럼 저장 시점의 DB 상태에 따라 달라지는 규칙은 시리얼라이저에서 확인해도 그 뒤 다른 요청이 재고를 가져갈 수 있어 보장되지 않는다."
+    },
+    {
+      "id": "F42",
+      "text": "저장 시점 DB 상태에 의존하는 규칙은 서비스 함수 안에서 판단하고 APIException 서브클래스로 구분해 던진다."
+    },
+    {
+      "id": "F43",
+      "text": "APIException 서브클래스에서 status_code = 409와 default_code(예: out_of_stock)를 지정할 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "클라이언트는 400은 입력을 고쳐 다시 보내기로, 409와 code는 상태가 바뀌었으니 화면을 새로고침하기로 나눠 처리할 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "ModelSerializer는 모델 필드로부터 시리얼라이저 필드·검증기·create/update를 자동 생성한다."
+    },
+    {
+      "id": "F46",
+      "text": "unique=True는 UniqueValidator로 매핑되며 필드당 exists() 쿼리를 1회 낸다."
+    },
+    {
+      "id": "F47",
+      "text": "unique_together·UniqueConstraint는 UniqueTogetherValidator로 매핑된다."
+    },
+    {
+      "id": "F48",
+      "text": "ModelSerializer는 Model.clean()을 호출하지 않으므로 모델 검증 로직이 API 경로에서 우회된다."
+    },
+    {
+      "id": "F49",
+      "text": "Model.clean()을 호출하지 않는 것은 DRF 3.0에서 모델 인스턴스의 full_clean() 대신 시리얼라이저에서 명시적으로 검증하는 방식으로 바꿨기 때문이다."
+    },
+    {
+      "id": "F50",
+      "text": "ModelSerializer는 중첩 관계 쓰기를 지원하지 않아 직접 구현해야 한다."
+    },
+    {
+      "id": "F51",
+      "text": "기본 create()/update()는 중첩 필드가 있으면 AssertionError를 내는데, 부모를 먼저 저장해야 자식에 FK를 채울 수 있고 수정 시 기존 자식의 삭제·수정·추가 정책을 DRF가 추측할 수 없기 때문이다."
+    },
+    {
+      "id": "F52",
+      "text": "depth 옵션으로 만든 중첩은 읽기 전용이다."
+    },
+    {
+      "id": "F53",
+      "text": "depth 옵션은 관계마다 객체를 꺼내므로 N+1을 유발하기 쉽다."
+    },
+    {
+      "id": "F54",
+      "text": "fields = \"__all__\"은 모델에 새 필드가 생기면 자동으로 노출되는 보안 위험이 있다."
+    },
+    {
+      "id": "F55",
+      "text": "모델에 clean() 검증을 두었더라도 안심할 수 없으며, 시리얼라이저에 검증을 두거나 validate()에서 모델 인스턴스를 만들어 clean()/full_clean()을 명시적으로 호출해야 한다."
+    },
+    {
+      "id": "F56",
+      "text": "중첩 쓰기는 create()를 오버라이드해 validated_data에서 자식 목록을 pop하고, 부모를 먼저 저장한 뒤 자식을 bulk_create하는 식으로 구현한다."
+    },
+    {
+      "id": "F57",
+      "text": "중첩 update는 더 어려워서 자식 리소스를 별도 엔드포인트로 분리하는 설계가 흔히 더 낫다."
+    },
+    {
+      "id": "F58",
+      "text": "쓰기용과 읽기용 시리얼라이저를 분리하면 각각 단순해지며, 뷰의 get_serializer_class()에서 self.action에 따라 고른다."
+    },
+    {
+      "id": "F59",
+      "text": "source=\"author.name\" 같은 FK 접근과 SerializerMethodField 안의 obj.comments.count()는 행마다 쿼리를 내서 직렬화 단계 N+1을 만든다."
+    },
+    {
+      "id": "F60",
+      "text": "직렬화 N+1은 뷰 코드에 반복문이 없어 발견이 늦다."
+    },
+    {
+      "id": "F61",
+      "text": "직렬화 N+1의 해결은 시리얼라이저가 아니라 뷰의 get_queryset()에서 select_related(\"author\").annotate(comment_count=Count(\"comments\"))로 가져오고, 시리얼라이저는 IntegerField(read_only=True)로 값을 그대로 노출하는 것이다."
+    },
+    {
+      "id": "F62",
+      "text": "시리얼라이저는 받은 객체를 그리는 일만 하고, 데이터를 어떻게 가져올지는 뷰·서비스 계층이 책임진다."
+    },
+    {
+      "id": "F63",
+      "text": "source=\"a.b\"는 이름만 바꾸거나 관계를 따라가 값 하나를 꺼낼 때 쓰며, 계산은 못 한다."
+    },
+    {
+      "id": "F64",
+      "text": "SerializerMethodField는 계산한 값 한 필드를 읽기 전용으로 추가할 때 쓰며, 필드마다 메서드가 하나 필요하다."
+    },
+    {
+      "id": "F65",
+      "text": "to_representation 오버라이드는 출력 전체 모양을 바꿀 때(필드 합치기, 조건부 제거) 쓰며 모든 필드의 출력 경로에 개입한다."
+    },
+    {
+      "id": "F66",
+      "text": "SerializerMethodField는 필드가 fields에 이름으로 드러나고 영향이 그 필드 하나로 한정되어 유지보수에 유리하고, to_representation은 fields에 없는 키가 출력에 생길 수 있다."
+    },
+    {
+      "id": "F67",
+      "text": "단일 모델의 단순 CRUD에는 ModelSerializer를 권장한다."
+    },
+    {
+      "id": "F68",
+      "text": "모델과 무관한 입력(검색 조건, 액션 요청)에는 순수 검증기로 Serializer를 쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "여러 모델을 조합한 응답에는 Serializer 또는 읽기 전용 ModelSerializer를 쓴다."
+    },
+    {
+      "id": "F70",
+      "text": "중첩 생성이나 복잡한 비즈니스 규칙에는 ModelSerializer + create() 또는 서비스 함수를 쓴다."
+    },
+    {
+      "id": "F71",
+      "text": "시리얼라이저의 create()에 비즈니스 로직을 몰아넣으면 관리자 명령·배치 같은 API 외 경로에서 재사용할 수 없다."
+    },
+    {
+      "id": "F72",
+      "text": "시리얼라이저는 입력 검증과 출력 형식을, 서비스 함수는 도메인 규칙을 맡도록 나누는 것이 실무 표준이다."
+    },
+    {
+      "id": "F73",
+      "text": "is_valid()의 검증 순서는 필드(변환·validators·validate_<필드>) → Meta.validators → validate()이며 앞 단계 실패 시 뒤는 생략된다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "3b9c371d0fee6926"
+}

@@ -1,0 +1,393 @@
+{
+  "note": "database/unit07",
+  "unit_id": 48,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "NULL이 포함된 컬럼에 대한 WHERE 조건(=, !=, NOT, NOT IN, IS NULL)의 결과 행을 예측할 수 있다.",
+      "concepts": [
+        "NULL과 3값 논리",
+        "WHERE"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F8",
+        "F10",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "AND·OR 우선순위, BETWEEN, LIKE 와일드카드가 섞인 WHERE 조건이 고르는 행을 예측할 수 있다.",
+      "concepts": [
+        "WHERE",
+        "연산자 우선순위"
+      ],
+      "facts": [
+        "F4",
+        "F7",
+        "F9",
+        "F11"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "INSERT에서 컬럼 목록을 명시해야 하는 이유를 컬럼 추가 상황에 비추어 설명할 수 있다.",
+      "concepts": [
+        "INSERT"
+      ],
+      "facts": [
+        "F19",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "'있으면 수정, 없으면 삽입'을 SELECT 후 분기하지 않고 ON DUPLICATE KEY UPDATE로 처리하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "UPSERT",
+        "중복 키"
+      ],
+      "facts": [
+        "F24",
+        "F25",
+        "F26",
+        "F28"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "ON DUPLICATE KEY UPDATE 실행 결과별 영향 행 수를 계산할 수 있다.",
+      "concepts": [
+        "UPSERT"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F38"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "여러 행을 넣어야 하는 상황에서 한 건씩 INSERT, 다중 행 INSERT, LOAD DATA 중 알맞은 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "대량 INSERT"
+      ],
+      "facts": [
+        "F20",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "WHERE가 없는 UPDATE·DELETE가 모든 행에 적용되는 위험을 설명하고 예방 장치(SELECT 선확인, 트랜잭션, safe-updates)를 고를 수 있다.",
+      "concepts": [
+        "UPDATE·DELETE 안전",
+        "safe-updates"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "대량 DELETE를 LIMIT 단위로 나눠 반복해야 하는 이유를 락 관점에서 설명할 수 있다.",
+      "concepts": [
+        "대량 UPDATE·DELETE",
+        "행 잠금"
+      ],
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F51",
+        "F52",
+        "F53"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "DML은 테이블에 저장된 행을 읽고 바꾸는 언어다."
+    },
+    {
+      "id": "F2",
+      "text": "DML의 네 명령어는 SELECT(조회), INSERT(삽입), UPDATE(수정), DELETE(삭제)다."
+    },
+    {
+      "id": "F3",
+      "text": "SELECT·UPDATE·DELETE의 영향 범위는 WHERE에 맞는 행이 정하고, INSERT는 조건 없이 넣는 행이 범위다."
+    },
+    {
+      "id": "F4",
+      "text": "WHERE는 조건이 참(TRUE)인 행만 남기고, 거짓(FALSE)과 알 수 없음(UNKNOWN)은 모두 버린다."
+    },
+    {
+      "id": "F5",
+      "text": "=, >, < 비교에서 한쪽이 NULL이면 결과는 UNKNOWN이다."
+    },
+    {
+      "id": "F6",
+      "text": "MySQL은 != 와 <> 를 같은 뜻으로 받는다."
+    },
+    {
+      "id": "F7",
+      "text": "AND는 OR보다 먼저 계산되므로, 섞어 쓸 때는 괄호로 묶는다."
+    },
+    {
+      "id": "F8",
+      "text": "NOT department_id = 1 에서도 NULL 행은 UNKNOWN이라 결과에서 빠진다."
+    },
+    {
+      "id": "F9",
+      "text": "BETWEEN a AND b는 양 끝을 포함하며 a <= x AND x <= b와 같다."
+    },
+    {
+      "id": "F10",
+      "text": "IN 목록에 NULL이 끼면 NOT IN은 아무 행도 고르지 못한다."
+    },
+    {
+      "id": "F11",
+      "text": "LIKE에서 %는 0자를 포함한 임의 길이의 문자열, _는 정확히 1자를 나타낸다."
+    },
+    {
+      "id": "F12",
+      "text": "NULL은 =로 비교할 수 없고 IS NULL, IS NOT NULL로 판별한다."
+    },
+    {
+      "id": "F13",
+      "text": "예시 데이터에서 department_id != 1 의 결과는 3번뿐이며, 4번은 NULL != 1이 UNKNOWN이라 탈락한다."
+    },
+    {
+      "id": "F14",
+      "text": "예시 데이터에서 email = NULL 은 NULL = NULL도 UNKNOWN이라 아무 행도 고르지 못한다."
+    },
+    {
+      "id": "F15",
+      "text": "department_id != 1 OR department_id IS NULL 로 쓰면 3번과 4번 행이 조회된다."
+    },
+    {
+      "id": "F16",
+      "text": "MySQL의 <=> 연산자는 NULL까지 안전하게 비교하며, NULL <=> NULL은 1, 1 <=> NULL은 0이다."
+    },
+    {
+      "id": "F17",
+      "text": "<=> 는 다른 DBMS에서 쓸 수 없으므로 이식성이 필요하면 IS NULL을 쓴다."
+    },
+    {
+      "id": "F18",
+      "text": "LIKE '%동'처럼 앞에 %가 오면 인덱스를 쓰지 못해 전체를 훑는다."
+    },
+    {
+      "id": "F19",
+      "text": "INSERT의 컬럼 목록과 값 목록은 순서대로 짝이 맞아야 한다."
+    },
+    {
+      "id": "F20",
+      "text": "다중 행 INSERT는 VALUES 목록을 쉼표로 이어 붙여 쓴다."
+    },
+    {
+      "id": "F21",
+      "text": "INSERT에서 컬럼 목록을 생략하면 값의 짝이 테이블 정의 순서에 의존하고, 컬럼이 추가되면 값 개수가 안 맞아 기존 INSERT가 실패한다."
+    },
+    {
+      "id": "F22",
+      "text": "INSERT에서 컬럼 목록을 명시하면 이름으로 짝이 정해지고, 컬럼이 추가되어도 그대로 동작하며 빠진 컬럼은 DEFAULT·NULL이 된다."
+    },
+    {
+      "id": "F23",
+      "text": "AUTO_INCREMENT나 DEFAULT가 있는 컬럼은 INSERT 컬럼 목록에서 뺄 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "PK나 UNIQUE 컬럼에 이미 있는 값을 넣으면 중복 키 오류가 나고 그 행은 들어가지 않는다 (MySQL ERROR 1062)."
+    },
+    {
+      "id": "F25",
+      "text": "'있으면 수정, 없으면 삽입'을 SELECT로 확인한 뒤 INSERT나 UPDATE로 고르는 방식은, 확인과 실행 사이에 다른 세션이 같은 키를 넣을 수 있어서 쓰지 않는다."
+    },
+    {
+      "id": "F26",
+      "text": "MySQL에서 있으면 수정, 없으면 삽입을 한 문장으로 처리하는 문법은 INSERT ... ON DUPLICATE KEY UPDATE다."
+    },
+    {
+      "id": "F27",
+      "text": "ON DUPLICATE KEY UPDATE의 영향 행 수는 새로 삽입하면 1, 기존 행을 수정하면 2, 키가 있고 값이 같아 변화가 없으면 0이다."
+    },
+    {
+      "id": "F28",
+      "text": "UNIQUE 인덱스가 둘 이상인 테이블에서 ON DUPLICATE KEY UPDATE는 어느 키에 걸렸는지에 따라 한 행만 수정되어 결과를 예측하기 어렵고, MySQL 문서도 이런 테이블에는 피하라고 권한다."
+    },
+    {
+      "id": "F29",
+      "text": "VALUES() 함수로 새 값을 참조하는 옛 방식은 MySQL 8.0.20부터 deprecated이고, 행 별칭은 8.0.19부터 쓸 수 있다."
+    },
+    {
+      "id": "F30",
+      "text": "다른 DBMS에는 MERGE 같은 별도의 UPSERT 문법이 있다."
+    },
+    {
+      "id": "F31",
+      "text": "한 건씩 INSERT하면 문장마다 서버로 요청을 보내고 파싱하고 인덱스를 갱신하는 비용이 든다."
+    },
+    {
+      "id": "F32",
+      "text": "MySQL 문서는 여러 행을 한 문장에 담으면 한 건씩 넣는 것보다 훨씬 빠르다고 설명한다."
+    },
+    {
+      "id": "F33",
+      "text": "한 건씩 INSERT는 사용자 요청 하나가 행 하나를 만드는 일반 서비스 코드에 쓴다."
+    },
+    {
+      "id": "F34",
+      "text": "다중 행 INSERT는 한 번에 여러 행을 넣는 배치에 쓰며, 적당한 크기로 끊어 반복한다."
+    },
+    {
+      "id": "F35",
+      "text": "LOAD DATA는 텍스트 파일을 통째로 적재할 때 쓰며, MySQL 문서는 INSERT보다 보통 20배 빠르다고 한다."
+    },
+    {
+      "id": "F36",
+      "text": "문장 하나에 너무 많은 행을 넣으면 실패했을 때 다시 해야 할 양도 커지므로 일정 크기(청크)로 나눠 반복한다."
+    },
+    {
+      "id": "F37",
+      "text": "INSERT ... SELECT는 다른 조회 결과를 곧바로 넣으므로 값을 앱으로 가져왔다 다시 보낼 필요가 없다."
+    },
+    {
+      "id": "F38",
+      "text": "UPDATE는 실제로 값이 바뀐 행 수를 돌려주며, 이미 같은 값으로 설정한 행은 세지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "UPDATE나 DELETE에 WHERE가 없으면 모든 행이 대상이며, 문법 오류가 아니라서 DBMS는 막지 않고 그대로 실행한다."
+    },
+    {
+      "id": "F40",
+      "text": "WHERE 누락 예방책으로, 같은 WHERE로 SELECT부터 돌려 대상 행을 실행 전에 확인할 수 있다."
+    },
+    {
+      "id": "F41",
+      "text": "WHERE 누락 예방책으로, 트랜잭션에서 BEGIN → 실행 → 영향 행 수 확인 → COMMIT 또는 ROLLBACK 순으로 틀렸을 때 되돌릴 수 있다."
+    },
+    {
+      "id": "F42",
+      "text": "safe-updates(mysql --safe-updates, 세션에서는 SET sql_safe_updates=1)를 켜면 키 조건이나 LIMIT이 없는 UPDATE·DELETE는 오류가 난다."
+    },
+    {
+      "id": "F43",
+      "text": "safe-updates에서 키 컬럼을 써도 옵티마이저가 그 인덱스를 쓰지 않기로 하면 오류가 날 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "트랜잭션 안이고 COMMIT 전이면 ROLLBACK으로 되돌릴 수 있지만, 자동 커밋 모드에서는 문장이 끝나는 순간 확정되어 불가능하다."
+    },
+    {
+      "id": "F45",
+      "text": "이미 COMMIT했다면 미리 만든 백업과 변경 이력으로 사고 직전 시점까지 복원(시점 복구)해야 해서 어렵고 비싸다."
+    },
+    {
+      "id": "F46",
+      "text": "InnoDB의 UPDATE·DELETE는 스캔한 인덱스 레코드마다 배타 락을 걸며, WHERE 조건에 걸리지 않는 행이라도 스캔했다면 잠긴다."
+    },
+    {
+      "id": "F47",
+      "text": "적절한 인덱스가 없어 테이블 전체를 훑으면 모든 행이 잠기고 다른 사용자의 INSERT까지 막힌다."
+    },
+    {
+      "id": "F48",
+      "text": "같은 행을 동시에 수정하면 늦게 온 쪽은 먼저 온 쪽이 COMMIT·ROLLBACK할 때까지 기다린다."
+    },
+    {
+      "id": "F49",
+      "text": "DELETE FROM students; 처럼 WHERE가 없으면 모든 행을 지우지만 테이블 구조는 남는다."
+    },
+    {
+      "id": "F50",
+      "text": "모든 행을 비우는 것이 목적이면 TRUNCATE가 더 빠르지만, MySQL의 TRUNCATE TABLE은 트랜잭션 안에서 쓸 수 없다."
+    },
+    {
+      "id": "F51",
+      "text": "수백만 행을 한 문장으로 지우면 그 문장이 끝날 때까지 락을 쥐고, 중간에 실패하면 전부 되돌려야 한다."
+    },
+    {
+      "id": "F52",
+      "text": "MySQL은 단일 테이블 UPDATE·DELETE에 ORDER BY와 LIMIT을 쓸 수 있고, 문서는 LIMIT 단위로 영향 행 수가 LIMIT보다 작아질 때까지 반복하라고 권한다."
+    },
+    {
+      "id": "F53",
+      "text": "대량 DELETE를 LIMIT 단위로 나누면 락을 쥐는 시간이 짧고, 중간에 멈춰도 이미 끝난 묶음은 남는다."
+    },
+    {
+      "id": "F54",
+      "text": "두 테이블 이상을 묶는 UPDATE·DELETE에는 ORDER BY·LIMIT을 쓸 수 없다."
+    },
+    {
+      "id": "F55",
+      "text": "MySQL은 JOIN을 쓰는 다중 테이블 UPDATE·DELETE 문법을 지원한다."
+    },
+    {
+      "id": "F56",
+      "text": "LEFT JOIN 후 WHERE 상대 키 IS NULL 조건으로 DELETE하면 짝이 없는 행만 삭제할 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "수정·삭제하는 테이블을 같은 문장의 서브쿼리에서 직접 조회할 수 없으며, MySQL은 UPDATE에서 ERROR 1093을 낸다."
+    },
+    {
+      "id": "F58",
+      "text": "ERROR 1093의 우회는 서브쿼리를 파생 테이블로 만들어 JOIN하는 것이다."
+    },
+    {
+      "id": "F59",
+      "text": "SELECT 뒤에는 가져올 컬럼을 쓰며, *는 모든 컬럼을 뜻한다."
+    },
+    {
+      "id": "F60",
+      "text": "IN (…) 조건은 값이 목록 중 하나인지를 판별한다."
+    },
+    {
+      "id": "F61",
+      "text": "UPDATE의 SET에서 여러 컬럼을 수정할 때는 쉼표로 구분한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F59",
+      "F60",
+      "F61"
+    ],
+    "decisions": []
+  },
+  "note_sha": "f78bb4c815f10fa6"
+}

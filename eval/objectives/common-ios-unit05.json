@@ -1,0 +1,440 @@
+{
+  "note": "common-ios/unit05",
+  "unit_id": 106,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "데이터의 성격(민감도·크기·관계·쿼리 필요)에 따라 UserDefaults·Keychain·파일·Core Data·SwiftData 중 적합한 저장소를 비교해 고를 수 있다.",
+      "concepts": [
+        "데이터 영속화 선택"
+      ],
+      "facts": [
+        "F1",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F63",
+        "F65",
+        "F45"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "UserDefaults에 큰 값이나 목록을 넣으면 안 되는 이유를 단일 plist 구조와 연결해 설명할 수 있다.",
+      "concepts": [
+        "UserDefaults"
+      ],
+      "facts": [
+        "F3",
+        "F10",
+        "F11",
+        "F12",
+        "F5"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "토큰 같은 민감 정보를 UserDefaults가 아닌 Keychain에 저장해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "Keychain",
+        "평문 저장"
+      ],
+      "facts": [
+        "F2",
+        "F13",
+        "F15",
+        "F16",
+        "F6",
+        "F67"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "접근 시점 요구(포그라운드 전용, 백그라운드 읽기, 기기 종속)에 맞는 kSecAttrAccessible 값을 골라 판단할 수 있다.",
+      "concepts": [
+        "Keychain 접근 제어"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F67"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "데이터의 재생성 가능 여부에 따라 Documents·Application Support·Caches 중 저장 위치와 백업 제외 설정을 판단할 수 있다.",
+      "concepts": [
+        "샌드박스 디렉터리 정책",
+        "백업 제외"
+      ],
+      "facts": [
+        "F4",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "쓰는 도중 앱이 종료되는 상황에서 .atomic 쓰기가 원본을 보호하는 방식을 설명할 수 있다.",
+      "concepts": [
+        "원자적 파일 쓰기"
+      ],
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "JSON 파일 저장을 Core Data/SwiftData로 이전해야 하는 상황을 판단할 수 있다.",
+      "concepts": [
+        "JSON 파일 저장",
+        "객체 그래프 관리"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Core Data에서 백그라운드 작업과 UI 갱신이 얽힌 상황에 컨텍스트 큐 규칙에 맞는 객체 접근·전달 방식을 판단할 수 있다.",
+      "concepts": [
+        "Core Data 스레드 규칙"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "두 컨텍스트가 같은 객체를 수정해 저장할 때 mergePolicy에 따른 충돌 처리 결과를 예측할 수 있다.",
+      "concepts": [
+        "병합 정책"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "저장소마다 크기 한계·보안 수준·쿼리 능력·동기화 지원이 다르다."
+    },
+    {
+      "id": "F2",
+      "text": "인증 토큰을 UserDefaults에 저장하면 평문으로 노출된다."
+    },
+    {
+      "id": "F3",
+      "text": "수천 건의 목록을 UserDefaults에 통째로 저장하면 큰 plist 하나를 읽고 쓰게 된다."
+    },
+    {
+      "id": "F4",
+      "text": "캐시를 Documents 폴더에 저장하면 백업 용량을 낭비한다."
+    },
+    {
+      "id": "F5",
+      "text": "UserDefaults는 설정값·플래그처럼 작고 단순한 값에 적합하며 암호화와 쿼리가 없다."
+    },
+    {
+      "id": "F6",
+      "text": "Keychain은 토큰·비밀번호·인증서 등 민감 정보에 적합하며 하드웨어 기반 시스템 암호화를 쓰고 쿼리가 없다."
+    },
+    {
+      "id": "F7",
+      "text": "파일은 이미지·문서·JSON 스냅샷 등 덩어리 데이터에 적합하고 Data Protection 클래스로 보호하며 쿼리가 없다."
+    },
+    {
+      "id": "F8",
+      "text": "Core Data는 관계가 있는 구조화 데이터와 대량 목록에 적합하고 기본 저장소는 SQLite이며 쿼리가 있다."
+    },
+    {
+      "id": "F9",
+      "text": "SwiftData는 Core Data와 같은 용도이고 SwiftUI 중심 새 프로젝트(iOS 17 이상)에 적합하며 쿼리가 있다."
+    },
+    {
+      "id": "F10",
+      "text": "UserDefaults는 Library/Preferences/<번들ID>.plist 한 파일에 모든 키를 저장하고, 앱 실행 시 전체 내용이 메모리에 캐시되어 읽기가 빠르다."
+    },
+    {
+      "id": "F11",
+      "text": "UserDefaults에 저장할 수 있는 타입은 plist 호환 타입(String·Int·Bool·Data·Date·배열·딕셔너리)뿐이며, 커스텀 타입은 Codable로 Data로 바꿔 저장한다."
+    },
+    {
+      "id": "F12",
+      "text": "UserDefaults는 파일이 하나라서 큰 값의 비용(로드 시간·메모리·파일 쓰기)을 다른 모든 키가 함께 부담한다."
+    },
+    {
+      "id": "F13",
+      "text": "UserDefaults는 암호화되지 않은 plist라서 탈옥 기기나 백업 파일에서 그대로 읽을 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "UserDefaults는 UserDefaults(suiteName:)과 App Group으로 익스텐션과 값을 공유한다."
+    },
+    {
+      "id": "F15",
+      "text": "Keychain 항목은 AES-256-GCM 키로 암호화되고, 비밀 값을 꺼낼 때마다 Secure Enclave를 거치며 접근 조건(ACL)도 Secure Enclave 안에서 평가된다."
+    },
+    {
+      "id": "F16",
+      "text": "Keychain 값은 앱 파일이 아니라 시스템이 관리하는 암호화 저장소에 있어 plist처럼 파일을 열어 읽는 방식이 통하지 않는다."
+    },
+    {
+      "id": "F17",
+      "text": "Keychain 항목은 kSecClass와 kSecAttrService·kSecAttrAccount 조합으로 식별하고, 접근 가능 시점은 kSecAttrAccessible로 지정한다."
+    },
+    {
+      "id": "F18",
+      "text": "WhenUnlocked는 미지정 시 기본값이며 기기 잠금 해제 상태에서만 접근할 수 있다."
+    },
+    {
+      "id": "F19",
+      "text": "AfterFirstUnlock은 재부팅 후 첫 잠금 해제부터 다음 재부팅까지 접근할 수 있어 백그라운드 작업에서 읽어야 하는 값에 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "WhenPasscodeSet은 잠금 해제 상태에서 기기에 암호가 있을 때만 저장할 수 있고, 암호를 지우면 항목이 삭제된다."
+    },
+    {
+      "id": "F21",
+      "text": "ThisDeviceOnly 접미사가 붙으면 다른 기기에 백업을 복원할 때 항목이 이전되지 않는다."
+    },
+    {
+      "id": "F22",
+      "text": "Apple은 앱이 허용하는 가장 제한적인 kSecAttrAccessible 값을 쓰라고 안내한다."
+    },
+    {
+      "id": "F23",
+      "text": "Keychain 값을 바꿀 때 SecItemDelete 후 SecItemAdd를 하면 추가가 실패할 때 기존 값을 잃으므로 SecItemUpdate를 먼저 시도한다."
+    },
+    {
+      "id": "F24",
+      "text": "같은 팀 ID의 앱끼리는 Keychain Access Group으로 항목을 공유할 수 있다."
+    },
+    {
+      "id": "F25",
+      "text": "Keychain 항목이 앱 삭제 후에도 남는지는 Apple이 보장하지 않는 구현 세부 사항이므로 남는다고도 지워진다고도 가정하지 않는다."
+    },
+    {
+      "id": "F26",
+      "text": "재설치 후 로그아웃했는데 로그인되어 있는 문제를 막으려면, 앱 삭제와 함께 사라지는 UserDefaults에 첫 실행 플래그를 두고 플래그가 없으면 Keychain 항목을 정리한다."
+    },
+    {
+      "id": "F27",
+      "text": "Documents는 백업에 포함되고 시스템이 삭제하지 않으며, 사용자가 만든 문서와 재생성 불가능한 데이터를 둔다."
+    },
+    {
+      "id": "F28",
+      "text": "Library/Application Support는 백업에 포함되고 삭제되지 않으며, 앱이 만든 DB 파일·설정 등 사용자에게 안 보이는 데이터를 둔다."
+    },
+    {
+      "id": "F29",
+      "text": "Library/Caches는 백업에서 제외되고 디스크가 매우 부족할 때 삭제될 수 있으며, 재다운로드·재생성 가능한 데이터를 둔다."
+    },
+    {
+      "id": "F30",
+      "text": "tmp는 백업에서 제외되고 앱이 실행 중이 아닐 때 삭제될 수 있으며, 처리 중 임시 파일을 둔다."
+    },
+    {
+      "id": "F31",
+      "text": "파일 보호는 FileProtectionType(.complete, .completeUnlessOpen, .completeUntilFirstUserAuthentication)으로 지정하며, 잠금 상태에서 백그라운드 작업이 파일에 접근해야 하면 .complete는 피한다."
+    },
+    {
+      "id": "F32",
+      "text": "Caches는 앱이 실행 중일 때는 삭제되지 않는다."
+    },
+    {
+      "id": "F33",
+      "text": "Caches나 tmp의 파일은 다음 실행 때 없을 수 있다고 보고 '있으면 쓰고 없으면 다시 만든다'로 처리한다."
+    },
+    {
+      "id": "F34",
+      "text": "원본이 그 파일뿐인 데이터는 Caches에 두면 안 되며, Caches의 파일은 항상 원본의 사본이어야 한다."
+    },
+    {
+      "id": "F35",
+      "text": "정리되면 곤란하지만 백업할 필요 없는 파일(내려받은 영상)은 Application Support에 두고 isExcludedFromBackup = true를 설정한다."
+    },
+    {
+      "id": "F36",
+      "text": "isExcludedFromBackup은 시스템에 주는 힌트이며 백업·복원에서 절대 빠진다는 보장은 아니다."
+    },
+    {
+      "id": "F37",
+      "text": "파일 작업이 isExcludedFromBackup 값을 초기화할 수 있어 파일을 저장할 때마다 다시 설정해야 한다."
+    },
+    {
+      "id": "F38",
+      "text": "같은 파일에 직접 쓰다가 앱이 종료되면 중간까지만 쓰인 파일이 남아 다음 실행에서 디코딩이 실패할 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "write의 .atomic 옵션은 임시 파일에 먼저 쓰고 쓰기가 끝나면 원본을 교체하므로, 도중에 끊겨도 원본은 이전 상태 그대로다."
+    },
+    {
+      "id": "F40",
+      "text": "JSON 파일은 즐겨찾기 목록이나 마지막 응답 스냅샷처럼 항상 통째로 읽어 보여 주는 데이터에 적합하다."
+    },
+    {
+      "id": "F41",
+      "text": "JSON 파일은 읽을 때 전체를 디코딩한 뒤 메모리에서 필터하고, 한 건만 바뀌어도 전체를 다시 인코딩해 쓴다."
+    },
+    {
+      "id": "F42",
+      "text": "Core Data/SwiftData는 조건에 맞는 객체만 가져오고 바뀐 객체만 저장하며 관계와 정렬을 지원한다."
+    },
+    {
+      "id": "F43",
+      "text": "JSON에서 DB로 옮길 신호는 로드·저장 시간이 체감되거나 메모리가 눈에 띄게 늘 때, 일부만 조회·검색·정렬하거나 객체 간 관계가 필요해질 때이며, 건수 기준은 정해져 있지 않아 시간을 측정해 판단한다."
+    },
+    {
+      "id": "F44",
+      "text": "JSON에서 DB로 이전할 때 save()가 성공한 뒤에 완료 표시를 남기고 JSON 파일을 삭제하며, 도중에 종료되면 다음 실행에서 다시 수행하고 중복 삽입은 고유 id로 막는다."
+    },
+    {
+      "id": "F45",
+      "text": "Core Data는 데이터베이스가 아니라 객체 그래프 관리 프레임워크이며, SQLite는 기본 저장 방식일 뿐이다."
+    },
+    {
+      "id": "F46",
+      "text": "Core Data의 저장소 파일에는 파일 보호가 적용되고 암호화는 선택 사항이다."
+    },
+    {
+      "id": "F47",
+      "text": "viewContext는 메인 큐에서, newBackgroundContext()·performBackgroundTask는 private 큐에서 실행된다."
+    },
+    {
+      "id": "F48",
+      "text": "Core Data 객체는 만든 컨텍스트의 큐에서만 접근하고, 다른 컨텍스트로는 objectID로 넘긴다."
+    },
+    {
+      "id": "F49",
+      "text": "메인 스레드에서 대량 fetch·save를 하면 끝날 때까지 UI가 멈추거나 끊기므로 대량 작업은 백그라운드 컨텍스트로 보낸다."
+    },
+    {
+      "id": "F50",
+      "text": "Core Data의 지연 로딩(faulting)은 관계 객체를 실제 접근 시점까지 로드하지 않아 메모리를 아낀다."
+    },
+    {
+      "id": "F51",
+      "text": "Core Data 스키마 변경 시 경량 마이그레이션(속성 추가 등)은 자동이고, 구조가 크게 바뀌면 매핑 모델이 필요하다."
+    },
+    {
+      "id": "F52",
+      "text": "컨텍스트마다 객체 사본을 따로 들고 있어, 두 컨텍스트가 같은 객체를 고친 뒤 차례로 저장하면 나중에 저장하는 쪽이 충돌을 만난다."
+    },
+    {
+      "id": "F53",
+      "text": "mergePolicy가 error(기본값)이면 충돌 시 저장이 실패하고 오류가 반환된다."
+    },
+    {
+      "id": "F54",
+      "text": "mergeByPropertyObjectTrump는 속성 단위로 병합하되 같은 속성은 메모리의 변경이 이긴다."
+    },
+    {
+      "id": "F55",
+      "text": "mergeByPropertyStoreTrump는 속성 단위로 병합하되 같은 속성은 저장소 값이 이긴다."
+    },
+    {
+      "id": "F56",
+      "text": "overwrite는 저장된 객체 전체를 내 값으로 덮어쓰고, rollback은 저장하지 않은 내 변경을 버린다."
+    },
+    {
+      "id": "F57",
+      "text": "백그라운드 저장 결과를 viewContext에 반영하는 일은 병합 정책이 아니라 automaticallyMergesChangesFromParent로 설정한다."
+    },
+    {
+      "id": "F58",
+      "text": "SwiftData(iOS 17 이상)는 Core Data의 저장 계층을 그대로 쓰면서 Swift 매크로와 타입 안전한 API로 감싼 것이다."
+    },
+    {
+      "id": "F59",
+      "text": "Core Data는 모델을 .xcdatamodeld 에디터와 NSManagedObject로 정의하고, SwiftData는 @Model 매크로가 붙은 Swift 클래스로 정의한다."
+    },
+    {
+      "id": "F60",
+      "text": "Core Data의 문자열 NSPredicate는 오타를 런타임에 발견하고, SwiftData의 #Predicate는 컴파일 타임에 검증한다."
+    },
+    {
+      "id": "F61",
+      "text": "UI 연동에서 Core Data는 NSFetchedResultsController를, SwiftData는 SwiftUI @Query로 자동 갱신을 쓴다."
+    },
+    {
+      "id": "F62",
+      "text": "SwiftData의 ModelContext는 SwiftUI 환경에 주입되면 메인 액터에 묶여 변경을 자동 저장하고, 백그라운드 작업은 @ModelActor 액터가 직렬 처리하며 persistentModelID를 경계 너머로 넘긴다."
+    },
+    {
+      "id": "F63",
+      "text": "iOS 16 이하를 지원해야 하면 SwiftData는 선택지가 아니다."
+    },
+    {
+      "id": "F64",
+      "text": "UIKit 프로젝트에서도 ModelContainer로 ModelContext를 직접 만들어 쓸 수 있지만, @Query는 SwiftUI 뷰용이라 UIKit에서는 갱신 코드를 직접 짜야 한다."
+    },
+    {
+      "id": "F65",
+      "text": "이미 Core Data 스택이 있고 옮길 이유가 없다면 유지한다."
+    },
+    {
+      "id": "F66",
+      "text": "데이터가 늘어 조회가 느려지면 고치기 전에 측정부터 하고, 메인 스레드 구간이면 백그라운드 컨텍스트로 옮긴 뒤 fetchLimit, 인덱스, fault, 객체마다 호출하는 save()를 점검한다."
+    },
+    {
+      "id": "F67",
+      "text": "인증 토큰은 Keychain에 저장하고, 백그라운드에서 읽어야 하면 AfterFirstUnlock을 쓴다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O8"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O8",
+        "accept": true,
+        "reason": "컨텍스트 큐 규칙에 맞는 객체 접근을 판단하는 문제와 mergePolicy별 충돌 결과를 예측하는 문제는 유형이 다르고 둘 다 노트의 본론이므로, O8은 큐 규칙에 두고 병합 정책은 새 목표로 분리한다."
+      }
+    ]
+  },
+  "note_sha": "5ad8619c75498989"
+}

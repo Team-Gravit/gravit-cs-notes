@@ -1,0 +1,442 @@
+{
+  "note": "be-spring/unit09",
+  "unit_id": 120,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "예외가 던져지는 위치(컨트롤러, 인터셉터, 필터)에 따라 @ControllerAdvice 핸들러가 그 예외를 처리하는지 판단할 수 있다.",
+      "concepts": [
+        "HandlerExceptionResolver",
+        "필터 예외"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F7",
+        "F63",
+        "F4",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "컨트롤러 내부 핸들러와 전역 핸들러, 부모·자식 예외 타입 핸들러가 함께 있을 때 어느 핸들러가 선택되는지 예측할 수 있다.",
+      "concepts": [
+        "@ExceptionHandler",
+        "@ControllerAdvice"
+      ],
+      "facts": [
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F10",
+        "F13"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Exception.class 최후 방어선 핸들러에서 응답에 일반화된 메시지만 담고 원인은 로그로 남겨야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "전역 예외 처리",
+        "에러 응답 보안"
+      ],
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F55",
+        "F59"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "비즈니스 예외를 RuntimeException 기반의 하나의 클래스와 ErrorCode 열거형으로 설계하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "예외 계층 설계",
+        "ErrorCode"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "컨트롤러 메서드 시그니처와 @Validated 유무에 따라 발생하는 검증 예외를 구분할 수 있다.",
+      "concepts": [
+        "검증 예외",
+        "Bean Validation"
+      ],
+      "facts": [
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "서비스 경계의 예외 변환이 저장 기술에 대한 의존을 끊으면서 근본 원인은 남겨야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "예외 변환",
+        "원인 보존"
+      ],
+      "facts": [
+        "F48",
+        "F49",
+        "F50",
+        "F56"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "동시 요청에서 중복 저장을 막는 방식으로 사전 조회보다 DB 유니크 제약과 예외 변환이 안전한 이유를 설명할 수 있다.",
+      "concepts": [
+        "유니크 제약",
+        "동시성 중복"
+      ],
+      "facts": [
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F50"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "예외 로그를 어느 계층에서 어떤 레벨로 남길지, 에러 응답과 로그를 어떻게 연결할지 판단할 수 있다.",
+      "concepts": [
+        "로깅 원칙",
+        "traceId"
+      ],
+      "facts": [
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F26"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "전역 핸들러의 유무와 처리 범위에 따라 리졸버 체인에서 어떤 상태와 본문 형식의 응답이 나가는지 예측할 수 있다.",
+      "concepts": [
+        "HandlerExceptionResolver"
+      ],
+      "facts": [
+        "F2",
+        "F9",
+        "F14",
+        "F17",
+        "F45"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "컨트롤러(또는 인터셉터·ArgumentResolver)에서 던져진 예외는 DispatcherServlet이 잡아 HandlerExceptionResolver 체인에 넘긴다."
+    },
+    {
+      "id": "F2",
+      "text": "HandlerExceptionResolver 체인은 순서대로 시도하며, 먼저 처리에 성공한 리졸버의 결과를 응답으로 사용한다."
+    },
+    {
+      "id": "F3",
+      "text": "@ExceptionHandler를 컨트롤러 안에 두면 그 컨트롤러에만 적용된다."
+    },
+    {
+      "id": "F4",
+      "text": "@ExceptionHandler를 @ControllerAdvice에 두면 전역에 적용된다."
+    },
+    {
+      "id": "F5",
+      "text": "컨트롤러 내부 @ExceptionHandler와 @ControllerAdvice의 핸들러가 둘 다 매칭되면 컨트롤러 내부가 우선한다."
+    },
+    {
+      "id": "F6",
+      "text": "한 컨트롤러 또는 한 Advice 안에서 여러 핸들러가 매칭되면 예외 클래스 계층에서 가장 가까운(구체적인) 타입의 핸들러가 선택되며, Advice가 여러 개면 @Order 순서로 처리할 수 있는 첫 Advice를 먼저 고르고 그 안에서만 비교한다."
+    },
+    {
+      "id": "F7",
+      "text": "필터에서 던진 예외는 DispatcherServlet 밖이므로 HandlerExceptionResolver 체인을 타지 않고 바로 BasicErrorController로 간다."
+    },
+    {
+      "id": "F8",
+      "text": "ExceptionHandlerExceptionResolver는 기동 시 @ControllerAdvice 빈의 @ExceptionHandler 메서드를 예외 타입별로 캐싱해 두고, 예외 발생 시 @Order 순서로 Advice를 살펴 처리할 수 있는 첫 Advice에서 가장 구체적인 핸들러를 골라 호출한다."
+    },
+    {
+      "id": "F9",
+      "text": "ExceptionHandlerExceptionResolver는 체인의 첫 번째라서 다른 리졸버보다 항상 우선한다."
+    },
+    {
+      "id": "F10",
+      "text": "OrderNotFoundException(BusinessException의 자식)이 던져지고 전역 핸들러에 BusinessException용과 Exception용이 모두 있으면, BusinessException은 한 단계·Exception은 세 단계 위이므로 handleBusiness가 선택되어 ErrorCode.ORDER_NOT_FOUND의 상태 404와 본문으로 응답한다."
+    },
+    {
+      "id": "F11",
+      "text": "핸들러가 ORDER_NOT_FOUND를 처리한 응답은 HTTP 404이며 본문에 code(O001), message, timestamp, traceId, errors가 담긴다."
+    },
+    {
+      "id": "F12",
+      "text": "@RestControllerAdvice는 @ControllerAdvice + @ResponseBody이며, 반환값이 HttpMessageConverter로 직렬화된다."
+    },
+    {
+      "id": "F13",
+      "text": "Advice가 여러 개면 @Order로 우선순위를 정하며, 범위가 좁은 Advice를 앞에 둔다."
+    },
+    {
+      "id": "F14",
+      "text": "ResponseEntityExceptionHandler를 상속한 @ControllerAdvice는 스프링 MVC 내부 예외 전체와 ErrorResponseException을 RFC 9457 본문으로 렌더링하며, 필요한 메서드만 오버라이드할 수 있다."
+    },
+    {
+      "id": "F15",
+      "text": "Exception.class 핸들러(최후 방어선)는 반드시 두되, 원인은 로그로 남기고 응답에는 일반화된 메시지만 내보낸다."
+    },
+    {
+      "id": "F16",
+      "text": "응답에 e.getMessage()나 스택 트레이스를 그대로 담으면 내부 테이블명·경로가 노출된다."
+    },
+    {
+      "id": "F17",
+      "text": "Exception.class 핸들러가 있으면 @PreAuthorize가 던진 AccessDeniedException이 ExceptionTranslationFilter에 닿기 전에 여기서 먼저 잡혀 403 대신 500이 될 수 있다."
+    },
+    {
+      "id": "F18",
+      "text": "AccessDeniedException이 500이 되는 것을 피하려면 별도 핸들러로 403을 내리거나 다시 던져야 한다."
+    },
+    {
+      "id": "F19",
+      "text": "실무에서 가장 흔한 예외 설계는 비즈니스 예외 하나(BusinessException)와 에러 코드 열거형(ErrorCode)의 조합이며, 예외 클래스를 무한히 늘리지 않고 상태 코드·메시지를 한 곳에서 관리할 수 있다."
+    },
+    {
+      "id": "F20",
+      "text": "BusinessException을 RuntimeException 기반으로 하면 서비스 시그니처가 throws로 오염되지 않고 @Transactional 기본 롤백 규칙에 맞는다."
+    },
+    {
+      "id": "F21",
+      "text": "에러 코드는 상태 코드보다 세밀하게 둔다. HTTP 404 하나로는 \"주문 없음\"과 \"회원 없음\"을 구분할 수 없어 O001 같은 애플리케이션 코드를 둔다."
+    },
+    {
+      "id": "F22",
+      "text": "OrderNotFoundException 같은 예외 클래스는 호출부 가독성이 필요할 때만 만든다. 상태 코드는 ErrorCode가 정하기 때문이다."
+    },
+    {
+      "id": "F23",
+      "text": "존재 여부 확인처럼 흐름 제어에는 예외를 쓰지 않고 Optional·boolean 반환을 쓴다."
+    },
+    {
+      "id": "F24",
+      "text": "ErrorResponse는 code, message, timestamp, traceId, errors 필드로 구성된다."
+    },
+    {
+      "id": "F25",
+      "text": "ErrorResponse의 errors는 검증 실패 시 필드별 상세를 담고, 없으면 빈 배열이다."
+    },
+    {
+      "id": "F26",
+      "text": "ErrorResponse의 traceId는 MDC에서 가져오며 로그와 연결하는 키다."
+    },
+    {
+      "id": "F27",
+      "text": "자체 표준 ErrorResponse의 Content-Type은 application/json이고, Problem Details(RFC 9457)는 application/problem+json이다."
+    },
+    {
+      "id": "F28",
+      "text": "Problem Details는 type, title, status, detail, instance 표준 필드와 확장 필드로 구성된다."
+    },
+    {
+      "id": "F29",
+      "text": "스프링은 6.0부터 ProblemDetail·ErrorResponse를 지원하며, Boot에서는 spring.mvc.problemdetails.enabled=true로 켠다."
+    },
+    {
+      "id": "F30",
+      "text": "RFC 9457은 RFC 7807을 대체한 최신 명세이고 스프링 문서도 9457을 따른다."
+    },
+    {
+      "id": "F31",
+      "text": "사내 규약이 이미 있으면 자체 표준을, 신규·외부 공개 API면 Problem Details를 고른다."
+    },
+    {
+      "id": "F32",
+      "text": "성공을 HTTP 200으로 보내면서 본문에 \"success\": false를 담으면 캐시·모니터링·클라이언트 처리가 모두 어려워진다."
+    },
+    {
+      "id": "F33",
+      "text": "MethodArgumentNotValidException은 @RequestBody·@ModelAttribute의 @Valid가 실패할 때(@ModelAttribute 바로 뒤에 BindingResult가 없고 다른 파라미터에 제약 애노테이션이 없을 때) 발생하며, BindException의 하위 클래스이고 상태는 400이다."
+    },
+    {
+      "id": "F34",
+      "text": "HandlerMethodValidationException은 @RequestParam·@PathVariable 등에 붙은 제약(@Min, @NotBlank)이 실패할 때 발생하며(Spring 6.1+) 400이다."
+    },
+    {
+      "id": "F35",
+      "text": "ConstraintViolationException은 컨트롤러·서비스 클래스에 @Validated가 있어 AOP 프록시가 검증한 경우 발생하며 400이고, 서비스 계층이면 500을 검토한다."
+    },
+    {
+      "id": "F36",
+      "text": "HttpMessageNotReadableException은 JSON 문법 오류·타입 불일치 등 본문을 읽지 못할 때 발생하며 400이다."
+    },
+    {
+      "id": "F37",
+      "text": "MissingServletRequestParameterException은 필수 파라미터가 누락되었을 때 발생하며 400이다."
+    },
+    {
+      "id": "F38",
+      "text": "HttpRequestMethodNotSupportedException은 지원하지 않는 HTTP 메서드일 때 발생하며 405다."
+    },
+    {
+      "id": "F39",
+      "text": "NoResourceFoundException은 매핑 없는 경로일 때 발생하며(Spring 6.1+) 404다."
+    },
+    {
+      "id": "F40",
+      "text": "컨트롤러 클래스에 @Validated가 있으면 @RequestParam·@PathVariable 제약 검증은 AOP 프록시 경로로 바뀌어 ConstraintViolationException이 발생하고, @RequestBody @Valid에는 영향이 없다."
+    },
+    {
+      "id": "F41",
+      "text": "@RequestBody @Valid 검증은 인자를 만드는 ArgumentResolver 단계에서 실행되고 실패 정보는 필드 단위 BindingResult로 얻는다."
+    },
+    {
+      "id": "F42",
+      "text": "같은 메서드의 다른 파라미터에 @Min·@NotBlank 같은 제약이 있으면 메서드 검증이 개별 검증을 대신하므로, @RequestBody @Valid 실패도 HandlerMethodValidationException으로 나온다."
+    },
+    {
+      "id": "F43",
+      "text": "스프링 문서는 시그니처에 따라 MethodArgumentNotValidException과 HandlerMethodValidationException 중 하나가 나올 수 있으므로 두 예외를 모두 처리하라고 안내한다."
+    },
+    {
+      "id": "F44",
+      "text": "6.1+에서 내장 메서드 검증을 쓰려면 컨트롤러의 클래스 레벨 @Validated를 제거해야 한다."
+    },
+    {
+      "id": "F45",
+      "text": "HttpMessageNotReadableException이나 파라미터 누락은 컨트롤러 메서드 호출 전에 던져지며, 핸들러가 없어도 DefaultHandlerExceptionResolver가 400으로 바꾸지만 본문이 우리 표준이 아니다."
+    },
+    {
+      "id": "F46",
+      "text": "파싱 예외 메시지에는 Jackson의 내부 타입·필드 정보가 섞이므로 e.getMessage() 대신 고정 문구를 쓰고, 누락된 파라미터 이름처럼 클라이언트가 고칠 수 있는 정보만 담는다."
+    },
+    {
+      "id": "F47",
+      "text": "@ResponseStatus를 예외 클래스에 붙이면 별도 핸들러 없이 상태가 정해지지만 본문 형식을 제어할 수 없어 표준 응답과 어울리지 않는다."
+    },
+    {
+      "id": "F48",
+      "text": "서비스 경계에서 인프라 예외를 비즈니스 예외로 바꿀 때는 원인(cause)을 생성자에 넘겨 보존한다."
+    },
+    {
+      "id": "F49",
+      "text": "cause를 버리면 스택 트레이스가 변환 지점에서 끊겨 어떤 제약 조건이 어떤 SQL에서 깨졌는지 로그에서 복원할 수 없다."
+    },
+    {
+      "id": "F50",
+      "text": "스프링은 JDBC·JPA·Hibernate의 저수준 예외를 기술 독립적인 언체크 DataAccessException 계층으로 변환해, 서비스가 SQLException 등에 의존하지 않고 DataIntegrityViolationException 같은 타입으로 분기할 수 있다."
+    },
+    {
+      "id": "F51",
+      "text": "사전 조회(exists) 후 저장 방식은 두 요청이 동시에 \"없음\"을 보고 둘 다 INSERT해 중복이 들어가거나 한쪽이 500이 될 수 있다."
+    },
+    {
+      "id": "F52",
+      "text": "중복의 최종 보장은 DB 유니크 제약이 맡고, 위반 시 발생하는 DataIntegrityViolationException을 DUPLICATE_ORDER(409)로 변환한다. 사전 조회는 보조 수단이다."
+    },
+    {
+      "id": "F53",
+      "text": "쓰기 지연으로 INSERT가 flush·커밋 시점에 나가면 예외가 save() 줄이 아니라 트랜잭션 종료 시점에 터져 서비스의 try-catch에 잡히지 않으므로, saveAndFlush로 시점을 앞당기거나 DataIntegrityViolationException 핸들러를 전역에 둔다."
+    },
+    {
+      "id": "F54",
+      "text": "NOT NULL 위반 등 다른 무결성 오류까지 409로 덮지 않도록 cause 체인의 제약 이름으로 구분한다."
+    },
+    {
+      "id": "F55",
+      "text": "로그는 예외가 최종 처리되는 경계(@RestControllerAdvice)에서만 한 번 남긴다. 서비스에서 log.error 후 다시 던지면 같은 예외가 계층마다 찍힌다."
+    },
+    {
+      "id": "F56",
+      "text": "중간 계층은 예외를 던지거나 cause를 달아 감싸서 던지기만 하고 로그는 남기지 않는다."
+    },
+    {
+      "id": "F57",
+      "text": "스택 트레이스가 출력되려면 log.error(\"msg\", e)처럼 예외 객체를 마지막 인자로 넘겨야 한다."
+    },
+    {
+      "id": "F58",
+      "text": "비즈니스 예외(재고 부족, 주문 없음)는 정상 동작의 일부이므로 INFO·WARN으로 스택 없이 남기고 알림은 없으며 비율 급증만 모니터링한다."
+    },
+    {
+      "id": "F59",
+      "text": "시스템 예외(NPE, DB 장애, 외부 API 장애)는 코드·인프라 결함이므로 ERROR + 스택으로 남기고 알림 대상이다."
+    },
+    {
+      "id": "F60",
+      "text": "요청 진입점 필터가 요청마다 ID를 만들어 MDC에 넣고 에러 응답에 같은 값을 traceId로 내려주면, 고객이 받은 traceId로 로그를 검색해 스택까지 찾을 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "컨트롤러마다 try-catch로 예외를 처리하면 중복, 누락, 형식 불일치가 생긴다. 컨트롤러는 정상 흐름만 쓰고 예외는 @RestControllerAdvice가 표준 형식으로 변환한다."
+    },
+    {
+      "id": "F62",
+      "text": "서비스에서 예외를 잡아 null을 반환하면 호출자가 NPE로 실패해 원인을 잃는다."
+    },
+    {
+      "id": "F63",
+      "text": "필터(JWT 검증 등)의 예외를 @ControllerAdvice가 잡을 거라 기대하면 안 된다. 필터는 체인 밖이므로 HandlerExceptionResolver에 직접 위임하거나 필터 안에서 응답을 써야 한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O6"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [
+      "F6",
+      "F8",
+      "F33"
+    ],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "@ExceptionHandler 리졸버가 체인에서 가장 먼저 시도된다는 규칙은 1절과 정리의 본론이고, 핸들러 유무에 따라 응답 상태·형식이 달라지는 판단은 위치를 묻는 O1이나 핸들러 선택을 묻는 O2로 확인되지 않아 목표를 더한다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O6",
+        "accept": true,
+        "reason": "6절은 기술 독립적인 DataAccessException 변환도 본론으로 다루므로, O6을 예외 변환에서 기술 의존을 끊고 원인을 남기는 이유를 설명하는 하나의 능력으로 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "f7315ac5988b0d22"
+}

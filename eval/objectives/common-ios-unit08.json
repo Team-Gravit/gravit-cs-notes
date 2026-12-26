@@ -1,0 +1,442 @@
+{
+  "note": "common-ios/unit08",
+  "unit_id": 109,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Massive View Controller가 생기는 원인과 테스트가 어려워지는 이유를 설명할 수 있다.",
+      "concepts": [
+        "Massive View Controller",
+        "MVC"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "MVVM에서 ViewModel이 맡는 책임과 UIKit에 의존하면 안 되는 이유를 설명할 수 있다.",
+      "concepts": [
+        "MVVM",
+        "ViewModel"
+      ],
+      "facts": [
+        "F3",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F15",
+        "F17",
+        "F18",
+        "F19",
+        "F65"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "ViewModel이 화면 전환을 직접 하지 않고 Coordinator에 맡기는 구조를 설명할 수 있다.",
+      "concepts": [
+        "Coordinator",
+        "MVVM-C"
+      ],
+      "facts": [
+        "F9",
+        "F16",
+        "F19",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "자식 Coordinator를 보관·제거하지 않을 때 생기는 문제(조기 해제, 누수)를 예측할 수 있다.",
+      "concepts": [
+        "Coordinator 생명주기",
+        "메모리 누수"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "팀 규모·화면 수·흐름 복잡도에 맞춰 MVC, MVVM, MVVM-C 중 적합한 패턴을 비교해 고를 수 있다.",
+      "concepts": [
+        "아키텍처 패턴 선택",
+        "MVVM-C"
+      ],
+      "facts": [
+        "F7",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F18"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "여러 화면이 공유하는 상태를 단일 진실 공급원으로 두고 구독하는 구조가 필요한 이유를 설명할 수 있다.",
+      "concepts": [
+        "단일 진실 공급원",
+        "단방향 데이터 흐름"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "서버 스키마 변경 상황에서 DTO·도메인·화면 모델 분리의 효과를 설명할 수 있다.",
+      "concepts": [
+        "DTO",
+        "모델 계층 분리"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "테스트에서 가짜 구현을 끼워 넣을 수 있도록 의존성 주입 방식을 판단해 고를 수 있다.",
+      "concepts": [
+        "의존성 주입",
+        "테스트 용이성"
+      ],
+      "facts": [
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F46"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "UIKit의 UIViewController는 뷰 생명주기, 사용자 입력, 데이터 로드, 화면 전환을 모두 받을 수 있어 모든 코드가 뷰 컨트롤러로 모이는 구조가 되기 쉽다."
+    },
+    {
+      "id": "F2",
+      "text": "비대해진 뷰 컨트롤러는 규칙이 UIViewController 안에 섞여 있어 UIKit 객체를 거쳐야만 검증할 수 있으므로 규칙만 떼어 테스트하기 어렵다."
+    },
+    {
+      "id": "F3",
+      "text": "아키텍처의 목적은 역할을 분리해 각 조각을 독립적으로 이해·교체·테스트할 수 있게 만드는 것이다."
+    },
+    {
+      "id": "F4",
+      "text": "MVC에서는 View와 Model 사이에 선이 없고 Controller가 양쪽을 중재한다."
+    },
+    {
+      "id": "F5",
+      "text": "UIKit에서 Controller는 곧 UIViewController이고 뷰의 생명주기까지 소유하므로 View와 Controller의 경계가 사실상 없어진다."
+    },
+    {
+      "id": "F6",
+      "text": "남은 로직이 모두 뷰 컨트롤러로 쏟아지는 것을 Massive View Controller라고 한다."
+    },
+    {
+      "id": "F7",
+      "text": "MVC는 화면이 단순하고 수명이 짧은 프로젝트에서는 여전히 가장 빠른 선택이다."
+    },
+    {
+      "id": "F8",
+      "text": "네트워크·파싱·필터링·화면 전환이 모두 뷰 컨트롤러에 있는 코드는 서버 없이는 필터링 규칙조차 테스트할 수 없다."
+    },
+    {
+      "id": "F9",
+      "text": "MVC 안티패턴 예제에서 목록 화면이 상세 화면을 직접 생성하므로 목록 화면이 상세 화면의 존재를 알아야 한다."
+    },
+    {
+      "id": "F10",
+      "text": "MVVM에서 View(ViewController)는 ViewModel 상태를 관찰해 그리고 입력을 전달하며 UIKit에 의존한다."
+    },
+    {
+      "id": "F11",
+      "text": "MVVM에서 ViewModel은 화면 상태(목록·로딩·오류)와 사용자 액션을 처리하며 UIKit에 의존하지 않는다."
+    },
+    {
+      "id": "F12",
+      "text": "MVVM에서 Service(Model)는 네트워크·저장소 접근을 맡고 UIKit에 의존하지 않는다."
+    },
+    {
+      "id": "F13",
+      "text": "ViewModel이 UIKit을 import하지 않으므로 순수 Swift 객체로 단위 테스트할 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "바인딩 수단(클로저, Combine의 @Published, Observation)은 프로젝트 선택이며 MVVM의 본질이 아니다."
+    },
+    {
+      "id": "F15",
+      "text": "ViewModel은 구체 타입이 아니라 프로토콜(OrderService)을 생성자로 받아 의존성을 주입받는다."
+    },
+    {
+      "id": "F16",
+      "text": "ViewModel은 화면 전환 의도만 onSelectOrder 클로저로 밖에 알리고 실제 전환은 하지 않는다."
+    },
+    {
+      "id": "F17",
+      "text": "ViewModel이 UIImage·UIColor를 만들면 테스트가 다시 어려워지므로, 이미지 이름·색상 토큰 같은 값만 넘기고 변환은 View가 담당한다."
+    },
+    {
+      "id": "F18",
+      "text": "Massive ViewModel은 뷰 컨트롤러 코드가 그대로 옮겨 가 문제가 위치만 바뀐 것이며, 네트워크·저장은 Service로, 화면 전환은 Coordinator로 분리해 해결한다."
+    },
+    {
+      "id": "F19",
+      "text": "ViewModel이 navigationController를 참조하면 UIKit 의존이 생기므로 화면 전환은 Coordinator에 맡기며, 이것이 MVVM-C의 등장 배경이다."
+    },
+    {
+      "id": "F20",
+      "text": "@Published는 willSet에서 값을 발행하므로 sink가 새 값을 받는 시점에 viewModel.rows를 읽으면 아직 이전 값이다."
+    },
+    {
+      "id": "F21",
+      "text": "sink 안에서는 프로퍼티를 다시 읽지 말고 전달된 값을 써야 한다."
+    },
+    {
+      "id": "F22",
+      "text": "@Published의 sink는 별도 지정이 없으면 값을 바꾼 스레드에서 실행될 수 있다."
+    },
+    {
+      "id": "F23",
+      "text": "UIKit은 메인 스레드에서 다루는 것이 원칙이므로 ViewModel을 @MainActor로 격리하거나, 격리가 없다면 receive(on: DispatchQueue.main)을 둔다."
+    },
+    {
+      "id": "F24",
+      "text": "Coordinator는 어떤 화면 다음에 어떤 화면이 오는가라는 내비게이션 흐름을 전담하는 객체다."
+    },
+    {
+      "id": "F25",
+      "text": "MVVM-C에서 ViewModel은 상세로 가고 싶다는 의도만 알리고, 실제 push·present는 Coordinator가 수행한다."
+    },
+    {
+      "id": "F26",
+      "text": "각 화면이 다음 화면의 존재를 모르므로 재사용과 흐름 변경(A/B 테스트, 딥링크 진입)이 쉬워진다."
+    },
+    {
+      "id": "F27",
+      "text": "푸시 알림·Universal Link로 특정 화면에 진입할 때도 Coordinator에 그 화면으로 가라고 요청하면 된다."
+    },
+    {
+      "id": "F28",
+      "text": "Coordinator는 어떤 화면도 소유하지 않고 ViewController도 Coordinator를 쥐지 않는다."
+    },
+    {
+      "id": "F29",
+      "text": "부모가 childCoordinators에 보관해 주지 않으면 자식 Coordinator는 만들자마자 해제된다."
+    },
+    {
+      "id": "F30",
+      "text": "끝난 자식 Coordinator를 계속 보관하고 있으면 계속 살아 있다(누수)."
+    },
+    {
+      "id": "F31",
+      "text": "자식을 시작할 때는 부모가 배열에 추가한 뒤 start()를 호출해야 하며, 빠뜨리면 자식이 바로 해제돼 화면이 동작하지 않는다."
+    },
+    {
+      "id": "F32",
+      "text": "흐름이 종료되면 자식이 onFinish를 호출하고 부모가 배열에서 제거해야 하며, 빠뜨리면 끝난 자식이 배열에 남아 누수된다."
+    },
+    {
+      "id": "F33",
+      "text": "사용자 뒤로 가기는 UINavigationControllerDelegate의 navigationController(_:didShow:animated:)에서 스택에서 사라졌는지 확인해 onFinish를 호출해야 하며, 빠뜨리면 스와이프로 pop돼도 Coordinator가 몰라 누수된다."
+    },
+    {
+      "id": "F34",
+      "text": "onFinish 클로저는 부모·자식 모두 weak로 캡처한다."
+    },
+    {
+      "id": "F35",
+      "text": "Coordinator의 참조 방향은 부모에서 자식으로만 강한 참조이다."
+    },
+    {
+      "id": "F36",
+      "text": "자식이 부모를 강하게 쥐거나 자기 클로저를 통해 자신을 강하게 쥐면 순환 참조가 생겨 deinit이 호출되지 않는다."
+    },
+    {
+      "id": "F37",
+      "text": "MVC는 표현 로직과 화면 전환이 모두 ViewController에 있고 보일러플레이트가 최소이며, 프로토타입·화면 수 적은 앱에 적합하다."
+    },
+    {
+      "id": "F38",
+      "text": "MVVM은 표현 로직이 UIKit 비의존 ViewModel에 있고 화면 전환은 ViewController(또는 ViewModel이 침범)에 있으며, 테스트 범위는 ViewModel·Service이고 보일러플레이트가 중간이다."
+    },
+    {
+      "id": "F39",
+      "text": "MVVM-C는 화면 전환을 Coordinator가 맡아 테스트 범위가 ViewModel·Service·흐름까지 넓어지지만 보일러플레이트가 많고, 흐름이 복잡하고 딥링크·A/B 테스트가 많은 앱에 적합하다."
+    },
+    {
+      "id": "F40",
+      "text": "아키텍처 선택 기준은 팀 규모·화면 수·흐름 복잡도·테스트 요구이며, 과한 계층은 그 자체로 비용이다."
+    },
+    {
+      "id": "F41",
+      "text": "SwiftUI에서 MVVM-C는 NavigationStack(path:)(iOS 16+)의 경로를 쥔 라우터 객체로 변형해 적용한다."
+    },
+    {
+      "id": "F42",
+      "text": "VIPER·Clean Architecture·TCA의 공통 원리는 UI 프레임워크에 의존하지 않는 계층을 넓히고 의존 방향을 바깥에서 안쪽 한쪽으로 고정하는 것이다."
+    },
+    {
+      "id": "F43",
+      "text": "여러 화면이 읽는 상태를 화면마다 복사해 들고 있으면 한 곳에서 바꾼 값이 다른 화면에 닿지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "상태의 단일 진실 공급원(Single Source of Truth)을 한 곳에 두고 화면은 값을 복사하지 않고 구독해야 하며, 상태 변경은 그 저장소의 메서드로만 한다."
+    },
+    {
+      "id": "F45",
+      "text": "주입된 공유 저장소는 DI로 전달해 테스트에서 교체할 수 있고 변경이 구독으로 전파되지만, 누구나 호출할 수 있어 변경 경로가 늘어나기 쉽다."
+    },
+    {
+      "id": "F46",
+      "text": "싱글턴 직접 참조는 가장 간단하지만 숨은 의존성이라 테스트에서 교체할 수 없다."
+    },
+    {
+      "id": "F47",
+      "text": "단방향 흐름 저장소는 변경 경로가 Action 하나로 고정되지만 보일러플레이트와 학습 비용이 든다."
+    },
+    {
+      "id": "F48",
+      "text": "TCA는 State·Action·Reducer·Store로 구성된다."
+    },
+    {
+      "id": "F49",
+      "text": "단방향 흐름에서 View는 상태를 직접 바꾸지 않고 Action을 Store에 보내며, Reducer가 (현재 State, Action)으로 다음 State를 계산하고 부수 효과도 Reducer가 반환한다."
+    },
+    {
+      "id": "F50",
+      "text": "단방향 흐름은 상태가 바뀌는 경로가 하나라 변경 주체를 추적하기 쉽고 Action 순서만으로 상태를 재현·테스트할 수 있다."
+    },
+    {
+      "id": "F51",
+      "text": "단방향 흐름은 단순한 변경에도 Action과 Reducer를 정의해야 하고 팀이 패턴을 익혀야 하며 TCA는 외부 라이브러리에 의존한다."
+    },
+    {
+      "id": "F52",
+      "text": "DTO는 서버 JSON과 1:1로 대응하는 Decodable 모델이며 서버 스키마가 바뀔 때 바뀐다."
+    },
+    {
+      "id": "F53",
+      "text": "도메인 모델은 앱이 이해하는 의미(상태 enum, 금액)를 담고 앱의 업무 규칙이 바뀔 때 바뀐다."
+    },
+    {
+      "id": "F54",
+      "text": "화면 모델은 화면에 그릴 문자열·값을 담고 UI 요구가 바뀔 때 바뀐다."
+    },
+    {
+      "id": "F55",
+      "text": "서버 필드명이 바뀌면 분리하지 않은 구조는 응답 모델을 쓰는 모든 ViewModel·테스트를 고쳐야 하지만, 분리한 구조는 DTO와 변환 코드만 고치면 된다."
+    },
+    {
+      "id": "F56",
+      "text": "DTO에서 도메인으로의 변환은 toDomain() 한 곳에 모으고, 모르는 상태값은 변환 지점에서 .unknown으로 흡수한다."
+    },
+    {
+      "id": "F57",
+      "text": "서버를 통제하지 못하거나 여러 화면이 같은 응답을 쓰면 DTO를 분리한다."
+    },
+    {
+      "id": "F58",
+      "text": "응답이 곧 화면이고 한 화면만 쓰는 소규모 앱에서는 DTO와 도메인을 합쳐도 된다."
+    },
+    {
+      "id": "F59",
+      "text": "의존성 주입은 객체가 필요한 협력자를 직접 만들거나 싱글턴으로 찾지 않고 외부에서 받는 기법이며, 테스트에서 실제 네트워크·DB 대신 가짜 구현을 끼워 넣는 것이 핵심 목적이다."
+    },
+    {
+      "id": "F60",
+      "text": "생성자 주입은 의존성이 명시적·불변이고 누락 시 컴파일 오류가 나지만 생성 지점 인자가 늘어난다."
+    },
+    {
+      "id": "F61",
+      "text": "프로퍼티 주입은 스토리보드·시스템 생성 객체에 적용할 수 있지만 주입 전 접근 시 크래시하므로 선택적 의존에만 사용한다."
+    },
+    {
+      "id": "F62",
+      "text": "컨테이너(조립 루트)는 조립 지점이 한 곳이지만 서비스 로케이터처럼 남용하기 쉽다."
+    },
+    {
+      "id": "F63",
+      "text": "싱글턴을 코드 곳곳에서 직접 참조하면 숨은 의존성이 되어 테스트에서 교체할 수 없으며, 싱글턴을 쓰더라도 주입 경로를 통해 전달하면 해결된다."
+    },
+    {
+      "id": "F64",
+      "text": "프로토콜로 추상화하는 대상은 외부 세계와 닿는 경계(네트워크·저장소·시간·난수)에 집중하고 순수 계산 로직까지 감싸지는 않는다."
+    },
+    {
+      "id": "F65",
+      "text": "스텁 Service(StubOrderService)를 주입하면 서버나 시뮬레이터 UI 없이 ViewModel의 필터 규칙·오류 처리·포맷팅을 검증할 수 있다."
+    },
+    {
+      "id": "F66",
+      "text": "StubOrderService에 .failure를 주입하면 오류 메시지 처리도 같은 방식으로 검증할 수 있다."
+    },
+    {
+      "id": "F67",
+      "text": "SwiftUI에서는 MVC가 부자연스럽다."
+    },
+    {
+      "id": "F68",
+      "text": "SwiftUI에서 MVVM은 ObservableObject/Observable로 자연스럽게 맞는다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F67",
+      "F68"
+    ],
+    "decisions": []
+  },
+  "note_sha": "53618bcc73635126"
+}

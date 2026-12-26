@@ -1,0 +1,389 @@
+{
+  "note": "web-security/unit05",
+  "unit_id": 255,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "두 URL이 같은 출처인지 프로토콜·호스트·포트를 비교해 판정할 수 있다.",
+      "concepts": [
+        "동일 출처 정책",
+        "출처"
+      ],
+      "facts": [
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "SOP가 교차 출처에서 막는 동작(응답 읽기)과 허용하는 동작(쓰기·임베드)을 구분할 수 있다.",
+      "concepts": [
+        "동일 출처 정책"
+      ],
+      "facts": [
+        "F1",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "교차 출처 요청이 단순 요청인지 사전 요청인지 메서드·헤더·Content-Type으로 판단할 수 있다.",
+      "concepts": [
+        "CORS",
+        "Preflight"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "사전 요청이 실패했을 때 실제 요청이 서버에 도달하는지 예측할 수 있다.",
+      "concepts": [
+        "Preflight"
+      ],
+      "facts": [
+        "F22",
+        "F23",
+        "F24",
+        "F40",
+        "F42"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "CORS 에러 상황(헤더 누락, 자격 증명 불일치, 응답 헤더 읽기 실패)에서 원인이 되는 응답 헤더를 판단할 수 있다.",
+      "concepts": [
+        "CORS",
+        "CORS 응답 헤더"
+      ],
+      "facts": [
+        "F29",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "와일드카드·Origin 반사 허용 설정이 위험한 이유를 설명할 수 있다.",
+      "concepts": [
+        "CORS",
+        "CORS 보안 설정"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F29"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "여러 출처를 허용하는 서버에서 Vary: Origin이 필요한 이유를 설명할 수 있다.",
+      "concepts": [
+        "Vary 헤더",
+        "캐시"
+      ],
+      "facts": [
+        "F30",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "CORS를 올바르게 설정해도 CSRF가 막히지 않는 이유를 설명할 수 있다.",
+      "concepts": [
+        "CORS",
+        "CSRF"
+      ],
+      "facts": [
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F21"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "SOP(동일 출처 정책)는 한 출처의 스크립트가 다른 출처의 응답을 읽지 못하게 막는 브라우저의 기본 보안 모델이다."
+    },
+    {
+      "id": "F2",
+      "text": "CORS는 서버가 헤더로 허용 범위를 알려 SOP의 제약을 안전하게 완화하는 표준이다."
+    },
+    {
+      "id": "F3",
+      "text": "출처는 프로토콜, 호스트, 포트 세 가지가 모두 같아야 동일하다고 판정한다."
+    },
+    {
+      "id": "F4",
+      "text": "경로(path)와 쿼리 스트링은 출처 판정에 영향을 주지 않는다."
+    },
+    {
+      "id": "F5",
+      "text": "https://example.com/page는 https://example.com과 경로만 달라 같은 출처다."
+    },
+    {
+      "id": "F6",
+      "text": "http://example.com은 https://example.com과 프로토콜이 달라 다른 출처다."
+    },
+    {
+      "id": "F7",
+      "text": "https://api.example.com은 https://example.com과 호스트(서브도메인)가 달라 다른 출처다."
+    },
+    {
+      "id": "F8",
+      "text": "https://example.com:8080은 https://example.com과 포트가 달라 다른 출처다."
+    },
+    {
+      "id": "F9",
+      "text": "SOP는 교차 출처 쓰기 동작(링크 이동, 리다이렉트, 폼 제출)을 기본적으로 허용한다."
+    },
+    {
+      "id": "F10",
+      "text": "SOP는 교차 출처 임베드(<script>, <img>, <iframe>)를 기본적으로 허용한다."
+    },
+    {
+      "id": "F11",
+      "text": "SOP는 교차 출처에서 fetch·XHR로 받은 응답 내용을 읽는 것을 기본적으로 차단한다."
+    },
+    {
+      "id": "F12",
+      "text": "SOP가 막는 지점은 응답 전달이다. 요청은 서버에 도착해 처리되고, 브라우저가 응답을 스크립트에 넘기지 않는다."
+    },
+    {
+      "id": "F13",
+      "text": "SOP가 없다면 악성 사이트의 스크립트가 사용자의 로그인 쿠키로 다른 사이트에 요청하고 그 응답까지 읽어 개인 정보를 가져갈 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "임베드한 이미지의 크기처럼 일부 정보는 임베드를 통해 새어 나가기도 한다."
+    },
+    {
+      "id": "F15",
+      "text": "프론트엔드와 API 서버의 출처가 다른 정당한 요청까지 SOP가 막으면 서비스가 동작하지 않으므로 CORS가 필요하다."
+    },
+    {
+      "id": "F16",
+      "text": "CORS 요청은 단순 요청의 조건을 모두 만족하면 단순 요청이고, 하나라도 벗어나면 사전 요청(Preflight)이 된다."
+    },
+    {
+      "id": "F17",
+      "text": "단순 요청에서 허용되는 메서드는 GET, HEAD, POST이다."
+    },
+    {
+      "id": "F18",
+      "text": "단순 요청에서 허용되는 Content-Type 값은 application/x-www-form-urlencoded, multipart/form-data, text/plain이다."
+    },
+    {
+      "id": "F19",
+      "text": "PUT·DELETE 메서드, Authorization 같은 커스텀 헤더, Content-Type: application/json 요청은 모두 사전 요청이 된다."
+    },
+    {
+      "id": "F20",
+      "text": "application/json 요청이 사전 요청이 되는 이유는 JSON 본문이라서가 아니라 Content-Type이 단순 요청의 세 가지 값 밖이라서다."
+    },
+    {
+      "id": "F21",
+      "text": "단순 요청은 <form>으로 이미 보낼 수 있던 모양이며, 폼의 enctype이 단순 요청의 Content-Type 세 값이다."
+    },
+    {
+      "id": "F22",
+      "text": "PUT이나 커스텀 헤더를 받는 교차 출처 요청은 CORS 이전의 서버가 예상하지 못한 요청이므로, 브라우저는 실제 요청 전에 OPTIONS로 서버가 허용하는지 먼저 묻는다."
+    },
+    {
+      "id": "F23",
+      "text": "Preflight의 OPTIONS 요청에는 Origin, Access-Control-Request-Method(예정 메서드), Access-Control-Request-Headers(예정 헤더)가 담긴다."
+    },
+    {
+      "id": "F24",
+      "text": "Preflight 응답이 정책에 없으면 실제 요청 자체가 나가지 않는다."
+    },
+    {
+      "id": "F25",
+      "text": "Access-Control-Max-Age로 Preflight 결과를 캐시하면 그 시간 동안 같은 요청은 OPTIONS를 생략한다."
+    },
+    {
+      "id": "F26",
+      "text": "Access-Control-Max-Age의 기본값은 5초다."
+    },
+    {
+      "id": "F27",
+      "text": "Max-Age의 브라우저 상한은 Chromium(v76 이후) 7200초(2시간), Firefox 86400초(24시간)다."
+    },
+    {
+      "id": "F28",
+      "text": "서버가 브라우저 상한보다 큰 Max-Age 값을 주어도 브라우저 상한이 우선한다."
+    },
+    {
+      "id": "F29",
+      "text": "Access-Control-Allow-Origin에는 `*` 또는 출처 하나만 적을 수 있다."
+    },
+    {
+      "id": "F30",
+      "text": "Allow-Origin에는 출처를 쉼표로 여러 개 적을 수 없으며, 여러 출처를 허용하려면 요청의 Origin을 허용 목록과 대조해 해당 값 하나를 돌려줘야 하고 이때 Vary: Origin이 필요하다."
+    },
+    {
+      "id": "F31",
+      "text": "Access-Control-Allow-Methods와 Access-Control-Allow-Headers는 사전 요청에서 허용할 HTTP 메서드와 요청 헤더를 정한다."
+    },
+    {
+      "id": "F32",
+      "text": "Access-Control-Allow-Credentials는 쿠키 등 인증 정보를 포함한 요청의 허용 여부를 정한다."
+    },
+    {
+      "id": "F33",
+      "text": "Access-Control-Expose-Headers는 JS가 읽을 수 있게 열어 줄 응답 헤더를 정하며, 요청 쪽이 아니라 응답 쪽 허용이다."
+    },
+    {
+      "id": "F34",
+      "text": "CORS 응답에서 JS가 기본으로 읽을 수 있는 헤더는 Cache-Control, Content-Language, Content-Length, Content-Type, Expires, Last-Modified, Pragma 7개뿐이다."
+    },
+    {
+      "id": "F35",
+      "text": "기본 7개 외의 헤더(예: X-Total-Count)는 Expose-Headers에 적어야 JS에서 읽힌다."
+    },
+    {
+      "id": "F36",
+      "text": "개발자도구 Network 탭에는 헤더가 보이는데 JS에서만 null이면 Expose-Headers 누락이 원인이다. 서버가 헤더를 안 보낸 것이 아니라 브라우저가 스크립트에 숨긴 것이다."
+    },
+    {
+      "id": "F37",
+      "text": "응답에 Allow-Origin 헤더가 없으면 콘솔에 CORS 에러가 나지만 서버 로그는 200으로 찍힌다."
+    },
+    {
+      "id": "F38",
+      "text": "credentials: 'include' 요청에 서버가 Allow-Origin: *로 응답하면 브라우저가 응답을 차단한다."
+    },
+    {
+      "id": "F39",
+      "text": "credentials: 'include' 요청에 Allow-Origin은 맞게 있어도 Allow-Credentials가 없으면 브라우저가 응답을 차단한다."
+    },
+    {
+      "id": "F40",
+      "text": "Authorization 헤더와 PUT 요청에 서버의 Allow-Headers가 Content-Type뿐이면 사전 요청이 실패하고 실제 요청은 전송되지 않는다."
+    },
+    {
+      "id": "F41",
+      "text": "CORS 오류는 서버가 요청을 막는 것이 아니다. 서버는 요청을 정상 처리해 응답하지만, 허용 헤더가 없으면 브라우저가 그 응답을 스크립트에 넘겨주지 않는다."
+    },
+    {
+      "id": "F42",
+      "text": "사전 요청이 실패하면 실제 요청은 서버에 도달하지 않는다."
+    },
+    {
+      "id": "F43",
+      "text": "자격 증명을 쓰는 요청에서는 Allow-Origin, Allow-Headers, Allow-Methods, Expose-Headers 모두 와일드카드 `*`를 쓸 수 없고 구체적인 목록을 적어야 한다."
+    },
+    {
+      "id": "F44",
+      "text": "자격 증명이 없는 요청에서 Allow-Headers: *는 Authorization을 포함하지 않으므로 Authorization은 따로 적어야 한다."
+    },
+    {
+      "id": "F45",
+      "text": "자격 증명이 있는 요청에서 Allow-Headers: *는 특별한 의미를 잃고 글자 그대로의 헤더 이름 `*`로 취급된다."
+    },
+    {
+      "id": "F46",
+      "text": "Access-Control-Request-Headers를 그대로 반사하면 브라우저가 보내려는 모든 헤더를 승인하게 되어 서버의 허용 목록이 사라진다."
+    },
+    {
+      "id": "F47",
+      "text": "헤더를 반사하면 내부용 헤더를 신뢰하는 코드가 있을 때 교차 출처 페이지가 그 헤더를 붙여 보낼 수 있게 된다."
+    },
+    {
+      "id": "F48",
+      "text": "Origin을 그대로 반사하면서 Allow-Credentials: true를 주면 어느 사이트든 로그인 상태의 응답을 읽을 수 있어 사실상 SOP를 끄는 설정이 된다."
+    },
+    {
+      "id": "F49",
+      "text": "허용 출처는 서버가 가진 목록과 대조해서 골라야 한다."
+    },
+    {
+      "id": "F50",
+      "text": "여러 출처를 허용하는 서버는 요청의 Origin에 따라 Allow-Origin 응답 값을 바꾸며, Vary 헤더는 응답이 어떤 요청 헤더에 따라 달라지는지 캐시에 알려 캐시가 그 헤더 값별로 응답을 따로 저장하게 한다."
+    },
+    {
+      "id": "F51",
+      "text": "Vary가 없으면 CDN이나 브라우저 캐시는 URL만으로 응답을 찾으므로, a.com용으로 저장된 응답이 b.com에게 그대로 나가고 b.com은 허용 출처가 자기 것이 아니어서 차단된다."
+    },
+    {
+      "id": "F52",
+      "text": "Allow-Origin: * 고정 응답은 모든 요청에 같으므로 Vary가 필요 없다."
+    },
+    {
+      "id": "F53",
+      "text": "Vary: Origin 누락의 증상은 같은 API가 어떤 사이트나 시점에서는 되고 다른 곳에서는 CORS 에러로 실패하는 것이며, 캐시가 만료되거나 비워지면 해결돼 간헐적으로 보인다."
+    },
+    {
+      "id": "F54",
+      "text": "Vary: Origin 누락은 서로 다른 Origin으로 curl을 두 번 요청해 Allow-Origin을 비교하고 Age·X-Cache 같은 캐시 헤더를 확인해 추적하며, 두 응답의 Allow-Origin이 같고 Vary: Origin이 없으면 원인이다."
+    },
+    {
+      "id": "F55",
+      "text": "CORS를 올바르게 설정해도 CSRF는 막히지 않는다."
+    },
+    {
+      "id": "F56",
+      "text": "CORS가 통제하는 것은 스크립트가 응답을 읽는 것이고, CSRF에서 문제가 되는 것은 서버가 위조 요청을 처리하는 것이다."
+    },
+    {
+      "id": "F57",
+      "text": "CSRF는 요청이 서버에서 실행되는 것만으로 성립하며 응답을 읽을 필요가 없으므로, CORS가 응답을 가려도 소용이 없다."
+    },
+    {
+      "id": "F58",
+      "text": "단순 요청(폼 POST 등)은 CORS에서 전송되고 응답만 가려지므로, 요청이 처리된 시점에 CSRF는 이미 성립한다."
+    },
+    {
+      "id": "F59",
+      "text": "서버가 Content-Type을 검사하지 않고 본문을 JSON으로 파싱하면, 공격 페이지가 text/plain 폼으로 JSON 모양의 문자열을 보내 사전 요청 없이 처리시킬 수 있다."
+    },
+    {
+      "id": "F60",
+      "text": "사전 요청은 CSRF의 방어 수단이 아니라 부수 효과이므로 application/json이라서 안전하다고 판단하면 위험하다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "69a2826e97af7f23"
+}

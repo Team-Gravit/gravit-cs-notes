@@ -1,0 +1,413 @@
+{
+  "note": "lang-java/unit08",
+  "unit_id": 193,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "공유 힙 필드에 대한 count++ 같은 코드에서 갱신 유실이 일어나는 이유를 설명할 수 있다.",
+      "concepts": [
+        "경쟁 상태",
+        "원자성"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "동시성 오류 증상을 보고 원자성·가시성·순서 중 어떤 보장이 깨졌는지 구분할 수 있다.",
+      "concepts": [
+        "원자성·가시성·순서"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F14",
+        "F53"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "happens-before 규칙을 적용해 한 스레드의 쓰기가 다른 스레드에 보이는지 판단할 수 있다.",
+      "concepts": [
+        "happens-before",
+        "메모리 가시성"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "synchronized의 사용 형태별 락 객체를 보고 두 코드가 동시에 실행될 수 있는지 판단할 수 있다.",
+      "concepts": [
+        "synchronized",
+        "모니터 락"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "wait()를 synchronized 안에서 while 조건으로 호출해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "wait/notify",
+        "lost wakeup"
+      ],
+      "facts": [
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "BLOCKED와 WAITING 상태를 대기 대상으로 구분할 수 있다.",
+      "concepts": [
+        "스레드 상태"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황에 따라 synchronized와 volatile 중 적합한 도구를 비교해 고를 수 있다.",
+      "concepts": [
+        "synchronized",
+        "volatile"
+      ],
+      "facts": [
+        "F12",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F55",
+        "F56",
+        "F57",
+        "F29"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "DCL 싱글턴에서 volatile이 필요한 이유를 설명할 수 있다.",
+      "concepts": [
+        "DCL 싱글턴",
+        "명령 재배치"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F8",
+        "F11",
+        "F54"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "스레드가 wait()이나 sleep()으로 대기하는 코드에서 어떤 락이 풀리고 어떤 락이 유지되는지 판단할 수 있다.",
+      "concepts": [
+        "wait/notify",
+        "모니터 락"
+      ],
+      "facts": [
+        "F31",
+        "F37",
+        "F38",
+        "F44"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "각 스레드는 자기만의 스택을 갖고 힙은 공유한다."
+    },
+    {
+      "id": "F2",
+      "text": "지역 변수는 안전하고, 힙의 객체 필드·static 변수·컬렉션이 동시성 문제의 대상이 된다."
+    },
+    {
+      "id": "F3",
+      "text": "count++는 읽기, +1, 쓰기의 세 단계라서 스레드 2개가 10,000번씩 increment()를 호출하면 결과가 20,000보다 작을 수 있다."
+    },
+    {
+      "id": "F4",
+      "text": "한 스레드의 쓰기가 다른 스레드의 증가를 덮어쓰는 현상이 경쟁 상태(Race Condition)다."
+    },
+    {
+      "id": "F5",
+      "text": "임계 영역(Critical Section)은 경쟁 상태가 생길 수 있는 코드 구간이고, 한 번에 한 스레드만 들어가게 하는 것이 상호 배제다."
+    },
+    {
+      "id": "F6",
+      "text": "원자성은 연산이 중간에 끼어들 수 없는 한 덩어리임을 뜻하며, 깨지면 count++ 갱신 유실이나 check-then-act 오류가 생긴다."
+    },
+    {
+      "id": "F7",
+      "text": "가시성은 한 스레드가 쓴 값을 다른 스레드가 보는 것이며, 깨지면 종료 플래그를 바꿔도 루프가 안 끝날 수 있다."
+    },
+    {
+      "id": "F8",
+      "text": "순서는 코드 순서대로 다른 스레드에 보이는 것이며, 깨지면 참조는 보이는데 필드는 초기화 전 값일 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "원자성을 제공하는 도구는 synchronized, Lock, Atomic*이다."
+    },
+    {
+      "id": "F10",
+      "text": "가시성을 제공하는 도구는 volatile, synchronized, Lock이다."
+    },
+    {
+      "id": "F11",
+      "text": "순서를 제공하는 도구는 volatile, synchronized, final이다."
+    },
+    {
+      "id": "F12",
+      "text": "synchronized는 원자성·가시성·순서를 모두 보장하고, volatile은 가시성과 순서만 보장한다."
+    },
+    {
+      "id": "F13",
+      "text": "CPU 코어마다 캐시와 레지스터가 있고 JIT 컴파일러가 메모리 읽기를 레지스터로 호이스팅하거나 명령을 재배치하므로, 한 스레드가 쓴 값이 다른 스레드에 언제 보일지 보장이 없다."
+    },
+    {
+      "id": "F14",
+      "text": "volatile이 없는 종료 플래그를 while 루프에서 읽으면 JIT가 값을 고정해 무한 루프가 될 수 있고, 필드를 volatile로 선언하면 개선된다."
+    },
+    {
+      "id": "F15",
+      "text": "가시성 버그는 JIT 최적화가 적용된 뒤 특정 하드웨어에서 간헐적으로 나타나 테스트로 잡기 어려우며, 지금까지 문제없었다는 것은 근거가 되지 못한다."
+    },
+    {
+      "id": "F16",
+      "text": "Java 메모리 모델(JMM)은 어떤 쓰기가 어떤 읽기에 보이는지를 happens-before 관계로 정의하며, A가 B보다 happens-before이면 A의 결과는 B에게 보인다."
+    },
+    {
+      "id": "F17",
+      "text": "프로그램 순서 규칙은 한 스레드 안에서 코드 순서대로 실행되는 것을 보장하되 단일 스레드 관점의 결과만 보장한다."
+    },
+    {
+      "id": "F18",
+      "text": "모니터 락 규칙: synchronized 블록의 unlock은 이후 같은 락의 lock보다 먼저(happens-before)다."
+    },
+    {
+      "id": "F19",
+      "text": "volatile 규칙: volatile 쓰기는 이후 같은 변수의 읽기보다 먼저(happens-before)다."
+    },
+    {
+      "id": "F20",
+      "text": "스레드 규칙: start()는 그 스레드의 모든 동작보다 먼저이고, 스레드의 모든 동작은 join() 반환보다 먼저다."
+    },
+    {
+      "id": "F21",
+      "text": "전이성 규칙: A가 B보다 먼저이고 B가 C보다 먼저이면 A는 C보다 먼저다."
+    },
+    {
+      "id": "F22",
+      "text": "volatile 쓰기 이전의 모든 쓰기(일반 변수 포함)도 그 변수를 읽은 스레드에게 보이므로, volatile 변수 하나가 다른 데이터의 발행(publish) 신호가 될 수 있다."
+    },
+    {
+      "id": "F23",
+      "text": "모든 Java 객체는 모니터(내재 락)를 하나씩 갖고, synchronized는 모니터를 획득한 스레드만 블록을 실행하게 하며 같은 스레드는 재진입할 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "인스턴스 메서드에 synchronized를 선언하면 락 객체는 this이고, 같은 객체의 synchronized 메서드끼리 배타적이다."
+    },
+    {
+      "id": "F25",
+      "text": "static 메서드에 synchronized를 선언하면 락 객체는 클래스.class이고, 인스턴스 락과 별개라 둘은 동시에 실행될 수 있다."
+    },
+    {
+      "id": "F26",
+      "text": "synchronized (obj) 블록은 지정한 객체를 락으로 쓰며 임계 영역을 최소화할 수 있고, private final Object lock 사용이 권장된다."
+    },
+    {
+      "id": "F27",
+      "text": "락 객체로 String 리터럴이나 Integer처럼 공유될 수 있는 객체를 쓰면 무관한 코드와 같은 락을 잡아 데드락·성능 저하가 생긴다."
+    },
+    {
+      "id": "F28",
+      "text": "HotSpot은 경쟁이 없을 때 경량 락(CAS 기반)을 쓰고, 경쟁이 생기면 OS 뮤텍스를 쓰는 중량 락으로 전환한다."
+    },
+    {
+      "id": "F29",
+      "text": "락 경쟁이 심하면 스레드가 블로킹되어 컨텍스트 스위칭 비용이 든다."
+    },
+    {
+      "id": "F30",
+      "text": "편향 락은 JDK 15부터 기본 비활성화되었다(JEP 374)."
+    },
+    {
+      "id": "F31",
+      "text": "wait()은 락을 놓고 대기하며 다른 스레드가 notify()/notifyAll()로 깨우고, 호출 스레드가 그 객체의 모니터를 소유하지 않으면 IllegalMonitorStateException이 발생한다."
+    },
+    {
+      "id": "F32",
+      "text": "조건 확인과 wait() 진입 사이에 락이 없으면 그 틈에 다른 스레드가 상태를 바꾸고 notify()를 보내도 기다리는 스레드가 없어 신호가 사라지는데, 이것이 lost wakeup이다."
+    },
+    {
+      "id": "F33",
+      "text": "synchronized 안에서는 조건 확인부터 wait()까지가 락으로 묶이므로, 생산자는 소비자가 wait()으로 락을 놓은 뒤에야 상태 변경과 notify를 실행한다."
+    },
+    {
+      "id": "F34",
+      "text": "스레드는 notify·인터럽트·타임아웃 없이도 깨어날 수 있어(가짜 깨어남) API 문서가 조건 재검사를 요구한다."
+    },
+    {
+      "id": "F35",
+      "text": "깨어난 스레드는 모니터를 다시 얻어야 실행되는데 그 사이 다른 스레드가 조건을 소비했을 수 있어 while로 재검사해야 한다."
+    },
+    {
+      "id": "F36",
+      "text": "notifyAll()은 생산자와 소비자를 모두 깨우므로 자기 조건이 아니면 다시 wait()해야 한다."
+    },
+    {
+      "id": "F37",
+      "text": "wait()은 그 객체의 락만 놓고 다른 객체의 락은 쥔 채 대기하므로 데드락 원인이 될 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "Thread.sleep()은 락을 전혀 놓지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "BLOCKED 상태는 synchronized 진입 또는 wait() 후 재진입에서 모니터 락을 기다릴 때이며, 락을 획득하면 나온다."
+    },
+    {
+      "id": "F40",
+      "text": "WAITING 상태는 시간 제한 없는 Object.wait(), Thread.join(), LockSupport.park로 들어가며 다른 스레드의 신호로 나온다."
+    },
+    {
+      "id": "F41",
+      "text": "TIMED_WAITING 상태는 sleep(ms)이나 시간 제한 있는 wait·join·parkNanos로 들어가며 신호 또는 시간 만료로 나온다."
+    },
+    {
+      "id": "F42",
+      "text": "BLOCKED는 락이 풀리기를 기다리고, WAITING은 다른 스레드가 특정 동작(notify·종료)을 하기를 기다린다."
+    },
+    {
+      "id": "F43",
+      "text": "wait()에서 깨어난 스레드도 락을 다시 얻기 전까지는 BLOCKED 상태다."
+    },
+    {
+      "id": "F44",
+      "text": "스레드 덤프에 BLOCKED가 많다면 같은 모니터를 두고 줄을 서 있다는 뜻이므로, 그 락을 쥔 스레드가 락을 쥔 채 I/O나 sleep을 하는지 먼저 본다."
+    },
+    {
+      "id": "F45",
+      "text": "Thread.stop()은 JDK 20부터 UnsupportedOperationException을 던진다."
+    },
+    {
+      "id": "F46",
+      "text": "Thread.stop()은 종료 시 스레드가 쥔 모니터가 모두 풀려 불일치 상태의 객체가 다른 스레드에 노출되므로, 대안은 스레드가 스스로 확인하고 끝나는 협력적 종료다."
+    },
+    {
+      "id": "F47",
+      "text": "volatile은 락이 없어 블로킹이 없지만 복합 연산의 원자성은 보장하지 않으므로, volatile int의 count++도 갱신 유실이 생긴다."
+    },
+    {
+      "id": "F48",
+      "text": "volatile count++의 개선책은 synchronized 메서드로 만들거나 AtomicInteger.incrementAndGet()을 쓰는 것이다."
+    },
+    {
+      "id": "F49",
+      "text": "volatile이 적합한 경우는 한 스레드만 쓰고 여러 스레드가 읽는 상태 플래그(running, shutdownRequested)다."
+    },
+    {
+      "id": "F50",
+      "text": "volatile은 이전 값에 의존하지 않는 단순 대입(설정 값 교체 등)에 적합하다."
+    },
+    {
+      "id": "F51",
+      "text": "일반 long/double 쓰기는 32비트 두 번으로 나뉠 수 있지만(찢어진 읽기), volatile 읽기·쓰기는 항상 원자적이다(JLS §17.7)."
+    },
+    {
+      "id": "F52",
+      "text": "DCL 싱글턴의 instance 필드에는 volatile이 필요하며, new Config()는 메모리 할당, 생성자 실행, 참조 대입의 세 단계이고 JIT가 순서를 바꿀 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "DCL에서 volatile이 없으면 다른 스레드가 생성자가 끝나기 전의 참조를 보고 초기화 안 된 필드를 읽을 수 있다."
+    },
+    {
+      "id": "F54",
+      "text": "DCL의 더 간단한 대안은 static 홀더 클래스 관용구나 enum 싱글턴이다."
+    },
+    {
+      "id": "F55",
+      "text": "원자성 측면에서 synchronized는 블록 전체를 보장하고, volatile은 단일 읽기/쓰기만 보장하며 ++은 보장하지 않는다."
+    },
+    {
+      "id": "F56",
+      "text": "volatile은 블로킹이 없고 캐시 우회·배리어 비용만 들어 락보다 훨씬 가볍다."
+    },
+    {
+      "id": "F57",
+      "text": "synchronized는 여러 변수의 일관성과 읽고-수정하고-쓰기에 적합하고, volatile은 단일 플래그·설정 값 발행에 적합하다."
+    },
+    {
+      "id": "F58",
+      "text": "JDK 21~23에서는 synchronized 안에서 블로킹하면 가상 스레드가 캐리어 스레드에 고정(pinning)되어 ReentrantLock이 권장되었고, JDK 24(JEP 491)부터는 이 제약이 거의 사라졌다."
+    },
+    {
+      "id": "F59",
+      "text": "네이티브 메서드(JNI·FFM) 프레임은 JDK 24 이후에도 가상 스레드를 여전히 고정시킨다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "wait()은 그 객체의 락만 놓고 sleep()은 락을 놓지 않는다는 차이는 §4-1·§5에서 데드락·BLOCKED 원인 판단에 쓰이는 핵심인데 O5(호출 규칙의 이유)와 O6(상태 구분)으로는 확인되지 않아 새 목표로 더한다."
+      }
+    ]
+  },
+  "note_sha": "639f9cce83e437e1"
+}

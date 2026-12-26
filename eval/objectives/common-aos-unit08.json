@@ -1,0 +1,429 @@
+{
+  "note": "common-aos/unit08",
+  "unit_id": 99,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "OkHttp와 Retrofit이 각각 맡는 일을 구분하고, 주어진 통신 설정이 어느 쪽에 속하는지 구분할 수 있다.",
+      "concepts": [
+        "OkHttp",
+        "Retrofit"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "인증 헤더 추가, 실제 전송 요청 확인 같은 상황에서 애플리케이션 인터셉터와 네트워크 인터셉터 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "애플리케이션 인터셉터",
+        "네트워크 인터셉터"
+      ],
+      "facts": [
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Retrofit suspend 함수의 반환 타입(T, Response<T>)에 따라 4xx·5xx 응답과 연결 실패에서 어떤 결과가 나오는지 예측할 수 있다.",
+      "concepts": [
+        "Retrofit 에러 처리",
+        "HttpException"
+      ],
+      "facts": [
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F57"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "동시에 401을 받은 요청들에서 Authenticator가 락과 토큰 비교로 토큰 갱신을 한 번만 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "토큰 갱신",
+        "Authenticator"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F38",
+        "F39",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "연결 실패, 리다이렉트, 408, 그 밖의 5xx, 타임아웃 상황에서 OkHttp가 자동으로 재시도하는지 판단할 수 있다.",
+      "concepts": [
+        "OkHttp 자동 재시도"
+      ],
+      "facts": [
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "지수 백오프 재시도 코드에서 시도 횟수에 따른 대기 시간 범위를 계산할 수 있다.",
+      "concepts": [
+        "지수 백오프",
+        "재시도 전략"
+      ],
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "예외 종류와 HTTP 상태 코드, 요청 메서드에 따라 앱 레벨에서 재시도할지 판단할 수 있다.",
+      "concepts": [
+        "재시도 전략",
+        "멱등성"
+      ],
+      "facts": [
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F45"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "네트워크 예외를 도메인 오류로 변환하는 catch 구조에서 catch 순서와 CancellationException 처리가 올바른지 판단할 수 있다.",
+      "concepts": [
+        "네트워크 예외 처리",
+        "코루틴 취소"
+      ],
+      "facts": [
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "인증 실패 응답(401·407)을 받은 상황에서 어떤 인증 훅이 호출되고 그 반환값과 이전 응답 횟수에 따라 요청이 다시 전송될지 예측할 수 있다.",
+      "concepts": [
+        "Authenticator",
+        "토큰 갱신"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "안드로이드 앱의 HTTP 통신은 사실상 OkHttp + Retrofit 조합이다."
+    },
+    {
+      "id": "F2",
+      "text": "OkHttp는 실제 전송을 맡는 HTTP 클라이언트이다."
+    },
+    {
+      "id": "F3",
+      "text": "OkHttp는 커넥션 풀, TLS, HTTP/2, 캐시, 타임아웃, 인터셉터를 맡는다."
+    },
+    {
+      "id": "F4",
+      "text": "Retrofit은 OkHttp 위의 타입 안전 REST 어댑터이다."
+    },
+    {
+      "id": "F5",
+      "text": "Retrofit은 메서드와 URL·파라미터 매핑, JSON 직렬화, 코루틴 지원을 맡는다."
+    },
+    {
+      "id": "F6",
+      "text": "OkHttp의 입출력 단위는 Request/Response(바이트·헤더)이고, Retrofit의 입출력 단위는 코틀린 함수 호출/데이터 클래스이다."
+    },
+    {
+      "id": "F7",
+      "text": "Retrofit은 OkHttp에 의존하므로 OkHttp 없이는 동작할 수 없다."
+    },
+    {
+      "id": "F8",
+      "text": "OkHttp만으로도 통신은 가능하지만 보일러플레이트가 급증한다."
+    },
+    {
+      "id": "F9",
+      "text": "인증 헤더, 로깅, 재시도, 캐시, 인증서 고정은 OkHttp에서 설정하고, Base URL·컨버터·호출 어댑터는 Retrofit에서 설정한다."
+    },
+    {
+      "id": "F10",
+      "text": "Retrofit은 호출을 okhttp3.Call.Factory로 만들며, client(okHttpClient)는 이를 설정하는 편의 메서드이고 지정하지 않으면 기본 OkHttpClient가 쓰인다."
+    },
+    {
+      "id": "F11",
+      "text": "타임아웃·인터셉터 같은 통신 설정은 전부 OkHttp 쪽에 둔다."
+    },
+    {
+      "id": "F12",
+      "text": "Retrofit의 baseUrl이 '/'로 끝나지 않으면 예외가 발생한다."
+    },
+    {
+      "id": "F13",
+      "text": "OkHttpClient와 Retrofit은 앱 전체에서 하나만 만들어 공유한다."
+    },
+    {
+      "id": "F14",
+      "text": "커넥션 풀·스레드 풀은 클라이언트 단위라, 요청마다 클라이언트를 새로 만들면 연결 재사용이 사라진다."
+    },
+    {
+      "id": "F15",
+      "text": "OkHttp 타임아웃 기본값은 연결·읽기·쓰기 각 10초이다."
+    },
+    {
+      "id": "F16",
+      "text": "호출 전체 제한인 callTimeout의 기본값은 0(제한 없음)이다."
+    },
+    {
+      "id": "F17",
+      "text": "suspend 함수는 Retrofit 2.6 이상에서 지원한다."
+    },
+    {
+      "id": "F18",
+      "text": "Retrofit의 suspend 호출은 Dispatchers.IO로 전환되는 것이 아니라, 내부에서 Call.enqueue로 OkHttp 스레드에 요청을 맡기고 코루틴을 중단했다가 재개한다."
+    },
+    {
+      "id": "F19",
+      "text": "따라서 suspend API 함수는 메인 스레드에서 불러도 막히지 않고, 호출 측에서 withContext로 감쌀 필요가 없다."
+    },
+    {
+      "id": "F20",
+      "text": "반환 타입이 T(UserDto)이면 4xx·5xx 응답에서 HttpException을 던진다."
+    },
+    {
+      "id": "F21",
+      "text": "반환 타입이 T이면 연결 실패·타임아웃에서 IOException을 던진다."
+    },
+    {
+      "id": "F22",
+      "text": "반환 타입이 Response<T>이면 4xx·5xx 응답을 예외가 아니라 값으로 받고 isSuccessful, errorBody()로 확인한다."
+    },
+    {
+      "id": "F23",
+      "text": "반환 타입이 Response<T>여도 연결 실패·타임아웃에서는 IOException을 던진다."
+    },
+    {
+      "id": "F24",
+      "text": "인터셉터 없이 인증 헤더를 처리하면 모든 API 메서드에 @Header(\"Authorization\") 파라미터를 붙이고 401 처리도 호출부마다 반복해야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "인터셉터는 요청을 수정·관찰·재시도·단락(short-circuit)할 수 있고, chain.proceed(request)로 다음 단계에 넘긴다."
+    },
+    {
+      "id": "F26",
+      "text": "애플리케이션 인터셉터는 addInterceptor()로, 네트워크 인터셉터는 addNetworkInterceptor()로 등록한다."
+    },
+    {
+      "id": "F27",
+      "text": "애플리케이션 인터셉터는 코어 바깥에 있어 재시도·리다이렉트를 모르고 요청당 정확히 1회만 호출된다."
+    },
+    {
+      "id": "F28",
+      "text": "네트워크 인터셉터는 코어 안쪽에 있어 네트워크 왕복마다 호출되며, 리다이렉트면 여러 번 호출된다."
+    },
+    {
+      "id": "F29",
+      "text": "캐시 응답일 때 애플리케이션 인터셉터는 호출되지만 네트워크 인터셉터는 호출되지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "애플리케이션 인터셉터는 앱이 만든 원본 요청과 최종 응답을 볼 수 있다."
+    },
+    {
+      "id": "F31",
+      "text": "네트워크 인터셉터는 OkHttp가 헤더를 보탠 실제 전송 요청과 압축된 원본 응답을 볼 수 있다."
+    },
+    {
+      "id": "F32",
+      "text": "애플리케이션 인터셉터의 용도는 인증 헤더, 공통 파라미터, 로깅, 재시도 로직이다."
+    },
+    {
+      "id": "F33",
+      "text": "네트워크 인터셉터의 용도는 전송 바이트 분석과 네트워크 진단이다."
+    },
+    {
+      "id": "F34",
+      "text": "AuthInterceptor는 저장된 액세스 토큰이 있으면 Authorization: Bearer 헤더를 붙여 proceed하고, 없으면 원래 요청을 그대로 넘긴다."
+    },
+    {
+      "id": "F35",
+      "text": "OkHttp는 서버가 401을 보내면 authenticator를, 프록시가 407을 보내면 proxyAuthenticator를 호출한다."
+    },
+    {
+      "id": "F36",
+      "text": "Authenticator가 새 요청을 반환하면 OkHttp가 그 요청을 다시 보내고, null을 반환하면 포기한다."
+    },
+    {
+      "id": "F37",
+      "text": "갱신이 계속 실패해 같은 401이 반복되지 않도록 priorResponse를 따라가며 횟수를 세어 끊는다."
+    },
+    {
+      "id": "F38",
+      "text": "만료된 토큰으로 요청 여러 개가 동시에 401을 받았을 때, 리프레시 토큰을 한 번 쓰면 폐기하는 서버(rotation)에서는 갱신 방식에 따라 결과가 갈린다."
+    },
+    {
+      "id": "F39",
+      "text": "TokenAuthenticator는 락을 얻은 뒤에 저장된 토큰(saved)과 실패한 요청이 쓴 토큰(used)을 비교하며, 다르면 다른 스레드가 이미 갱신한 것이므로 갱신 없이 새 토큰으로 재요청한다."
+    },
+    {
+      "id": "F40",
+      "text": "authenticate는 OkHttp 스레드에서 도는 블로킹 함수라서, 안에서 runBlocking으로 suspend 함수를 기다리면 OkHttp의 스레드를 붙잡는다."
+    },
+    {
+      "id": "F41",
+      "text": "토큰 갱신 호출은 블로킹 API로 만든다."
+    },
+    {
+      "id": "F42",
+      "text": "연결 실패는 retryOnConnectionFailure(기본 true)일 때 OkHttp가 자동 재시도하며, 닿지 않는 IP·끊어진 풀 커넥션·닿지 않는 프록시가 해당한다."
+    },
+    {
+      "id": "F43",
+      "text": "리다이렉트 3xx는 followRedirects(기본 true)에 따라 최대 20번 자동으로 따라가며, 넘으면 ProtocolException이 발생한다."
+    },
+    {
+      "id": "F44",
+      "text": "408, 503 + Retry-After: 0은 같은 요청을 1번 더 보내며, 408은 retryOnConnectionFailure가 true이고 Retry-After가 없거나 0이며 직전 응답이 408이 아닐 때만 해당한다."
+    },
+    {
+      "id": "F45",
+      "text": "그 밖의 5xx와 응답 대기 중 타임아웃은 OkHttp가 자동 재시도하지 않으며, 서버에 닿았을 수 있어 멱등성은 개발자가 판단한다."
+    },
+    {
+      "id": "F46",
+      "text": "retryWithBackoff는 마지막 시도에서 실패하면 예외를 그대로 전파한다."
+    },
+    {
+      "id": "F47",
+      "text": "times = 5일 때 대기 시간은 500ms, 1000ms, 2000ms, 4000ms에 각각 지터가 더해지고, 다음 지연의 상한은 5000ms이다."
+    },
+    {
+      "id": "F48",
+      "text": "지터는 0 이상 지연의 절반 미만의 난수이다."
+    },
+    {
+      "id": "F49",
+      "text": "지수 백오프는 지연을 두 배씩 늘려 서버가 복구될 시간을 준다."
+    },
+    {
+      "id": "F50",
+      "text": "지터는 같은 순간 실패한 많은 클라이언트가 같은 시각에 재시도해 서버를 다시 쓰러뜨리는 것을 막는다."
+    },
+    {
+      "id": "F51",
+      "text": "IOException(연결 끊김, 타임아웃)은 서버 도달 여부가 불명이므로 GET 등 멱등 요청만 재시도하며, POST는 중복 생성 위험이 있다."
+    },
+    {
+      "id": "F52",
+      "text": "서버가 멱등성 키(Idempotency-Key)를 지원할 때만 POST도 재시도할 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "503·429는 서버가 일시 과부하임을 알리므로 Retry-After를 존중한 뒤 재시도한다."
+    },
+    {
+      "id": "F54",
+      "text": "500·502는 게이트웨이 오류가 일시적일 수 있어 제한적으로 재시도한다."
+    },
+    {
+      "id": "F55",
+      "text": "400·404·422는 같은 요청이 같은 실패를 내므로 재시도하지 않는다."
+    },
+    {
+      "id": "F56",
+      "text": "401은 Authenticator가 담당하며 토큰 갱신 후 1회 재시도한다."
+    },
+    {
+      "id": "F57",
+      "text": "네트워크 실패는 HTTP 오류(HttpException), 타임아웃, 연결 불가 세 부류로 나온다."
+    },
+    {
+      "id": "F58",
+      "text": "Repository 경계에서 도메인 오류 타입으로 바꿔 ViewModel이 HTTP 세부 사항을 모르게 한다."
+    },
+    {
+      "id": "F59",
+      "text": "SocketTimeoutException은 IOException의 하위 타입이라 더 구체적인 쪽을 먼저 catch해야 한다."
+    },
+    {
+      "id": "F60",
+      "text": "CancellationException은 IOException이 아니라서 catch (e: IOException)에 걸리지 않고 그대로 전파되며, catch (e: Throwable)로 넓게 잡는다면 반드시 다시 던져야 한다."
+    },
+    {
+      "id": "F61",
+      "text": "CancellationException을 삼키면 화면이 닫혀도 코루틴이 취소되지 않는다."
+    },
+    {
+      "id": "F62",
+      "text": "오프라인 여부는 예외에만 기대지 말고 ConnectivityManager의 네트워크 콜백으로 사전 상태를 보여 주면 사용자 경험이 좋다."
+    },
+    {
+      "id": "F63",
+      "text": "Level.BODY는 요청·응답 본문을 읽어 로그로 남기므로 릴리스 빌드에 남기면 성능 저하와 토큰·개인정보 노출로 이어지며, BuildConfig.DEBUG로 분기한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "401 이후 토큰 갱신의 호출 조건과 반환값에 따른 재요청·포기 흐름은 노트 3-1에 근거한 핵심이며, 동시 갱신 이유를 설명하는 O4와는 문제 유형이 달라 별도 목표로 둔다."
+      }
+    ]
+  },
+  "note_sha": "83ae68756726fc2c"
+}

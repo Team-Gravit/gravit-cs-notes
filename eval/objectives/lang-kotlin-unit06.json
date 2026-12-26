@@ -1,0 +1,448 @@
+{
+  "note": "lang-kotlin/unit06",
+  "unit_id": 201,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "data class가 주 생성자 프로퍼티를 기준으로 equals·hashCode·toString·copy를 생성한다는 점을 적용해, data class 인스턴스의 비교·copy 결과를 예측할 수 있다.",
+      "concepts": [
+        "data class",
+        "equals/hashCode"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F5",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "배열 프로퍼티, var 프로퍼티와 해시 컬렉션 키, 얕은 copy 상황에서 data class가 일으키는 문제를 설명할 수 있다.",
+      "concepts": [
+        "data class",
+        "얕은 복사"
+      ],
+      "facts": [
+        "F6",
+        "F12",
+        "F13",
+        "F14",
+        "F7"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "JPA 엔티티와 DTO 중 data class를 써야 할 대상을 고르고 그 이유를 설명할 수 있다.",
+      "concepts": [
+        "data class",
+        "JPA 엔티티"
+      ],
+      "facts": [
+        "F2",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "구조 분해가 선언 순서 기반 componentN 호출임을 이용해, 프로퍼티 순서가 바뀔 때 조용히 값이 뒤바뀌는 상황을 예측할 수 있다.",
+      "concepts": [
+        "구조 분해 선언",
+        "componentN"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F22",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "상태 표현에서 enum, sealed class, sealed interface 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "sealed class",
+        "sealed interface"
+      ],
+      "facts": [
+        "F27",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F41"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "when에서 else를 쓸 때와 모든 하위 타입을 명시할 때 하위 타입 추가에 대한 컴파일러 검사가 어떻게 달라지는지 설명할 수 있다.",
+      "concepts": [
+        "when 완전성 검사",
+        "sealed class"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F52",
+        "F51"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상태 없는 sealed 하위 타입을 class, object, data object로 선언했을 때 ==와 is 비교 결과를 예측할 수 있다.",
+      "concepts": [
+        "object 선언",
+        "data object"
+      ],
+      "facts": [
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F53"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Boolean 플래그 조합 대신 sealed 타입으로 상태를 모델링하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "sealed class",
+        "상태 모델링"
+      ],
+      "facts": [
+        "F63",
+        "F30",
+        "F27",
+        "F47",
+        "F62"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "생성 시점과 용도에 따라 object 선언, companion object, object 표현식 중 상황에 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "object 선언",
+        "companion object"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "data class는 컴파일러가 주 생성자의 프로퍼티를 기준으로 equals()·hashCode()·toString()·copy()·componentN()을 생성한다."
+    },
+    {
+      "id": "F2",
+      "text": "data class의 목적은 동일성(identity)이 아니라 값(value)으로 비교되는 객체를 만드는 것이다."
+    },
+    {
+      "id": "F3",
+      "text": "data class의 주 생성자에는 파라미터가 최소 1개 있어야 하고, 모든 파라미터가 val 또는 var여야 한다."
+    },
+    {
+      "id": "F4",
+      "text": "data class는 abstract, open, sealed, inner가 될 수 없다."
+    },
+    {
+      "id": "F5",
+      "text": "data class에서 a == b는 값 비교이고 a === b는 참조 비교이다. 값이 같아도 서로 다른 인스턴스면 === 는 false다."
+    },
+    {
+      "id": "F6",
+      "text": "data class에서 값이 같은 두 객체의 hashCode는 같아 HashSet·HashMap 키로 안전하다."
+    },
+    {
+      "id": "F7",
+      "text": "copy(y = 10)은 원본을 그대로 두고 일부 값만 바꾼 새 객체를 만든다."
+    },
+    {
+      "id": "F8",
+      "text": "주 생성자 밖(본문)에 선언한 프로퍼티는 equals·toString·copy에서 제외된다."
+    },
+    {
+      "id": "F9",
+      "text": "본문 프로퍼티만 다른 두 data class 인스턴스는 == 비교에서 true가 되고, copy()는 본문 프로퍼티를 복사하지 않는다."
+    },
+    {
+      "id": "F10",
+      "text": "값 비교에 포함할 프로퍼티는 반드시 주 생성자에 두어야 한다."
+    },
+    {
+      "id": "F11",
+      "text": "본문에 equals·hashCode·toString을 직접 쓰면 컴파일러는 그 함수를 생성하지 않고 직접 쓴 것을 사용한다."
+    },
+    {
+      "id": "F12",
+      "text": "배열 프로퍼티는 배열의 equals가 참조 비교라 내용이 같아도 data class의 ==가 false가 된다. 대응은 List 사용 또는 contentEquals로 직접 구현이다."
+    },
+    {
+      "id": "F13",
+      "text": "var 프로퍼티를 가진 data class를 해시 컬렉션 키로 쓰고 값을 바꾸면 hashCode가 달라져 컬렉션에서 찾을 수 없게 된다."
+    },
+    {
+      "id": "F14",
+      "text": "copy()는 얕은 복사라서 가변 컬렉션 프로퍼티는 원본과 복사본이 공유한다. 대응은 불변 컬렉션 사용 또는 직접 복사다."
+    },
+    {
+      "id": "F15",
+      "text": "JPA 엔티티는 식별자(id)로 동일성을 판단하고 가변 상태와 지연 로딩 프록시를 가지므로 data class가 부적합하다. data class는 모든 생성자 프로퍼티로 equals·hashCode를 만들어 식별자 개념과 충돌한다."
+    },
+    {
+      "id": "F16",
+      "text": "DTO·값 객체는 내용이 같으면 같은 객체이고 불변이어야 하므로 data class가 적합하다."
+    },
+    {
+      "id": "F17",
+      "text": "엔티티를 data class로 만들면 양방향 연관관계에서 hashCode·toString이 서로를 호출해 무한 재귀가 날 수 있다."
+    },
+    {
+      "id": "F18",
+      "text": "엔티티를 data class로 만들면 toString 등이 지연 로딩 프록시를 건드려 예상치 못한 쿼리가 나갈 수 있다."
+    },
+    {
+      "id": "F19",
+      "text": "구조 분해 선언은 componentN() 호출의 줄임 표현이다."
+    },
+    {
+      "id": "F20",
+      "text": "컴파일러는 data class의 주 생성자 프로퍼티마다 선언 순서대로 component1(), component2()…를 만든다."
+    },
+    {
+      "id": "F21",
+      "text": "구조 분해에서 쓰지 않는 값은 _ 로 건너뛸 수 있고, Map.Entry도 component1·component2를 제공해 반복문에서 구조 분해할 수 있다."
+    },
+    {
+      "id": "F22",
+      "text": "구조 분해는 이름이 아니라 위치로 매칭되며, 변수 이름은 프로퍼티 이름과 관계가 없다."
+    },
+    {
+      "id": "F23",
+      "text": "data class의 프로퍼티 선언 순서를 바꿔도 이름 있는 인자로 생성하면 정상이지만, 구조 분해는 컴파일을 통과하면서 값이 뒤바뀔 수 있다."
+    },
+    {
+      "id": "F24",
+      "text": "프로퍼티 순서 교환이나 중간 추가 시 타입이 다르면 컴파일 에러로 발견되고, 타입이 같거나 호환되면 컴파일은 통과하되 값만 뒤바뀌는 조용한 버그가 된다."
+    },
+    {
+      "id": "F25",
+      "text": "프로퍼티가 3개 이상이거나 같은 타입이 연속되면 구조 분해 대신 이름으로 접근한다. 새 프로퍼티는 맨 끝에 추가한다."
+    },
+    {
+      "id": "F26",
+      "text": "구조 분해는 Pair·Map.Entry처럼 순서가 의미인 값이나 지역적으로 짧게 쓰는 곳에 적합하다."
+    },
+    {
+      "id": "F27",
+      "text": "sealed 클래스·인터페이스는 하위 타입의 집합이 컴파일 시점에 고정된 계층이다."
+    },
+    {
+      "id": "F28",
+      "text": "sealed 타입의 직접 하위 타입은 같은 패키지, 같은 모듈에 선언해야 한다."
+    },
+    {
+      "id": "F29",
+      "text": "Kotlin 1.5부터는 같은 패키지라면 파일이 달라도 sealed 하위 타입을 선언할 수 있다. 이전에는 같은 파일이어야 했다."
+    },
+    {
+      "id": "F30",
+      "text": "sealed 계층은 대수적 데이터 타입(ADT) 중 합 타입(sum type)에 해당하며, 불가능한 상태 조합이 애초에 생길 수 없게 한다."
+    },
+    {
+      "id": "F31",
+      "text": "enum은 각 상수가 단일 인스턴스이고 모든 상수가 같은 프로퍼티 집합을 가진다."
+    },
+    {
+      "id": "F32",
+      "text": "sealed class/interface는 하위 타입마다 여러 인스턴스를 만들 수 있고 서로 다른 프로퍼티를 가질 수 있다."
+    },
+    {
+      "id": "F33",
+      "text": "Loading / Success(data) / Error(cause)처럼 형태가 다른 상태에는 sealed가, 요일·색상처럼 값만 다른 상수 집합에는 enum이 적합하다."
+    },
+    {
+      "id": "F34",
+      "text": "sealed class는 공통 상태·생성자 로직을 가질 수 있고 생성자는 protected(기본) 또는 private만 허용된다."
+    },
+    {
+      "id": "F35",
+      "text": "sealed interface는 생성자와 상태 보관이 없다."
+    },
+    {
+      "id": "F36",
+      "text": "sealed class의 하위 타입은 클래스 하나만 상속할 수 있지만, sealed interface는 하위 타입이 여러 sealed 인터페이스를 구현할 수 있다."
+    },
+    {
+      "id": "F37",
+      "text": "enum은 클래스를 상속할 수 없어 sealed class를 상속할 수 없지만 sealed interface는 구현할 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "하위 타입들이 공통 필드나 초기화 로직을 공유해야 하면 sealed class를 쓰고, 그렇지 않으면 sealed interface를 기본으로 한다."
+    },
+    {
+      "id": "F39",
+      "text": "sealed interface를 쓰면 하위 타입 하나가 여러 sealed 계층(예: AppError와 Retryable)에 동시에 속할 수 있다."
+    },
+    {
+      "id": "F40",
+      "text": "각 when은 자기 대상 타입의 하위 타입만 검사한다. 예제에서 Retryable은 Timeout 하나, AppError는 Timeout과 NotFound 둘이다."
+    },
+    {
+      "id": "F41",
+      "text": "에러의 종류와 재시도 가능 여부처럼 독립된 분류 기준을 계층으로 나눌 때 여러 sealed interface를 쓴다."
+    },
+    {
+      "id": "F42",
+      "text": "라이브러리의 sealed 타입은 사용자의 when이 else 없이 완전성을 보장받게 하고, 모듈 컴파일 후 새 구현이 끼어들 수 없게 한다."
+    },
+    {
+      "id": "F43",
+      "text": "sealed 타입은 사용자가 하위 타입을 추가할 수 없으며, 라이브러리가 하위 타입을 추가하면 사용자의 when이 컴파일 에러가 된다(소스 비호환)."
+    },
+    {
+      "id": "F44",
+      "text": "사용자가 새 구현을 만들어야 하는 확장점이면 sealed 대신 일반 interface나 open 클래스를 쓴다."
+    },
+    {
+      "id": "F45",
+      "text": "라이브러리가 값의 종류를 닫아 두고 사용자는 소비만 하는 모델(결과·상태·이벤트 타입)이면 sealed가 맞다."
+    },
+    {
+      "id": "F46",
+      "text": "공개 API의 sealed 계층에 하위 타입을 더하는 일은 호환성을 깨는 변경으로 다룬다."
+    },
+    {
+      "id": "F47",
+      "text": "when의 대상이 sealed 타입·enum·Boolean이면 컴파일러가 모든 경우가 처리되었는지 검사한다."
+    },
+    {
+      "id": "F48",
+      "text": "표현식 when은 처음부터 완전성이 강제되었고, 문장 when은 Kotlin 1.6.0에서 경고, 1.7.0부터 누락 시 컴파일 에러다."
+    },
+    {
+      "id": "F49",
+      "text": "when에 else 분기를 두면 완전성 검사가 꺼진다."
+    },
+    {
+      "id": "F50",
+      "text": "else로 처리하면 새 하위 타입(예: Empty)이 추가돼도 컴파일 에러가 나지 않고, Error가 스피너로 처리되는 것 같은 버그가 숨는다. 모든 하위 타입을 명시하면 추가 시 컴파일 에러로 잡힌다."
+    },
+    {
+      "id": "F51",
+      "text": "sealed 하위 타입이 object면 is 없이 값 비교로 매칭하고, 데이터가 있는 하위 타입은 is로 검사해 스마트 캐스트로 프로퍼티에 접근한다."
+    },
+    {
+      "id": "F52",
+      "text": "else는 나머지가 정말 같은 처리일 때만 쓴다."
+    },
+    {
+      "id": "F53",
+      "text": "object 선언은 최초 접근 시 생성되며 스레드 안전하고, 싱글턴·상태 없는 유틸리티·sealed 하위 상태에 쓴다."
+    },
+    {
+      "id": "F54",
+      "text": "companion object는 바깥 클래스가 로딩될 때 생성되며 팩토리 메서드, 상수, 자바 static 대체에 쓴다."
+    },
+    {
+      "id": "F55",
+      "text": "object 표현식은 사용된 자리에서 즉시 생성·초기화되는 익명 클래스다."
+    },
+    {
+      "id": "F56",
+      "text": "companion object는 클래스당 하나이고 이름을 생략하면 Companion으로 접근한다."
+    },
+    {
+      "id": "F57",
+      "text": "상태 없는 하위 타입을 class로 만들면 호출할 때마다 새 인스턴스가 생기고 일반 클래스의 ==는 참조 비교다."
+    },
+    {
+      "id": "F58",
+      "text": "class Loading은 state == Loading 비교가 false(서로 다른 인스턴스), object Loading은 true, data object Loading은 값 비교로 true다. 세 경우 모두 is 검사는 true다."
+    },
+    {
+      "id": "F59",
+      "text": "상태를 ==로 비교하는 코드(예: StateFlow 중복 제거)에서 class 상태는 같은 상태가 매번 다른 값으로 취급된다."
+    },
+    {
+      "id": "F60",
+      "text": "data object(Kotlin 1.9 정식)는 toString()이 클래스 이름을 반환하고, 인스턴스가 복제돼도 equals가 타입 기준으로 true를 유지한다."
+    },
+    {
+      "id": "F61",
+      "text": "data object는 === 가 아닌 ==로 비교해야 하며, copy()와 componentN()을 만들지 않는다."
+    },
+    {
+      "id": "F62",
+      "text": "성공·실패를 sealed interface Result의 Ok·Fail 값으로 표현하면 호출자가 when으로 둘 다 처리하도록 강제된다. Fail이 든 AppError 같은 중첩 sealed도 완전성 검사 대상이다."
+    },
+    {
+      "id": "F63",
+      "text": "Boolean 플래그 여러 개 대신 sealed 하위 타입 하나로 상태를 나타내 불가능한 상태를 표현 불가능하게 만든다."
+    },
+    {
+      "id": "F64",
+      "text": "값을 담는 sealed 하위 타입은 data class, 값이 없는 하위 타입은 data object로 통일하면 toString·equals가 일관된다."
+    },
+    {
+      "id": "F65",
+      "text": "Fail : Result<Nothing>처럼 Nothing을 타입 인자로 쓰면 out 공변 덕에 모든 Result<T>의 하위 타입이 되어 실패 타입을 하나로 재사용할 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "object의 세 용법은 노트 6절의 본론이자 유닛 제목의 한 축인데 O7은 sealed 하위 상태의 비교만 다루므로, 상황에 맞는 용법을 고르는 목표를 더한다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "주 생성자 기준 생성이라는 같은 능력은 본문 프로퍼티가 없는 data class의 ==·===·copy 예측에도 적용되므로, 같은 ID로 문장을 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "16513df347178963"
+}

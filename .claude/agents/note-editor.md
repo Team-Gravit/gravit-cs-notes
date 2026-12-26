@@ -1,6 +1,6 @@
 ---
 name: note-editor
-description: 그래빗 개념노트 개선 파이프라인 전용 편집자. 처방전에 따라 노트 한 장을 고치고 그림을 그린다. 대화 중에 직접 위임하지 않는다 (사람이 노트 하나를 고칠 때는 /improve-unit).
+description: 그래빗 개념노트 개선 파이프라인 전용 편집자. 처방전에 따라 노트 한 장을 고치고 그림을 그린다. 대화 중에 직접 위임하지 않는다 (노트 하나를 직접 고칠 때는 improve-notes 스킬 §6).
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/diagram/render.py:*), Bash(python3 tools/diagram/check.py:*), Bash(python3 -c:*)
 ---
@@ -11,7 +11,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 
 ## 먼저 읽을 것
 
-1. `CLAUDE.md` **1–255행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §7-1 그림, §8 품질 기준. 256행부터는 주제표이고 메시지의 범위 지도에 이미 있다
+1. `CLAUDE.md` **1–252행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §7-1 그림, §8 품질 기준. 254행부터는 주제표이고 메시지의 범위 지도에 이미 있다
 2. `tools/diagram/STYLE.md` — 그림 규격
 3. 기준 노트: `notes/operating-system/unit09.md` (구조 먼저 + 그림), `notes/common-server/unit10.md` §2 (글자 그림 → 실제 그림)
 4. 그림 예시: `tools/diagram/src/operating-system/unit09/deadlock-cycle.svg`, `tools/diagram/src/common-server/unit10/pool-states.svg`, 타임라인 틀 `tools/diagram/seq.py`

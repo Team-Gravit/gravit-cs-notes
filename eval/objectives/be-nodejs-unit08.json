@@ -1,0 +1,468 @@
+{
+  "note": "be-nodejs/unit08",
+  "unit_id": 130,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "에러 사례를 운영 오류와 프로그래머 오류로 구분할 수 있다",
+      "concepts": [
+        "운영 오류",
+        "프로그래머 오류"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F23"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "프로그래머 오류 뒤에 에러를 잡고 계속 실행하면 안 되는 이유를 설명할 수 있다",
+      "concepts": [
+        "프로세스 안정성",
+        "uncaughtException"
+      ],
+      "facts": [
+        "F6",
+        "F7",
+        "F31",
+        "F34",
+        "F4",
+        "F1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "콜백·Promise·EventEmitter에서 에러가 잡히는지 크래시로 이어지는지 예측할 수 있다",
+      "concepts": [
+        "비동기 에러 전파",
+        "EventEmitter 에러 이벤트"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "uncaughtException·unhandledRejection 리스너 유무에 따른 프로세스 동작을 예측할 수 있다",
+      "concepts": [
+        "uncaughtException",
+        "unhandledRejection"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F32",
+        "F33",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "에러 객체의 isOperational·statusCode·code 필드로 응답할지 종료할지 판단할 수 있다",
+      "concepts": [
+        "에러 클래스 설계",
+        "운영 오류"
+      ],
+      "facts": [
+        "F18",
+        "F19",
+        "F20",
+        "F23",
+        "F5",
+        "F6",
+        "F47"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "클라이언트 응답과 서버 로그에 담을 정보를 구분할 수 있다",
+      "concepts": [
+        "에러 정보 노출",
+        "요청 ID"
+      ],
+      "facts": [
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Promise.race 타임아웃 후에도 작업이 계속되는 이유를 설명할 수 있다",
+      "concepts": [
+        "타임아웃",
+        "AbortSignal"
+      ],
+      "facts": [
+        "F53",
+        "F54",
+        "F51",
+        "F55",
+        "F56",
+        "F49"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "프로세스 종료 상황에서 종료 방식에 따라 진행 중인 요청·작업·로그·자원이 어떻게 처리되는지 예측할 수 있다",
+      "concepts": [
+        "우아한 종료",
+        "SIGTERM"
+      ],
+      "facts": [
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F70",
+        "F43",
+        "F72"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Node.js는 프로세스 하나가 수천 개의 요청을 동시에 처리하므로, 처리되지 않은 예외 하나가 모든 연결을 함께 끊어 버린다."
+    },
+    {
+      "id": "F2",
+      "text": "운영 오류(Operational Error)는 정상 프로그램이 런타임에 만나는 예상 가능한 실패이다."
+    },
+    {
+      "id": "F3",
+      "text": "운영 오류의 예시는 DB 연결 실패, 타임아웃, 잘못된 입력, 파일 없음, 404이다."
+    },
+    {
+      "id": "F4",
+      "text": "프로그래머 오류(Programmer Error)는 코드의 버그이며, 예시는 undefined.foo, 타입 오류, 잘못된 인자 전달이다."
+    },
+    {
+      "id": "F5",
+      "text": "운영 오류는 재시도·대체 응답·사용자에게 4xx/5xx 반환으로 대응하고, 프로세스를 종료하지 않는다."
+    },
+    {
+      "id": "F6",
+      "text": "프로그래머 오류는 즉시 실패시키고 고쳐야 하며, 상태를 신뢰할 수 없으므로 종료 후 재시작이 정석이다."
+    },
+    {
+      "id": "F7",
+      "text": "모든 에러를 잡아서 계속 실행하면 버그 이후의 오염된 상태(반쯤 쓰인 파일, 잠긴 커넥션, 어긋난 카운터)로 계속 서비스하게 된다."
+    },
+    {
+      "id": "F8",
+      "text": "콜백은 나중에 다른 스택에서 실행되므로, 콜백을 호출하는 바깥의 try/catch로는 콜백 안의 에러를 잡지 못한다."
+    },
+    {
+      "id": "F9",
+      "text": "콜백 안에서 throw한 에러는 잡을 곳이 없어 uncaughtException이 된다."
+    },
+    {
+      "id": "F10",
+      "text": "Promise의 에러는 .catch() 또는 await와 try/catch로 잡는다."
+    },
+    {
+      "id": "F11",
+      "text": "잡히지 않은 Promise 거부는 unhandledRejection이 된다."
+    },
+    {
+      "id": "F12",
+      "text": "EventEmitter에서 'error' 리스너가 없으면 emit('error')를 호출한 자리에서 에러가 동기로 throw되며, 감싸는 try/catch가 없으면 uncaughtException이 되고 그 리스너도 없으면 스택을 출력한 뒤 프로세스가 종료된다(스트림·소켓 포함)."
+    },
+    {
+      "id": "F13",
+      "text": "events.errorMonitor 심볼 리스너는 에러를 관찰만 할 수 있고, 일반 'error' 리스너가 없으면 (uncaughtException 리스너가 없는 한) 여전히 크래시한다."
+    },
+    {
+      "id": "F14",
+      "text": "node-postgres의 Pool은 유휴 연결에서 난 에러를 'error' 이벤트로 내보내므로, pool.on('error', ...) 핸들러가 없으면 DB 재시작 같은 일시 장애가 프로세스 크래시로 번질 수 있다."
+    },
+    {
+      "id": "F15",
+      "text": "pipe()는 읽기 쪽에서 에러가 나도 쓰기 쪽 스트림을 자동으로 닫지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "async 함수를 forEach나 이벤트 핸들러에 넘기면 반환된 Promise를 아무도 기다리지 않아 거부가 조용히 unhandledRejection이 된다."
+    },
+    {
+      "id": "F17",
+      "text": "Express 4는 async 핸들러에서 던진 예외를 잡지 못하며, Express 5·NestJS·Fastify는 처리한다."
+    },
+    {
+      "id": "F18",
+      "text": "에러 클래스의 statusCode 필드는 에러 핸들러가 HTTP 응답 코드로 바꿀 때 사용한다."
+    },
+    {
+      "id": "F19",
+      "text": "에러 클래스의 code 필드는 클라이언트·로그가 분기하는 안정적인 문자열이다(예: 'USER_NOT_FOUND')."
+    },
+    {
+      "id": "F20",
+      "text": "isOperational이 true이면 응답만 보내고, false(버그)이면 종료 경로로 보낸다."
+    },
+    {
+      "id": "F21",
+      "text": "에러를 감싸 던질 때 cause에 원래 에러를 담으면 원인과 스택이 사라지지 않는다."
+    },
+    {
+      "id": "F22",
+      "text": "감싼 에러의 stack은 감싼 지점을, cause.stack은 실제 실패 지점을 가리킨다."
+    },
+    {
+      "id": "F23",
+      "text": "AppError가 아닌 에러(TypeError 등)는 버그로 간주한다."
+    },
+    {
+      "id": "F24",
+      "text": "class extends Error는 stack을 생성 시점에 자동으로 만들며, Error.captureStackTrace(obj)는 에러 클래스 밖의 임의 객체에 stack을 붙이는 V8 API이다."
+    },
+    {
+      "id": "F25",
+      "text": "uncaughtException 리스너가 없으면 스택을 stderr에 출력하고 종료 코드 1로 종료한다."
+    },
+    {
+      "id": "F26",
+      "text": "uncaughtException 리스너가 있으면 리스너가 실행되고 프로세스는 계속된다."
+    },
+    {
+      "id": "F27",
+      "text": "unhandledRejection 리스너가 있으면 리스너가 실행되고 프로세스는 계속된다."
+    },
+    {
+      "id": "F28",
+      "text": "unhandledRejection 리스너가 없으면 uncaughtException으로 승격되며, 이때 uncaughtException 리스너가 있으면 그쪽이 받아 종료되지 않을 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "Node 15 이전에는 미처리 거부가 경고만 출력했지만, Node 15부터 기본 모드가 throw이다."
+    },
+    {
+      "id": "F30",
+      "text": "uncaughtException의 올바른 용도는 자원을 동기적으로 정리한 뒤 프로세스를 종료하는 것이다."
+    },
+    {
+      "id": "F31",
+      "text": "예외가 어디서 났는지 알 수 없으므로 uncaughtException 이후 상태를 신뢰할 수 없고, 공식 문서도 이 이벤트 뒤에 정상 동작을 재개하는 것이 안전하지 않다고 경고한다."
+    },
+    {
+      "id": "F32",
+      "text": "uncaughtException 핸들러 안에서 다시 throw된 예외는 잡히지 않고 프로세스가 0이 아닌 코드로 종료된다."
+    },
+    {
+      "id": "F33",
+      "text": "'uncaughtExceptionMonitor'(Node 13.7+)는 종료 없이 관찰만 하며 기본 종료 동작을 바꾸지 않는다."
+    },
+    {
+      "id": "F34",
+      "text": "uncaughtException 핸들러에서 로그만 남기고 계속 실행하는 것은 안티패턴이며, 오염된 상태로 서비스하고 메모리·커넥션 누수가 누적된다."
+    },
+    {
+      "id": "F35",
+      "text": "개선된 방식은 기록 → 우아한 종료 시도 → 타임아웃 후 강제 종료이고, 재시작은 프로세스 매니저에 맡긴다."
+    },
+    {
+      "id": "F36",
+      "text": "프로세스를 죽이지 않으면 더 큰 장애가 오며, 클러스터·PM2·Kubernetes가 새 프로세스를 즉시 띄우고 나머지 프로세스가 트래픽을 받는다."
+    },
+    {
+      "id": "F37",
+      "text": "입력 경계 계층은 검증, 크기 제한, 타임아웃으로 잘못된 입력이 깊은 곳에서 터지지 않게 한다."
+    },
+    {
+      "id": "F38",
+      "text": "요청 단위 계층은 프레임워크 에러 핸들러와 예외 필터로 운영 오류를 4xx/5xx 응답으로 변환한다."
+    },
+    {
+      "id": "F39",
+      "text": "외부 의존성 계층은 타임아웃, 재시도, 서킷 브레이커, 커넥션 풀 'error' 핸들러로 DB·외부 API 장애가 프로세스 장애로 번지지 않게 한다."
+    },
+    {
+      "id": "F40",
+      "text": "프로세스 계층은 uncaughtException 핸들러와 우아한 종료로 상태 오염 없이 빠르게 재시작하게 한다."
+    },
+    {
+      "id": "F41",
+      "text": "인프라 계층은 클러스터, PM2, Kubernetes 재시작·헬스체크로 프로세스 하나의 죽음이 서비스 장애가 되지 않게 한다."
+    },
+    {
+      "id": "F42",
+      "text": "프로세스 시작 시 필수 설정·연결을 검증하고 실패하면 즉시 종료한다(fail fast)."
+    },
+    {
+      "id": "F43",
+      "text": "process.exitCode = 1을 설정하고 자연 종료되게 두면 process.exit()의 강제성 없이 종료 코드를 남길 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "에러를 그대로 응답에 실으면 스택의 파일 경로, 라이브러리 버전, SQL 조각, 내부 호스트명이 공격자에게 공격 단서가 된다."
+    },
+    {
+      "id": "F45",
+      "text": "클라이언트 응답에는 상태 코드, code, 안전한 메시지, 요청 ID를 담는다."
+    },
+    {
+      "id": "F46",
+      "text": "서버 로그에는 스택, cause 체인, 요청 ID, 사용자·경로·파라미터 요약을 담는다."
+    },
+    {
+      "id": "F47",
+      "text": "버그(isOperational=false)는 응답에 일반 문구 \"Internal Server Error\"만 보내고, 로그에는 전체 스택을 fatal/error 레벨로 남긴다."
+    },
+    {
+      "id": "F48",
+      "text": "요청 ID는 응답과 로그를 잇는 열쇠로, 사용자가 문의할 때 이 ID로 로그를 찾는다."
+    },
+    {
+      "id": "F49",
+      "text": "외부 API·DB가 느려지면 응답을 기다리는 요청이 쌓이면서 소켓·메모리·커넥션이 점유되어 서버 전체가 같이 느려진다."
+    },
+    {
+      "id": "F50",
+      "text": "타임아웃은 fetch(url, { signal: AbortSignal.timeout(2000) })로 구현하며 무한 대기로 요청이 쌓이는 것을 막는다."
+    },
+    {
+      "id": "F51",
+      "text": "취소 전파는 같은 signal을 하위 호출·pipeline에 전달해, 타임아웃 뒤에도 일이 계속되는 것을 막는다."
+    },
+    {
+      "id": "F52",
+      "text": "재시도는 멱등한 요청만, 지수 백오프+지터, 횟수 상한을 두고 하며, 무분별하면 재시도 폭풍이 된다."
+    },
+    {
+      "id": "F53",
+      "text": "Promise.race([작업, 타이머])는 기다리기를 포기할 뿐 작업을 멈추지 못하며, 요청·쿼리·스트림은 소켓과 메모리를 계속 쓴다."
+    },
+    {
+      "id": "F54",
+      "text": "작업이 AbortSignal을 받도록 만들어 취소 신호를 넘겨야 하며, fetch와 stream.pipeline의 signal 옵션이 이 방식이고 abort되면 pipeline은 스트림들을 destroy한다."
+    },
+    {
+      "id": "F55",
+      "text": "직접 만든 비동기 작업은 반복 사이마다 if (signal.aborted) throw signal.reason;처럼 신호를 확인해 중간에 빠져나온다."
+    },
+    {
+      "id": "F56",
+      "text": "신호를 지원하지 않는 라이브러리는 결과를 버리고 동시 실행 수에 상한을 둔다."
+    },
+    {
+      "id": "F57",
+      "text": "재시도 루프마다 새 AbortSignal.timeout()을 만들어 시도별 타임아웃을 걸고, 전체 재시도 예산에도 별도 상한을 둔다."
+    },
+    {
+      "id": "F58",
+      "text": "Promise.all은 하나라도 거부되면 즉시 거부되고, 나머지 작업은 취소되지 않고 계속 실행된다."
+    },
+    {
+      "id": "F59",
+      "text": "Promise.allSettled는 모두 끝난 뒤 각 status(fulfilled/rejected)를 받으며, 일부 실패해도 나머지로 진행할 때 쓴다."
+    },
+    {
+      "id": "F60",
+      "text": "배포·오토스케일링 시 오케스트레이터는 SIGTERM을 보내고, 유예 시간(Kubernetes 기본 30초)이 지나면 SIGKILL로 강제 종료한다."
+    },
+    {
+      "id": "F61",
+      "text": "server.close()는 새 연결을 거부하고 연결이 모두 닫히면 콜백을 호출한다."
+    },
+    {
+      "id": "F62",
+      "text": "shuttingDown 플래그로 중복 종료 신호를 방지한다."
+    },
+    {
+      "id": "F63",
+      "text": "종료 중에는 /health가 503을 반환해 로드밸런서가 먼저 트래픽을 빼도록 한다."
+    },
+    {
+      "id": "F64",
+      "text": "요청 A가 2초 더 필요하면 A 응답 완료 후 남은 연결이 없어 close 콜백이 실행되고 db.end() 성공 시 exit(0)으로 종료된다."
+    },
+    {
+      "id": "F65",
+      "text": "요청 A가 15초 걸리면 10초 강제 종료 타이머가 먼저 발동해 exit(1)로 종료되고 A는 끊긴다."
+    },
+    {
+      "id": "F66",
+      "text": "Node 19 이상에서는 server.close()가 호출 시점의 유휴 연결도 닫고, Node 18.2 이상 19 미만에서는 close() 뒤에 closeIdleConnections()를 호출해야 유휴 keep-alive 연결이 정리된다."
+    },
+    {
+      "id": "F67",
+      "text": "유휴 연결이 남아 있으면 close 콜백이 늦어져 종료가 지연될 수 있다."
+    },
+    {
+      "id": "F68",
+      "text": "강제 종료 타이머는 Kubernetes의 유예 시간보다 짧게 두며, unref()는 이 타이머가 정상 종료를 막지 않게 한다."
+    },
+    {
+      "id": "F69",
+      "text": "NestJS는 app.enableShutdownHooks()를 호출하면 SIGTERM 시 OnModuleDestroy → beforeApplicationShutdown → OnApplicationShutdown 훅을 순서대로 실행한다."
+    },
+    {
+      "id": "F70",
+      "text": "process.exit()는 이벤트 루프를 즉시 멈추므로 아직 플러시되지 않은 로그·응답이 유실된다."
+    },
+    {
+      "id": "F71",
+      "text": "콜백 방식에서는 에러가 콜백의 첫 인자로 전달된다(error-first 규약)."
+    },
+    {
+      "id": "F72",
+      "text": "작업 큐 워커의 우아한 종료도 새 작업 가져오기 중단 → 처리 중인 작업 완료 → 종료 순서를 따른다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O8"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F12"
+    ],
+    "new_facts": [
+      "F71",
+      "F72"
+    ],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O8",
+        "accept": true,
+        "reason": "process.exit()가 플러시되지 않은 로그·응답을 유실시킨다는 점은 노트가 우아한 종료 절에서 경고하는 핵심이고 종료 결과를 예측하는 같은 유형의 능력이므로, O8의 ID를 유지한 채 범위를 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "6d531603cf81a564"
+}

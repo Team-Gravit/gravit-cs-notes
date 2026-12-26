@@ -11,9 +11,10 @@ Team-Gravit CS educational notes repository. All content is written in **Korean*
 (variable names and language keywords in code blocks are the only exception).
 Pure documentation repo — no build tools, linters, or test frameworks.
 Measurement and bulk-improvement tooling (the harness) also lives in this repo.
-Start from `.claude/skills/improve-notes/SKILL.md`: it shows the flow and holds the code;
+Start from `.claude/skills/improve-notes/SKILL.md`: it is the single entry point
+(batch improvement, editing one note, writing a new note), shows the flow and holds the code;
 the four agents it runs (`.claude/agents/`) are the source of truth for their prompts, models and tools.
-`eval/` holds data only (hidden questions, golden labels, work logs, results); it is local-only and git-ignored — never commit it. Diagram tools are in `tools/diagram/`.
+`eval/` holds data only (hidden questions, golden labels, work logs, results); only `objectives/` and `ontology/` are committed, the rest is git-ignored — never commit it. Diagram tools are in `tools/diagram/`.
 Notes live under `notes/` (moved from the root on 2026-12-23). Note paths in this file such as
 `algorithm/unit18.md` are relative to `notes/`; images live in `images/<subject>/unit{NN}/` (§7).
 
@@ -222,10 +223,6 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - 2–4 callout blocks distributed throughout
 - Complexity analysis table where applicable
 - Short paragraphs: one idea per paragraph
-
-### Known Underperforming Files (priority targets for `/improve-unit`)
-
-- `algorithm/unit01.md` — 43 lines, no code example, only 3 sections → needs full improvement
 
 ---
 

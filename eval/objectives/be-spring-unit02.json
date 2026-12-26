@@ -1,0 +1,456 @@
+{
+  "note": "be-spring/unit02",
+  "unit_id": 113,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "AOP 핵심 용어(공통 관심사, Aspect, Join Point, Pointcut, Advice, Target, Weaving)를 구분할 수 있다.",
+      "concepts": [
+        "AOP",
+        "Aspect"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "스프링 AOP가 프록시를 빈으로 등록해 호출을 가로채는 원리를 설명할 수 있다.",
+      "concepts": [
+        "프록시 패턴",
+        "AOP"
+      ],
+      "facts": [
+        "F2",
+        "F8",
+        "F11",
+        "F12",
+        "F13",
+        "F22"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "JDK Dynamic Proxy와 CGLIB의 생성 방식·전제 조건·주입 타입을 비교해 구분할 수 있다.",
+      "concepts": [
+        "JDK Dynamic Proxy",
+        "CGLIB"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F62",
+        "F63"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "self-invocation 때문에 @Transactional·@Cacheable·@Async가 동작하지 않는 이유를 설명할 수 있다.",
+      "concepts": [
+        "self-invocation",
+        "프록시 패턴"
+      ],
+      "facts": [
+        "F22",
+        "F23",
+        "F24",
+        "F29",
+        "F13",
+        "F11"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "self-invocation 상황에서 적절한 해결 방법을 비교해 고를 수 있다.",
+      "concepts": [
+        "self-invocation"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F23"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "@Around에서 proceed() 누락, 예외 삼킴, 반환값 누락이 일으키는 결과를 예측할 수 있다.",
+      "concepts": [
+        "Advice",
+        "@Around"
+      ],
+      "facts": [
+        "F34",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Advice 종류와 @Order에 따른 실행 순서를 예측할 수 있다.",
+      "concepts": [
+        "Advice 실행 순서",
+        "@Order"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Aspect와 트랜잭션의 배치 순서에 따라 로깅 결과와 롤백 범위가 달라지는 것을 판단할 수 있다.",
+      "concepts": [
+        "@Order",
+        "트랜잭션 프록시"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F38"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "요구 사항에 맞는 Advice 종류를 실행 시점과 제어 능력을 비교해 고를 수 있다.",
+      "concepts": [
+        "Advice"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F40"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "AOP는 트랜잭션·로깅·보안처럼 여러 클래스에 흩어지는 공통 관심사(cross-cutting concern)를 핵심 로직에서 분리해 한 곳에서 관리하는 기법이다."
+    },
+    {
+      "id": "F2",
+      "text": "스프링 AOP는 프록시(Proxy) 객체로 구현된다."
+    },
+    {
+      "id": "F3",
+      "text": "Aspect는 공통 관심사를 모듈화한 단위(Advice + Pointcut)이며 스프링에서는 @Aspect 클래스다."
+    },
+    {
+      "id": "F4",
+      "text": "Join Point는 Advice를 적용할 수 있는 지점이며, 스프링 AOP는 메서드 실행만 지원한다."
+    },
+    {
+      "id": "F5",
+      "text": "Pointcut은 Join Point 중 실제로 적용할 대상을 고르는 표현식이다."
+    },
+    {
+      "id": "F6",
+      "text": "Advice는 실제로 수행되는 부가 기능 코드다."
+    },
+    {
+      "id": "F7",
+      "text": "Target은 Advice가 적용되는 원본 객체다."
+    },
+    {
+      "id": "F8",
+      "text": "스프링 AOP의 Weaving은 런타임 프록시 방식이다."
+    },
+    {
+      "id": "F9",
+      "text": "AspectJ는 컴파일·로드 시점에 바이트코드를 직접 수정하므로 필드 접근·생성자 호출까지 가로챌 수 있다."
+    },
+    {
+      "id": "F10",
+      "text": "스프링 AOP는 AspectJ의 포인트컷 표현식 문법만 빌려 쓰고, 실제 적용은 프록시로 한다."
+    },
+    {
+      "id": "F11",
+      "text": "프록시는 원본 객체와 같은 타입으로 보이는 대리 객체이며, 부가 기능을 수행한 뒤 원본에 위임한다."
+    },
+    {
+      "id": "F12",
+      "text": "컨테이너는 빈 초기화 마지막 단계(postProcessAfterInitialization)에서 포인트컷에 매칭되는 빈을 프록시로 감싸 프록시를 빈으로 등록한다."
+    },
+    {
+      "id": "F13",
+      "text": "다른 빈에 주입되는 것은 항상 프록시다."
+    },
+    {
+      "id": "F14",
+      "text": "JDK Dynamic Proxy는 java.lang.reflect.Proxy로 인터페이스 구현체를 만들며, 대상이 인터페이스를 구현해야 한다."
+    },
+    {
+      "id": "F15",
+      "text": "JDK Dynamic Proxy는 인터페이스 타입으로만 주입할 수 있고, 호출은 InvocationHandler.invoke()로 가로챈다."
+    },
+    {
+      "id": "F16",
+      "text": "CGLIB는 바이트코드 조작으로 대상 클래스의 서브클래스를 만들며, 클래스·메서드가 final이 아니어야 한다."
+    },
+    {
+      "id": "F17",
+      "text": "CGLIB 프록시는 구체 클래스·인터페이스 타입 모두로 주입할 수 있고, 호출은 MethodInterceptor.intercept()로 가로챈다."
+    },
+    {
+      "id": "F18",
+      "text": "JDK 프록시는 인터페이스에 선언된 public 메서드만 가로챈다."
+    },
+    {
+      "id": "F19",
+      "text": "CGLIB는 public·protected(필요하면 패키지 접근도) 메서드를 가로채고, private·final 메서드는 가로챌 수 없다."
+    },
+    {
+      "id": "F20",
+      "text": "Spring Framework는 인터페이스가 있으면 JDK, 없으면 CGLIB를 쓰고, Boot 2.0+ 기본은 CGLIB(spring.aop.proxy-target-class=true)다."
+    },
+    {
+      "id": "F21",
+      "text": "final 클래스·final 메서드에는 CGLIB 프록시(AOP·@Transactional)를 적용할 수 없다."
+    },
+    {
+      "id": "F22",
+      "text": "프록시는 외부에서 들어오는 호출만 가로챈다."
+    },
+    {
+      "id": "F23",
+      "text": "원본 객체 안에서 this.other()로 자기 메서드를 부르면 this는 프록시가 아니라 원본이므로 Advice가 적용되지 않는다(self-invocation)."
+    },
+    {
+      "id": "F24",
+      "text": "placeOrder 안에서 saveHistory를 내부 호출하면 saveHistory의 @Transactional(REQUIRES_NEW)이 무시된다."
+    },
+    {
+      "id": "F25",
+      "text": "self-invocation 해결 방법 중 가장 권장되는 것은 메서드를 별도 빈으로 분리해 프록시를 거치게 하는 것이다."
+    },
+    {
+      "id": "F26",
+      "text": "self-invocation 해결책인 자기 자신 주입(ObjectProvider 또는 @Lazy)은 동작하지만 순환 구조가 어색하다."
+    },
+    {
+      "id": "F27",
+      "text": "AopContext.currentProxy()는 @EnableAspectJAutoProxy(exposeProxy = true)가 필요하고 코드가 AOP 인프라에 의존하게 된다."
+    },
+    {
+      "id": "F28",
+      "text": "AspectJ 위빙은 프록시 한계가 없지만 빌드·설정 복잡도가 증가한다."
+    },
+    {
+      "id": "F29",
+      "text": "self-invocation은 @Transactional뿐 아니라 @Cacheable, @Async, @Retryable, @PreAuthorize 등 프록시 기반 애노테이션 전부에 해당한다."
+    },
+    {
+      "id": "F30",
+      "text": "@Before는 대상 메서드 실행 전에 실행되며, 예외를 던지면 원본 실행을 막을 수 있다."
+    },
+    {
+      "id": "F31",
+      "text": "@AfterReturning은 정상 반환 후 실행되며 반환값을 조회할 수 있지만 수정은 불가하다."
+    },
+    {
+      "id": "F32",
+      "text": "@AfterThrowing은 예외 발생 후 실행되며 예외 로깅·변환에 쓴다."
+    },
+    {
+      "id": "F33",
+      "text": "@After는 정상·예외 무관하게 종료 후 실행되며 finally에 해당한다."
+    },
+    {
+      "id": "F34",
+      "text": "@Around는 실행 전후 전체를 감싸며 실행 여부·인자·반환값을 모두 제어할 수 있는 가장 강력한 Advice다."
+    },
+    {
+      "id": "F35",
+      "text": "한 Aspect 안의 Advice 우선순위는 @Around > @Before > @After > @AfterReturning > @AfterThrowing이며, 같은 종류 Advice 두 개 사이의 순서는 정의되어 있지 않다."
+    },
+    {
+      "id": "F36",
+      "text": "@After는 @AfterReturning·@AfterThrowing 뒤에 실행된다."
+    },
+    {
+      "id": "F37",
+      "text": "@Around에서 proceed()를 호출하지 않으면 원본이 실행되지 않고 호출자는 Advice가 돌려준 값(없으면 null)을 정상 결과로 받는다."
+    },
+    {
+      "id": "F38",
+      "text": "@Around에서 예외를 잡고 삼키면, 이 Advice가 트랜잭션 안쪽일 때 트랜잭션 Advice에는 정상 종료로 보여 커밋된다."
+    },
+    {
+      "id": "F39",
+      "text": "@Around에서 proceed() 결과를 반환하지 않으면 호출자는 null을 받는다."
+    },
+    {
+      "id": "F40",
+      "text": "스프링 문서는 요구를 충족하는 가장 약한 Advice를 쓰라고 권한다."
+    },
+    {
+      "id": "F41",
+      "text": "여러 Aspect가 같은 메서드에 걸리면 @Order 값이 낮을수록 우선순위가 높아 바깥쪽에서 실행되며, 지정하지 않으면 순서는 정의되어 있지 않다."
+    },
+    {
+      "id": "F42",
+      "text": "로깅이 바깥, 트랜잭션이 안쪽이면 소요 시간에 커밋 시간이 포함되고 커밋 시점 예외도 로깅 Aspect가 포착한다."
+    },
+    {
+      "id": "F43",
+      "text": "트랜잭션이 바깥, 로깅이 안쪽이면 커밋이 실패해도 성공 로그가 남고, Advice 안의 DB 작업은 같은 트랜잭션에 묶여 롤백 시 함께 사라진다."
+    },
+    {
+      "id": "F44",
+      "text": "인증·권한 Aspect가 트랜잭션보다 바깥이면 권한 없는 호출을 트랜잭션을 열기 전에 차단해 불필요한 트랜잭션 시작을 막는다."
+    },
+    {
+      "id": "F45",
+      "text": "트랜잭션 Advice의 순서는 @EnableTransactionManagement의 order이며 기본값은 Ordered.LOWEST_PRECEDENCE로 가장 안쪽에 위치한다."
+    },
+    {
+      "id": "F46",
+      "text": "@Order를 지정하지 않은 Aspect와 트랜잭션 사이의 순서는 정의되어 있지 않으므로 필요한 Aspect에 @Order를 명시해야 한다."
+    },
+    {
+      "id": "F47",
+      "text": "Aspect를 트랜잭션 안쪽에서 실행하려면 트랜잭션의 order를 그 Aspect의 @Order보다 작은 값으로 지정한다."
+    },
+    {
+      "id": "F48",
+      "text": "Spring AOP가 지원하지 않는 지시자(call, get, set 등)를 쓰면 IllegalArgumentException이 발생한다."
+    },
+    {
+      "id": "F49",
+      "text": "execution은 메서드 시그니처로, within은 타입·패키지 안의 모든 메서드로, @annotation은 메서드에 붙은 어노테이션으로, @within은 어노테이션이 붙은 클래스의 메서드로 대상을 고른다."
+    },
+    {
+      "id": "F50",
+      "text": "커스텀 어노테이션(@annotation) 방식은 적용 대상이 코드에 보이고 패키지 이동·이름 변경에 안전하지만, 붙이는 것을 잊으면 조용히 미적용된다."
+    },
+    {
+      "id": "F51",
+      "text": "패키지·시그니처 방식은 코드 수정 없이 계층 전체에 일괄 적용할 수 있지만, 이름 규칙이 바뀌면 깨지고 의도치 않은 메서드가 포함되기 쉽다."
+    },
+    {
+      "id": "F52",
+      "text": "서비스 계층 전체 같은 계층 규칙이면 패키지 기반, 일부 메서드만 선택하려면 어노테이션 기반이 맞다."
+    },
+    {
+      "id": "F53",
+      "text": "포인트컷 표현식이 너무 넓으면 불필요한 빈까지 프록시가 생성되어 기동 시간과 메모리가 늘어난다."
+    },
+    {
+      "id": "F54",
+      "text": "표현식이 너무 넓으면 final 클래스는 프록시를 만들 수 없고 final 메서드는 Advice에서 조용히 빠진다."
+    },
+    {
+      "id": "F55",
+      "text": "AOP 적용 점검 순서는 AspectJ 클래스패스, 대상이 스프링 빈인지, 프록시 생성 여부, 외부 호출 여부, 가로챌 수 있는 메서드인지, 포인트컷 매칭 여부다."
+    },
+    {
+      "id": "F56",
+      "text": "프록시 생성 여부는 AopUtils.isAopProxy(bean)이나 클래스 이름의 $$SpringCGLIB로 확인한다."
+    },
+    {
+      "id": "F57",
+      "text": "단위 테스트에서 new OrderService()로 만든 객체에는 Aspect가 적용되지 않는다."
+    },
+    {
+      "id": "F58",
+      "text": "new로 만든 객체는 프록시가 아니므로 AOP 대상이 아니다."
+    },
+    {
+      "id": "F59",
+      "text": "프록시는 초기화 이후에 만들어지므로 생성자·@PostConstruct 안의 호출에는 Advice가 없다."
+    },
+    {
+      "id": "F60",
+      "text": "@Transactional은 Spring 6.0부터 CGLIB에서 protected·패키지 접근 메서드도 지원한다."
+    },
+    {
+      "id": "F61",
+      "text": "원본 안에서 this를 콜백으로 등록하면 그 참조는 원본이라 Advice가 적용되지 않고, 프록시와 원본을 ==로 비교하면 false다."
+    },
+    {
+      "id": "F62",
+      "text": "JDK 프록시는 인터페이스만 구현하므로 구체 클래스 타입으로 캐스팅하면 ClassCastException이 난다."
+    },
+    {
+      "id": "F63",
+      "text": "getClass()는 원본이 아니라 $$SpringCGLIB$$ 서브클래스를 돌려주며, 원본 클래스는 AopUtils.getTargetClass(bean)으로 얻는다."
+    },
+    {
+      "id": "F64",
+      "text": "포인트컷에 매칭되는 빈이 없으면 프록시 자체가 만들어지지 않는다."
+    },
+    {
+      "id": "F65",
+      "text": "프록시 호출 자체의 추가 비용은 위임뿐이라 대개 무시할 만하고, 비용은 Advice 안의 작업(동기 로그 I/O 등)에서 생긴다."
+    },
+    {
+      "id": "F66",
+      "text": "CGLIB 프록시 인스턴스는 Objenesis로 생성하므로 원본 생성자가 두 번 호출되지 않지만, JVM이 생성자 우회를 허용하지 않으면 두 번 호출될 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F66"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "노트 5절은 Advice 종류별 실행 시점과 제어 능력, 가장 약한 Advice를 고르는 기준을 본론으로 다루는데, O6(@Around 실수)과 O7(실행 순서)에는 이 선택 행동이 없어 새 목표를 더합니다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "공통 관심사는 AOP 정의의 핵심 용어이고 근거 F1이 이미 O1에 연결되어 있어, 같은 ID를 유지하며 용어 목록에 넣습니다."
+      }
+    ]
+  },
+  "note_sha": "fcd4b7dd8e041a26"
+}

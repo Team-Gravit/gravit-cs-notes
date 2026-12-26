@@ -1,0 +1,405 @@
+{
+  "note": "database/unit16",
+  "unit_id": 245,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "NULL이나 중복이 있는 데이터 상황에 COUNT(*), COUNT(컬럼), COUNT(DISTINCT 컬럼)이 각각 세는 대상을 적용할 수 있다.",
+      "concepts": [
+        "집계 함수",
+        "NULL 처리"
+      ],
+      "facts": [
+        "F4",
+        "F8",
+        "F9",
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "AVG·SUM 등 집계 함수가 NULL을 제외하는 규칙에 따라 평균이 어떻게 달라지는지 예측할 수 있다.",
+      "concepts": [
+        "집계 함수",
+        "NULL 처리"
+      ],
+      "facts": [
+        "F5",
+        "F6",
+        "F12",
+        "F13",
+        "F11"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "하나 이상의 컬럼으로 GROUP BY한 쿼리가 만드는 그룹의 수와 그룹별 집계값을 계산할 수 있다.",
+      "concepts": [
+        "GROUP BY"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "GROUP BY 쿼리에서 SELECT 절에 올 수 없는 컬럼이 무엇인지 판단할 수 있다.",
+      "concepts": [
+        "GROUP BY",
+        "ONLY_FULL_GROUP_BY"
+      ],
+      "facts": [
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "WHERE와 HAVING의 필터링 대상과 실행 시점을 구분할 수 있다.",
+      "concepts": [
+        "HAVING",
+        "SQL 논리적 실행 순서"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "집계 조건과 일반 조건이 섞인 요구에서 각 조건을 WHERE와 HAVING 중 알맞은 곳에 배치할 수 있다.",
+      "concepts": [
+        "HAVING",
+        "WHERE"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F33",
+        "F34",
+        "F31"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "HAVING에서 SELECT 별칭을 쓸 수 있는지 DB별로 판단하고, 이식성 있는 쿼리로 고칠 수 있다.",
+      "concepts": [
+        "HAVING",
+        "SQL 논리적 실행 순서"
+      ],
+      "facts": [
+        "F32",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "ROLLUP과 CUBE가 만드는 그룹 조합을 구분할 수 있다.",
+      "concepts": [
+        "ROLLUP",
+        "CUBE"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "ROLLUP 결과에서 소계·총계 행이 어떤 값으로 표시되는지 예측할 수 있다.",
+      "concepts": [
+        "ROLLUP",
+        "NULL 처리"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F46",
+        "F47"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "집계 함수(Aggregate Function)는 여러 행의 값을 입력받아 단 하나의 값을 반환한다."
+    },
+    {
+      "id": "F2",
+      "text": "집계 함수 5종은 COUNT, SUM, AVG, MAX, MIN이다."
+    },
+    {
+      "id": "F3",
+      "text": "MAX와 MIN은 숫자, 문자, 날짜에 적용된다."
+    },
+    {
+      "id": "F4",
+      "text": "COUNT(*)만 NULL을 포함해 센다."
+    },
+    {
+      "id": "F5",
+      "text": "SUM, AVG, MAX, MIN은 NULL을 제외하고 계산한다."
+    },
+    {
+      "id": "F6",
+      "text": "입력이 비었거나 전부 NULL이면 SUM·AVG·MAX·MIN은 NULL을 반환한다(MySQL 문서 기준)."
+    },
+    {
+      "id": "F7",
+      "text": "입력이 비었거나 전부 NULL이면 COUNT는 0을 반환한다(MySQL 문서 기준)."
+    },
+    {
+      "id": "F8",
+      "text": "COUNT(*)는 NULL 여부와 무관하게 행 자체의 개수를 센다."
+    },
+    {
+      "id": "F9",
+      "text": "COUNT(컬럼)은 해당 컬럼 값이 NULL이 아닌 행만 센다."
+    },
+    {
+      "id": "F10",
+      "text": "COUNT(DISTINCT 컬럼)은 NULL을 제외하고 중복을 제거한 값의 개수를 센다."
+    },
+    {
+      "id": "F11",
+      "text": "전체 5행, bonus에 NULL 2개, 중복 값 1쌍인 예시에서 COUNT(*)는 5, COUNT(bonus)는 3, COUNT(DISTINCT bonus)는 2다."
+    },
+    {
+      "id": "F12",
+      "text": "AVG(bonus)는 합계 ÷ NULL이 아닌 행 수로 계산되며, 합계 ÷ 전체 행 수가 아니다."
+    },
+    {
+      "id": "F13",
+      "text": "NULL을 0으로 간주한 전체 평균은 AVG(COALESCE(bonus, 0)) 또는 SUM(bonus) / COUNT(*)로 구한다."
+    },
+    {
+      "id": "F14",
+      "text": "GROUP BY는 지정한 컬럼의 값이 같은 행끼리 그룹으로 분할한 뒤 각 그룹마다 집계 함수를 한 번씩 적용해 그룹당 한 행을 반환한다."
+    },
+    {
+      "id": "F15",
+      "text": "GROUP BY에 컬럼을 여러 개 쓰면 모든 컬럼의 값이 동시에 같은 행끼리 한 그룹이 되며, 값의 조합이 그룹의 키다."
+    },
+    {
+      "id": "F16",
+      "text": "GROUP BY dept_id, job_title은 예시 데이터에서 (10, 개발), (10, 기획), (20, 개발)의 3그룹을 만든다."
+    },
+    {
+      "id": "F17",
+      "text": "GROUP BY의 컬럼 순서는 그룹 구성과 집계값에 영향이 없고, 출력 행의 순서만 달라질 수 있다."
+    },
+    {
+      "id": "F18",
+      "text": "GROUP BY는 정렬을 보장하지 않으므로 순서가 필요하면 ORDER BY를 쓴다."
+    },
+    {
+      "id": "F19",
+      "text": "GROUP BY 컬럼 순서가 의미를 갖는 경우는 ROLLUP(소계가 앞쪽부터의 접두사 순서로 만들어짐)과 인덱스 활용(인덱스 컬럼의 왼쪽부터 맞아야 함) 두 가지다."
+    },
+    {
+      "id": "F20",
+      "text": "GROUP BY 사용 시 SELECT 절에는 GROUP BY에 명시한 컬럼과 집계 함수만 올 수 있다."
+    },
+    {
+      "id": "F21",
+      "text": "그룹화되지 않은 컬럼은 그룹 안에 여러 값이 존재해 어떤 값을 보여줄지 정할 수 없기 때문에 SELECT에 쓸 수 없다."
+    },
+    {
+      "id": "F22",
+      "text": "기본키로 묶으면 다른 컬럼이 그 키에 함수적으로 종속되어 값이 하나로 정해지므로 SELECT에 쓸 수 있다."
+    },
+    {
+      "id": "F23",
+      "text": "MySQL은 유니크 NOT NULL 컬럼에 대한 함수적 종속도 인정한다."
+    },
+    {
+      "id": "F24",
+      "text": "GROUP BY dept_id 상태에서 SELECT name은 표준 SQL에서 오류다."
+    },
+    {
+      "id": "F25",
+      "text": "MySQL은 ONLY_FULL_GROUP_BY 모드가 5.7.5부터 기본 활성이라 비집계 컬럼 사용 시 오류를 낸다."
+    },
+    {
+      "id": "F26",
+      "text": "ONLY_FULL_GROUP_BY를 끄면 MySQL은 그룹에서 임의의 값을 골라 반환하며, ORDER BY로도 어떤 값이 뽑힐지 바꿀 수 없다."
+    },
+    {
+      "id": "F27",
+      "text": "어떤 값이든 상관없다면 ANY_VALUE(name)으로 의도를 드러낸다."
+    },
+    {
+      "id": "F28",
+      "text": "WHERE는 개별 행을, HAVING은 그룹을 필터링한다."
+    },
+    {
+      "id": "F29",
+      "text": "WHERE는 GROUP BY 이전에, HAVING은 GROUP BY 이후에 실행된다."
+    },
+    {
+      "id": "F30",
+      "text": "WHERE에서는 집계 함수를 쓸 수 없고 HAVING에서는 쓸 수 있다."
+    },
+    {
+      "id": "F31",
+      "text": "집계값은 그룹이 만들어진 뒤에야 정해지므로 그 전에 실행되는 WHERE는 집계 함수를 쓸 수 없다."
+    },
+    {
+      "id": "F32",
+      "text": "논리적 실행 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT이다."
+    },
+    {
+      "id": "F33",
+      "text": "HAVING으로도 걸 수 있는 일반 조건(예: dept_id = 10)은 WHERE에 두는 것이 성능상 유리하다. WHERE가 먼저 실행되어 그룹화 대상 행 수를 줄이기 때문이다."
+    },
+    {
+      "id": "F34",
+      "text": "HAVING은 AND·OR로 조건을 조합할 수 있고, 조건마다 다른 집계 함수를 써도 된다."
+    },
+    {
+      "id": "F35",
+      "text": "논리적 실행 순서에서 SELECT가 HAVING보다 뒤라서 HAVING 시점에는 SELECT 별칭이 아직 없고, 표준 SQL은 HAVING에서 별칭을 허용하지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "MySQL은 HAVING에서 SELECT 별칭을 허용한다(표준의 확장)."
+    },
+    {
+      "id": "F37",
+      "text": "PostgreSQL과 SQL Server는 HAVING에서 별칭을 쓸 수 없어 식을 다시 써야 한다."
+    },
+    {
+      "id": "F38",
+      "text": "이식성이 중요하면 HAVING cnt >= 5 대신 HAVING COUNT(*) >= 5처럼 식을 그대로 쓴다."
+    },
+    {
+      "id": "F39",
+      "text": "집계 결과를 한 번 더 가공해야 하면 집계 쿼리를 서브쿼리나 CTE로 감싸고 바깥에서 WHERE로 거른다."
+    },
+    {
+      "id": "F40",
+      "text": "윈도 함수는 HAVING 이후에 계산되므로 HAVING에서 쓸 수 없다."
+    },
+    {
+      "id": "F41",
+      "text": "ROLLUP과 CUBE는 GROUP BY의 확장 기능으로 그룹별 집계에 소계·총계 행을 추가로 생성한다."
+    },
+    {
+      "id": "F42",
+      "text": "ROLLUP(A, B)는 (A, B), (A), () 그룹 조합을 만든다."
+    },
+    {
+      "id": "F43",
+      "text": "CUBE(A, B)는 (A, B), (A), (B), () 그룹 조합을 만든다."
+    },
+    {
+      "id": "F44",
+      "text": "GROUPING SETS는 원하는 조합만 직접 지정한다."
+    },
+    {
+      "id": "F45",
+      "text": "ROLLUP은 컬럼 목록의 접두사만 만들므로 ROLLUP(A, B)와 ROLLUP(B, A)는 결과가 다르다."
+    },
+    {
+      "id": "F46",
+      "text": "()는 전체 총계를 뜻한다."
+    },
+    {
+      "id": "F47",
+      "text": "소계·총계 행에서 그룹화되지 않은 컬럼은 NULL로 표시되며, 원래 데이터의 NULL과 구분하려면 GROUPING(컬럼)을 쓴다(소계용 NULL이면 1)."
+    },
+    {
+      "id": "F48",
+      "text": "MySQL은 GROUP BY dept_id, job WITH ROLLUP이 기본 형태이고, CUBE는 MySQL 8.4 문서에 없다."
+    },
+    {
+      "id": "F49",
+      "text": "소계 조합이 표준적이면 집계 수준마다 SELECT를 쓰고 UNION ALL로 합치는 것보다 ROLLUP이 더 간결하고 유지보수하기 쉽다."
+    },
+    {
+      "id": "F50",
+      "text": "MySQL은 인덱스를 못 쓰면 테이블을 읽어 임시 테이블에 그룹을 모은 뒤 집계한다."
+    },
+    {
+      "id": "F51",
+      "text": "인덱스가 GROUP BY 컬럼 순서로 이미 정렬돼 있으면 임시 테이블과 정렬을 생략할 수 있어 빨라지며, 인덱스의 왼쪽부터 이어져야 한다."
+    },
+    {
+      "id": "F52",
+      "text": "Loose Index Scan은 MIN·MAX만 쓸 때로 한정되고, 그 외에는 범위 전체를 읽는 Tight Index Scan이 쓰인다."
+    },
+    {
+      "id": "F53",
+      "text": "느린 집계는 EXPLAIN으로 임시 테이블·정렬 여부와 인덱스 사용을 먼저 확인한 뒤, WHERE로 그룹화 전에 행을 줄이고 WHERE 등치 컬럼과 GROUP BY 컬럼을 이어 인덱스를 설계한다."
+    },
+    {
+      "id": "F54",
+      "text": "AVG는 숫자 타입에 적용되어 평균을 구한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1",
+      "O3",
+      "O8"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F54"
+    ],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "NULL·중복에 따라 세 COUNT 형태가 세는 대상을 아는 것은 핵심이며 결과 계산과 요구에 맞는 형태 선택에 똑같이 쓰이므로, O1을 '상황에 적용'으로 넓혔다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O3",
+        "accept": true,
+        "reason": "단일 컬럼의 그룹 분할과 그룹별 집계는 GROUP BY의 본론(F14)이고 여러 컬럼 계산과 같은 유형이므로 O3의 범위를 넓혔다."
+      },
+      {
+        "kind": "two_actions",
+        "objective": "O8",
+        "accept": true,
+        "reason": "그룹 조합을 구분하는 문제와 소계·총계 행의 표시를 예측하는 문제는 유형이 다르므로, O8은 조합 구분에 두고 결과 행 예측은 새 목표로 나눴다."
+      }
+    ]
+  },
+  "note_sha": "ce1b19850bf8adcf"
+}

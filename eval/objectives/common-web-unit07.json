@@ -1,0 +1,463 @@
+{
+  "note": "common-web/unit07",
+  "unit_id": 88,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "두 URL의 스킴·호스트·포트를 비교해 동일 출처인지 판단할 수 있다.",
+      "concepts": [
+        "출처",
+        "동일 출처 정책"
+      ],
+      "facts": [
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "SOP가 허용하는 동작(삽입·보내기)과 차단하는 동작(읽기)을 구분할 수 있다.",
+      "concepts": [
+        "동일 출처 정책"
+      ],
+      "facts": [
+        "F1",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F4",
+        "F3"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "요청의 메서드·헤더·Content-Type을 보고 단순 요청인지 프리플라이트 대상인지 판단할 수 있다.",
+      "concepts": [
+        "단순 요청",
+        "프리플라이트"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F34",
+        "F35"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "프리플라이트가 실패하는 서버 쪽 원인을 판단할 수 있다.",
+      "concepts": [
+        "프리플라이트"
+      ],
+      "facts": [
+        "F34",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "쿠키를 포함하는 교차 출처 요청이 성공하기 위한 클라이언트·서버·SameSite 조건을 판단할 수 있다.",
+      "concepts": [
+        "CORS credentials",
+        "SameSite"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "CORS 에러 증상(200인데 에러, 간헐적 실패, 응답 헤더 못 읽음 등)에서 원인을 찾을 수 있다.",
+      "concepts": [
+        "CORS",
+        "Vary: Origin"
+      ],
+      "facts": [
+        "F16",
+        "F74",
+        "F75",
+        "F76",
+        "F77",
+        "F68",
+        "F25",
+        "F24",
+        "F31"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "CORS 문제의 해결 방법을 정식 해결, 개발용 우회, 위험한 방법으로 분류해 고를 수 있다.",
+      "concepts": [
+        "CORS",
+        "리버스 프록시"
+      ],
+      "facts": [
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66",
+        "F67"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "CORS가 CSRF 같은 쓰기 요청의 방어 수단이 아닌 이유를 설명할 수 있다.",
+      "concepts": [
+        "CORS",
+        "CSRF"
+      ],
+      "facts": [
+        "F32",
+        "F33",
+        "F30",
+        "F11",
+        "F26",
+        "F31",
+        "F15"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "동일 출처 정책(SOP)은 다른 출처의 응답을 스크립트가 읽지 못하게 막는 브라우저 정책이다."
+    },
+    {
+      "id": "F2",
+      "text": "CORS는 서버가 응답 헤더로 특정 출처가 읽어도 된다고 알려 SOP 제한을 풀어 주는 표준 절차다."
+    },
+    {
+      "id": "F3",
+      "text": "브라우저는 요청을 어느 페이지가 보냈든, 조건이 맞으면 목적지 서버의 쿠키를 자동으로 붙인다."
+    },
+    {
+      "id": "F4",
+      "text": "응답 읽기에 제한이 없다면 아무 사이트나 로그인한 사용자의 권한으로 데이터를 가져갈 수 있다."
+    },
+    {
+      "id": "F5",
+      "text": "출처(Origin)는 스킴(프로토콜) + 호스트 + 포트의 조합이며, 셋 중 하나라도 다르면 다른 출처다."
+    },
+    {
+      "id": "F6",
+      "text": "경로(path)가 달라도 스킴·호스트·포트가 같으면 동일 출처다(예: https://app.example.com/users)."
+    },
+    {
+      "id": "F7",
+      "text": "스킴이 다르면(http vs https) 다른 출처다."
+    },
+    {
+      "id": "F8",
+      "text": "호스트(서브도메인)가 다르면(app.example.com vs api.example.com) 다른 출처다."
+    },
+    {
+      "id": "F9",
+      "text": "포트가 다르면(예: :8443) 다른 출처다."
+    },
+    {
+      "id": "F10",
+      "text": "SOP는 다른 출처의 스크립트·이미지·CSS 삽입과 `<iframe>` 표시를 허용한다."
+    },
+    {
+      "id": "F11",
+      "text": "SOP는 링크 이동, 리다이렉트, 폼 제출처럼 다른 출처로 보내는 동작을 허용한다."
+    },
+    {
+      "id": "F12",
+      "text": "SOP는 fetch·XHR의 응답, 다른 출처 iframe의 DOM·LocalStorage·쿠키를 읽는 것을 차단한다."
+    },
+    {
+      "id": "F13",
+      "text": "LocalStorage는 출처 단위라 서브도메인끼리도 서로 읽지 못한다."
+    },
+    {
+      "id": "F14",
+      "text": "쿠키는 도메인 기준이라 자신의 도메인이나 상위 도메인(예: example.com, 공개 접미사 제외)으로 설정할 수 있다."
+    },
+    {
+      "id": "F15",
+      "text": "SOP와 CORS는 브라우저가 강제하며, curl이나 서버 간 통신에는 적용되지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "CORS 에러가 났는데 서버 로그에 요청이 있다면, 요청은 도착했고 브라우저가 응답 읽기를 거부한 것이다."
+    },
+    {
+      "id": "F17",
+      "text": "브라우저가 요청에 Origin 헤더를 붙이면, 서버는 Access-Control-Allow-Origin으로 허용할 출처를 답한다."
+    },
+    {
+      "id": "F18",
+      "text": "서버는 허용 여부를 선언만 하고, 검사와 차단은 브라우저가 한다."
+    },
+    {
+      "id": "F19",
+      "text": "Access-Control-Allow-Origin은 허용할 출처 하나 또는 *를 지정하며 프리플라이트와 본 요청 응답에 쓰인다."
+    },
+    {
+      "id": "F20",
+      "text": "Access-Control-Allow-Credentials가 true면 쿠키 등 인증 정보를 포함한 요청을 허용하며, 프리플라이트와 본 요청 응답에 쓰인다."
+    },
+    {
+      "id": "F21",
+      "text": "Access-Control-Allow-Methods는 허용할 메서드 목록이며 프리플라이트 응답에 쓰인다."
+    },
+    {
+      "id": "F22",
+      "text": "Access-Control-Allow-Headers는 허용할 요청 헤더 목록이며 프리플라이트 응답에 쓰인다."
+    },
+    {
+      "id": "F23",
+      "text": "Access-Control-Max-Age는 프리플라이트 결과를 캐시할 시간(초)이며 프리플라이트 응답에 쓰인다."
+    },
+    {
+      "id": "F24",
+      "text": "Access-Control-Expose-Headers는 JS가 추가로 읽을 수 있는 응답 헤더를 지정하며 본 요청 응답에 쓰인다."
+    },
+    {
+      "id": "F25",
+      "text": "Expose-Headers가 없으면 JS가 읽을 수 있는 응답 헤더는 Cache-Control, Content-Language, Content-Length, Content-Type, Expires, Last-Modified, Pragma뿐이다."
+    },
+    {
+      "id": "F26",
+      "text": "단순 요청 조건을 모두 만족하면 브라우저는 사전 확인 없이 본 요청을 바로 보낸다."
+    },
+    {
+      "id": "F27",
+      "text": "단순 요청의 메서드는 GET, HEAD, POST만 허용된다."
+    },
+    {
+      "id": "F28",
+      "text": "단순 요청에서 직접 설정한 헤더는 Accept, Accept-Language, Content-Language, Content-Type, Range(단일 범위 값만) 같은 CORS 안전 목록만 허용된다."
+    },
+    {
+      "id": "F29",
+      "text": "단순 요청의 Content-Type 값은 application/x-www-form-urlencoded, multipart/form-data, text/plain만 허용된다."
+    },
+    {
+      "id": "F30",
+      "text": "단순 요청의 기준은 HTML 폼이다. 폼은 CORS 이전부터 다른 출처로 요청을 보낼 수 있었으므로, 폼 수준의 요청은 미리 허락받지 않아도 위험이 더 커지지 않는다고 본다."
+    },
+    {
+      "id": "F31",
+      "text": "단순 요청이라도 응답을 읽으려면 Allow-Origin이 필요하다."
+    },
+    {
+      "id": "F32",
+      "text": "CORS는 쓰기(부작용) 방어 수단이 아니다. Content-Type: text/plain으로 보낸 POST는 CORS 헤더가 없어도 서버가 처리하고, 브라우저는 응답만 숨긴다."
+    },
+    {
+      "id": "F33",
+      "text": "CSRF는 서버가 SameSite 쿠키, CSRF 토큰, Origin 헤더 검증으로 따로 막는다."
+    },
+    {
+      "id": "F34",
+      "text": "단순 요청 조건을 벗어나면 브라우저는 본 요청 전에 OPTIONS로 허락을 먼저 구하는 프리플라이트를 보낸다."
+    },
+    {
+      "id": "F35",
+      "text": "프리플라이트를 유발하는 대표적인 원인은 PUT·DELETE 메서드, Authorization 헤더, Content-Type: application/json이다."
+    },
+    {
+      "id": "F36",
+      "text": "프리플라이트는 폼으로 만들 수 없던 요청에 대해, CORS를 모르는 서버가 갑자기 그 요청을 받지 않도록 막는 장치다."
+    },
+    {
+      "id": "F37",
+      "text": "프리플라이트에서 본 요청의 메서드는 Access-Control-Request-Method로 묻고, 서버는 Access-Control-Allow-Methods로 답한다."
+    },
+    {
+      "id": "F38",
+      "text": "프리플라이트에서 본 요청에 쓸 헤더는 Access-Control-Request-Headers로 묻고, 서버는 Access-Control-Allow-Headers로 답한다."
+    },
+    {
+      "id": "F39",
+      "text": "프리플라이트 응답은 2xx여야 통과하므로, OPTIONS 라우트가 없어 404·405가 나오면 실패한다."
+    },
+    {
+      "id": "F40",
+      "text": "프리플라이트는 허락 전이므로 브라우저가 쿠키·인증 정보를 붙이지 않아, 인증 미들웨어가 401을 응답하면 실패한다."
+    },
+    {
+      "id": "F41",
+      "text": "프리플라이트에 3xx 리다이렉트 응답이 오면 2xx가 아니므로 실패한다."
+    },
+    {
+      "id": "F42",
+      "text": "커스텀 헤더를 Allow-Headers에 빠뜨리면 허락받지 않은 헤더라 보낼 수 없다."
+    },
+    {
+      "id": "F43",
+      "text": "프리플라이트는 왕복(RTT)을 한 번 더 쓰므로 Access-Control-Max-Age로 결과를 캐시한다."
+    },
+    {
+      "id": "F44",
+      "text": "프리플라이트 캐시 결과는 같은 URL·메서드·헤더 조합의 요청에 재사용된다."
+    },
+    {
+      "id": "F45",
+      "text": "Max-Age를 지정하지 않으면 프리플라이트 캐시 시간은 5초다."
+    },
+    {
+      "id": "F46",
+      "text": "Max-Age에 큰 값을 넣어도 Chromium(v76 이후)은 최대 2시간(7200초), Firefox는 최대 24시간(86400초)까지만 캐시한다."
+    },
+    {
+      "id": "F47",
+      "text": "fetch의 credentials 기본값은 same-origin이라 다른 출처에는 쿠키를 보내지 않는다."
+    },
+    {
+      "id": "F48",
+      "text": "다른 출처에 쿠키를 보내려면 클라이언트(fetch의 credentials: 'include', XHR의 withCredentials = true)와 서버 양쪽 모두 허용해야 한다."
+    },
+    {
+      "id": "F49",
+      "text": "인증 정보를 포함한 요청에서는 서버가 Allow-Credentials: true를 반드시 응답해야 한다."
+    },
+    {
+      "id": "F50",
+      "text": "인증 정보를 포함한 요청에서 Allow-Origin: *는 불가하며 출처를 명시해야 한다."
+    },
+    {
+      "id": "F51",
+      "text": "인증 정보를 포함한 요청에서 Allow-Headers·Allow-Methods의 *는 와일드카드가 아니라 '*'라는 이름 그대로 해석되므로 값을 나열해야 한다."
+    },
+    {
+      "id": "F52",
+      "text": "인증 정보가 없는 요청에서는 Allow-Origin·Allow-Headers·Allow-Methods에 *를 쓸 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "인증 정보 포함 요청에서 *를 금지하는 이유는 응답에 그 사용자의 개인 데이터가 담기기 때문이며, *가 통하면 어떤 사이트든 그 데이터를 읽게 된다."
+    },
+    {
+      "id": "F54",
+      "text": "쿠키는 CORS뿐 아니라 SameSite 조건도 통과해야 전송된다."
+    },
+    {
+      "id": "F55",
+      "text": "CORS는 출처를 보고, SameSite는 사이트(등록 가능한 도메인, eTLD+1 기준)를 본다."
+    },
+    {
+      "id": "F56",
+      "text": "같은 출처(app.example.com → app.example.com/api)에서는 CORS 설정이 필요 없다."
+    },
+    {
+      "id": "F57",
+      "text": "다른 출처지만 같은 사이트(app.example.com → api.example.com)에서는 CORS credentials 설정이 필요하며 SameSite=Lax로도 쿠키가 전송된다."
+    },
+    {
+      "id": "F58",
+      "text": "다른 출처이면서 다른 사이트(app.com → api.io)에서는 CORS credentials 설정과 SameSite=None; Secure가 필요하다."
+    },
+    {
+      "id": "F59",
+      "text": "다른 사이트 API로 가는 쿠키는 서드파티 쿠키라서, 이를 차단하는 브라우저에서는 설정이 맞아도 전송되지 않는다."
+    },
+    {
+      "id": "F60",
+      "text": "서버가 정확한 CORS 헤더를 응답하는 것은 정식 해결이며, 허용 출처를 목록으로 관리한다."
+    },
+    {
+      "id": "F61",
+      "text": "리버스 프록시로 같은 출처에 배치하면 교차 출처가 아니게 되어 CORS가 필요 없는 정식 해결이다."
+    },
+    {
+      "id": "F62",
+      "text": "BFF(프론트 전용 서버)를 경유하면 서버가 외부 API를 호출하고 비밀 키도 서버에 보관하는 정식 해결이다."
+    },
+    {
+      "id": "F63",
+      "text": "개발 서버의 proxy 설정은 로컬에서만 유효한 개발용 우회이며, 배포용 해결은 따로 필요하다."
+    },
+    {
+      "id": "F64",
+      "text": "요청의 Origin을 검증 없이 Allow-Origin에 반영하면 아무 사이트나 로그인 사용자의 데이터를 읽을 수 있어 사실상 SOP 해제다."
+    },
+    {
+      "id": "F65",
+      "text": "공개 CORS 프록시를 경유하면 요청·응답과 인증 정보가 제3자를 거치므로 위험하다."
+    },
+    {
+      "id": "F66",
+      "text": "브라우저 보안 해제나 확장 프로그램은 내 PC에서만 동작하므로 해결이 아니다."
+    },
+    {
+      "id": "F67",
+      "text": "여러 출처를 허용해야 하면 요청의 Origin을 허용 목록과 대조한 뒤 목록에 있을 때만 그 값을 돌려준다."
+    },
+    {
+      "id": "F68",
+      "text": "Vary: Origin을 빠뜨리면 캐시가 한 출처용 응답을 다른 출처 요청에 그대로 돌려줘 간헐적인 CORS 에러가 생긴다."
+    },
+    {
+      "id": "F69",
+      "text": "CORS는 서버 응답을 공유하는 절차라 부모 페이지와 다른 출처 iframe(또는 팝업) 사이의 데이터 교환에는 쓸 수 없다."
+    },
+    {
+      "id": "F70",
+      "text": "다른 출처 창과의 통신은 window.postMessage로 보내고 message 이벤트로 받는다."
+    },
+    {
+      "id": "F71",
+      "text": "postMessage를 보낼 때 targetOrigin에 *를 쓰면 대상 창이 악성 사이트로 이동해 있을 때 데이터가 유출되므로 정확한 출처를 쓴다."
+    },
+    {
+      "id": "F72",
+      "text": "message를 받을 때 event.origin을 확인하지 않으면 이 창의 참조를 가진 아무 사이트가 가짜 메시지를 주입할 수 있다."
+    },
+    {
+      "id": "F73",
+      "text": "message를 받을 때 event.data의 형식을 확인하지 않으면 믿는 출처가 뚫렸을 때 XSS 등이 내 페이지로 번질 수 있다."
+    },
+    {
+      "id": "F74",
+      "text": "응답은 200인데 CORS 에러가 나면 Allow-Origin 누락·불일치가 원인이며, 서버에 정확한 출처를 명시해 해결한다."
+    },
+    {
+      "id": "F75",
+      "text": "쿠키를 보냈는데 응답을 못 읽으면 Allow-Origin: *이거나 Allow-Credentials가 누락된 것이며, 출처를 명시하고 true를 응답해 해결한다."
+    },
+    {
+      "id": "F76",
+      "text": "커스텀 응답 헤더를 JS에서 못 읽으면 Expose-Headers 누락이 원인이며, 읽을 헤더를 나열해 해결한다."
+    },
+    {
+      "id": "F77",
+      "text": "가끔만 실패하는 CORS 에러는 Vary: Origin 누락이 원인이며 Vary: Origin을 추가해 해결한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "00f415787d7d60fc"
+}

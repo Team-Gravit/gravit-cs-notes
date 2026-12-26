@@ -1,0 +1,452 @@
+{
+  "note": "be-spring/unit10",
+  "unit_id": 121,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "요청 상황(토큰 유무, 로그인 사용자의 권한 부족)에서 401과 403 중 어느 응답이 나가는지 판단할 수 있다.",
+      "concepts": [
+        "401/403 분기",
+        "ExceptionTranslationFilter"
+      ],
+      "facts": [
+        "F19",
+        "F21",
+        "F41",
+        "F42",
+        "F13",
+        "F18"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "JWT 필터에서 던진 잘못된 토큰 예외가 EntryPoint를 타지 않는 이유를 필터 순서로 설명할 수 있다.",
+      "concepts": [
+        "필터 체인 순서",
+        "ExceptionTranslationFilter"
+      ],
+      "facts": [
+        "F19",
+        "F22",
+        "F36",
+        "F39",
+        "F40",
+        "F43"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "JWT 필터가 토큰이 없을 때 예외 없이 통과시켜야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "JWT 인증 필터",
+        "permitAll"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F12",
+        "F13",
+        "F18"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "STATELESS 설정에서 매 요청마다 SecurityContextHolder를 채워야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "SecurityContext",
+        "무상태 인증"
+      ],
+      "facts": [
+        "F32",
+        "F24",
+        "F25",
+        "F29",
+        "F36",
+        "F33"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "커스텀 필터가 두 번 실행되는 원인을 찾아 해결 방법을 고를 수 있다.",
+      "concepts": [
+        "필터 이중 등록"
+      ],
+      "facts": [
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "requestMatchers 규칙 순서와 누락된 경로 때문에 인가가 우회되는 설정을 판단할 수 있다.",
+      "concepts": [
+        "URL 기반 인가",
+        "인가 우회"
+      ],
+      "facts": [
+        "F49",
+        "F54",
+        "F55",
+        "F56",
+        "F13"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "소유자 검사처럼 DB 조회가 필요한 인가에 URL 기반과 메서드 기반 중 적합한 방식을 비교해 고를 수 있다.",
+      "concepts": [
+        "메서드 보안",
+        "URL 기반 인가"
+      ],
+      "facts": [
+        "F46",
+        "F47",
+        "F51",
+        "F52",
+        "F50"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "MVC CORS 설정만 있을 때 preflight가 401로 막히는 이유를 설명할 수 있다.",
+      "concepts": [
+        "CORS preflight",
+        "필터 체인 순서"
+      ],
+      "facts": [
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F15",
+        "F13"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "SecurityFilterChain이 여러 개인 설정에서 요청에 적용되는 체인을 판단할 수 있다.",
+      "concepts": [
+        "SecurityFilterChain",
+        "FilterChainProxy"
+      ],
+      "facts": [
+        "F5",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "Spring Security 6의 세션 인증에서 로그인한 인증 정보가 다음 요청에 유지되지 않는 원인을 판단할 수 있다.",
+      "concepts": [
+        "SecurityContextRepository",
+        "세션 인증"
+      ],
+      "facts": [
+        "F14",
+        "F25",
+        "F28",
+        "F33",
+        "F34"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "스프링 시큐리티는 컨트롤러가 아니라 서블릿 필터 체인에서 인증(누구인가)과 인가(무엇을 할 수 있는가)를 처리한다."
+    },
+    {
+      "id": "F2",
+      "text": "컨트롤러·인터셉터에서 직접 검사하면 핸들러 매핑이 끝난 뒤에야 실행되고 엔드포인트마다 검사가 흩어져 누락되기 쉽다."
+    },
+    {
+      "id": "F3",
+      "text": "필터 체인은 모든 요청의 맨 앞에서 정책을 한 곳에 모은다."
+    },
+    {
+      "id": "F4",
+      "text": "DelegatingFilterProxy는 서블릿 컨테이너에 등록된 표준 필터로, springSecurityFilterChain 빈에 위임하는 다리 역할을 한다."
+    },
+    {
+      "id": "F5",
+      "text": "FilterChainProxy는 시큐리티의 진입점이며 요청과 매칭되는 첫 번째 체인 하나만 적용한다."
+    },
+    {
+      "id": "F6",
+      "text": "SecurityFilterChain은 실제 보안 필터 목록이다."
+    },
+    {
+      "id": "F7",
+      "text": "WebSecurityConfigurerAdapter는 5.7에서 deprecated되고 6.0에서 제거되어, SecurityFilterChain 빈 등록만 쓴다."
+    },
+    {
+      "id": "F8",
+      "text": "체인이 여러 개면 @Order로 순서를 정한다."
+    },
+    {
+      "id": "F9",
+      "text": "securityMatcher가 없는 체인은 모든 요청에 매칭되므로 맨 뒤에 둔다."
+    },
+    {
+      "id": "F10",
+      "text": "Spring Security 6부터 설정은 람다 DSL이 표준이며, .and() 체이닝은 6.1에서 deprecated되고 7.0에서 제거되었다."
+    },
+    {
+      "id": "F11",
+      "text": "authorizeRequests()는 authorizeHttpRequests()로 대체되었다."
+    },
+    {
+      "id": "F12",
+      "text": "인증 필터는 자기가 맡은 요청(예: POST /login)이 아니면 그냥 통과시킨다."
+    },
+    {
+      "id": "F13",
+      "text": "인증이 안 된 요청을 최종적으로 막는 것은 AuthorizationFilter다."
+    },
+    {
+      "id": "F14",
+      "text": "SecurityContextHolderFilter는 저장소(세션 등)에서 SecurityContext를 지연 로드한다."
+    },
+    {
+      "id": "F15",
+      "text": "CorsFilter는 cors() 설정 시 preflight에 직접 응답한다."
+    },
+    {
+      "id": "F16",
+      "text": "CsrfFilter는 활성화 시 CSRF 토큰을 검증한다."
+    },
+    {
+      "id": "F17",
+      "text": "UsernamePasswordAuthenticationFilter는 폼 로그인(POST /login)을 처리하며, 커스텀 JWT 필터는 보통 이 필터 앞에 끼운다."
+    },
+    {
+      "id": "F18",
+      "text": "AnonymousAuthenticationFilter는 인증이 없으면 익명 Authentication을 채운다."
+    },
+    {
+      "id": "F19",
+      "text": "ExceptionTranslationFilter는 자기보다 뒤에서 던진 인증·인가 예외를 401/403으로 변환한다."
+    },
+    {
+      "id": "F20",
+      "text": "AuthorizationFilter는 authorizeHttpRequests 규칙을 검사하며, 5.5에서 도입되어 6.0부터 기본이고 FilterSecurityInterceptor를 대체한다."
+    },
+    {
+      "id": "F21",
+      "text": "401과 403을 가르는 기준은 현재 Authentication이 익명인가이다(익명이면 401, 아니면 403)."
+    },
+    {
+      "id": "F22",
+      "text": "ExceptionTranslationFilter보다 앞에 있는 커스텀 필터가 던진 예외는 401/403 분기를 타지 않고 서블릿 컨테이너로 전파된다."
+    },
+    {
+      "id": "F23",
+      "text": "Authentication은 principal(사용자), credentials(비밀번호 등), authorities(권한), authenticated 플래그를 가진다."
+    },
+    {
+      "id": "F24",
+      "text": "SecurityContextHolder는 SecurityContext를 ThreadLocal에 보관하는 정적 접근점이다(기본 전략)."
+    },
+    {
+      "id": "F25",
+      "text": "SecurityContextRepository는 요청 사이에 컨텍스트를 영속화하는 저장소다."
+    },
+    {
+      "id": "F26",
+      "text": "AuthenticationManager(ProviderManager)는 인증 요청을 받아 AuthenticationProvider에 위임한다."
+    },
+    {
+      "id": "F27",
+      "text": "DaoAuthenticationProvider는 UserDetailsService와 PasswordEncoder로 검증한다."
+    },
+    {
+      "id": "F28",
+      "text": "HttpSessionSecurityContextRepository는 HTTP 세션에 저장하며 폼 로그인 같은 세션 인증(Stateful)에 쓰인다."
+    },
+    {
+      "id": "F29",
+      "text": "RequestAttributeSecurityContextRepository는 요청 속성에 저장하며 STATELESS 설정 시 쓰이고, 한 요청 안에서 디스패치가 바뀌어도 컨텍스트를 유지한다."
+    },
+    {
+      "id": "F30",
+      "text": "NullSecurityContextRepository는 저장하지 않으며 OAuth처럼 세션과 연결하지 않을 때 쓰인다."
+    },
+    {
+      "id": "F31",
+      "text": "6.x의 기본 저장소는 RequestAttribute와 HttpSession을 함께 쓰는 DelegatingSecurityContextRepository다."
+    },
+    {
+      "id": "F32",
+      "text": "STATELESS면 세션에 저장하지 않으므로 매 요청마다 토큰을 검증해 SecurityContextHolder를 채워야 한다."
+    },
+    {
+      "id": "F33",
+      "text": "6부터 SecurityContextHolderFilter는 컨텍스트를 읽기만 하고 자동 저장하지 않는다(requireExplicitSave)."
+    },
+    {
+      "id": "F34",
+      "text": "세션에 인증을 유지하려면 saveContext()를 명시적으로 호출해야 하며, 무상태 JWT는 영향이 없다."
+    },
+    {
+      "id": "F35",
+      "text": "@Async·CompletableFuture·별도 스레드 풀의 코드는 인증 정보를 볼 수 없으며, DelegatingSecurityContextExecutor로 실행기를 감싸 전파한다."
+    },
+    {
+      "id": "F36",
+      "text": "JWT 필터는 AuthorizationFilter보다 앞에서 Holder를 채워야 하며, 관례적인 자리는 addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)다."
+    },
+    {
+      "id": "F37",
+      "text": "JWT 필터는 토큰이 없으면 예외 없이 통과시킨다."
+    },
+    {
+      "id": "F38",
+      "text": "permitAll 경로도 JWT 필터를 지나므로 토큰이 없을 때 여기서 401을 내면 공개 API까지 막힌다."
+    },
+    {
+      "id": "F39",
+      "text": "잘못된 토큰(만료·위조)은 ExceptionTranslationFilter보다 앞에서 처리되므로 EntryPoint를 타지 않는다."
+    },
+    {
+      "id": "F40",
+      "text": "잘못된 토큰은 HandlerExceptionResolver로 @ControllerAdvice에 넘기거나 직접 응답을 써서 처리한다."
+    },
+    {
+      "id": "F41",
+      "text": "토큰 없이 GET /api/posts를 요청하면 익명이라 authenticated()에 불일치해 거부되고, 익명이므로 EntryPoint가 동작해 401이 된다."
+    },
+    {
+      "id": "F42",
+      "text": "ROLE_USER인 kim이 GET /api/admin/users를 요청하면 hasRole(\"ADMIN\")에 불일치해 거부되고, 로그인 사용자이므로 DeniedHandler가 동작해 403이 된다."
+    },
+    {
+      "id": "F43",
+      "text": "만료 토큰 요청은 JwtFilter가 JwtException을 resolver로 위임하며 EntryPoint는 건너뛰고, Advice가 정한 응답(보통 401)이 나간다."
+    },
+    {
+      "id": "F44",
+      "text": "필터를 @Component로 만들면 스프링 부트가 서블릿 컨테이너 필터로도 자동 등록해 체인 안과 밖에서 두 번 실행된다."
+    },
+    {
+      "id": "F45",
+      "text": "이중 실행은 FilterRegistrationBean으로 setEnabled(false)를 주거나, @Component 없이 설정 클래스에서 new로 만들어 addFilterBefore에만 넘겨 막는다."
+    },
+    {
+      "id": "F46",
+      "text": "URL 기반 인가(authorizeHttpRequests)는 AuthorizationFilter에서 동작하며 경로 단위의 굵은 정책에 적합하다."
+    },
+    {
+      "id": "F47",
+      "text": "메서드 기반 인가(@PreAuthorize)는 AOP 프록시로 동작하고 @EnableMethodSecurity가 필요하며 리소스 소유자 같은 세밀한 규칙에 적합하다."
+    },
+    {
+      "id": "F48",
+      "text": "hasRole(\"ADMIN\")은 hasAuthority(\"ROLE_ADMIN\")의 단축형이며, 기본 접두사 ROLE_을 붙여 비교하므로 hasAuthority에는 ROLE_을 직접 써야 한다."
+    },
+    {
+      "id": "F49",
+      "text": "requestMatchers 규칙은 위에서 아래로 첫 매칭만 적용된다."
+    },
+    {
+      "id": "F50",
+      "text": "메서드 보안은 AOP 프록시라 self-invocation에서 무시된다."
+    },
+    {
+      "id": "F51",
+      "text": "URL 규칙은 요청의 메서드와 경로만 보므로 PUT /api/posts/7을 보낸 사람이 작성자인지 알 수 없어, DB 조회가 필요한 검사는 메서드 보안으로 옮긴다."
+    },
+    {
+      "id": "F52",
+      "text": "@PreAuthorize 검사가 false를 반환하면 AccessDeniedException이 던져진다."
+    },
+    {
+      "id": "F53",
+      "text": "@ControllerAdvice가 Exception 전체를 잡으면 AccessDeniedException이 403이 아닌 다른 응답으로 나가므로, 이 예외는 따로 처리하거나 필터까지 올려 보낸다."
+    },
+    {
+      "id": "F54",
+      "text": "/api/** permitAll이 /api/admin/** 규칙보다 앞에 있으면 첫 매칭만 적용되어 인가가 우회되므로, 구체적인 규칙을 위에 둔다."
+    },
+    {
+      "id": "F55",
+      "text": "컨트롤러에는 있으나 규칙에 없는 경로(예: /api/v2/admin/**)는 뚫릴 수 있으므로 끝에 anyRequest().authenticated() 또는 denyAll()을 둔다."
+    },
+    {
+      "id": "F56",
+      "text": "끝 슬래시·대소문자·확장자 등을 규칙이 컨트롤러와 다르게 해석하면 구멍이 생기므로, 변형 경로까지 테스트로 고정한다."
+    },
+    {
+      "id": "F57",
+      "text": "브라우저는 본 요청 전에 쿠키·Authorization 헤더가 없는 OPTIONS preflight를 보낸다."
+    },
+    {
+      "id": "F58",
+      "text": "인증 필터가 preflight를 먼저 보면 미인증으로 거부하므로 CORS는 인증보다 앞에서 끝나야 한다."
+    },
+    {
+      "id": "F59",
+      "text": "@CrossOrigin·WebMvcConfigurer 같은 MVC 설정만 있으면 처리가 DispatcherServlet 안, 즉 AuthorizationFilter 뒤라서 preflight가 401로 막힌다."
+    },
+    {
+      "id": "F60",
+      "text": ".cors(Customizer.withDefaults())를 설정하면 CorsFilter가 인증 앞에 들어가 preflight에 직접 응답한다."
+    },
+    {
+      "id": "F61",
+      "text": "CorsConfigurationSource 빈이 없으면 MVC의 CORS 설정을 재사용하고, 빈이 둘 이상이면 자동 설정이 되지 않으므로 체인마다 .cors(c -> c.configurationSource(...))로 지정한다."
+    },
+    {
+      "id": "F62",
+      "text": "allowCredentials(true)는 allowedOrigins(\"*\")와 함께 쓸 수 없다."
+    },
+    {
+      "id": "F63",
+      "text": "비밀번호는 가입 시 encode(raw)로 저장값을 만들고, 로그인 시 matches(raw, stored)로 검증한다."
+    },
+    {
+      "id": "F64",
+      "text": "세션(폼 로그인) 방식은 쿠키가 자동 전송되므로 CSRF 방어가 필요하고, JWT(무상태)는 헤더 토큰이 자동 전송되지 않아 보통 CSRF를 비활성화한다."
+    },
+    {
+      "id": "F65",
+      "text": "세션 방식은 세션 무효화로 강제 만료가 즉시 되지만, JWT는 만료 전까지 유효해 블랙리스트나 짧은 만료+리프레시 토큰이 필요하다."
+    },
+    {
+      "id": "F66",
+      "text": "세션 방식의 수평 확장에는 세션 공유 저장소(Redis)가 필요하고, JWT는 서버 간 상태 공유가 필요 없다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "'체인은 URL 매칭으로 하나만 선택된다'는 1절의 본론이자 면접·실무 체크포인트 항목이며, 다중 체인에서 적용 체인을 가리는 능력은 기존 목표 어디에서도 확인되지 않는다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "노트가 핵심 문제로 내세운 '인증 정보의 저장 위치'를 세션 인증에 적용하는 능력이고, 6.x에서 saveContext() 누락은 로그인 상태가 유지되지 않는 실무 문제인데 STATELESS에 한정된 O4로는 확인되지 않는다."
+      }
+    ]
+  },
+  "note_sha": "320582ed4fa5f2ab"
+}

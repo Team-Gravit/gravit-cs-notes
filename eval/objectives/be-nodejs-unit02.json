@@ -1,0 +1,344 @@
+{
+  "note": "be-nodejs/unit02",
+  "unit_id": 124,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "동기 코드, nextTick, Promise, 타이머, setImmediate가 섞인 코드의 콜백 실행 순서를 예측할 수 있다.",
+      "concepts": [
+        "마이크로태스크",
+        "매크로태스크"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F19",
+        "F20",
+        "F21",
+        "F51"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Node 10 이하와 Node 11 이상에서 타이머 콜백 사이에 끼어드는 마이크로태스크의 실행 순서 차이를 예측할 수 있다.",
+      "concepts": [
+        "마이크로태스크",
+        "이벤트 루프"
+      ],
+      "facts": [
+        "F7",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F6"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "await로 나뉜 여러 async 함수가 번갈아 실행되는 출력 순서를 예측할 수 있다.",
+      "concepts": [
+        "async/await",
+        "마이크로태스크"
+      ],
+      "facts": [
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F8"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "마이크로태스크 재귀가 I/O 기아를 일으키는 이유를 설명할 수 있다.",
+      "concepts": [
+        "I/O 기아",
+        "마이크로태스크"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F34",
+        "F35",
+        "F6",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "I/O에 양보해야 하는 반복 작업에서 setImmediate를 골라야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "setImmediate",
+        "I/O 기아"
+      ],
+      "facts": [
+        "F32",
+        "F36",
+        "F37",
+        "F38",
+        "F34",
+        "F35",
+        "F33"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "콜백이 동기·비동기로 섞여 호출될 때 호출 측에서 나타나는 결과를 예측할 수 있다.",
+      "concepts": [
+        "Zalgo 문제",
+        "비동기 콜백"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "콜백을 항상 비동기로 만들어야 하는 상황에서 nextTick, queueMicrotask, setImmediate 중 적절한 API를 비교해 고를 수 있다.",
+      "concepts": [
+        "Zalgo 문제",
+        "queueMicrotask"
+      ],
+      "facts": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F42",
+        "F44",
+        "F46",
+        "F47",
+        "F48",
+        "F50"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "실제 콜백 실행 순서를 결정하는 것은 매크로태스크 큐와 마이크로태스크 큐라는 두 종류의 큐다."
+    },
+    {
+      "id": "F2",
+      "text": "매크로태스크의 대표 API는 setTimeout, setInterval, setImmediate, I/O 콜백이다."
+    },
+    {
+      "id": "F3",
+      "text": "마이크로태스크의 대표 API는 process.nextTick, Promise.then/catch/finally, queueMicrotask다."
+    },
+    {
+      "id": "F4",
+      "text": "매크로태스크는 이벤트 루프의 각 페이즈 큐에 들어가고, 해당 페이즈 차례가 왔을 때 실행된다."
+    },
+    {
+      "id": "F5",
+      "text": "마이크로태스크는 페이즈와 무관한 별도 큐 2개(nextTick 큐, Promise 큐)에 들어간다."
+    },
+    {
+      "id": "F6",
+      "text": "마이크로태스크는 현재 실행 중인 JS가 끝난 직후, 다음 매크로태스크 전에 실행된다."
+    },
+    {
+      "id": "F7",
+      "text": "Node 11 이상에서 타이머·setImmediate 콜백은 하나가 끝날 때마다 마이크로태스크부터 비운다."
+    },
+    {
+      "id": "F8",
+      "text": "마이크로태스크는 큐가 완전히 빌 때까지 전부 실행한다."
+    },
+    {
+      "id": "F9",
+      "text": "마이크로태스크는 큐를 비우는 중에 새로 추가된 작업도 계속 실행하므로 기아가 가능하다."
+    },
+    {
+      "id": "F10",
+      "text": "매크로태스크 콜백 안에서 예약한 setImmediate는 다음 루프 순회에서 처리된다."
+    },
+    {
+      "id": "F11",
+      "text": "실행 순서는 동기 코드 → nextTick 큐 → Promise 큐 → 매크로태스크 1개 → nextTick 큐 → Promise 큐 → … 이다."
+    },
+    {
+      "id": "F12",
+      "text": "Promise 콜백이 새 nextTick을 쌓으면 Promise 큐를 끝까지 비운 뒤 다시 nextTick 큐로 돌아간다."
+    },
+    {
+      "id": "F13",
+      "text": "nextTick 큐를 비우다 Promise가 쌓이면 nextTick 큐를 다 비운 뒤 Promise 큐로 넘어간다."
+    },
+    {
+      "id": "F14",
+      "text": "nextTick과 Promise의 순서는 CommonJS 기준이며, ESM 최상위 코드에서는 둘의 상대 순서가 달라진다."
+    },
+    {
+      "id": "F15",
+      "text": "Node 10 이하는 process.nextTick과 마이크로태스크를 타이머·setImmediate 리스트 전체가 끝난 뒤(페이즈 사이)에 처리했다."
+    },
+    {
+      "id": "F16",
+      "text": "Node 11부터는 타이머·setImmediate 콜백 하나가 끝날 때마다 nextTick과 마이크로태스크를 비운다."
+    },
+    {
+      "id": "F17",
+      "text": "setTimeout 두 개(t1 콜백 안에서 Promise p1 예약, t2)의 출력은 Node 10 이하에서 t1 → t2 → p1, Node 11 이상에서 t1 → p1 → t2다."
+    },
+    {
+      "id": "F18",
+      "text": "Node 11의 변경은 이 시점을 브라우저 동작에 맞춘 것이며, 오래된 블로그의 실행 순서 예제는 변경 전 결과일 수 있다."
+    },
+    {
+      "id": "F19",
+      "text": "예제에서 동기 코드 두 줄이 먼저 출력되고, 스택이 비면 nextTick 큐가 Promise 큐보다 먼저 처리된다."
+    },
+    {
+      "id": "F20",
+      "text": "예제에서 Promise 콜백 안에서 쌓은 nextTick은 Promise 큐를 비운 뒤 매크로태스크(timeout, immediate)보다 먼저 실행된다."
+    },
+    {
+      "id": "F21",
+      "text": "메인 모듈에서 setTimeout 0과 setImmediate의 실행 순서는 비결정적일 수 있다."
+    },
+    {
+      "id": "F22",
+      "text": "async 함수는 await를 만나면 즉시 호출자에게 제어를 돌려주고, 나머지 코드는 Promise 마이크로태스크로 예약된다."
+    },
+    {
+      "id": "F23",
+      "text": "await는 값이 Promise가 아니어도 무조건 한 번 마이크로태스크 큐를 거친다."
+    },
+    {
+      "id": "F24",
+      "text": "await null을 두 번 쓰는 task('a'); task('b')의 출력은 a1 b1 a2 b2 a3 b3다."
+    },
+    {
+      "id": "F25",
+      "text": "마이크로태스크 큐는 FIFO이며, 재개된 함수가 다시 await하면 큐 맨 뒤에 서기 때문에 두 함수가 번갈아 실행된다."
+    },
+    {
+      "id": "F26",
+      "text": "큐에 줄을 서는 시점은 await한 Promise가 이행되는 순간이며, I/O를 기다리는 await는 이행된 순서대로 재개된다."
+    },
+    {
+      "id": "F27",
+      "text": "async 함수 안에서 던진 예외는 동기 throw가 아니라 rejected Promise가 된다."
+    },
+    {
+      "id": "F28",
+      "text": "rejection에 같은 이벤트 루프 턴 안에 .catch나 await + try/catch가 붙지 않으면 Node가 unhandledRejection 이벤트를 발행한다."
+    },
+    {
+      "id": "F29",
+      "text": "process.nextTick은 Node 전용 큐의 마이크로태스크로, 현재 작업 직후 가장 먼저 실행되며 I/O에 양보하지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "Promise.then과 queueMicrotask는 V8 큐의 마이크로태스크로 nextTick 큐 다음에 실행되며 I/O에 양보하지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "queueMicrotask는 브라우저에서도 동작하고 process.nextTick은 Node 전용이다."
+    },
+    {
+      "id": "F32",
+      "text": "setImmediate는 매크로태스크로, poll 페이즈가 끝난 직후의 check 페이즈(같은 순회)에서 실행되며 I/O에 양보한다."
+    },
+    {
+      "id": "F33",
+      "text": "setImmediate는 '즉시'가 아니라 check 페이즈에서 실행되고, process.nextTick은 '다음 틱'이 아니라 지금 작업이 끝나자마자 실행된다."
+    },
+    {
+      "id": "F34",
+      "text": "마이크로태스크가 재귀적으로 자신을 추가하면 이벤트 루프가 poll 페이즈에 도달하지 못해 I/O·타이머가 기아 상태가 된다."
+    },
+    {
+      "id": "F35",
+      "text": "Promise.resolve().then(spin) 형태의 Promise 재귀도 nextTick 재귀와 똑같이 I/O 기아를 일으킨다."
+    },
+    {
+      "id": "F36",
+      "text": "반복 작업에서 setImmediate(spinFriendly)로 다음 반복을 예약하면 매 반복마다 I/O에 양보한다."
+    },
+    {
+      "id": "F37",
+      "text": "setImmediate로 미룬 콜백은 큐에 넣은 순회가 아니라 다음 순회에서 실행되므로, 그 사이 poll 페이즈의 I/O 콜백이 처리된다."
+    },
+    {
+      "id": "F38",
+      "text": "setTimeout(fn, 0)도 I/O에 양보하지만 지연이 최소 1ms로 보정되어 setImmediate가 더 적합하다."
+    },
+    {
+      "id": "F39",
+      "text": "같은 함수가 콜백을 상황에 따라 동기로도 비동기로도 호출하면(Zalgo 문제) 호출 측의 상태 관리가 꼬인다."
+    },
+    {
+      "id": "F40",
+      "text": "getUser 예제에서 캐시 미스면 { id: 1 }이 출력되고, 캐시 히트면 cb가 호출 측의 user 대입보다 먼저 돌아 null이 출력된다."
+    },
+    {
+      "id": "F41",
+      "text": "캐시가 비어 있는 개발·테스트 환경에서는 통과하고 운영에서 간헐적으로 터지는 것이 Zalgo 버그의 전형적인 양상이다."
+    },
+    {
+      "id": "F42",
+      "text": "Zalgo의 해결은 어떤 경로든 항상 비동기로 통일하는 것이며, 캐시 히트 경로에서 process.nextTick(cb, null, value)로 미룬다."
+    },
+    {
+      "id": "F43",
+      "text": "EventEmitter를 상속한 클래스가 생성자 안에서 바로 this.emit('ready')를 호출하면 리스너가 등록되기 전이라 이벤트가 유실된다."
+    },
+    {
+      "id": "F44",
+      "text": "process.nextTick(() => this.emit('ready'))로 미루면 호출자가 .on('ready', ...)를 붙인 뒤에 이벤트가 발행된다."
+    },
+    {
+      "id": "F45",
+      "text": "비동기 결과를 이어서 처리할 때는 표준이며 에러 전파가 명확한 Promise/async-await를 권장한다."
+    },
+    {
+      "id": "F46",
+      "text": "콜백을 항상 비동기로 만들 때는 queueMicrotask를 기본으로 고르며, Node 공식 문서는 nextTick의 고유 기능이 필요하지 않다면 queueMicrotask를 쓰라고 권한다."
+    },
+    {
+      "id": "F47",
+      "text": "nextTick은 CJS에서 Promise 콜백보다 먼저 실행되어야 할 때(생성자 직후 이벤트 발행 등)만 쓴다."
+    },
+    {
+      "id": "F48",
+      "text": "setImmediate로도 비동기는 보장되지만 콜백이 poll 페이즈의 I/O 콜백 뒤로 밀려 지연이 크므로, I/O에 양보해야 하는 반복이 아니라면 고르지 않는다."
+    },
+    {
+      "id": "F49",
+      "text": "setTimeout의 지연 시간은 '최소' 지연일 뿐이며 0은 1ms로 보정된다."
+    },
+    {
+      "id": "F50",
+      "text": "브라우저와 코드를 공유하는 라이브러리에는 queueMicrotask를 쓴다."
+    },
+    {
+      "id": "F51",
+      "text": "우선순위는 동기 코드 > nextTick > Promise > 타이머·I/O·setImmediate 순이다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "d7ab7d027e2cafa2"
+}

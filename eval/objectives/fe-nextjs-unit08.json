@@ -1,0 +1,543 @@
+{
+  "note": "fe-nextjs/unit08",
+  "unit_id": 165,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "에러가 발생한 위치(page, 같은 세그먼트 layout, 루트 layout)에 따라 어느 error 파일이 그 에러를 처리하는지 판단할 수 있다.",
+      "concepts": [
+        "에러 경계",
+        "error.tsx"
+      ],
+      "facts": [
+        "F8",
+        "F10",
+        "F12",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "요구 상황(상태 유지, 이동마다 초기화·애니메이션·이펙트 재실행)에 맞춰 layout.tsx와 template.tsx 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "레이아웃과 템플릿"
+      ],
+      "facts": [
+        "F6",
+        "F40",
+        "F41",
+        "F42",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "같은 세그먼트 안에서 이동한 뒤 layout과 template의 상태(count)와 effect 실행 여부를 예측할 수 있다.",
+      "concepts": [
+        "레이아웃과 템플릿"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F43",
+        "F44",
+        "F42"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "generateStaticParams의 반환값과 dynamicParams 설정에 따라 빌드 때 만들어지는 경로와 목록에 없는 경로의 처리를 예측할 수 있다.",
+      "concepts": [
+        "generateStaticParams",
+        "동적 라우트"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "필터·정렬 같은 상태를 URL 쿼리(searchParams)에 둘지 클라이언트 state에 둘지 상황에 따라 판단할 수 있다.",
+      "concepts": [
+        "searchParams",
+        "URL 상태"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "redirect·rewrite·next 중 상황(로그인 유도, A/B 테스트, 헤더 주입)에 맞는 미들웨어 반환값을 비교해 고를 수 있다.",
+      "concepts": [
+        "미들웨어",
+        "redirect와 rewrite"
+      ],
+      "facts": [
+        "F54",
+        "F55",
+        "F56",
+        "F58",
+        "F62",
+        "F63",
+        "F64",
+        "F60",
+        "F61"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "미들웨어에서 무한 리다이렉트 루프가 생기는 원인을 규칙 구조에서 찾아 설명할 수 있다.",
+      "concepts": [
+        "무한 리다이렉트",
+        "미들웨어"
+      ],
+      "facts": [
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69",
+        "F53"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "미들웨어만으로 인증·인가를 끝내면 안 되는 이유를 설명할 수 있다.",
+      "concepts": [
+        "미들웨어 보안 경계",
+        "인가"
+      ],
+      "facts": [
+        "F76",
+        "F77",
+        "F78",
+        "F79",
+        "F80",
+        "F71",
+        "F74",
+        "F75",
+        "F81",
+        "F53"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "서버 레이아웃의 경로 의존 UI(활성 메뉴 등)가 이동 후에도 갱신되지 않는 상황의 원인을 진단할 수 있다.",
+      "concepts": [
+        "부분 렌더링",
+        "레이아웃과 템플릿"
+      ],
+      "facts": [
+        "F40",
+        "F47"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "URL 구조와 화면 동작 요구에 맞는 라우팅 폴더 표기를 비교해 고를 수 있다.",
+      "concepts": [
+        "파일 기반 라우팅",
+        "라우팅 패턴"
+      ],
+      "facts": [
+        "F1",
+        "F4",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "App Router는 app/ 디렉터리의 폴더 구조가 곧 URL 구조다."
+    },
+    {
+      "id": "F2",
+      "text": "폴더 안의 예약 파일(page·layout·template·loading·error·not-found)이 세그먼트별 UI 역할을 정한다."
+    },
+    {
+      "id": "F3",
+      "text": "미들웨어는 라우트가 렌더링되기 전에 실행된다."
+    },
+    {
+      "id": "F4",
+      "text": "page.tsx는 세그먼트의 고유 UI이며, 있어야 URL로 접근할 수 있다."
+    },
+    {
+      "id": "F5",
+      "text": "루트 레이아웃은 <html>과 <body>를 반드시 그려야 한다."
+    },
+    {
+      "id": "F6",
+      "text": "template.tsx는 레이아웃과 같지만 이동할 때마다 새로 마운트된다."
+    },
+    {
+      "id": "F7",
+      "text": "loading.tsx는 세그먼트를 Suspense로 감싼다."
+    },
+    {
+      "id": "F8",
+      "text": "error.tsx는 클라이언트 컴포넌트이며 reset()을 제공한다."
+    },
+    {
+      "id": "F9",
+      "text": "route.ts는 page.tsx와 같은 세그먼트에 공존할 수 없다."
+    },
+    {
+      "id": "F10",
+      "text": "에러 경계는 자기 안쪽 컴포넌트의 에러만 잡는 React Error Boundary라서, 같은 세그먼트의 layout·template 에러는 잡지 못한다."
+    },
+    {
+      "id": "F11",
+      "text": "loading.tsx는 같은 세그먼트의 page와 자식 세그먼트가 준비될 때까지 대신 보이며, layout은 이미 그려져 있어 그대로 보인다."
+    },
+    {
+      "id": "F12",
+      "text": "error.tsx가 대신 보여주는 범위는 같은 세그먼트의 page와 자식 세그먼트(자식 layout 포함)이고, 같은 세그먼트의 layout·template은 범위 밖이다."
+    },
+    {
+      "id": "F13",
+      "text": "not-found.tsx는 같은 세그먼트 아래에서 호출된 notFound()를 처리하며, 같은 세그먼트의 layout은 범위 밖이다."
+    },
+    {
+      "id": "F14",
+      "text": "에러 경계는 가장 가까운 바깥쪽 파일이 담당한다. app/dashboard/settings/에 error.tsx가 없으면 app/dashboard/error.tsx가, 그것도 없으면 app/error.tsx가 잡는다."
+    },
+    {
+      "id": "F15",
+      "text": "에러가 layout에서 나면 같은 세그먼트의 error.tsx가 아니라 부모 세그먼트의 error.tsx가 잡는다."
+    },
+    {
+      "id": "F16",
+      "text": "layout 에러의 에러 UI는 부모의 레이아웃 안에 그려지므로 상위 내비게이션은 유지된다."
+    },
+    {
+      "id": "F17",
+      "text": "부모가 없는 루트 레이아웃의 에러는 app/global-error.tsx가 맡는다."
+    },
+    {
+      "id": "F18",
+      "text": "global-error.tsx는 루트 레이아웃을 대체하므로 <html>·<body>를 직접 그려야 하고, metadata export는 쓸 수 없다."
+    },
+    {
+      "id": "F19",
+      "text": "loading.tsx는 세그먼트 전체를 하나의 Suspense로 감싸므로 스트리밍 단위가 세그먼트가 되고, 느린 데이터 하나가 페이지 전체의 로딩 화면을 만든다."
+    },
+    {
+      "id": "F20",
+      "text": "느린 컴포넌트만 기다리게 하려면 그 컴포넌트만 page 안에서 Suspense로 직접 감싼다."
+    },
+    {
+      "id": "F21",
+      "text": "동적 세그먼트 [id]의 값은 params로 받으며, 15부터는 params를 await해야 한다(14는 객체)."
+    },
+    {
+      "id": "F22",
+      "text": "캐치올 [...slug]는 /docs/a/b/c 같은 경로를 받고, [[...slug]]는 /docs도 포함한다."
+    },
+    {
+      "id": "F23",
+      "text": "라우트 그룹 (marketing)은 URL에 영향 없이 레이아웃 공유와 폴더 정리에 쓴다."
+    },
+    {
+      "id": "F24",
+      "text": "병렬 라우트(@modal, @sidebar)는 한 레이아웃에 독립 슬롯 여러 개를 두며, 슬롯마다 자체 로딩·에러를 가진다."
+    },
+    {
+      "id": "F25",
+      "text": "인터셉팅 라우트(.)photo/[id]는 내비게이션 시에는 모달로, 새로고침 시에는 전체 페이지로 보인다."
+    },
+    {
+      "id": "F26",
+      "text": "프라이빗 폴더(_components)는 라우팅에서 제외된다."
+    },
+    {
+      "id": "F27",
+      "text": "(auth)/login과 (app)/dashboard에 각자 layout.tsx를 두면 레이아웃은 달라도 URL은 /login, /dashboard로 유지된다."
+    },
+    {
+      "id": "F28",
+      "text": "generateStaticParams가 값 목록을 주면 빌드 때 그 경로의 HTML을 미리 만들어 둔다."
+    },
+    {
+      "id": "F29",
+      "text": "미리 만든 경로는 요청 시점에 렌더링·데이터 조회를 하지 않으므로 응답이 빠르고 서버 부하가 적다."
+    },
+    {
+      "id": "F30",
+      "text": "기본 설정(dynamicParams 생략)에서 목록에 없는 경로는 첫 방문 때 렌더링되고 이후 정적으로 제공된다."
+    },
+    {
+      "id": "F31",
+      "text": "dynamicParams = false이면 빌드 때 목록만 생성하고, 목록에 없는 경로 요청은 404가 된다."
+    },
+    {
+      "id": "F32",
+      "text": "generateStaticParams가 return []이면 빌드 때 아무것도 만들지 않고 모든 경로를 첫 방문 때 렌더링한다."
+    },
+    {
+      "id": "F33",
+      "text": "generateStaticParams는 반드시 배열을 반환해야 하며, 그렇지 않으면 라우트가 동적으로 렌더링된다."
+    },
+    {
+      "id": "F34",
+      "text": "Cache Components에서는 dynamicParams를 쓸 수 없고 최소 1개를 반환해야 하며, 빈 배열은 빌드 에러다."
+    },
+    {
+      "id": "F35",
+      "text": "page에서 searchParams를 읽으면 요청이 와야 값을 알 수 있으므로 그 페이지는 동적 렌더링이 된다."
+    },
+    {
+      "id": "F36",
+      "text": "링크 공유·북마크·새로고침 후 복원이 필요한 상태(예: ?sort=price&page=2)는 URL 쿼리에 둔다."
+    },
+    {
+      "id": "F37",
+      "text": "서버가 그 값으로 데이터를 가져오면 URL 쿼리에 두고 searchParams prop으로 서버에서 조회한다."
+    },
+    {
+      "id": "F38",
+      "text": "입력 중 텍스트·모달 열림 같은 일시 상태는 URL에 두기 부적합하고 클라이언트 state가 적합하다."
+    },
+    {
+      "id": "F39",
+      "text": "값으로 데이터를 불러올 때는 searchParams prop을, 이미 불러온 목록을 클라이언트에서만 거를 때는 useSearchParams를 쓴다."
+    },
+    {
+      "id": "F40",
+      "text": "레이아웃은 내비게이션할 때 리렌더링되지 않고 인스턴스가 유지되며, DOM도 재사용된다."
+    },
+    {
+      "id": "F41",
+      "text": "템플릿은 이동할 때마다 새 인스턴스로 마운트(언마운트 → 마운트)되고 DOM이 새로 생성되며, 이는 key가 바뀌어 새로 마운트되는 것과 같은 효과다."
+    },
+    {
+      "id": "F42",
+      "text": "같은 위치에 layout과 template이 둘 다 있으면 레이아웃이 템플릿을 감싼다."
+    },
+    {
+      "id": "F43",
+      "text": "/dashboard/a에서 버튼을 3번 눌러 count=3이 된 뒤 /dashboard/b로 이동하면, layout은 count=3이 유지되고 effect가 실행되지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "같은 상황에서 template은 count=0으로 초기화되고, cleanup 후 effect가 재실행된다."
+    },
+    {
+      "id": "F45",
+      "text": "레이아웃은 내비게이션 바·사이드바·Provider 같은 용도에 적합하다."
+    },
+    {
+      "id": "F46",
+      "text": "템플릿은 진입 애니메이션·페이지별 로깅·폼 초기화 같은 용도에 적합하다."
+    },
+    {
+      "id": "F47",
+      "text": "서버 레이아웃은 재렌더링하지 않는 구조 때문에 현재 경로를 알 수 없으므로, 활성 메뉴 강조는 usePathname()을 쓰는 작은 클라이언트 컴포넌트로 분리한다."
+    },
+    {
+      "id": "F48",
+      "text": "이동할 때 useEffect를 다시 실행하려고 레이아웃 안에서 key를 바꾸거나 상태를 억지로 초기화하는 코드는 템플릿으로 바꾸면 대부분 해결된다."
+    },
+    {
+      "id": "F49",
+      "text": "루트 레이아웃에서 cookies()·headers()를 쓰면 모든 라우트가 동적 렌더링이 된다."
+    },
+    {
+      "id": "F50",
+      "text": "미들웨어는 프로젝트 루트(또는 src/)의 middleware.ts 하나로 정의한다."
+    },
+    {
+      "id": "F51",
+      "text": "미들웨어는 정적 페이지 요청에도 매번 실행되므로, 무거운 로직을 두면 정적 렌더링의 이점이 줄어든다."
+    },
+    {
+      "id": "F52",
+      "text": "NextResponse.redirect의 기본 상태 코드는 307이며, 두 번째 인자로 301·302·303·307·308 중 하나를 지정할 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "matcher가 없으면 _next/static·이미지·public/ 파일 요청까지 모두 미들웨어를 거치고, 인증 로직이 CSS·JS 요청을 막아 버릴 수 있다."
+    },
+    {
+      "id": "F54",
+      "text": "NextResponse.redirect는 브라우저에 이동을 지시하며 URL이 바뀐다."
+    },
+    {
+      "id": "F55",
+      "text": "NextResponse.rewrite는 같은 응답 안에서 내부 경로만 바꾸며 URL은 유지된다."
+    },
+    {
+      "id": "F56",
+      "text": "NextResponse.next는 요청을 통과시키며, 요청·응답 헤더와 쿠키를 수정할 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "next.config의 redirects·rewrites는 경로 패턴(+ has·missing 조건)을 선언하는 방식이고, 미들웨어는 요청마다 실행되는 코드다."
+    },
+    {
+      "id": "F58",
+      "text": "고정된 옛 URL → 새 URL은 next.config가 적합하고, 로그인 여부·언어·실험 그룹에 따른 분기는 미들웨어가 적합하다."
+    },
+    {
+      "id": "F59",
+      "text": "실행 순서는 next.config의 headers → redirects → 미들웨어 → beforeFiles rewrites → 파일시스템 라우트 → afterFiles rewrites → 동적 라우트 → fallback rewrites다."
+    },
+    {
+      "id": "F60",
+      "text": "다국어 라우팅의 언어 결정 우선순위는 ① URL 접두사 ② 선택 언어 쿠키 ③ Accept-Language 헤더 ④ 기본 언어다."
+    },
+    {
+      "id": "F61",
+      "text": "다국어 라우팅에서는 접두사가 없는 첫 방문만 결정된 언어로 redirect하고, 접두사가 있으면 그대로 통과시킨다."
+    },
+    {
+      "id": "F62",
+      "text": "A/B 테스트에서 그룹이 요청마다 바뀌면 같은 사람이 A와 B를 번갈아 보게 되므로, 첫 요청에서 그룹을 정해 쿠키에 저장하고 이후 쿠키를 읽어 유지한다."
+    },
+    {
+      "id": "F63",
+      "text": "A/B 테스트에서 주소를 그대로 두려고 rewrite를 쓴다."
+    },
+    {
+      "id": "F64",
+      "text": "같은 URL이 쿠키에 따라 다른 내용을 주면, CDN·브라우저 캐시가 쿠키를 구분하지 않을 때 한 그룹의 응답이 다른 사용자에게 나갈 수 있다."
+    },
+    {
+      "id": "F65",
+      "text": "무한 리다이렉트 루프는 리다이렉트 목적지가 다시 같은 규칙에 걸리면 생긴다."
+    },
+    {
+      "id": "F66",
+      "text": "토큰 없으면 /login으로 보내는데 /login도 검사 대상이면 루프가 생기며, 목적지 경로를 조건에서 제외하거나 matcher에서 빼서 예방한다."
+    },
+    {
+      "id": "F67",
+      "text": "쿠키가 있으면 /login → /dashboard, 쿠키가 무효면 /dashboard → /login처럼 모순되는 두 규칙도 루프를 만들며, 두 곳이 같은 검증 함수를 쓰고 무효 쿠키는 삭제해 예방한다."
+    },
+    {
+      "id": "F68",
+      "text": "/about → /ko/about으로 보냈는데 /ko/about도 접두사 없음으로 판정하는 접두사 검사 누락도 루프를 만들며, 이미 목적지 형태이면 next()로 통과시켜 예방한다."
+    },
+    {
+      "id": "F69",
+      "text": "무한 리다이렉트는 Network 탭에서 Location 헤더가 같은 경로를 오가는지 보거나 curl -I -L --max-redirs 5 <URL>로 확인하며, 브라우저는 반복이 일정 횟수를 넘으면 ERR_TOO_MANY_REDIRECTS를 띄운다."
+    },
+    {
+      "id": "F70",
+      "text": "14/15의 미들웨어는 기본이 Edge 런타임이다."
+    },
+    {
+      "id": "F71",
+      "text": "Edge 런타임은 fetch·Web Crypto 같은 웹 표준 API만 제공해 fs·네이티브 모듈·TCP 소켓이 없고, 따라서 일반 DB 드라이버를 쓸 수 없다."
+    },
+    {
+      "id": "F72",
+      "text": "미들웨어의 Node.js 런타임 선택은 15.2에서 실험, 15.5에서 안정화됐다."
+    },
+    {
+      "id": "F73",
+      "text": "16에서는 middleware.ts가 proxy.ts로 바뀌어 Node.js 런타임이 기본이며 runtime 설정은 불가하다."
+    },
+    {
+      "id": "F74",
+      "text": "미들웨어에서는 서버 컴포넌트·cookies() 같은 렌더링 API를 쓸 수 없고 req.cookies·req.headers만 쓴다."
+    },
+    {
+      "id": "F75",
+      "text": "미들웨어에서 외부 API 호출(세션 검증 등)을 하면 모든 페이지의 TTFB에 더해진다."
+    },
+    {
+      "id": "F76",
+      "text": "미들웨어는 쿠키 유무 같은 낙관적(optimistic) 검사로 리다이렉트를 빠르게 처리하는 용도이며, 실제 인가는 데이터에 접근하는 지점(서버 컴포넌트·서버 액션·라우트 핸들러)에서 다시 한다."
+    },
+    {
+      "id": "F77",
+      "text": "서버 액션은 그것을 쓰는 라우트로의 POST 요청이라, matcher가 그 경로를 제외하면 미들웨어를 거치지 않는다."
+    },
+    {
+      "id": "F78",
+      "text": "CVE-2025-29927에서는 내부 헤더 x-middleware-subrequest를 붙이면 미들웨어를 건너뛸 수 있었다."
+    },
+    {
+      "id": "F79",
+      "text": "CVE-2025-29927의 패치 버전은 15.2.3·14.2.25·13.5.9·12.3.5다."
+    },
+    {
+      "id": "F80",
+      "text": "Vercel 호스팅은 CVE-2025-29927에 자동으로 보호되고, 패치가 어려운 자체 호스팅은 외부 요청의 x-middleware-subrequest 헤더를 차단한다."
+    },
+    {
+      "id": "F81",
+      "text": "JWT 서명 검증처럼 Web Crypto로 되는 작업은 Edge에서도 가능하지만, DB 조회가 필요한 세션 검증은 미들웨어에서 직접 하지 말고 fetch로 별도 API를 부르거나 서버 컴포넌트로 미루거나 Node.js 런타임에서 한다."
+    },
+    {
+      "id": "F82",
+      "text": "한 세그먼트의 특수 파일은 정해진 순서로 자동 중첩되고, 자식 세그먼트는 부모 세그먼트의 page 자리에 들어간다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F82"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": false,
+        "reason": "구체적인 중첩 순서는 그림에만 있고, 본론인 '순서에 따라 어느 경계가 에러를 처리하는가'는 O1이 이미 확인하므로 순서 판단 목표를 따로 두지 않는다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "레이아웃이 리렌더링되지 않는 핵심 성질을 그대로 적용하는 실무 진단이며, 용도를 고르는 O2와는 문제 유형이 달라 새 목표로 둔다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "폴더 구조로 URL과 화면 동작을 정하는 것은 이 라우팅 유닛의 본론이므로 라우팅 패턴 선택 목표를 더하되, route.ts 충돌과 미들웨어 파일 위치는 심화로 남긴다."
+      }
+    ]
+  },
+  "note_sha": "56638478e04d3367"
+}

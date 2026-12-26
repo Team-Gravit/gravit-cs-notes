@@ -31,10 +31,9 @@
 | **위치** | **내용** |
 | --- | --- |
 | `notes/<과목>/unitNN.md` | 개념노트. 과목·유닛 목록은 CLAUDE.md §10·§11 |
-| `.claude/skills/improve-notes/` | 하네스 코드와 설명서 ([SKILL.md](.claude/skills/improve-notes/SKILL.md)) |
+| `.claude/skills/improve-notes/` | 노트 작업의 입구(`/improve-notes`): 일괄 개선, 한 장 직접 수정, 새 노트 작성. 하네스 코드와 설명서 ([SKILL.md](.claude/skills/improve-notes/SKILL.md)) |
 | `.claude/agents/` | 로봇 4명의 지시문·모델·도구 |
-| `.claude/commands/` | 노트 하나를 대화로 다룰 때 쓰는 명령 (`/improve-unit`, `/write-unit`, `/review-units`) |
-| `eval/` | (로컬 전용, 이 레포에 공개하지 않음) 데이터만: 숨긴 질문, 사람 판단, 작업 기록(`pipeline/progress.json`), 학습 목표·사실, 문제 점검 결과 |
+| `eval/` | 데이터만. **`objectives/`(학습 목표·사실)·`ontology/`(개념 정규화)만 커밋**한다 — 문제 레포가 `notes-vN` 태그로 읽는 공유 약속이다. 숨긴 질문, 사람 판단, 작업 기록, 문제 점검 결과는 로컬 전용(git 제외) |
 | `tools/diagram/` | 노트 그림 규격과 SVG → PNG 변환기 |
 | `images/<과목>/unitNN/` | 노트 그림 PNG. 노트는 이 레포의 `main` raw URL로 참조한다 (2026-12-25 `gravit-images` 레포에서 합침) |
 | `docs/` | 커리큘럼, 계획 문서, 아키텍처 그림 |

@@ -1,0 +1,427 @@
+{
+  "note": "fe-vue/unit07",
+  "unit_id": 157,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "setup 최상위와 onMounted 중 DOM·템플릿 ref에 접근할 수 있는 시점을 판단할 수 있다",
+      "concepts": [
+        "생명주기 훅",
+        "템플릿 ref"
+      ],
+      "facts": [
+        "F2",
+        "F6",
+        "F7",
+        "F8",
+        "F23",
+        "F27",
+        "F16"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "await 뒤에 등록한 생명주기 훅이 실행되지 않는 이유를 설명할 수 있다",
+      "concepts": [
+        "훅 등록 규칙"
+      ],
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "상태 변경 직후 DOM이 옛 값인 이유를 배칭으로 설명할 수 있다",
+      "concepts": [
+        "렌더 배칭",
+        "nextTick"
+      ],
+      "facts": [
+        "F3",
+        "F28",
+        "F29",
+        "F30",
+        "F33"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "nextTick이 필요한 상황을 판단하고, 대안으로 watch의 flush: 'post'를 고를 수 있다",
+      "concepts": [
+        "nextTick",
+        "watch flush"
+      ],
+      "facts": [
+        "F31",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F41"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "onUpdated 안의 상태 변경이 무한 루프를 일으키는 이유를 설명할 수 있다",
+      "concepts": [
+        "갱신 훅"
+      ],
+      "facts": [
+        "F40",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F10"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "v-if·v-show·KeepAlive 전환 시 호출되는 훅을 예측할 수 있다",
+      "concepts": [
+        "KeepAlive",
+        "조건부 렌더링 생명주기"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "KeepAlive 컴포넌트에서 onActivated·onDeactivated로 시작과 정리를 배치해야 하는 이유를 설명할 수 있다",
+      "concepts": [
+        "KeepAlive"
+      ],
+      "facts": [
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Vue가 자동 해제하는 대상과 직접 해제해야 하는 대상을 구분할 수 있다",
+      "concepts": [
+        "메모리 누수",
+        "정리 책임"
+      ],
+      "facts": [
+        "F4",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "부모·자식 컴포넌트의 마운트·언마운트 훅 호출 순서를 예측할 수 있다",
+      "concepts": [
+        "부모·자식 훅 실행 순서"
+      ],
+      "facts": [
+        "F47",
+        "F48",
+        "F49"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "컴포넌트는 생성 → 마운트 → 갱신 → 언마운트 단계를 거치며, 각 단계에 개입하는 생명주기 훅을 제공한다."
+    },
+    {
+      "id": "F2",
+      "text": "`<script setup>` 최상위에서 `querySelector`나 템플릿 ref를 읽으면 `null`이다."
+    },
+    {
+      "id": "F3",
+      "text": "상태를 바꾼 다음 줄에서 DOM을 읽으면 옛 값이다."
+    },
+    {
+      "id": "F4",
+      "text": "타이머와 리스너를 정리하지 않으면 컴포넌트가 사라진 뒤에도 콜백이 계속 돈다."
+    },
+    {
+      "id": "F5",
+      "text": "`setup()`은 Options API의 `beforeCreate`·`created` 시점에 해당한다."
+    },
+    {
+      "id": "F6",
+      "text": "`setup()` 시점에는 DOM이 없으며, 상태·컴포저블 초기화와 데이터 요청 시작에 쓴다."
+    },
+    {
+      "id": "F7",
+      "text": "`onBeforeMount` 시점에는 DOM이 없다(렌더 함수 실행 직전)."
+    },
+    {
+      "id": "F8",
+      "text": "`onMounted`부터 DOM이 생성되어 있으며, DOM 측정·외부 라이브러리 초기화·이벤트 등록에 쓴다."
+    },
+    {
+      "id": "F9",
+      "text": "`onBeforeUpdate`는 갱신 전 스크롤 위치 등 DOM 상태를 저장하는 데 쓴다."
+    },
+    {
+      "id": "F10",
+      "text": "`onUpdated` 시점에는 DOM이 갱신되어 있다."
+    },
+    {
+      "id": "F11",
+      "text": "`onBeforeUnmount` 시점에는 DOM이 아직 존재하며, 타이머·리스너·구독 해제에 쓴다."
+    },
+    {
+      "id": "F12",
+      "text": "`onUnmounted` 시점에는 DOM이 제거되어 있고, 최종 정리에 쓴다."
+    },
+    {
+      "id": "F13",
+      "text": "Vue 2의 `beforeDestroy`·`destroyed`는 Vue 3에서 `beforeUnmount`·`unmounted`로 이름이 바뀌었고 의미는 같다."
+    },
+    {
+      "id": "F14",
+      "text": "`onErrorCaptured`는 자손 컴포넌트에서 전파된 에러를 잡아 처리하는 훅이다."
+    },
+    {
+      "id": "F15",
+      "text": "`onMounted`·`onUpdated`·`onUnmounted` 등 대부분의 훅은 서버 사이드 렌더링 중에는 호출되지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "`window`·`document` 접근은 서버 사이드 렌더링 중 호출되지 않는 훅(`onMounted` 등) 안에 둔다."
+    },
+    {
+      "id": "F17",
+      "text": "생명주기 훅은 `setup` 실행 중에 동기적으로 호출해야 현재 컴포넌트 인스턴스에 등록된다."
+    },
+    {
+      "id": "F18",
+      "text": "Vue는 \"지금 setup 중인 컴포넌트\"를 전역으로 추적하는데, `await`나 비동기 콜백 뒤에는 이 추적이 끝나 있다."
+    },
+    {
+      "id": "F19",
+      "text": "`await` 뒤에 `onMounted`를 등록하면 경고와 함께 무시되어 콜백이 실행되지 않는다."
+    },
+    {
+      "id": "F20",
+      "text": "비동기 작업은 훅을 먼저 동기적으로 등록하고 `onMounted(async () => { ... })` 안에서 수행한다."
+    },
+    {
+      "id": "F21",
+      "text": "컴포저블도 `setup` 최상위에서 동기적으로 호출해야 내부의 훅이 등록된다."
+    },
+    {
+      "id": "F22",
+      "text": "같은 훅을 여러 번 등록하면 등록 순서대로 실행되므로, 컴포저블마다 자기 정리 로직을 `onUnmounted`에 둘 수 있다."
+    },
+    {
+      "id": "F23",
+      "text": "템플릿 ref의 값은 마운트 이후에만 채워진다."
+    },
+    {
+      "id": "F24",
+      "text": "Vue 3.5부터는 `useTemplateRef('inputEl')`로 변수명과 무관하게 참조를 얻을 수 있고, 3.5 미만에서는 변수명을 `ref` 속성값과 맞춰야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "`v-for` 안의 `ref`는 마운트 후 배열로 채워지지만 소스 배열과 같은 순서라는 보장이 없다."
+    },
+    {
+      "id": "F26",
+      "text": "`<script setup>` 컴포넌트는 기본적으로 닫혀 있어, `defineExpose`로 노출한 것만 자식 ref로 접근할 수 있다."
+    },
+    {
+      "id": "F27",
+      "text": "`v-if`로 감싼 요소의 ref는 조건이 참이 되어 렌더링된 이후에야 채워지며, `onMounted`에서 조건이 거짓이면 `null`이다."
+    },
+    {
+      "id": "F28",
+      "text": "Vue는 같은 틱의 상태 변경을 큐에 모아 두었다가 동기 코드가 끝난 뒤 마이크로태스크에서 한 번에 렌더링한다(배칭)."
+    },
+    {
+      "id": "F29",
+      "text": "`count.value++`를 실행해도 DOM은 바로 바뀌지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "Vue는 다음 tick에 컴포넌트당 한 번만 DOM에 반영한다."
+    },
+    {
+      "id": "F31",
+      "text": "`nextTick()`은 다음 DOM 갱신 flush를 기다리는 `Promise<void>`를 반환한다."
+    },
+    {
+      "id": "F32",
+      "text": "`nextTick()`은 콜백 인자로도 쓸 수 있지만 `await` 형태가 읽기 쉽다."
+    },
+    {
+      "id": "F33",
+      "text": "배칭 덕분에 `count.value++`를 100번 해도 렌더는 1번만 일어난다."
+    },
+    {
+      "id": "F34",
+      "text": "`v-if`로 요소를 켠 직후 포커스·측정하려면 `nextTick`이 필요하다. 조건이 참이 되어도 DOM은 flush 때 생성되기 때문이다."
+    },
+    {
+      "id": "F35",
+      "text": "리스트 항목 추가 후 맨 아래로 스크롤할 때는 새 항목의 DOM이 없어 `scrollHeight`가 옛 값이므로 `nextTick`이 필요하며, 대안은 `watch(list, ..., { flush: 'post' })`다."
+    },
+    {
+      "id": "F36",
+      "text": "데이터 변경 후 외부 라이브러리(차트·에디터)를 갱신할 때 `nextTick`이 필요하며, 대안인 `onUpdated`는 모든 갱신에 반응하므로 주의해야 한다."
+    },
+    {
+      "id": "F37",
+      "text": "테스트에서 상태 변경 후 렌더 전에 DOM을 단언하면 항상 실패하므로 `await nextTick()`이 필요하다."
+    },
+    {
+      "id": "F38",
+      "text": "`watch`에 `flush: 'post'`를 주면 콜백이 DOM 갱신 이후에 실행되어 매번 `nextTick`을 쓰지 않아도 된다."
+    },
+    {
+      "id": "F39",
+      "text": "`watchPostEffect`는 `watchEffect`의 `flush: 'post'` 옵션 별칭이다."
+    },
+    {
+      "id": "F40",
+      "text": "`onBeforeUpdate`와 `onUpdated`는 특정 상태가 아니라 컴포넌트의 갱신 전체에 반응한다."
+    },
+    {
+      "id": "F41",
+      "text": "여러 변경이 한 렌더로 묶이므로 \"이 상태가 바뀐 직후\"를 잡으려면 `nextTick`이나 `watch`를 쓴다."
+    },
+    {
+      "id": "F42",
+      "text": "`onBeforeUpdate` 안의 상태 변경은 공식 문서가 허용하며, DOM 패치 전이라 변경이 이번 렌더에 반영된다."
+    },
+    {
+      "id": "F43",
+      "text": "`onUpdated` 안에서 렌더에 쓰이는 상태를 바꾸면 변경이 새 갱신을 예약하고 그 갱신이 `onUpdated`를 다시 호출해 무한 루프가 될 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "`onUpdated` 무한 루프 회피법 하나는 `watch(list, fn, { flush: 'post' })`로 원인 상태를 지정하는 것이며, 이는 `list`가 바뀔 때만 DOM 갱신 후에 실행된다."
+    },
+    {
+      "id": "F45",
+      "text": "`onUpdated` 무한 루프 회피법 하나는 값이 실제로 달라져야 할 때만 대입하도록 조건 가드를 거는 것이다."
+    },
+    {
+      "id": "F46",
+      "text": "`onUpdated` 무한 루프 회피법 하나는 렌더와 무관한 값을 반응형이 아닌 일반 변수에 저장하는 것이다."
+    },
+    {
+      "id": "F47",
+      "text": "부모의 `onMounted`는 모든 동기 자식이 마운트된 뒤에 호출된다(비동기 컴포넌트와 `<Suspense>` 안은 제외)."
+    },
+    {
+      "id": "F48",
+      "text": "언마운트 시 부모의 `onBeforeUnmount`가 먼저 시작되지만, `onUnmounted`는 자식이 부모보다 먼저 호출된다."
+    },
+    {
+      "id": "F49",
+      "text": "자식의 `onMounted` 시점에는 부모가 아직 마운트를 끝내지 못했으므로, 부모 DOM의 크기·위치에 의존하는 측정은 부모의 `onMounted`에서 한다."
+    },
+    {
+      "id": "F50",
+      "text": "`v-if`는 숨길 때 언마운트(`onUnmounted`)되어 상태가 소멸하고, 다시 보일 때 `setup`과 `onMounted`가 호출되며 새로 생성된다."
+    },
+    {
+      "id": "F51",
+      "text": "`v-show`는 CSS `display`만 변경하며, 숨길 때도 다시 보일 때도 훅이 호출되지 않고 같은 인스턴스를 쓴다."
+    },
+    {
+      "id": "F52",
+      "text": "`<KeepAlive>`는 숨길 때 `onDeactivated`가 호출되고 상태가 유지되며, 다시 보일 때 `onActivated`가 호출되고 `onMounted`는 호출되지 않는다."
+    },
+    {
+      "id": "F53",
+      "text": "KeepAlive 안의 컴포넌트는 비활성화될 때 `onUnmounted`가 호출되지 않는다."
+    },
+    {
+      "id": "F54",
+      "text": "KeepAlive에서 `onDeactivated`가 없으면 다른 탭으로 이동한 뒤에도 `setInterval`이 계속 돌아 백그라운드에서 요청을 보낸다."
+    },
+    {
+      "id": "F55",
+      "text": "KeepAlive에서 `onActivated`가 없으면 탭으로 돌아왔을 때 `onMounted`에서 불러온 데이터가 옛 값 그대로다."
+    },
+    {
+      "id": "F56",
+      "text": "`onActivated`·`onDeactivated`는 최초 마운트·최종 언마운트에도 호출되므로 한 쌍만으로 모든 경우의 시작과 정리가 덮인다."
+    },
+    {
+      "id": "F57",
+      "text": "캐시된 인스턴스는 상태와 함께 메모리에 남으므로, `<KeepAlive>`의 `include`로 캐시할 컴포넌트를 고르고 `max`로 개수 상한을 둔다."
+    },
+    {
+      "id": "F58",
+      "text": "`watch`·`watchEffect`·`computed`를 setup 안에서 동기적으로 만들면 컴포넌트 인스턴스에 묶여 언마운트 시 자동 해제된다."
+    },
+    {
+      "id": "F59",
+      "text": "비동기 콜백 안에서 만든 `watch`는 인스턴스에 묶이지 않으므로 직접 `stop()`을 호출해야 한다."
+    },
+    {
+      "id": "F60",
+      "text": "`setInterval`·`addEventListener`·WebSocket·외부 라이브러리는 Vue 밖의 자원이라 Vue가 등록 사실을 모르므로 직접 해제해야 한다."
+    },
+    {
+      "id": "F61",
+      "text": "리스너 콜백이 컴포넌트의 상태를 클로저로 참조하면 컴포넌트가 사라져도 그 상태가 메모리에 남고 콜백은 계속 실행된다."
+    },
+    {
+      "id": "F62",
+      "text": "등록과 해제를 한 컴포저블에 넣으면 호출하는 쪽이 짝을 신경 쓰지 않아도 되며, 컴포넌트에 묶이지 않게 `onUnmounted` 대신 `onScopeDispose`를 쓸 수도 있다."
+    },
+    {
+      "id": "F63",
+      "text": "`watch` 안의 자원은 `onCleanup` 인자나 `onWatcherCleanup()`(3.5+)으로 콜백 재실행 직전 또는 감시자가 멈출 때 정리하며, `onWatcherCleanup()`은 `await` 뒤에서 호출할 수 없다."
+    },
+    {
+      "id": "F64",
+      "text": "`watch` 안에서 `onWatcherCleanup(() => controller.abort())`를 쓰면 id가 바뀔 때 이전 요청이 취소된다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "부모·자식 훅 순서는 생명주기 유닛의 본론(7절)이고, 자식이 언제 마운트되는지에 따라 DOM 측정 위치가 달라지므로 핵심으로 보아 목표를 더한다(10절 체크포인트에는 이 항목이 없어 그 근거는 채택하지 않는다)."
+      }
+    ]
+  },
+  "note_sha": "5f50095cc57086e3"
+}

@@ -1,0 +1,450 @@
+{
+  "note": "fe-vue/unit03",
+  "unit_id": 153,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "computed와 메서드의 재실행 방식 차이를 캐싱과 지연 평가(더티 플래그) 관점에서 설명할 수 있다.",
+      "concepts": [
+        "computed 캐싱",
+        "지연 평가"
+      ],
+      "facts": [
+        "F2",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "computed가 갱신되지 않는 코드에서 원인(반응형이 아닌 값만 읽음)을 판단할 수 있다.",
+      "concepts": [
+        "computed 의존성"
+      ],
+      "facts": [
+        "F9",
+        "F15",
+        "F5",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "상황이 값 도출인지 부수 효과인지 보고 computed와 watch 중 알맞은 것을 골라 쓸 수 있다.",
+      "concepts": [
+        "computed vs watch",
+        "부수 효과"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F12",
+        "F13",
+        "F14",
+        "F24",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "props를 v-model에 연결하는 writable computed의 getter·setter 역할을 설명할 수 있다.",
+      "concepts": [
+        "writable computed",
+        "v-model"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "reactive 객체의 속성을 watch로 감시하는 올바른 소스 형태를 판단할 수 있다.",
+      "concepts": [
+        "watch 감시 소스",
+        "reactive"
+      ],
+      "facts": [
+        "F26",
+        "F27",
+        "F28",
+        "F30",
+        "F31",
+        "F32",
+        "F34"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "watch와 watchEffect를 비교해 상황에 맞게 고를 수 있다.",
+      "concepts": [
+        "watchEffect",
+        "watch vs watchEffect"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "computed와 watch를 쓰는 코드에서 getter와 콜백이 실행되는 시점(지연 실행, 변경 직후 실행, immediate·flush 옵션)을 예측할 수 있다.",
+      "concepts": [
+        "실행 시점",
+        "flush"
+      ],
+      "facts": [
+        "F7",
+        "F8",
+        "F58",
+        "F33",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F45"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "비동기 콜백 안에서 만든 감시자를 직접 중지해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "감시자 정리",
+        "메모리 누수"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "watchEffect 코드에서 읽는 값의 위치와 상태 변화에 따라 콜백의 재실행과 onCleanup 호출을 예측할 수 있다.",
+      "concepts": [
+        "watchEffect",
+        "의존성 추적"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "computed와 watch는 모두 반응형 상태의 변화에 반응하는 이펙트이다."
+    },
+    {
+      "id": "F2",
+      "text": "computed는 값을 만들어 내고 캐싱한다."
+    },
+    {
+      "id": "F3",
+      "text": "watch는 변화에 대응해 부수 효과(side effect)를 실행한다."
+    },
+    {
+      "id": "F4",
+      "text": "템플릿에서 메서드로 같은 계산을 하면 렌더링될 때마다 무조건 실행된다."
+    },
+    {
+      "id": "F5",
+      "text": "computed는 의존성이 바뀌었을 때만 재계산된다."
+    },
+    {
+      "id": "F6",
+      "text": "리스트 필터링·정렬처럼 비용이 큰 계산일수록 computed와 메서드의 차이가 커진다."
+    },
+    {
+      "id": "F7",
+      "text": "computed의 의존성이 바뀌어도 그 자리에서 계산하지 않고 더티 플래그만 세운다(지연 평가)."
+    },
+    {
+      "id": "F8",
+      "text": "더티 표시된 computed는 다음 접근 때 재계산된다."
+    },
+    {
+      "id": "F9",
+      "text": "computed 계산 도중 읽은 반응형 값은 자동으로 의존성이 되므로 따로 선언할 필요가 없다."
+    },
+    {
+      "id": "F10",
+      "text": "Vue 3.4부터는 computed가 다시 계산한 결과가 이전 값과 같으면 그 computed에 의존하는 이펙트를 다시 실행하지 않는다."
+    },
+    {
+      "id": "F11",
+      "text": "Vue 3.4 이전에는 computed의 의존성이 바뀌기만 해도 결과가 같아도 의존 이펙트가 실행되었다."
+    },
+    {
+      "id": "F12",
+      "text": "공식 문서는 computed getter 안에서 다른 상태를 바꾸거나, 비동기 요청을 하거나, DOM을 건드리지 말라고 한다."
+    },
+    {
+      "id": "F13",
+      "text": "computed는 의존성이 바뀔 때만 재평가되고 그 외에는 캐시를 돌려주므로, getter 안의 부수 효과는 기대한 때에 실행되지 않을 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "파생 값을 고치고 싶으면 computed의 결과가 아니라 원본 상태를 바꿔야 한다."
+    },
+    {
+      "id": "F15",
+      "text": "computed가 반응형이 아닌 값(일반 변수, Date.now())만 읽으면 의존성이 없어 처음 계산된 뒤 갱신되지 않는다."
+    },
+    {
+      "id": "F16",
+      "text": "기본 computed는 getter만 가진 읽기 전용이며, 대입하면 경고가 난다."
+    },
+    {
+      "id": "F17",
+      "text": "get·set을 함께 주는 writable computed는 파생 값에 대입한 결과를 원본 상태에 되돌려 쓴다."
+    },
+    {
+      "id": "F18",
+      "text": "자식은 props를 직접 고칠 수 없으므로 v-model에 props를 그대로 걸 수 없다."
+    },
+    {
+      "id": "F19",
+      "text": "props를 v-model에 연결할 때는 getter가 props를 읽고 setter가 emit으로 부모에게 변경을 요청하는 computed를 만든다."
+    },
+    {
+      "id": "F20",
+      "text": "getter가 항상 props를 읽으므로 자식에 부모 값과 어긋나는 별도 상태가 생기지 않는다."
+    },
+    {
+      "id": "F21",
+      "text": "writable computed의 setter는 원본 상태에 쓰거나 emit하는 일만 하고, 요청·저장 같은 부수 효과는 watch로 분리한다."
+    },
+    {
+      "id": "F22",
+      "text": "왕복 일관성: x.value = v 직후 x.value가 v(또는 의도한 정규화 결과)가 되어야 하며, 아니면 입력창에서 값이 되돌아가거나 덮어써진다."
+    },
+    {
+      "id": "F23",
+      "text": "파생 값이 읽기만 필요하다면 setter를 만들지 않는다."
+    },
+    {
+      "id": "F24",
+      "text": "watch는 값을 반환하지 않고 API 호출·저장·라우팅 같은 부수 효과를 담당한다."
+    },
+    {
+      "id": "F25",
+      "text": "watch 콜백은 (새 값, 이전 값, onCleanup)을 받는다."
+    },
+    {
+      "id": "F26",
+      "text": "ref나 computed를 감시할 때는 .value 없이 ref 자체를 전달한다."
+    },
+    {
+      "id": "F27",
+      "text": "reactive의 특정 속성을 감시할 때는 getter 함수가 필수이다."
+    },
+    {
+      "id": "F28",
+      "text": "reactive 객체를 watch에 직접 넘기면 자동으로 deep 감시가 된다."
+    },
+    {
+      "id": "F29",
+      "text": "배열로 다중 소스를 감시하면 하나라도 바뀔 때 실행되고, 콜백은 새 값 배열과 이전 값 배열을 소스 배열과 같은 순서로 받는다."
+    },
+    {
+      "id": "F30",
+      "text": "watch(state.count, cb)처럼 reactive의 속성을 직접 넘기면 숫자 값 하나가 전달될 뿐이라 감시되지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "reactive 객체를 watch에 직접 넘기면 변경 전후가 같은 객체를 가리키므로 newValue === oldValue가 된다."
+    },
+    {
+      "id": "F32",
+      "text": "reactive 객체의 이전 값이 필요하면 getter가 복사본을 반환하게 한다."
+    },
+    {
+      "id": "F33",
+      "text": "watch의 immediate 옵션은 기본값 false이며, true면 등록 즉시 한 번 실행하여 초기 데이터 로딩에 사용한다."
+    },
+    {
+      "id": "F34",
+      "text": "watch의 deep 옵션은 기본값 false이며 모든 중첩 속성을 순회하므로 큰 구조에서 비용이 크다."
+    },
+    {
+      "id": "F35",
+      "text": "Vue 3.5부터 deep 옵션에 숫자로 순회 깊이를 지정할 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "watch의 flush 기본값은 'pre'(렌더 직전)이고, 'post'(렌더 후, DOM 접근)와 'sync'(즉시, 배칭 없음)도 있다."
+    },
+    {
+      "id": "F37",
+      "text": "watch의 once 옵션은 콜백을 한 번만 실행하고 자동 중지하며 Vue 3.4 이상에서 쓸 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "flush: 'pre'가 기본이라 콜백이 바꾼 상태가 같은 렌더에 반영된다."
+    },
+    {
+      "id": "F39",
+      "text": "flush 'pre'에서 콜백 안에서 컴포넌트 자신의 DOM을 읽으면 갱신 전 상태이므로 flush: 'post'나 nextTick을 쓴다."
+    },
+    {
+      "id": "F40",
+      "text": "watchEffect는 소스를 지정하지 않고 콜백을 즉시 한 번 실행하면서 읽은 반응형 값을 의존성으로 등록한다."
+    },
+    {
+      "id": "F41",
+      "text": "watchEffect는 의존성 중 하나라도 바뀌면 다시 실행된다."
+    },
+    {
+      "id": "F42",
+      "text": "watchEffect 콜백의 onCleanup은 다음 실행 전이나 중지 시 호출되어 이전 요청 취소 등에 쓴다."
+    },
+    {
+      "id": "F43",
+      "text": "watchEffect는 동기 실행 구간에서 읽은 값만 추적하며, 첫 await 뒤에 읽은 반응형 값은 의존성이 아니다."
+    },
+    {
+      "id": "F44",
+      "text": "watch는 의존성을 명시적으로 지정하고 watchEffect는 콜백에서 읽은 값을 암묵적으로 자동 추적한다."
+    },
+    {
+      "id": "F45",
+      "text": "watch는 최초 실행이 지연되고(immediate: true로 변경 가능), watchEffect는 즉시 실행된다."
+    },
+    {
+      "id": "F46",
+      "text": "watch는 이전 값에 접근할 수 있지만 watchEffect는 불가능하다."
+    },
+    {
+      "id": "F47",
+      "text": "watch는 'A가 바뀌면 B를 해라'처럼 인과가 명확할 때, watchEffect는 여러 값을 조합해 동기화하는 선언적 로직에 적합하다."
+    },
+    {
+      "id": "F48",
+      "text": "watchEffect 콜백이 길어지면 소스를 한눈에 보여 주는 watch로 옮긴다."
+    },
+    {
+      "id": "F49",
+      "text": "setup/<script setup>에서 동기적으로 만든 watch·watchEffect는 컴포넌트 인스턴스에 묶여 언마운트 시 자동으로 중지된다."
+    },
+    {
+      "id": "F50",
+      "text": "setTimeout이나 await 뒤 등 비동기 콜백 안에서 만든 감시자는 인스턴스에 묶이지 않아 직접 중지해야 한다."
+    },
+    {
+      "id": "F51",
+      "text": "비동기 시점에 만든 감시자를 중지하지 않으면 컴포넌트가 사라진 뒤에도 남아 메모리 누수가 생긴다."
+    },
+    {
+      "id": "F52",
+      "text": "watch가 반환하는 함수를 호출하면 감시자가 중지된다."
+    },
+    {
+      "id": "F53",
+      "text": "비동기 데이터를 기다려야 하면 감시자를 동기적으로 만들고 콜백 안에서 조건을 검사하는 편이 안전하다."
+    },
+    {
+      "id": "F54",
+      "text": "첫 변경에 한 번만 반응하면 되면 once: true가 간단하다(3.4 이상)."
+    },
+    {
+      "id": "F55",
+      "text": "조건이 맞을 때 멈춰야 하면 콜백 안에서 stop()을 호출하며, 이는 3.4 미만에서도 쓸 수 있다."
+    },
+    {
+      "id": "F56",
+      "text": "computed는 반환값이 있는 읽기 전용 ref이고 캐싱되며, watch/watchEffect는 반환값이 없고(중지 함수만 반환) 캐싱이 없다."
+    },
+    {
+      "id": "F57",
+      "text": "computed는 비동기·상태 변경이 불가능하고 watch/watchEffect는 가능하다."
+    },
+    {
+      "id": "F58",
+      "text": "computed는 읽을 때(지연) 실행되고 watch/watchEffect는 의존성 변경 직후(flush 옵션에 따라) 실행된다."
+    },
+    {
+      "id": "F59",
+      "text": "파생 값을 watch로 동기화하면 원본과 파생 값을 따로 저장하게 되어 둘의 동기화를 직접 책임져야 한다."
+    },
+    {
+      "id": "F60",
+      "text": "값이 다른 상태로부터 계산될 수 있으면 computed, 요청·저장·이동 같은 행동이 필요하면 watch를 쓴다."
+    },
+    {
+      "id": "F61",
+      "text": "Options API의 watch: {}는 Vue 2·3 모두 'user.name' 같은 점으로 구분한 단순 경로를 키로 쓸 수 있다."
+    },
+    {
+      "id": "F62",
+      "text": "Vue 2는 Options API의 computed: {}·watch: {} 블록으로 선언한다."
+    },
+    {
+      "id": "F63",
+      "text": "watchEffect는 Composition API의 함수이며 Vue 2.7은 Composition API를 내장 지원한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O7"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O6",
+        "accept": true,
+        "reason": "추적 범위(await 뒤 누락)·즉시 실행·onCleanup은 watchEffect의 핵심 동작이고 실행 결과를 예측하는 문제는 watch와 고르는 문제와 유형이 달라, O6을 넓히는 대신 새 목표로 분리한다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "computed의 지연 실행과 watch의 변경 직후 실행 대비는 노트의 핵심이며 O7과 같은 실행 시점 예측 능력이므로, 새 목표를 만들지 않고 O7의 범위를 넓힌다."
+      }
+    ]
+  },
+  "note_sha": "24b8fdc6f5b98d0b"
+}

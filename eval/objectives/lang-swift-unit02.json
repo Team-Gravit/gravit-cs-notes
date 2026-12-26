@@ -1,0 +1,447 @@
+{
+  "note": "lang-swift/unit02",
+  "unit_id": 221,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "ARC와 추적 GC를 해제 시점, 비용, 순환 참조 처리 측면에서 구분할 수 있다.",
+      "concepts": [
+        "ARC",
+        "추적 GC"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "강한 참조 증감과 순환 참조 여부를 따라가 코드에서 deinit이 호출되는지 예측할 수 있다.",
+      "concepts": [
+        "ARC",
+        "순환 참조"
+      ],
+      "facts": [
+        "F3",
+        "F4",
+        "F6",
+        "F7",
+        "F11",
+        "F13",
+        "F14",
+        "F20"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "weak와 unowned를 대상 해제 시 동작과 선언 타입 기준으로 구분할 수 있다.",
+      "concepts": [
+        "weak와 unowned"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F16",
+        "F18",
+        "F21",
+        "F27"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "상대의 수명 관계에 따라 weak와 unowned 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "weak와 unowned",
+        "순환 참조"
+      ],
+      "facts": [
+        "F15",
+        "F17",
+        "F21",
+        "F26",
+        "F27",
+        "F64"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "delegate를 weak로 선언하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "delegate 패턴",
+        "순환 참조"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F64"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "클로저가 self를 캡처하는 코드에서 순환 참조가 생기는지 판단할 수 있다.",
+      "concepts": [
+        "클로저 캡처",
+        "순환 참조"
+      ],
+      "facts": [
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F46",
+        "F47",
+        "F65"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "캡처 리스트 [weak self]와 [unowned self] 중 상황에 맞는 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "캡처 리스트",
+        "weak와 unowned"
+      ],
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F15",
+        "F17",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "Timer와 저장된 장기 Task에서 순환을 끊는 올바른 대응을 판단할 수 있다.",
+      "concepts": [
+        "콜백 등록 API의 self 캡처",
+        "순환 참조"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F54",
+        "F55",
+        "F56",
+        "F58",
+        "F59",
+        "F60",
+        "F61"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "weak delegate의 소유 관계를 보고 delegate가 일찍 nil이 되는 상황인지 판단할 수 있다.",
+      "concepts": [
+        "delegate 패턴",
+        "weak와 unowned"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Swift는 클래스 인스턴스의 메모리를 ARC(Automatic Reference Counting)로 관리한다."
+    },
+    {
+      "id": "F2",
+      "text": "ARC에서는 컴파일러가 retain/release 호출을 코드에 삽입한다."
+    },
+    {
+      "id": "F3",
+      "text": "참조 카운트가 0이 되면 인스턴스는 즉시 해제되고 deinit이 호출된다."
+    },
+    {
+      "id": "F4",
+      "text": "서로를 강하게 붙잡는 순환 참조는 ARC가 스스로 끊지 못한다."
+    },
+    {
+      "id": "F5",
+      "text": "ARC의 카운트 증감 코드는 컴파일 시점에 삽입되므로 런타임에 별도의 수집 스레드가 돌지 않는다."
+    },
+    {
+      "id": "F6",
+      "text": "인스턴스를 생성하면 강한 참조 1개로 카운트가 1이 된다."
+    },
+    {
+      "id": "F7",
+      "text": "강한 참조가 하나 늘면 카운트가 +1, 하나 사라지면 −1 된다."
+    },
+    {
+      "id": "F8",
+      "text": "ARC는 카운트 0이 되는 즉시 해제하므로 해제 시점이 결정적이고, 추적 GC는 GC 실행 시점에 해제하므로 비결정적이다."
+    },
+    {
+      "id": "F9",
+      "text": "ARC는 참조를 복사·해제할 때마다 카운트를 증감하는 비용이 들고, 추적 GC는 주기적 힙 탐색과 일시 정지(STW)가 생길 수 있다."
+    },
+    {
+      "id": "F10",
+      "text": "추적 GC는 도달 불가능한 순환 참조를 자동 회수하지만, ARC는 회수하지 못한다."
+    },
+    {
+      "id": "F11",
+      "text": "두 인스턴스가 서로를 강한 참조로 붙잡으면 바깥 참조를 모두 끊어도 카운트가 0이 되지 않는다."
+    },
+    {
+      "id": "F12",
+      "text": "순환 참조는 Swift에서 메모리 누수가 생기는 가장 흔한 원인이다."
+    },
+    {
+      "id": "F13",
+      "text": "Person.apartment와 Apartment.tenant가 모두 강한 참조이면 p = nil; apt = nil 이후에도 deinit이 출력되지 않는다."
+    },
+    {
+      "id": "F14",
+      "text": "strong 참조는 카운트를 +1 하며, weak와 unowned는 카운트를 올리지 않는다."
+    },
+    {
+      "id": "F15",
+      "text": "weak는 대상이 해제되면 자동으로 nil이 되고, unowned는 해제된 대상에 접근하면 크래시한다."
+    },
+    {
+      "id": "F16",
+      "text": "weak는 옵셔널로 선언해야 하고, unowned는 비옵셔널(let 포함)로 선언할 수 있다."
+    },
+    {
+      "id": "F17",
+      "text": "weak는 상대가 먼저 사라질 수 있을 때, unowned는 상대 수명이 나와 같거나 더 길다고 확신할 때 쓴다."
+    },
+    {
+      "id": "F18",
+      "text": "weak가 옵셔널이어야 하는 이유는 해제 시점에 런타임이 값을 nil로 바꾸기 때문이다."
+    },
+    {
+      "id": "F19",
+      "text": "weak let은 SE-0481로 승인되어 Swift 6.3에 구현됐고, 그 이전 버전에서는 weak var만 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "Apartment.tenant를 weak var tenant: Person?으로 바꾸면 순환이 끊어져 두 deinit이 모두 호출된다."
+    },
+    {
+      "id": "F21",
+      "text": "unowned 참조 대상이 이미 해제된 뒤 읽으면 'Attempted to read an unowned reference but the object was already deallocated' 오류로 즉시 크래시한다."
+    },
+    {
+      "id": "F22",
+      "text": "Swift 런타임은 객체 헤더에 카운트를 직접 저장하며, 객체는 처음에 사이드 테이블 없이 시작한다."
+    },
+    {
+      "id": "F23",
+      "text": "객체는 weak 참조가 처음 만들어지는 순간 사이드 테이블을 얻고, 한 번 얻은 사이드 테이블은 사라지지 않는다."
+    },
+    {
+      "id": "F24",
+      "text": "weak 변수는 객체가 아니라 사이드 테이블을 가리킨다."
+    },
+    {
+      "id": "F25",
+      "text": "객체가 deinit된 뒤에도 사이드 테이블이 남아 있어 weak 변수가 이미 해제됨을 알 수 있고, 읽으면 nil이 된다."
+    },
+    {
+      "id": "F26",
+      "text": "weak 참조는 사이드 테이블 할당과 한 단계 더 거친 접근이 필요해 strong보다 비용이 크다."
+    },
+    {
+      "id": "F27",
+      "text": "unowned는 사이드 테이블을 만들지 않아 가볍지만, 대상이 사라졌을 때 nil로 알려 주는 안전장치가 없다."
+    },
+    {
+      "id": "F28",
+      "text": "UIKit의 delegate가 관례적으로 weak var인 이유는 순환 참조 방지다."
+    },
+    {
+      "id": "F29",
+      "text": "weak를 쓰려면 delegate 프로토콜이 AnyObject를 상속한 클래스 전용이어야 하며, 빠뜨리면 'weak' must not be applied to non-class-bound protocol 컴파일 오류가 난다."
+    },
+    {
+      "id": "F30",
+      "text": "weak delegate는 소유권을 주지 않으므로 다른 누군가가 delegate를 강하게 쥐고 있어야 한다."
+    },
+    {
+      "id": "F31",
+      "text": "아무도 쥐지 않는 임시 객체를 weak delegate에 할당하면 곧바로 해제되어 delegate가 nil이 되고, delegate?.메서드 호출은 조용히 아무 일도 하지 않는다."
+    },
+    {
+      "id": "F32",
+      "text": "weak delegate가 일찍 사라지는 문제는 delegate 객체를 소유자의 프로퍼티로 보관해 해결한다."
+    },
+    {
+      "id": "F33",
+      "text": "클로저는 참조 타입이며, 본문에서 쓰는 외부 변수를 캡처해 강하게 붙잡는다."
+    },
+    {
+      "id": "F34",
+      "text": "인스턴스가 클로저를 프로퍼티로 저장하고 그 클로저가 self를 캡처하면 self → 클로저 → self 순환이 생긴다."
+    },
+    {
+      "id": "F35",
+      "text": "클로저 순환은 self가 클로저를 쥐고 클로저가 self를 쥘 때 성립하며, 한쪽이 없으면 순환이 아니다."
+    },
+    {
+      "id": "F36",
+      "text": "non-escaping 클로저는 함수가 반환되기 전에 호출이 끝나며 기본값이고, self.를 생략해도 된다."
+    },
+    {
+      "id": "F37",
+      "text": "escaping 클로저(@escaping)는 함수가 반환된 뒤에 호출될 수 있고, self.를 직접 쓰거나 캡처 리스트에 self를 포함해야 한다."
+    },
+    {
+      "id": "F38",
+      "text": "non-escaping 클로저는 저장하거나 반환 뒤에 호출할 수 없어 어떤 객체도 오래 쥘 수 없으므로 self → 클로저 경로가 생기지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "DispatchQueue.main.async처럼 escaping이어도 self가 그 클로저를 쥐지 않으면 순환은 없다."
+    },
+    {
+      "id": "F40",
+      "text": "클로저가 오래 살아남으면 순환이 없어도 self의 해제가 그만큼 미뤄질 수 있으므로, 순환 여부와 수명 연장 여부를 나누어 판단한다."
+    },
+    {
+      "id": "F41",
+      "text": "클로저 앞 대괄호 [weak self] / [unowned self]가 캡처 리스트이며 캡처 방식을 지정한다."
+    },
+    {
+      "id": "F42",
+      "text": "[weak self]로 캡처하면 클로저 안의 self가 옵셔널이 되어 guard let self로 풀어 쓰고, 이미 해제됐으면 조용히 빠져나간다."
+    },
+    {
+      "id": "F43",
+      "text": "guard let self 축약 바인딩은 Swift 5.7 이상에서 쓸 수 있다."
+    },
+    {
+      "id": "F44",
+      "text": "[unowned self]는 언래핑이 필요 없지만 self가 먼저 해제되면 크래시하므로 클로저 수명이 self보다 짧다고 확실할 때만 쓴다."
+    },
+    {
+      "id": "F45",
+      "text": "캡처 리스트는 값을 클로저 생성 시점에 복사하므로, 값 타입을 [x]로 넣으면 그 순간의 값이 고정된다."
+    },
+    {
+      "id": "F46",
+      "text": "lazy var에 클로저 자체를 저장하면서 self를 캡처하면 순환이 생긴다."
+    },
+    {
+      "id": "F47",
+      "text": "lazy var upper: String = { self.title.uppercased() }()처럼 끝에 ()를 붙여 즉시 실행하면 결과값만 저장되어 순환이 없다."
+    },
+    {
+      "id": "F48",
+      "text": "순환 회피 방법으로 [weak self], 필요한 값만 캡처([title = self.title]), 사용 후 onComplete = nil, 클로저 대신 delegate·메서드 호출이 있다."
+    },
+    {
+      "id": "F49",
+      "text": "사용 후 onComplete = nil 방식은 한 번 호출되고 끝나는 콜백에 쓴다."
+    },
+    {
+      "id": "F50",
+      "text": "Timer, NotificationCenter, Combine 같은 콜백 등록 API는 등록한 쪽이 아니라 시스템·프레임워크가 클로저를 쥔다."
+    },
+    {
+      "id": "F51",
+      "text": "Timer(target 방식)는 invalidate 전까지 타이머가 target을 강하게 쥐며, 대응은 invalidate()다."
+    },
+    {
+      "id": "F52",
+      "text": "Timer(block 방식)는 RunLoop → 타이머 → 클로저로 쥐며, [weak self]와 invalidate()가 필요하다."
+    },
+    {
+      "id": "F53",
+      "text": "NotificationCenter block 방식은 센터가 removeObserver 전까지 블록을 강하게 쥐며, [weak self]와 removeObserver로 대응한다."
+    },
+    {
+      "id": "F54",
+      "text": "Timer는 weak self만으로 부족하다. [weak self]를 써도 반복 타이머는 RunLoop에 남아 계속 발화하며, invalidate()가 RunLoop의 참조를 끊는 유일한 방법이다."
+    },
+    {
+      "id": "F55",
+      "text": "Timer의 invalidate()를 deinit에서 부르면 늦다. target 방식에서는 타이머가 self를 쥐고 있어 deinit이 호출되지 않기 때문이다."
+    },
+    {
+      "id": "F56",
+      "text": "Timer의 invalidate()는 화면이 사라지는 시점(예: viewWillDisappear)이나 작업을 끝내는 시점에 호출한다."
+    },
+    {
+      "id": "F57",
+      "text": "Combine에서 self가 AnyCancellable을 보관하고 sink 클로저가 self를 강하게 캡처하면 self → cancellables → 구독 → 클로저 → self 순환이 되므로 sink에서 [weak self]가 필요하다."
+    },
+    {
+      "id": "F58",
+      "text": "Task { }는 실행이 끝나면 클로저를 곧바로 해제하므로, self를 강하게 잡아도 Task가 끝나는 순간 순환이 풀린다."
+    },
+    {
+      "id": "F59",
+      "text": "순환이 문제 되는 Task는 프로퍼티로 저장되고 오래 도는 작업(반복 폴링, for await 등)이며, 끝나지 않으면 self → task → self가 유지되어 deinit이 호출되지 않는다."
+    },
+    {
+      "id": "F60",
+      "text": "저장된 장기 Task는 [weak self]로 순환을 끊어야 deinit이 호출되고, deinit에서 cancel()로 남은 작업을 멈출 수 있다."
+    },
+    {
+      "id": "F61",
+      "text": "guard let self는 그 아래 범위 동안 self를 강하게 쥐므로, 긴 대기(sleep) 뒤에 풀어서 대기 중에는 self를 쥐지 않게 한다."
+    },
+    {
+      "id": "F62",
+      "text": "누수 검증은 deinit에 로그를 남겨 화면을 닫았을 때 실제로 해제되는지 확인하는 것이 가장 빠르다."
+    },
+    {
+      "id": "F63",
+      "text": "Xcode Memory Graph Debugger로 살아 있는 인스턴스와 그것을 붙잡는 참조 경로를 볼 수 있고, Instruments의 Leaks·Allocations로 장시간 사용 중 누수를 추적한다."
+    },
+    {
+      "id": "F64",
+      "text": "설계 시 소유자를 하나만 정하고, 부모 → 자식은 strong, 자식 → 부모는 weak로 둔다."
+    },
+    {
+      "id": "F65",
+      "text": "모든 클로저에 [weak self]가 필요한 것은 아니며, self가 클로저를 쥐지 않으면(non-escaping, 즉시 실행·폐기) 순환이 없다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O5"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O5",
+        "accept": true,
+        "reason": "delegate를 weak로 두는 이유는 순환 참조 구조를 설명하는 문제이고, 일찍 nil이 되는 원인은 누가 delegate를 소유하는지 코드에서 판단하는 문제라 확인 유형이 다르며 둘 다 노트 3-2절의 핵심입니다."
+      }
+    ]
+  },
+  "note_sha": "baaab49e3f37a4d6"
+}

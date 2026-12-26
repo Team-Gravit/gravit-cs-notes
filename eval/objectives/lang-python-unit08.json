@@ -1,0 +1,463 @@
+{
+  "note": "lang-python/unit08",
+  "unit_id": 219,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "try·except·else·finally 구조에서 return, 예외 전파, finally 안의 return이 있는 코드의 실행 순서와 결과를 예측할 수 있다.",
+      "concepts": [
+        "try/except/finally",
+        "finally"
+      ],
+      "facts": [
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F9"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "예외 계층과 except 작성 순서를 보고 어떤 except가 예외를 잡는지 판단할 수 있다.",
+      "concepts": [
+        "예외 계층",
+        "except 순서"
+      ],
+      "facts": [
+        "F8",
+        "F14",
+        "F15",
+        "F20",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F17",
+        "F18",
+        "F19",
+        "F21"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "raise, raise from e, raise from None의 차이를 구분해 상황에 맞게 고를 수 있다.",
+      "concepts": [
+        "예외 연쇄",
+        "예외 재전파"
+      ],
+      "facts": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "잡은 예외를 트레이스백이 남도록 기록하는 방법을 비교해 고를 수 있다.",
+      "concepts": [
+        "예외 로깅"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "실패 빈도와 경쟁 조건 여부에 따라 EAFP와 LBYL 중 알맞은 방식을 판단할 수 있다.",
+      "concepts": [
+        "EAFP",
+        "LBYL"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "with 문에서 __enter__·__exit__의 호출 순서와 __exit__ 반환값에 따른 예외 억제 여부를 예측할 수 있다.",
+      "concepts": [
+        "컨텍스트 매니저",
+        "with 문"
+      ],
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "여러 자원을 with나 ExitStack으로 열 때 해제 순서와 중간 실패 시 닫히는 자원을 설명할 수 있다.",
+      "concepts": [
+        "컨텍스트 매니저",
+        "ExitStack"
+      ],
+      "facts": [
+        "F57",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "@contextmanager에서 yield를 try로 감싸고 예외를 재전파해야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "contextmanager",
+        "컨텍스트 매니저"
+      ],
+      "facts": [
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "파이썬은 오류를 예외(Exception) 객체를 던지고 잡는 방식으로 처리한다."
+    },
+    {
+      "id": "F2",
+      "text": "파이썬에서 파일·락·커넥션처럼 반드시 되돌려줘야 하는 자원은 컨텍스트 매니저와 with 문으로 해제를 보장한다."
+    },
+    {
+      "id": "F3",
+      "text": "except 절에서 `as e`로 받은 e는 except 블록이 끝나면 자동으로 삭제된다."
+    },
+    {
+      "id": "F4",
+      "text": "else 절은 try 본문에서 예외가 없을 때만 실행된다."
+    },
+    {
+      "id": "F5",
+      "text": "finally 절은 예외 여부·return 여부와 무관하게 항상 실행된다."
+    },
+    {
+      "id": "F6",
+      "text": "finally는 모든 경로의 합류 지점이며, except가 일치하지 않아 예외가 위로 전파될 때도 finally를 먼저 거친다."
+    },
+    {
+      "id": "F7",
+      "text": "try 안에서 return을 만나도 finally가 먼저 실행된다. try에서 return \"A\"하고 finally에서 print하면 finally 출력 후 A가 반환된다."
+    },
+    {
+      "id": "F8",
+      "text": "except 절은 위에서 아래로 첫 번째로 일치하는 것을 택한다."
+    },
+    {
+      "id": "F9",
+      "text": "try 본문에는 예외가 날 수 있는 최소한의 코드만 두고 나머지는 else로 옮기면 어떤 줄이 어떤 예외를 내는지 명확해진다."
+    },
+    {
+      "id": "F10",
+      "text": "finally 안의 return·break·continue는 진행 중이던 예외를 버린다."
+    },
+    {
+      "id": "F11",
+      "text": "try: 1/0 뒤 finally: return 42는 ZeroDivisionError 없이 42를 반환한다."
+    },
+    {
+      "id": "F12",
+      "text": "3.14부터 컴파일러는 finally 안의 return 등에 SyntaxWarning을 낸다(PEP 765)."
+    },
+    {
+      "id": "F13",
+      "text": "finally는 정리 작업만 수행해야 한다."
+    },
+    {
+      "id": "F14",
+      "text": "SystemExit·KeyboardInterrupt·GeneratorExit는 Exception이 아니라 BaseException에 직접 상속된다."
+    },
+    {
+      "id": "F15",
+      "text": "SystemExit와 KeyboardInterrupt는 except Exception:이 실수로 삼키지 않게 하려고 BaseException에 직접 두었다."
+    },
+    {
+      "id": "F16",
+      "text": "GeneratorExit는 기술적으로 오류가 아니라서 BaseException에 직접 상속되며, 제너레이터가 close()될 때 일어나는 신호다."
+    },
+    {
+      "id": "F17",
+      "text": "처리 방법을 아는 예외만 잡는 `except FileNotFoundError:` 방식이 권장된다."
+    },
+    {
+      "id": "F18",
+      "text": "같은 방식으로 처리할 예외는 `except (KeyError, IndexError):`처럼 튜플로 묶는 것이 권장된다."
+    },
+    {
+      "id": "F19",
+      "text": "`except Exception:`은 최상위(요청 핸들러·워커 루프)에서 로깅 후 계속할 때만 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "bare `except:`는 KeyboardInterrupt·SystemExit까지 삼켜 Ctrl+C·종료가 안 되므로 금지다."
+    },
+    {
+      "id": "F21",
+      "text": "`except Exception: pass`는 오류를 숨겨 원인 추적이 불가능하므로 금지다."
+    },
+    {
+      "id": "F22",
+      "text": "`except (A, B)`는 A, B와 각각의 하위 예외만 잡으며 나열한 것만 잡는다."
+    },
+    {
+      "id": "F23",
+      "text": "`except 상위클래스`는 나중에 추가된 하위 클래스를 포함해 모든 하위 예외를 잡는다."
+    },
+    {
+      "id": "F24",
+      "text": "`except OSError`는 FileNotFoundError뿐 아니라 PermissionError·TimeoutError도 잡는다."
+    },
+    {
+      "id": "F25",
+      "text": "상위 클래스 except를 먼저 쓰면 아래의 하위 클래스 except는 영원히 실행되지 않는다."
+    },
+    {
+      "id": "F26",
+      "text": "구분이 필요한 예외는 구체적인 것을 위에 둔다."
+    },
+    {
+      "id": "F27",
+      "text": "사용자 정의 예외는 Exception을 상속한 뿌리 클래스 하나를 두고 그 아래로 계층을 만든다."
+    },
+    {
+      "id": "F28",
+      "text": "뿌리 예외를 두면 호출자는 세부 예외를 몰라도 도메인 오류 전체를 처리할 수 있고, 라이브러리 내부 변경이 호출자 코드를 깨지 않는다."
+    },
+    {
+      "id": "F29",
+      "text": "`raise New() from e`는 명시적 연쇄로 __cause__에 저장되며 트레이스백에 \"The above exception was the direct cause of…\"가 표시되고, 저수준 예외를 도메인 예외로 번역할 때 쓴다."
+    },
+    {
+      "id": "F30",
+      "text": "인자 없는 `raise`는 처리 중인 예외를 원본 그대로 재전파하며, 로깅·정리 후 같은 예외를 다시 던질 때 쓴다."
+    },
+    {
+      "id": "F31",
+      "text": "except 블록 안에서 `raise New()`를 하면 암묵적 연쇄(__context__)가 생겨 \"During handling…, another exception occurred\"가 표시되며, 실수로 생기는 경우가 많다."
+    },
+    {
+      "id": "F32",
+      "text": "`raise New() from None`은 트레이스백에서 원본을 숨기지만 __context__에는 남고, 원인 추적은 어려워진다."
+    },
+    {
+      "id": "F33",
+      "text": "`raise e`는 새 raise 문이라 그 줄이 트레이스백에 하나 더 찍힐 수 있어, 같은 예외를 다시 던질 때는 인자 없는 raise를 쓴다."
+    },
+    {
+      "id": "F34",
+      "text": "Python 3.11에서 동시에 여러 예외가 발생하는 경우를 위해 ExceptionGroup과 except* 문법이 추가되었다."
+    },
+    {
+      "id": "F35",
+      "text": "예외를 잡고 넘어가면 호출 경로가 사라지므로 로그의 트레이스백이 사실상 유일한 단서다."
+    },
+    {
+      "id": "F36",
+      "text": "`log.exception(msg)`는 ERROR 레벨로 트레이스백을 자동 첨부하며 except 블록 안에서만 호출한다."
+    },
+    {
+      "id": "F37",
+      "text": "`log.warning(msg, exc_info=True)`는 레벨을 고르면서 같은 트레이스백을 첨부한다."
+    },
+    {
+      "id": "F38",
+      "text": "`log.error(str(e))`는 메시지 문자열만 남기고 발생 위치가 사라진다."
+    },
+    {
+      "id": "F39",
+      "text": "로그를 남기고 다시 raise하면 호출 계층마다 중복 기록되기 쉬우므로, 기록은 예외를 최종 처리하는 한 지점에서 한다."
+    },
+    {
+      "id": "F40",
+      "text": "파이썬은 일단 시도하고 예외로 처리하는 EAFP 스타일을 선호한다."
+    },
+    {
+      "id": "F41",
+      "text": "LBYL은 검사와 사용 사이에 상태가 바뀔 수 있는 경쟁 조건 문제가 있다."
+    },
+    {
+      "id": "F42",
+      "text": "EAFP의 `try: cache[key]`는 검사와 사용이 한 연산이다."
+    },
+    {
+      "id": "F43",
+      "text": "공식 FAQ는 예외가 일어나지 않으면 try/except는 매우 효율적이고 예외를 실제로 잡는 것은 비싸다고 설명한다."
+    },
+    {
+      "id": "F44",
+      "text": "대부분 성공하고 실패가 드문 상황(캐시 적중 등)에는 EAFP가 적합하다."
+    },
+    {
+      "id": "F45",
+      "text": "실패가 자주 발생하는 상황(대부분 키 없음)에는 매번 예외를 만들어 잡는 비용 때문에 LBYL(사전 검사)이 적합하다."
+    },
+    {
+      "id": "F46",
+      "text": "try 범위가 넓으면 다른 줄의 같은 예외까지 잡혀 버그가 가려지므로 범위를 줄이거나 else를 쓴다."
+    },
+    {
+      "id": "F47",
+      "text": "예외는 흐름 제어가 아니라 정상 경로에서 벗어난 상황의 신호로 쓰는 것이 원칙이다."
+    },
+    {
+      "id": "F48",
+      "text": "StopIteration처럼 언어가 프로토콜로 정한 곳과 검사-사용 사이 경쟁 조건을 피해야 하는 곳은 예외를 쓰는 쪽이 맞다."
+    },
+    {
+      "id": "F49",
+      "text": "with 문은 블록에 들어갈 때 __enter__를, 나올 때 예외 여부와 관계없이 __exit__를 호출한다."
+    },
+    {
+      "id": "F50",
+      "text": "with 문은 try/finally를 객체에 캡슐화한 것이다."
+    },
+    {
+      "id": "F51",
+      "text": "__exit__가 True를 반환하면 예외가 억제되고, 아니면 예외가 다시 전파된다."
+    },
+    {
+      "id": "F52",
+      "text": "정상 종료일 때는 __exit__의 반환값이 무시된다."
+    },
+    {
+      "id": "F53",
+      "text": "__enter__ 자체가 예외를 내면 __exit__는 호출되지 않는다."
+    },
+    {
+      "id": "F54",
+      "text": "__enter__의 반환값이 as 뒤 변수에 바인딩된다."
+    },
+    {
+      "id": "F55",
+      "text": "__exit__에서 True를 반환하면 모든 예외가 억제되므로, 특정 예외만 삼키려면 exc_type을 검사해 조건부로 True를 반환해야 한다."
+    },
+    {
+      "id": "F56",
+      "text": "contextlib.suppress(ValueError)는 특정 예외만 억제하는 패턴의 표준 라이브러리 구현이다."
+    },
+    {
+      "id": "F57",
+      "text": "`with A() as a, B() as b:`는 with A 안에 with B를 중첩한 것과 의미가 같다."
+    },
+    {
+      "id": "F58",
+      "text": "Python 3.10부터 with의 여러 자원을 괄호로 감싸 여러 줄로 쓸 수 있다."
+    },
+    {
+      "id": "F59",
+      "text": "여러 자원을 with로 열면 해제는 역순이며(B exit 후 A exit), 블록 안 예외가 나면 B가 False를 돌려줄 때 A의 __exit__도 같은 예외 정보를 받는다."
+    },
+    {
+      "id": "F60",
+      "text": "두 번째 자원의 __enter__가 실패하면 B.__exit__는 호출되지 않고, 그 예외는 A의 with 블록 안에서 난 것이므로 A만 닫힌다."
+    },
+    {
+      "id": "F61",
+      "text": "자원 개수가 실행 시점에 정해지면 with를 코드로 중첩할 수 없으므로 contextlib.ExitStack을 쓴다."
+    },
+    {
+      "id": "F62",
+      "text": "ExitStack에서 stack.enter_context(...)로 열 때마다 해제를 등록하고, 블록이 끝나면 등록의 역순으로 모두 닫힌다."
+    },
+    {
+      "id": "F63",
+      "text": "ExitStack으로 파일 리스트를 만드는 도중 i번째 open이 실패하면 이미 등록된 앞의 파일만 역순으로 닫히고 예외가 전파된다."
+    },
+    {
+      "id": "F64",
+      "text": "stack.pop_all()은 해제 등록을 새 스택에 옮겨 담아 열어 둔 자원을 블록 밖으로 넘기게 한다."
+    },
+    {
+      "id": "F65",
+      "text": "@contextmanager를 쓰면 제너레이터 함수를 컨텍스트 매니저로 바꿀 수 있고, yield 앞이 __enter__, 뒤가 __exit__에 해당한다."
+    },
+    {
+      "id": "F66",
+      "text": "@contextmanager에서 yield한 값이 as 변수로 전달된다."
+    },
+    {
+      "id": "F67",
+      "text": "@contextmanager 안에서 블록의 예외는 제너레이터의 yield 지점에서 다시 발생한다."
+    },
+    {
+      "id": "F68",
+      "text": "@contextmanager의 yield를 try/finally 없이 쓰면 예외가 제너레이터를 끝내 yield 뒤의 정리 코드가 실행되지 않는다."
+    },
+    {
+      "id": "F69",
+      "text": "@contextmanager에서 except로 예외를 잡고 다시 raise하지 않으면 with 문은 예외가 처리된 것으로 보고 다음 문장으로 넘어간다."
+    },
+    {
+      "id": "F70",
+      "text": "closing(obj)는 close()만 있는 객체를 with에서 쓰게 하고, asynccontextmanager는 async with(__aenter__/__aexit__)용이다."
+    },
+    {
+      "id": "F71",
+      "text": "파일 해제를 건너뛰면 버퍼가 디스크에 쓰이지 않을 수 있고, 파일 디스크립터 한도에 닿으면 Too many open files 오류가 난다."
+    },
+    {
+      "id": "F72",
+      "text": "락의 release()를 건너뛰면 다른 스레드가 영원히 대기해 데드락이 생길 수 있다."
+    },
+    {
+      "id": "F73",
+      "text": "DB 커넥션·소켓 해제를 건너뛰면 커넥션 풀이 고갈되어 서비스 전체가 멈춘다."
+    },
+    {
+      "id": "F74",
+      "text": "CPython은 참조 수가 0이 되면 파일을 닫지만, 순환 참조·예외 트레이스백이 객체를 붙잡으면 해제가 지연된다."
+    },
+    {
+      "id": "F75",
+      "text": "PyPy 등 다른 구현체는 파일을 즉시 닫지 않으므로 with가 유일하게 이식 가능한 보장이다."
+    },
+    {
+      "id": "F76",
+      "text": "f.write 뒤에 f.close()를 나란히 쓰면 write에서 예외가 날 때 close()에 도달하지 못한다."
+    },
+    {
+      "id": "F77",
+      "text": "__del__로 자원을 닫으면 호출 시점이 보장되지 않으므로 해제는 항상 컨텍스트 매니저로 한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "7af830d435b049be"
+}

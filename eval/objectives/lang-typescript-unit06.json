@@ -1,0 +1,425 @@
+{
+  "note": "lang-typescript/unit06",
+  "unit_id": 210,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "원본 타입에서 파생한 타입과 손으로 복제한 타입의 차이를 설명할 수 있다.",
+      "concepts": [
+        "타입 파생",
+        "유틸리티 타입"
+      ],
+      "facts": [
+        "F1",
+        "F3",
+        "F4",
+        "F46",
+        "F49"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "요구 사항에 맞는 내장 유틸리티 타입(Pick·Omit·Partial·Required·Readonly·Record)을 골라 조합할 수 있다.",
+      "concepts": [
+        "유틸리티 타입",
+        "Pick/Omit"
+      ],
+      "facts": [
+        "F5",
+        "F6",
+        "F7",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F29",
+        "F30",
+        "F58",
+        "F59"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "매핑 타입이 키를 순회해 프로퍼티를 만드는 방식을 읽고 결과 타입을 예측할 수 있다.",
+      "concepts": [
+        "매핑 타입"
+      ],
+      "facts": [
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F29",
+        "F23"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "동형 매핑 타입과 임의 유니온 순회 매핑 타입이 원본의 제어자와 배열 구조를 다루는 차이를 설명할 수 있다.",
+      "concepts": [
+        "동형 매핑 타입",
+        "매핑 타입"
+      ],
+      "facts": [
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F13",
+        "F57",
+        "F23"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "Omit의 K가 느슨해 오타를 잡지 못하는 상황을 판단하고 StrictOmit으로 대응할 수 있다.",
+      "concepts": [
+        "Omit",
+        "유틸리티 타입"
+      ],
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "Exclude·Extract·NonNullable이 유니온에 적용된 결과를 예측할 수 있다.",
+      "concepts": [
+        "분배 조건부 타입",
+        "유니온 유틸리티"
+      ],
+      "facts": [
+        "F8",
+        "F31",
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "ReturnType·Parameters·Awaited가 infer로 타입을 추출하는 결과를 예측할 수 있다.",
+      "concepts": [
+        "infer",
+        "조건부 타입"
+      ],
+      "facts": [
+        "F9",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "as 절 키 재지정으로 키 이름을 바꾸거나 키를 걸러내는 매핑 타입을 작성할 수 있다.",
+      "concepts": [
+        "키 재지정",
+        "매핑 타입"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "유니온 타입에 Omit을 적용했을 때 분배되지 않고 공통 키만 남는 결과를 예측할 수 있다.",
+      "concepts": [
+        "Omit",
+        "분배 조건부 타입"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "유틸리티 타입은 기존 타입을 변형해 새 타입을 만드는 내장 제네릭 타입이다."
+    },
+    {
+      "id": "F2",
+      "text": "대부분의 유틸리티 타입은 매핑 타입과 조건부 타입으로 만들어져 있다."
+    },
+    {
+      "id": "F3",
+      "text": "DTO 타입을 손으로 복제하면 원본에 필드를 추가해도 복제본은 그대로여서 조용히 어긋난다."
+    },
+    {
+      "id": "F4",
+      "text": "원본 타입에서 파생하면 원본의 필드 추가·변경이 파생 타입에 자동으로 따라온다."
+    },
+    {
+      "id": "F5",
+      "text": "일부 필드만 선택하거나 제외하는 도구는 Pick과 Omit이다."
+    },
+    {
+      "id": "F6",
+      "text": "선택적·필수·읽기 전용 전환 도구는 Partial, Required, Readonly이다."
+    },
+    {
+      "id": "F7",
+      "text": "키 집합을 객체로 만들면서 빠짐없이 강제하는 도구는 Record<Union, V>이다."
+    },
+    {
+      "id": "F8",
+      "text": "유니온에서 멤버를 거르는 도구는 Exclude, Extract, NonNullable이다."
+    },
+    {
+      "id": "F9",
+      "text": "함수·Promise에서 타입을 꺼내는 도구는 ReturnType, Parameters, Awaited이다."
+    },
+    {
+      "id": "F10",
+      "text": "깊은(중첩) 변환 유틸리티는 내장되어 있지 않아 재귀 매핑 타입을 직접 작성해야 한다."
+    },
+    {
+      "id": "F11",
+      "text": "매핑 타입은 키 집합을 순회하며 키마다 프로퍼티를 하나씩 만드는 문법이며, for...in을 타입 수준으로 옮긴 것이다."
+    },
+    {
+      "id": "F12",
+      "text": "Flags<K extends string> = { [P in K]: boolean }에 \"darkMode\" | \"beta\"를 넣으면 두 키가 boolean인 객체 타입이 된다."
+    },
+    {
+      "id": "F13",
+      "text": "매핑 타입에서 readonly와 ?는 +로 붙이거나(생략하면 +) -로 떼어낼 수 있다."
+    },
+    {
+      "id": "F14",
+      "text": "{ -readonly [P in keyof T]: T[P] }는 모든 프로퍼티의 readonly를 제거한다."
+    },
+    {
+      "id": "F15",
+      "text": "{ [P in keyof T]-?: T[P] }는 ?를 제거하며 Required와 동일하다."
+    },
+    {
+      "id": "F16",
+      "text": "keyof T를 그대로 순회하는 매핑 타입을 동형(homomorphic) 매핑 타입이라 한다."
+    },
+    {
+      "id": "F17",
+      "text": "동형 매핑 타입은 원본의 readonly와 ?를 자동으로 물려받는다."
+    },
+    {
+      "id": "F18",
+      "text": "동형 매핑 타입에 T로 배열·튜플이 들어오면 결과도 배열·튜플이 되고, 원시 타입은 그대로 통과한다."
+    },
+    {
+      "id": "F19",
+      "text": "[P in \"a\" | \"b\"]처럼 임의의 유니온을 순회하면 물려받을 원본이 없다."
+    },
+    {
+      "id": "F20",
+      "text": "Partial<T>는 { [P in keyof T]?: T[P] }로 구현되어 모든 프로퍼티를 선택적으로 만든다."
+    },
+    {
+      "id": "F21",
+      "text": "Required<T>는 { [P in keyof T]-?: T[P] }로 구현되어 모든 프로퍼티를 필수로 만든다."
+    },
+    {
+      "id": "F22",
+      "text": "Readonly<T>는 { readonly [P in keyof T]: T[P] }로 구현된다."
+    },
+    {
+      "id": "F23",
+      "text": "Pick<T, K>는 { [P in K]: T[P] }로 구현되며 K는 keyof T로 제약된다."
+    },
+    {
+      "id": "F24",
+      "text": "Omit<T, K>는 Pick<T, Exclude<keyof T, K>>로 구현되며 K는 keyof any로 제약된다."
+    },
+    {
+      "id": "F25",
+      "text": "Pick은 없는 키를 넘기면 오류가 나지만, Omit은 K가 string | number | symbol로 느슨해 Omit<User, \"pasword\">처럼 오타도 조용히 통과한다."
+    },
+    {
+      "id": "F26",
+      "text": "Omit에 오타를 내면 password가 응답에 남을 수 있으며, K extends keyof T로 제약한 StrictOmit으로 엄격하게 할 수 있다."
+    },
+    {
+      "id": "F27",
+      "text": "Partial<T>는 exactOptionalPropertyTypes가 꺼져 있으면 undefined를 명시적으로 넣는 것도 허용한다."
+    },
+    {
+      "id": "F28",
+      "text": "{ ...entity, ...patch }에서 patch.name이 undefined이면 기존 값이 undefined로 덮어써진다."
+    },
+    {
+      "id": "F29",
+      "text": "Record<K, V>는 매핑 타입 { [P in K]: V }로 구현된다."
+    },
+    {
+      "id": "F30",
+      "text": "Record<Status, string>으로 선언한 객체는 키가 하나라도 빠지면 컴파일 오류가 난다."
+    },
+    {
+      "id": "F31",
+      "text": "Exclude<T, U>는 T extends U ? never : T로 구현되어 U에 대입 가능한 멤버를 제거한다."
+    },
+    {
+      "id": "F32",
+      "text": "Extract<T, U>는 T extends U ? T : never로 구현되어 U에 대입 가능한 멤버만 추출한다."
+    },
+    {
+      "id": "F33",
+      "text": "NonNullable<T>는 TypeScript 4.8부터 T & {}로 구현되며 이전에는 조건부 타입이었다."
+    },
+    {
+      "id": "F34",
+      "text": "검사 대상 T가 다른 타입으로 감싸이지 않은 타입 매개변수 그대로이면, 유니온이 들어올 때 조건부 타입이 멤버마다 평가되어 never가 된 멤버가 사라진다."
+    },
+    {
+      "id": "F35",
+      "text": "Omit은 keyof T를 먼저 계산하므로 T의 유니온을 분배하지 않는다."
+    },
+    {
+      "id": "F36",
+      "text": "Omit<A | B, K>는 A와 B의 공통 키만 남긴 뒤 제외해서 유니온 구조가 사라진다."
+    },
+    {
+      "id": "F37",
+      "text": "Omit을 유니온 멤버마다 적용하려면 T extends unknown ? Omit<T, K> : never 같은 분배 래퍼를 만든다."
+    },
+    {
+      "id": "F38",
+      "text": "ReturnType, Parameters, Awaited는 조건부 타입의 infer로 만든다."
+    },
+    {
+      "id": "F39",
+      "text": "ReturnType의 원리는 F extends (...args: never[]) => infer R ? R : never이다."
+    },
+    {
+      "id": "F40",
+      "text": "Parameters의 원리는 F extends (...args: infer P) => any ? P : never이며, (a: string, b: number) => void에서 [a: string, b: number]를 얻는다."
+    },
+    {
+      "id": "F41",
+      "text": "Awaited의 원리는 T extends Promise<infer U> ? Unwrap<U> : T 형태의 재귀로 Promise를 벗기는 것이다."
+    },
+    {
+      "id": "F42",
+      "text": "Awaited는 TypeScript 4.5+에서 제공되며 await와 .then()이 Promise를 재귀적으로 벗기는 동작을 모델링한다."
+    },
+    {
+      "id": "F43",
+      "text": "Awaited<boolean | Promise<number>>는 boolean | number이다."
+    },
+    {
+      "id": "F44",
+      "text": "오버로드 함수에 ReturnType을 적용하면 infer는 마지막 시그니처에서만 추론하며, 인자 타입으로 오버로드를 고르지 않는다."
+    },
+    {
+      "id": "F45",
+      "text": "async function fetchUser의 결과 타입은 Awaited<ReturnType<typeof fetchUser>>로 얻는다."
+    },
+    {
+      "id": "F46",
+      "text": "구현 결과를 다른 곳에서 재사용할 때는 ReturnType·Awaited로 추출하면 구현 변경이 파생 타입에 자동으로 따라온다."
+    },
+    {
+      "id": "F47",
+      "text": "모듈 밖으로 공개하는 API 함수는 반환 타입을 직접 선언해야 구현 실수가 계약을 조용히 바꾸지 못한다."
+    },
+    {
+      "id": "F48",
+      "text": "오버로드 함수는 마지막 시그니처만 잡혀 의도와 다른 타입이 나올 수 있으므로 추출 대신 타입을 따로 정의한다."
+    },
+    {
+      "id": "F49",
+      "text": "추출한 타입은 구현을 고치면 계약도 함께 바뀌고, 호출부 오류에 원인이 구현 수정이라는 사실이 드러나지 않는다."
+    },
+    {
+      "id": "F50",
+      "text": "키 재지정(as 절)은 TypeScript 4.1부터 매핑 타입의 키 이름을 바꾸거나 일부 키를 걸러낼 수 있게 한다."
+    },
+    {
+      "id": "F51",
+      "text": "as 절에 템플릿 리터럴 타입을 결합하면 get${Capitalize<string & P>} 같은 규칙적인 키 이름을 만든다."
+    },
+    {
+      "id": "F52",
+      "text": "string & P는 keyof T에 섞인 number·symbol 키를 떼고 문자열 키만 템플릿에 넣기 위한 교차이다."
+    },
+    {
+      "id": "F53",
+      "text": "Capitalize, Uncapitalize, Uppercase, Lowercase는 문자열 변환용 내장 타입이다."
+    },
+    {
+      "id": "F54",
+      "text": "as 절이 never를 내놓으면 그 키는 결과에서 제거된다."
+    },
+    {
+      "id": "F55",
+      "text": "[P in keyof T as T[P] extends Function ? P : never]는 값이 함수인 키만 남긴다."
+    },
+    {
+      "id": "F56",
+      "text": "[P in keyof T as Exclude<P, \"kind\">]는 Omit의 매핑 타입 버전이다."
+    },
+    {
+      "id": "F57",
+      "text": "원본의 readonly·?가 결과에 중요하면 -readonly, -?, +?로 명시하며, 명시한 제어자는 항상 적용된다."
+    },
+    {
+      "id": "F58",
+      "text": "내장 하나로 안 풀리면 먼저 내장 도구를 조합하며, PartialBy<T, K>는 Omit<T, K> & Partial<Pick<T, K>>로 만든다."
+    },
+    {
+      "id": "F59",
+      "text": "Flat<T> = { [P in keyof T]: T[P] }는 교차 타입을 객체 타입 하나로 펼친다."
+    },
+    {
+      "id": "F60",
+      "text": "중첩된 유틸리티가 풀리지 않은 채 오류·툴팁에 나오면 읽기 어려우며, 이름 붙인 중간 타입으로 쪼개고 Flat으로 펼쳐 대응한다."
+    },
+    {
+      "id": "F61",
+      "text": "재귀·분배 조건부 타입은 멤버 수와 깊이만큼 계산이 늘어 컴파일이 느려지므로 재귀 깊이가 깊은 타입은 피하고 입력 크기를 제한한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "Omit이 유니온을 분배하지 않아 공통 키만 남는 성질은 노트의 정리 체크포인트에 올라 있고, 유니온 타입에 Omit을 쓸 때 바로 결과가 달라지는 핵심 동작이므로 결과 예측 목표를 더합니다."
+      }
+    ]
+  },
+  "note_sha": "d35ee712f00f5f86"
+}

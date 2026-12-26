@@ -1,0 +1,372 @@
+{
+  "note": "lang-kotlin/unit03",
+  "unit_id": 198,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "일반 Job 스코프에서 자식 하나가 예외로 실패했을 때 부모·형제 코루틴과 스코프에 일어나는 일을 예측할 수 있다.",
+      "concepts": [
+        "예외 전파",
+        "Job 계층"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F50"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "launch와 async가 예외를 노출하는 시점과 try/catch를 두어야 하는 위치를 구분할 수 있다.",
+      "concepts": [
+        "launch와 async 예외"
+      ],
+      "facts": [
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "일반 부모 아래의 async에서 await()를 try/catch로 감싸도 부모 취소를 막지 못하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "async 예외 전파",
+        "예외 전파"
+      ],
+      "facts": [
+        "F7",
+        "F11",
+        "F12",
+        "F2"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "SupervisorJob과 supervisorScope가 실패를 격리하는 방향과 범위를 판단할 수 있다.",
+      "concepts": [
+        "SupervisorJob",
+        "supervisorScope"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "코루틴 위치별로 CoroutineExceptionHandler가 동작하는지 예측할 수 있다.",
+      "concepts": [
+        "CoroutineExceptionHandler"
+      ],
+      "facts": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "코루틴 안의 catch (e: Exception)이나 runCatching이 취소를 무력화하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "CancellationException",
+        "구조화된 동시성"
+      ],
+      "facts": [
+        "F30",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "withTimeout과 withTimeoutOrNull의 시간 초과 동작과 부모에 미치는 영향을 예측할 수 있다.",
+      "concepts": [
+        "코루틴 타임아웃",
+        "CancellationException"
+      ],
+      "facts": [
+        "F31",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "상황별 요구에 맞는 코루틴 예외 처리 도구를 비교해 고를 수 있다.",
+      "concepts": [
+        "코루틴 예외 처리 전략"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F29"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "코루틴이 일반 예외로 끝날 때와 CancellationException으로 끝날 때 부모·형제 코루틴과 핸들러에 일어나는 일을 예측할 수 있다.",
+      "concepts": [
+        "CancellationException",
+        "예외 전파"
+      ],
+      "facts": [
+        "F30",
+        "F32",
+        "F33"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "코루틴의 예외는 일반 함수처럼 호출자에게 던져지지 않고 Job 계층을 따라 부모로 전파된다."
+    },
+    {
+      "id": "F2",
+      "text": "자식 코루틴에서 잡히지 않은 예외가 발생하면 부모를 취소하고, 부모는 나머지 자식(형제)을 모두 취소한 뒤 자신의 부모로 예외를 올려 보낸다."
+    },
+    {
+      "id": "F3",
+      "text": "예외 전파는 루트 코루틴(부모 Job이 없는 코루틴)에 닿을 때까지 이어지며, 루트에서 최종 처리된다."
+    },
+    {
+      "id": "F4",
+      "text": "일반 Job으로 만든 스코프는 자식 하나의 실패로 스코프 자체가 Cancelled가 되어 이후 launch도 즉시 취소된다."
+    },
+    {
+      "id": "F5",
+      "text": "launch의 예외는 발생 즉시 부모로 전파된다."
+    },
+    {
+      "id": "F6",
+      "text": "async의 예외는 await() 호출 시 호출자에게 던져진다."
+    },
+    {
+      "id": "F7",
+      "text": "async가 일반 Job의 자식이면 await() 전에도 예외로 부모를 취소한다."
+    },
+    {
+      "id": "F8",
+      "text": "launch의 try/catch는 코루틴 본문 안에 두고, async의 try/catch는 await()를 감싸는 곳에 둔다."
+    },
+    {
+      "id": "F9",
+      "text": "루트 launch의 예외는 CoroutineExceptionHandler 또는 기본 핸들러로 전달된다."
+    },
+    {
+      "id": "F10",
+      "text": "루트 async의 예외는 Deferred에 보관되며 핸들러로 가지 않는다."
+    },
+    {
+      "id": "F11",
+      "text": "일반 Job 스코프에서 async의 await()를 try/catch로 감싸도 부모는 이미 취소되어 있어, 이후 delay에서 중단되고 뒤의 코드에 도달하지 못한다."
+    },
+    {
+      "id": "F12",
+      "text": "async의 예외를 await에서 안전하게 잡으려면 supervisorScope 또는 SupervisorJob 아래에 async를 두어야 한다."
+    },
+    {
+      "id": "F13",
+      "text": "SupervisorJob은 자식의 실패가 자신과 다른 자식에게 전파되지 않도록 하는 Job이다."
+    },
+    {
+      "id": "F14",
+      "text": "SupervisorJob은 부모에서 자식 방향의 취소는 그대로 동작시키고, 자식에서 부모 방향의 실패 보고만 차단한다."
+    },
+    {
+      "id": "F15",
+      "text": "CoroutineScope(SupervisorJob() + Dispatchers.Default)가 오래 사는 컴포넌트 스코프의 표준 형태다."
+    },
+    {
+      "id": "F16",
+      "text": "supervisorScope는 coroutineScope의 감독 버전으로, 블록 안 직접 자식끼리 실패를 격리한다."
+    },
+    {
+      "id": "F17",
+      "text": "supervisorScope 블록 자체가 예외로 실패하면 자식은 모두 취소된다."
+    },
+    {
+      "id": "F18",
+      "text": "감독 대상 자식의 실패는 부모가 대신 처리해 주지 않으므로 각 자식이 스스로 예외를 처리해야 한다."
+    },
+    {
+      "id": "F19",
+      "text": "launch에 SupervisorJob()을 인자로 넘기면 그 Job이 새 코루틴의 부모가 되어 scope와의 부모-자식 계층이 바뀌고, 의도한 감독 구조가 되지 않는다."
+    },
+    {
+      "id": "F20",
+      "text": "감독이 필요한 지점에서는 스코프 생성 시 SupervisorJob을 넣거나 supervisorScope를 사용한다."
+    },
+    {
+      "id": "F21",
+      "text": "CoroutineExceptionHandler는 잡히지 않은 예외가 최종적으로 도달하는 곳이다."
+    },
+    {
+      "id": "F22",
+      "text": "핸들러가 호출될 때 코루틴은 이미 예외로 끝난 뒤라 복구할 수 없으므로 로깅·리포팅 같은 마지막 처리에만 쓴다."
+    },
+    {
+      "id": "F23",
+      "text": "루트 코루틴(스코프에서 직접 launch)에서는 더 이상 전파할 부모가 없어 CoroutineExceptionHandler가 동작한다."
+    },
+    {
+      "id": "F24",
+      "text": "supervisorScope 안에서 직접 launch한 코루틴에서는 자식의 실패가 부모로 전파되지 않아 스코프에 설치된 핸들러가 동작한다."
+    },
+    {
+      "id": "F25",
+      "text": "일반 launch의 자식 코루틴에 붙인 핸들러는 예외가 부모로 위임되므로 무시된다."
+    },
+    {
+      "id": "F26",
+      "text": "async 코루틴에 붙인 핸들러는 예외가 Deferred에 담겨 await()에서 던져지므로 무시된다."
+    },
+    {
+      "id": "F27",
+      "text": "coroutineScope 내부에서는 핸들러가 무시되며, coroutineScope가 예외를 다시 던지므로 호출자가 잡아야 한다."
+    },
+    {
+      "id": "F28",
+      "text": "핸들러가 없는 루트 launch의 예외는 스레드의 uncaught exception handler로 넘어가며, JVM에서는 콘솔에 출력되고 Android에서는 앱이 크래시한다."
+    },
+    {
+      "id": "F29",
+      "text": "오래 사는 스코프에는 SupervisorJob과 CoroutineExceptionHandler를 함께 둔다."
+    },
+    {
+      "id": "F30",
+      "text": "코루틴 취소는 중단 지점에서 CancellationException을 던지는 방식으로 구현되며, 라이브러리는 이것을 정상 종료 신호로 취급한다."
+    },
+    {
+      "id": "F31",
+      "text": "TimeoutCancellationException(withTimeout)은 CancellationException의 하위 타입이라 같은 규칙을 따른다."
+    },
+    {
+      "id": "F32",
+      "text": "일반 예외로 종료되면 부모가 취소되고 형제도 취소되며 핸들러가 호출된다."
+    },
+    {
+      "id": "F33",
+      "text": "CancellationException으로 종료되면 해당 코루틴만 종료되고 부모는 정상이며 핸들러는 호출되지 않는다."
+    },
+    {
+      "id": "F34",
+      "text": "catch (e: Exception)이나 runCatching { }은 CancellationException까지 잡는다."
+    },
+    {
+      "id": "F35",
+      "text": "취소 신호가 삼켜지면 코루틴은 취소된 줄 모르고 계속 실행되어 취소가 무력화된다."
+    },
+    {
+      "id": "F36",
+      "text": "코루틴 안에서 catch (e: Exception)을 쓸 때는 CancellationException을 반드시 재전파해야 하며, 삼키면 구조화된 동시성이 깨진다."
+    },
+    {
+      "id": "F37",
+      "text": "runCatching도 결과의 예외가 CancellationException이면 다시 던지는 확장 함수를 만들어 쓰는 것이 안전하다."
+    },
+    {
+      "id": "F38",
+      "text": "취소된 코루틴의 Job은 Cancelling 상태(isActive = false)이고, 이 상태에서 delay 같은 취소 가능한 suspend 함수를 부르면 CancellationException이 던져진다."
+    },
+    {
+      "id": "F39",
+      "text": "finally 안의 suspend 정리 코드는 끊길 수 있으며, 이때만 withContext(NonCancellable)로 감싼다."
+    },
+    {
+      "id": "F40",
+      "text": "withTimeout은 시간 초과 시 TimeoutCancellationException을 던진다."
+    },
+    {
+      "id": "F41",
+      "text": "withTimeoutOrNull은 시간 초과 시 예외 없이 null을 반환한다."
+    },
+    {
+      "id": "F42",
+      "text": "withTimeout을 잡지 않아도 부모는 취소되지 않고, 그 코루틴이 취소로 조용히 끝난다."
+    },
+    {
+      "id": "F43",
+      "text": "타임아웃이 부모까지 실패시켜야 하면 withTimeoutOrNull(...) ?: error(\"Timed out!\")처럼 직접 일반 예외로 바꾼다."
+    },
+    {
+      "id": "F44",
+      "text": "withTimeout은 블록을 취소할 뿐이라 블록이 취소에 협조해야 멈추며, 취소 확인이 없는 CPU 루프나 블로킹 호출은 시간이 지나도 계속 실행된다."
+    },
+    {
+      "id": "F45",
+      "text": "병렬 작업 중 하나라도 실패하면 전체를 실패시키려면 coroutineScope + async를 쓰며, 기본 전파 규칙이 원하는 동작과 일치한다."
+    },
+    {
+      "id": "F46",
+      "text": "병렬 작업을 독립적으로 실패시키고 부분 결과를 수집하려면 supervisorScope + async + 개별 try를 쓴다."
+    },
+    {
+      "id": "F47",
+      "text": "특정 suspend 호출 하나의 실패를 복구하려면 본문 안 try/catch로 가장 좁은 범위에서 처리하고 취소 예외는 재전파한다."
+    },
+    {
+      "id": "F48",
+      "text": "오래 사는 컴포넌트 스코프에는 SupervisorJob + CoroutineExceptionHandler를 써서 하나의 실패로 스코프가 죽지 않게 하고 예외는 로깅한다."
+    },
+    {
+      "id": "F49",
+      "text": "취소 뒤 suspend 정리는 finally + withContext(NonCancellable)로 하며 시간 상한이 필수다."
+    },
+    {
+      "id": "F50",
+      "text": "여러 자식이 동시에 실패하면 첫 예외가 대표가 되고 나머지는 suppressed에 붙는다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "노트 5-1의 일반 예외와 CancellationException의 전파·핸들러 차이는 이 유닛의 본론인데, O1은 일반 예외만, O6은 취소 삼킴만, O7은 타임아웃만 다뤄 이를 예측하는 목표가 없으므로 추가한다."
+      }
+    ]
+  },
+  "note_sha": "b3269dfaeba637c1"
+}

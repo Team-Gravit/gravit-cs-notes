@@ -1,0 +1,365 @@
+{
+  "note": "database/unit06",
+  "unit_id": 47,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "INSERT 뒤에 DDL을 실행하고 ROLLBACK하는 상황에서 어떤 작업이 확정되고 무엇이 되돌려지지 않는지 예측할 수 있다.",
+      "concepts": [
+        "암묵적 커밋"
+      ],
+      "facts": [
+        "F5",
+        "F24",
+        "F25",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "DDL을 트랜잭션으로 감싸도 실패 시 되돌릴 수 없는 이유를 설명할 수 있다.",
+      "concepts": [
+        "암묵적 커밋",
+        "DDL 롤백"
+      ],
+      "facts": [
+        "F5",
+        "F25",
+        "F26",
+        "F28",
+        "F30",
+        "F24"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "컬럼을 추가하거나 MODIFY로 정의를 바꾸는 ALTER 문장을 실행한 뒤의 컬럼 속성과 기존 행의 값을 예측할 수 있다.",
+      "concepts": [
+        "ALTER TABLE"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "컬럼 추가·이름 변경·삭제, UNIQUE 제약 추가·삭제, 외래키 제약 삭제 요구에 맞는 ALTER 문법을 고를 수 있다.",
+      "concepts": [
+        "ALTER TABLE"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F54"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "DELETE와 TRUNCATE가 트리거 실행과 영향 행 수에서 어떻게 다른지 구분할 수 있다.",
+      "concepts": [
+        "TRUNCATE",
+        "DELETE"
+      ],
+      "facts": [
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "DELETE와 TRUNCATE 뒤에 다음 INSERT의 AUTO_INCREMENT 값이 무엇인지 예측할 수 있다.",
+      "concepts": [
+        "AUTO_INCREMENT",
+        "TRUNCATE"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "외래키로 연결된 테이블들을 오류 없이 지우는 순서를 판단할 수 있다.",
+      "concepts": [
+        "외래키",
+        "DROP TABLE"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "foreign_key_checks를 꺼서 부모 테이블을 지울 때 생기는 데이터 문제를 설명할 수 있다.",
+      "concepts": [
+        "외래키"
+      ],
+      "facts": [
+        "F43",
+        "F46",
+        "F47"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "DDL은 데이터베이스의 구조(테이블·인덱스·스키마)를 정의하는 언어다."
+    },
+    {
+      "id": "F2",
+      "text": "DDL은 행을 다루는 DML과 달리 데이터가 담길 그릇 자체를 만들고 바꾸고 지운다."
+    },
+    {
+      "id": "F3",
+      "text": "이 노트의 SQL은 MySQL 8.0 기준이다."
+    },
+    {
+      "id": "F4",
+      "text": "DDL의 명령어는 CREATE, ALTER, DROP, TRUNCATE 네 가지다."
+    },
+    {
+      "id": "F5",
+      "text": "DDL은 실행하는 순간 확정되고 되돌릴 수 없다."
+    },
+    {
+      "id": "F6",
+      "text": "외래키 대상 테이블이 먼저 있어야 하므로 departments(부모)부터 만들고 students(자식)를 만든다."
+    },
+    {
+      "id": "F7",
+      "text": "컬럼 하나는 이름 + 타입 + 제약 + 기본값으로 선언한다."
+    },
+    {
+      "id": "F8",
+      "text": "금액 컬럼의 타입은 DECIMAL로 고른다."
+    },
+    {
+      "id": "F9",
+      "text": "시각 컬럼의 타입은 DATETIME 또는 TIMESTAMP로 고른다."
+    },
+    {
+      "id": "F10",
+      "text": "문자열 컬럼은 업무상 허용하는 최대 길이를 VARCHAR(n)으로 잡는다."
+    },
+    {
+      "id": "F11",
+      "text": "MySQL 8.0.13부터 컬럼 기본값에 함수나 식을 쓸 수 있고, 이때는 괄호로 감싼다."
+    },
+    {
+      "id": "F12",
+      "text": "기본값 식을 괄호로 감싸는 규칙의 예외는 TIMESTAMP·DATETIME 컬럼의 CURRENT_TIMESTAMP뿐이다."
+    },
+    {
+      "id": "F13",
+      "text": "DATE 컬럼에 오늘 날짜를 기본값으로 넣으려면 DEFAULT (CURRENT_DATE)처럼 괄호로 감싸 쓴다."
+    },
+    {
+      "id": "F14",
+      "text": "ALTER TABLE ... ADD로 컬럼을 추가하면 기존 행에는 컬럼의 기본값이 들어가며, 기본값 지정이 없고 NULL을 허용하면 NULL이 들어간다."
+    },
+    {
+      "id": "F15",
+      "text": "MODIFY는 컬럼 정의를 변경하는 문법이며 이름은 바꾸지 못하고 속성을 다시 적어야 한다."
+    },
+    {
+      "id": "F16",
+      "text": "RENAME COLUMN은 컬럼 이름만 바꾸고 정의는 그대로 둔다."
+    },
+    {
+      "id": "F17",
+      "text": "DROP COLUMN으로 컬럼을 삭제하면 그 컬럼의 데이터도 사라진다."
+    },
+    {
+      "id": "F18",
+      "text": "UNIQUE 제약은 같은 이름의 인덱스를 DROP INDEX로 지운다."
+    },
+    {
+      "id": "F19",
+      "text": "외래키는 DROP FOREIGN KEY 제약이름으로 삭제하며, 제약 이름은 SHOW CREATE TABLE로 확인한다."
+    },
+    {
+      "id": "F20",
+      "text": "MySQL 8.0.19부터는 DROP CONSTRAINT 이름처럼 제약 종류와 상관없이 이름만으로 제약을 지울 수 있다."
+    },
+    {
+      "id": "F21",
+      "text": "MODIFY는 새 정의에 쓰지 않은 속성을 이어받지 않고 지운다."
+    },
+    {
+      "id": "F22",
+      "text": "NOT NULL인 name VARCHAR(50)을 MODIFY name VARCHAR(100)으로 바꾸면 NOT NULL이 사라져 NULL이 들어갈 수 있고, 유지하려면 NOT NULL을 다시 적어야 한다."
+    },
+    {
+      "id": "F23",
+      "text": "MODIFY와 RENAME COLUMN은 오라클 호환을 위한 MySQL 확장 문법이라 다른 DBMS에서는 문법이 다르다."
+    },
+    {
+      "id": "F24",
+      "text": "DML은 COMMIT 전까지 ROLLBACK으로 취소할 수 있다."
+    },
+    {
+      "id": "F25",
+      "text": "MySQL은 DDL을 만나면 진행 중인 트랜잭션을 먼저 COMMIT한다."
+    },
+    {
+      "id": "F26",
+      "text": "MySQL은 대부분의 DDL을 실행한 뒤에도 커밋한다."
+    },
+    {
+      "id": "F27",
+      "text": "TEMPORARY 테이블의 CREATE·DROP은 암묵적 커밋의 예외다."
+    },
+    {
+      "id": "F28",
+      "text": "DDL이 트랜잭션을 자동으로 커밋하는 현상을 암묵적 커밋이라 한다."
+    },
+    {
+      "id": "F29",
+      "text": "INSERT 뒤에 ALTER를 실행하면 ALTER가 INSERT까지 확정하므로 이후 ROLLBACK에는 되돌릴 것이 남지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "DDL을 트랜잭션으로 감싸면 실패 시 되돌릴 수 있다는 것은 오해이며, 잘못 실행한 DROP·TRUNCATE는 ROLLBACK으로 되돌릴 수 없다."
+    },
+    {
+      "id": "F31",
+      "text": "DROP TABLE은 테이블의 정의와 데이터를 모두 제거한다."
+    },
+    {
+      "id": "F32",
+      "text": "DROP TABLE에 IF EXISTS가 없으면 없는 테이블에서 오류가 난다."
+    },
+    {
+      "id": "F33",
+      "text": "DROP TABLE IF EXISTS는 테이블이 없어도 오류 대신 Note를 남기며, SHOW WARNINGS로 확인한다."
+    },
+    {
+      "id": "F34",
+      "text": "DROP DATABASE는 데이터베이스를 제거하며 안의 객체도 함께 사라진다."
+    },
+    {
+      "id": "F35",
+      "text": "TRUNCATE TABLE은 테이블을 다시 만들어 행을 비운다."
+    },
+    {
+      "id": "F36",
+      "text": "TRUNCATE는 DELETE보다 빠르다."
+    },
+    {
+      "id": "F37",
+      "text": "TRUNCATE는 행을 지우는 DML이 아니라 테이블을 다시 만드는 DDL이므로 ON DELETE 트리거가 실행되지 않는다."
+    },
+    {
+      "id": "F38",
+      "text": "TRUNCATE는 지운 행 수를 돌려주지 않으며 보통 0 rows affected로 나온다."
+    },
+    {
+      "id": "F39",
+      "text": "TRUNCATE를 하면 AUTO_INCREMENT가 시작값으로 돌아간다."
+    },
+    {
+      "id": "F40",
+      "text": "id 1, 2를 넣은 뒤 DELETE FROM t를 실행하면 다음 INSERT의 id는 3이다."
+    },
+    {
+      "id": "F41",
+      "text": "id 1, 2를 넣은 뒤 TRUNCATE TABLE t를 실행하면 다음 INSERT의 id는 1이다."
+    },
+    {
+      "id": "F42",
+      "text": "DELETE 뒤에도 id가 이어지는 것은 AUTO_INCREMENT 카운터를 테이블이 따로 기억하기 때문이다."
+    },
+    {
+      "id": "F43",
+      "text": "자식이 부모 행을 참조 중이면 MySQL(InnoDB)이 부모 테이블의 DROP과 TRUNCATE를 막는다."
+    },
+    {
+      "id": "F44",
+      "text": "다른 테이블의 외래키가 참조하는 InnoDB 테이블은 TRUNCATE할 수 없다."
+    },
+    {
+      "id": "F45",
+      "text": "외래키가 있는 테이블들은 자식을 먼저 DROP한 뒤 부모를 DROP해야 한다."
+    },
+    {
+      "id": "F46",
+      "text": "SET foreign_key_checks = 0으로 검사를 끄면 부모를 지울 수 있지만, 자식 행이 사라진 부모를 가리킨 채 남는다."
+    },
+    {
+      "id": "F47",
+      "text": "foreign_key_checks를 끈 동안 들어온 행은 검사를 다시 켜도 검사되지 않는다."
+    },
+    {
+      "id": "F48",
+      "text": "인덱스는 CREATE INDEX 이름 ON 테이블 (컬럼)으로 만들고, DROP INDEX 이름 ON 테이블로 지운다."
+    },
+    {
+      "id": "F49",
+      "text": "인덱스를 만들기 전에 실행 계획으로 느린 쿼리를 확인하고, WHERE·JOIN·ORDER BY에 쓰이는 컬럼을 고르고, 만든 뒤 실행 계획에서 실제로 쓰이는지 다시 확인한다."
+    },
+    {
+      "id": "F50",
+      "text": "인덱스가 많으면 INSERT·UPDATE·DELETE마다 인덱스도 함께 고쳐야 하고 저장 공간도 차지한다."
+    },
+    {
+      "id": "F51",
+      "text": "쓰이지 않는 인덱스는 DROP INDEX로 정리한다."
+    },
+    {
+      "id": "F52",
+      "text": "외래키가 사용하는 인덱스는 지울 수 없으며 외래키 제약을 먼저 지워야 한다."
+    },
+    {
+      "id": "F53",
+      "text": "CREATE INDEX와 DROP INDEX도 암묵적 커밋을 일으킨다."
+    },
+    {
+      "id": "F54",
+      "text": "UNIQUE 제약은 ALTER TABLE ... ADD CONSTRAINT uk_email UNIQUE (email)처럼 ADD CONSTRAINT로 추가한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O3",
+      "O4"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F54"
+    ],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O4",
+        "accept": true,
+        "reason": "컬럼 추가 시 기존 행에 들어가는 값은 노트에 근거(F14)가 있는 ALTER의 기본 동작이며, 문법 고르기가 아닌 실행 결과 예측 유형이므로 O4 대신 결과 예측 목표인 O3을 넓혀 담는다."
+      }
+    ]
+  },
+  "note_sha": "37e00ce52ae92db3"
+}

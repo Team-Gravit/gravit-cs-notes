@@ -1,0 +1,503 @@
+{
+  "note": "fe-vue/unit05",
+  "unit_id": 155,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "컴포넌트 관계와 상황에 따라 props/emit, v-model, provide/inject, Pinia, ref+expose 중 알맞은 통신 방법을 비교해 고를 수 있다.",
+      "concepts": [
+        "컴포넌트 통신 방법 선택",
+        "명시성과 결합도"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F57",
+        "F58",
+        "F61",
+        "F65",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F75"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "자식이 props를 직접 수정하면 안 되는 이유를 단방향 데이터 흐름으로 설명할 수 있다.",
+      "concepts": [
+        "단방향 데이터 흐름",
+        "props"
+      ],
+      "facts": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "객체·배열 props를 자식이 내부 수정할 때 Vue가 막지 못함을 알고 대응 방법을 판단할 수 있다.",
+      "concepts": [
+        "props 불변성",
+        "참조 전달"
+      ],
+      "facts": [
+        "F14",
+        "F15",
+        "F9",
+        "F39"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "props의 기본값·검증 선언에서 객체 기본값에 팩토리 함수가 필요한 이유와 검증의 한계를 설명할 수 있다.",
+      "concepts": [
+        "props 검증",
+        "기본값 팩토리"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "defineProps 구조 분해가 Vue 버전에 따라 반응성을 유지하는지 예측할 수 있다.",
+      "concepts": [
+        "props 구조 분해",
+        "반응성 유지"
+      ],
+      "facts": [
+        "F17",
+        "F28",
+        "F29",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "emit 선언 여부에 따라 네이티브 이벤트 fallthrough와 중복 실행이 어떻게 달라지는지 예측할 수 있다.",
+      "concepts": [
+        "emit 선언",
+        "fallthrough"
+      ],
+      "facts": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "emit 페이로드를 인자와 객체 중 무엇으로 설계할지 판단할 수 있다.",
+      "concepts": [
+        "emit 페이로드 설계"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "v-model이 modelValue prop과 update:modelValue 이벤트로 풀리는 문법 설탕임을 설명할 수 있다.",
+      "concepts": [
+        "v-model",
+        "defineModel"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F36",
+        "F50",
+        "F51",
+        "F9"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "props 드릴링이 생기는 상황에서 provide/inject가 이를 해결하는 방식을 설명할 수 있다.",
+      "concepts": [
+        "props 드릴링",
+        "provide/inject"
+      ],
+      "facts": [
+        "F53",
+        "F54"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "provide로 공유하는 상태를 후손이 변경해야 할 때 변경 경로를 조상에 모으는 제공 방식을 판단할 수 있다.",
+      "concepts": [
+        "provide/inject",
+        "단방향 데이터 흐름"
+      ],
+      "facts": [
+        "F59",
+        "F60"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "컴포넌트 통신에서 각 통로의 적정 범위를 지키는 것이 유지보수 가능한 컴포넌트 트리의 조건이다."
+    },
+    {
+      "id": "F2",
+      "text": "명시성은 값이 어디서 와서 어디로 가는지가 코드에 드러나는 정도다."
+    },
+    {
+      "id": "F3",
+      "text": "props/emit은 명시성이 높고 결합도가 낮으며, 대부분의 컴포넌트 인터페이스에 쓰인다."
+    },
+    {
+      "id": "F4",
+      "text": "v-model은 명시성이 높고 결합도가 낮으며, 입력 컴포넌트와 폼 요소 래핑에 쓰인다."
+    },
+    {
+      "id": "F5",
+      "text": "provide/inject는 명시성이 낮고 결합도가 중간이며, 테마·로케일과 복합 컴포넌트 내부에 쓰인다."
+    },
+    {
+      "id": "F6",
+      "text": "provide/inject는 후손이 무엇을 주입받는지 선언부만 봐서는 알기 어려워 명시성이 낮다."
+    },
+    {
+      "id": "F7",
+      "text": "Pinia는 명시성이 중간이고 결합도가 낮으며, 앱 전역 상태에 쓰인다."
+    },
+    {
+      "id": "F8",
+      "text": "부모가 자식의 메서드를 직접 부르는 방법으로 template ref + defineExpose가 있다."
+    },
+    {
+      "id": "F9",
+      "text": "대원칙은 '데이터는 아래로, 이벤트는 위로'이며, 자식은 변경을 요청만 하고 값을 바꾸는 것은 부모다."
+    },
+    {
+      "id": "F10",
+      "text": "자식이 props를 직접 수정하면 데이터의 출처가 두 곳이 되어 어디서 바뀌었는지 추적할 수 없다."
+    },
+    {
+      "id": "F11",
+      "text": "자식이 props를 직접 수정해도 부모가 다시 갱신될 때마다 props가 최신 값으로 덮어써진다."
+    },
+    {
+      "id": "F12",
+      "text": "Vue는 props를 직접 대입하면 콘솔에 경고를 낸다."
+    },
+    {
+      "id": "F13",
+      "text": "props의 초기값만 필요하면 ref(props.x)로 복사하고, 가공이 필요하면 computed로 파생한다."
+    },
+    {
+      "id": "F14",
+      "text": "객체·배열 props는 참조로 전달되므로 자식이 props.user.name = ...처럼 내부를 바꾸는 것을 Vue가 막지 않는다."
+    },
+    {
+      "id": "F15",
+      "text": "부모가 readonly()로 감싸 객체 props를 내려 주면 자식의 내부 수정을 막을 수 있다."
+    },
+    {
+      "id": "F16",
+      "text": "defineProps와 defineEmits는 컴파일러 매크로라 import 없이 쓴다."
+    },
+    {
+      "id": "F17",
+      "text": "defineProps가 반환한 props는 반응형 객체라 props.x로 읽으면 computed·watch가 의존성으로 추적한다."
+    },
+    {
+      "id": "F18",
+      "text": "타입 기반 props 선언은 컴파일러가 런타임 선언({ type, required })으로 바꿔 준다."
+    },
+    {
+      "id": "F19",
+      "text": "props 옵션 required를 지정하지 않으면 모든 props는 선택이다."
+    },
+    {
+      "id": "F20",
+      "text": "props의 default는 값이 undefined일 때 쓰는 기본값이다."
+    },
+    {
+      "id": "F21",
+      "text": "props의 validator는 값이 허용 범위인지 true/false로 판정한다."
+    },
+    {
+      "id": "F22",
+      "text": "객체·배열 props의 기본값은 반드시 팩토리 함수로 반환해야 한다."
+    },
+    {
+      "id": "F23",
+      "text": "리터럴 객체 기본값을 모든 인스턴스가 공유하면 한 인스턴스가 내부를 바꿀 때 다른 인스턴스까지 바뀐다."
+    },
+    {
+      "id": "F24",
+      "text": "type: Function인 props의 default는 팩토리가 아니라 그 함수 자체가 기본값이다."
+    },
+    {
+      "id": "F25",
+      "text": "props 검증에 실패하면 콘솔 경고만 나오고 개발 빌드에서만 동작하며, 프로덕션에서는 경고도 없다."
+    },
+    {
+      "id": "F26",
+      "text": "API 응답 같은 외부 입력의 방어는 props 검증과 별도로 해야 한다."
+    },
+    {
+      "id": "F27",
+      "text": "props는 컴포넌트 인스턴스가 만들어지기 전에 검증되므로 default·validator 안에서 data·computed 같은 인스턴스 속성을 쓸 수 없다."
+    },
+    {
+      "id": "F28",
+      "text": "Vue 3.5 이상에서는 defineProps에서 바로 구조 분해하면 컴파일러가 props.x로 바꿔 반응성이 유지된다."
+    },
+    {
+      "id": "F29",
+      "text": "3.5 이상의 구조 분해한 props를 watch하려면 watch(user, ...)가 아니라 getter로 감싸 watch(() => user.id, ...)로 써야 한다."
+    },
+    {
+      "id": "F30",
+      "text": "Vue 3.4 이하이거나 이미 만든 props 객체에서 구조 분해하면 값 복사라 반응성이 끊긴다."
+    },
+    {
+      "id": "F31",
+      "text": "3.5의 구조 분해 변환은 읽기 쪽 문법만 바꿀 뿐 props를 쓰기 가능하게 만들지는 않는다."
+    },
+    {
+      "id": "F32",
+      "text": "defineEmits를 타입 기반으로 선언하면 이벤트명과 페이로드 타입 검사, 자동 완성을 얻는다."
+    },
+    {
+      "id": "F33",
+      "text": "배열 방식 defineEmits(['select'])는 이벤트 이름만 선언하고 페이로드 검사는 없다."
+    },
+    {
+      "id": "F34",
+      "text": "객체 방식 defineEmits는 검증 함수가 페이로드를 보고 true/false를 반환한다."
+    },
+    {
+      "id": "F35",
+      "text": "emit은 camelCase로 해도 부모 템플릿에서는 kebab-case(@item-removed)로 들을 수 있다."
+    },
+    {
+      "id": "F36",
+      "text": "v-model용 이벤트는 update: 접두사에 prop 이름을 붙인다."
+    },
+    {
+      "id": "F37",
+      "text": "emit 페이로드는 값이 둘 이하이고 의미가 분명하면 인자로, 셋 이상이거나 늘어날 수 있으면 객체 하나로 묶는다."
+    },
+    {
+      "id": "F38",
+      "text": "emit 인자는 순서에 의존해 값을 추가하면 호출부가 깨지지만, 객체는 필드를 더해도 기존 리스너가 영향받지 않는다."
+    },
+    {
+      "id": "F39",
+      "text": "emit 페이로드에 자식의 내부 상태 객체를 통째로 넘기지 않고 부모가 처리하는 데 필요한 최소한만 담는다."
+    },
+    {
+      "id": "F40",
+      "text": "emits에 선언한 이벤트는 click처럼 네이티브와 이름이 같아도 부모 리스너가 네이티브 클릭에는 반응하지 않는다."
+    },
+    {
+      "id": "F41",
+      "text": "emits에 선언하지 않으면 리스너가 $attrs로 fallthrough되어 루트 요소의 네이티브 리스너로 붙는다."
+    },
+    {
+      "id": "F42",
+      "text": "emits에 선언하지 않았고 루트에 같은 리스너가 이미 있으면 둘 다 실행된다."
+    },
+    {
+      "id": "F43",
+      "text": "루트가 여럿이고 emits를 선언하지 않으면 자동 fallthrough가 없고, $attrs를 바인딩하지 않으면 경고가 난다."
+    },
+    {
+      "id": "F44",
+      "text": "click을 선언하지 않고 emit('click')을 하면 실제 클릭과 emit이 같은 핸들러를 따로 호출할 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "v-model은 props로 내려 주고 emit으로 받아 갱신하는 패턴의 문법 설탕이다."
+    },
+    {
+      "id": "F46",
+      "text": "Vue 3 v-model의 기본 prop 이름은 modelValue이고 기본 이벤트 이름은 update:modelValue다."
+    },
+    {
+      "id": "F47",
+      "text": "Vue 2 v-model의 기본 prop 이름은 value이고 기본 이벤트 이름은 input이다."
+    },
+    {
+      "id": "F48",
+      "text": "Vue 2의 .sync는 Vue 3에서 제거되고 v-model:title처럼 인자를 주는 방식으로 대체된다."
+    },
+    {
+      "id": "F49",
+      "text": "Vue 2에서는 model: { prop, event } 옵션으로 v-model이 쓰는 prop·이벤트 이름을 바꿨다."
+    },
+    {
+      "id": "F50",
+      "text": "defineModel(3.4 이상)은 modelValue prop과 update:modelValue 이벤트 선언을 한 번에 해 준다."
+    },
+    {
+      "id": "F51",
+      "text": "defineModel이 반환한 ref에 값을 대입하면 내부적으로 update:modelValue를 emit하고 부모가 자기 상태를 갱신하므로 단방향 흐름이 유지된다."
+    },
+    {
+      "id": "F52",
+      "text": "부모가 v-model을 넘기지 않았는데 defineModel에 default를 두면 자식의 값과 부모의 값이 어긋날 수 있다."
+    },
+    {
+      "id": "F53",
+      "text": "props 드릴링은 중간 컴포넌트가 쓰지도 않는 props를 아래로 넘기기 위해 받는 것이다."
+    },
+    {
+      "id": "F54",
+      "text": "provide/inject는 조상이 제공한 값을 깊이와 상관없이 후손이 꺼내 쓰게 해 props 드릴링을 해결한다."
+    },
+    {
+      "id": "F55",
+      "text": "InjectionKey와 Symbol로 만든 키를 쓰면 타입 안전하게 주입할 수 있다."
+    },
+    {
+      "id": "F56",
+      "text": "inject는 두 번째 인자로 기본값을 지정할 수 있고, 지정하지 않으면 결과가 Ref | undefined다."
+    },
+    {
+      "id": "F57",
+      "text": "provide/inject는 테마·로케일·현재 사용자처럼 트리 전체가 공유하는 읽기 전용 컨텍스트와 <Tabs>/<Tab> 같은 강하게 결합된 묶음 내부에 적합하다."
+    },
+    {
+      "id": "F58",
+      "text": "provide/inject를 일반 부모-자식 전달에 쓰면 의존성이 암묵적이라 컴포넌트를 단독으로 재사용·테스트하기 어려워진다."
+    },
+    {
+      "id": "F59",
+      "text": "provide로 제공하는 값을 변경해야 하면 값과 함께 변경 함수를 제공해 변경 경로를 조상에 모은다."
+    },
+    {
+      "id": "F60",
+      "text": "반응형 객체를 그대로 provide하면 어느 후손이든 수정할 수 있어 흐름을 추적하기 어려우므로 readonly()로 감싼다."
+    },
+    {
+      "id": "F61",
+      "text": "포커스 주기나 모달 열기 같은 일회성 명령은 부모가 template ref로 자식 인스턴스를 잡아 메서드를 부른다."
+    },
+    {
+      "id": "F62",
+      "text": "<script setup> 컴포넌트는 기본이 닫혀 있어 자식이 defineExpose로 공개한 것만 부모가 접근할 수 있다."
+    },
+    {
+      "id": "F63",
+      "text": "template ref는 컴포넌트가 마운트되기 전, v-if로 제거된 동안, 언마운트된 뒤에는 null이므로 ?.로 방어한다."
+    },
+    {
+      "id": "F64",
+      "text": "defineExpose로 노출한 ref는 자동으로 언래핑되어 .value 없이 접근된다."
+    },
+    {
+      "id": "F65",
+      "text": "ref + expose는 입력 포커스, 모달·드롭다운 열기/닫기, 스크롤 이동, 폼의 validate()·reset() 호출처럼 상태로 선언하기 어려운 동작에 적합하다."
+    },
+    {
+      "id": "F66",
+      "text": "ref + expose는 부모가 자식의 메서드 이름에 의존하고, 명령형 호출이라 어디서 상태가 바뀌는지 안 보인다."
+    },
+    {
+      "id": "F67",
+      "text": "ref + expose는 테스트할 때 인스턴스를 띄워 메서드를 직접 호출해야 한다."
+    },
+    {
+      "id": "F68",
+      "text": "기본은 상태를 props로 내려 선언적으로 표현하고, 선언적으로 풀리지 않을 때만 ref를 쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "상태 끌어올리기는 공통 부모로 상태를 올리고 props/emit으로 연결하며 형제 간 단순 공유에 적합하다."
+    },
+    {
+      "id": "F70",
+      "text": "Pinia는 모듈 단위 전역 스토어로 공식 권장되며 로그인 정보·장바구니 같은 앱 전역 상태에 적합하다."
+    },
+    {
+      "id": "F71",
+      "text": "공유 컴포저블은 모듈 스코프 ref를 내보내 여러 곳에서 쓰는 방식으로 소규모 전역 상태에 적합하다."
+    },
+    {
+      "id": "F72",
+      "text": "Vue 3에서 $on/$off가 제거되어 이벤트 버스는 mitt 같은 외부 라이브러리가 필요하며 사용을 최소화한다."
+    },
+    {
+      "id": "F73",
+      "text": "Vuex 4는 Vue 3에서 동작하지만 유지보수 모드이고, 공식 문서는 새 앱에 Pinia를 권장한다."
+    },
+    {
+      "id": "F74",
+      "text": "Pinia는 mutation 개념이 없고 TypeScript 타입 추론이 좋다."
+    },
+    {
+      "id": "F75",
+      "text": "두 컴포넌트만 쓰는 상태는 전역으로 올리지 않고 끌어올리기나 provide로 충분하다."
+    },
+    {
+      "id": "F76",
+      "text": "<script setup lang=\"ts\">의 타입 기반 props 선언에서는 withDefaults(defineProps<Props>(), { ... })로 기본값을 지정할 수 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F76"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "props 드릴링 해결은 §6이 provide/inject를 도입하는 핵심 동기이고, 통신 방법을 고르는 O1과 달리 문제 상황과 해결 원리를 설명하는 능력인데 F53·F54를 다루는 목표가 없습니다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "readonly로 제공하고 변경 함수를 함께 넘기는 것은 §6의 표·코드·경고 박스에 걸쳐 단방향 흐름을 provide/inject에 적용하는 본론인데 F59·F60을 다루는 목표가 없습니다."
+      }
+    ]
+  },
+  "note_sha": "e5284f89c12932b7"
+}

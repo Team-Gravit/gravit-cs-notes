@@ -71,7 +71,8 @@ def build(rel_path, base):
         objs.append({"id": f"O{i}", "text": o["text"], "concepts": o["concepts"], "facts": keep})
     full = subprocess.run(["git", "rev-parse", base], cwd=run.ROOT, capture_output=True, text=True).stdout.strip()
     run.dump(dest, {"note": rel_path.removesuffix(".md"), "unit_id": None, "base_commit": full, "model": MODEL,
-                    "created": datetime.date.today().isoformat(), "objectives": objs, "facts": facts})
+                    "created": datetime.date.today().isoformat(), "objectives": objs, "facts": facts,
+                    "note_sha": note_sha(text)})
     return dest, cost, f"사실 {len(facts)} · 목표 {len(objs)}" + (f" · 범위 밖 번호 버림 {bad}" if bad else "")
 
 

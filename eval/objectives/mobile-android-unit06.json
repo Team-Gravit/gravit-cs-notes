@@ -1,0 +1,415 @@
+{
+  "note": "mobile-android/unit06",
+  "unit_id": 172,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "`lifecycleScope.launch`로 Flow를 단독 수집할 때 화면이 보이지 않는 동안 생기는 문제를 설명할 수 있다.",
+      "concepts": [
+        "생명주기 인식 수집"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F36",
+        "F61"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "StateFlow와 SharedFlow를 초기값, 새 구독자가 받는 값, 중복 값 처리 기준으로 구분할 수 있다.",
+      "concepts": [
+        "StateFlow",
+        "SharedFlow"
+      ],
+      "facts": [
+        "F10",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F6",
+        "F7"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "수집이 중단된 동안 StateFlow 값이 여러 번 바뀐 뒤 재수집할 때 UI가 받는 값을 예측할 수 있다.",
+      "concepts": [
+        "StateFlow",
+        "repeatOnLifecycle"
+      ],
+      "facts": [
+        "F10",
+        "F11",
+        "F14",
+        "F17",
+        "F20",
+        "F31",
+        "F21"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "`stateIn`의 Eagerly·Lazily·WhileSubscribed(5_000) 중 상황에 맞는 시작·중단 전략을 비교해 고를 수 있다.",
+      "concepts": [
+        "SharingStarted"
+      ],
+      "facts": [
+        "F8",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F64",
+        "F29"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "View 시스템에서 여러 Flow를 `repeatOnLifecycle(STARTED)` 블록 안에서 수집하는 방식을 설명할 수 있다.",
+      "concepts": [
+        "repeatOnLifecycle"
+      ],
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F32",
+        "F33",
+        "F63",
+        "F61",
+        "F31"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "Fragment에서 수집할 때 Fragment 기준 lifecycle 대신 `viewLifecycleOwner`를 써야 하는 이유를 설명할 수 있다.",
+      "concepts": [
+        "viewLifecycleOwner",
+        "repeatOnLifecycle"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F62"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "Compose와 View 환경에서 상황에 맞는 수집 API를 비교해 고를 수 있다.",
+      "concepts": [
+        "collectAsStateWithLifecycle",
+        "생명주기 인식 수집"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F64",
+        "F28",
+        "F46",
+        "F34",
+        "F35"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "STOPPED 중에 발행된 일회성 이벤트가 SharedFlow, Channel, UI 상태에서 각각 어떻게 되는지 예측할 수 있다.",
+      "concepts": [
+        "일회성 이벤트",
+        "UI 상태"
+      ],
+      "facts": [
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F21"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "`lifecycleScope.launch { flow.collect { } }`의 코루틴은 Lifecycle이 DESTROYED가 될 때까지 산다."
+    },
+    {
+      "id": "F2",
+      "text": "홈 버튼으로 `onStop`에 들어가도 `lifecycleScope.launch`의 수집은 계속되어, 보이지 않는 UI를 갱신하고 상위 데이터 소스(DB·위치 관찰 등)도 계속 동작한다."
+    },
+    {
+      "id": "F3",
+      "text": "Flow 수집 범위는 \"컴포넌트가 살아 있는 동안\"이 아니라 \"화면이 실제로 보이는 동안\"으로 좁혀야 한다."
+    },
+    {
+      "id": "F4",
+      "text": "LiveData는 생명주기를 스스로 인식해 STARTED 미만에서는 값을 전달하지 않는다."
+    },
+    {
+      "id": "F5",
+      "text": "Flow에는 생명주기 개념이 없으므로 수집하는 쪽이 범위를 맞춰야 한다."
+    },
+    {
+      "id": "F6",
+      "text": "StateFlow는 `equals`가 같은 값을 방출하지 않으므로, 같은 값을 다시 넣어 이벤트처럼 쓰던 LiveData 코드는 다른 방식으로 바꿔야 한다."
+    },
+    {
+      "id": "F7",
+      "text": "StateFlow는 초기값이 필수라서 로딩 같은 초기 상태를 정의해야 한다."
+    },
+    {
+      "id": "F8",
+      "text": "상위 스트림을 멈추는 시점은 `stateIn`의 `WhileSubscribed`로 직접 지정한다."
+    },
+    {
+      "id": "F9",
+      "text": "기존 LiveData 화면이 안정적으로 돌아간다면 일괄 변환할 이유가 없고, Compose·코루틴 중심으로 새로 쓰는 화면은 StateFlow가 맞다."
+    },
+    {
+      "id": "F10",
+      "text": "StateFlow와 SharedFlow는 둘 다 뜨거운(Hot) 스트림으로, 구독자가 없어도 값이 존재하고 여러 구독자가 같은 값을 공유한다."
+    },
+    {
+      "id": "F11",
+      "text": "Hot 스트림은 수집을 멈춘 동안에도 값이 계속 바뀔 수 있다."
+    },
+    {
+      "id": "F12",
+      "text": "StateFlow는 상태를 보관하므로 항상 현재 값이 있고 초기값이 필수다."
+    },
+    {
+      "id": "F13",
+      "text": "SharedFlow는 이벤트를 방송하는 성격이며 값을 보관하지 않을 수 있고 초기값이 없다."
+    },
+    {
+      "id": "F14",
+      "text": "새 구독자는 StateFlow에서 최신 값 1개를 즉시 받는다."
+    },
+    {
+      "id": "F15",
+      "text": "새 구독자는 SharedFlow에서 `replay` 개수만큼 받으며, 기본값 0이면 받는 값이 없다."
+    },
+    {
+      "id": "F16",
+      "text": "StateFlow는 `equals`가 같은 값이면 방출을 생략하고, SharedFlow는 모든 값을 방출한다."
+    },
+    {
+      "id": "F17",
+      "text": "StateFlow는 최신 값만 유지해 중간 값을 건너뛰고, SharedFlow는 `extraBufferCapacity`·`onBufferOverflow`로 버퍼와 손실을 조절한다."
+    },
+    {
+      "id": "F18",
+      "text": "공식 문서는 StateFlow가 `MutableSharedFlow(replay = 1, onBufferOverflow = DROP_OLDEST)`에 `distinctUntilChanged`를 적용한 것과 같게 동작한다고 설명한다."
+    },
+    {
+      "id": "F19",
+      "text": "StateFlow는 화면 UI 상태, 로딩·에러 플래그, 목록처럼 \"지금 값\"이 중요한 데이터에 맞고, SharedFlow는 같은 이벤트를 여러 구독자에게 방송할 때 쓴다."
+    },
+    {
+      "id": "F20",
+      "text": "STOPPED 중에 StateFlow 값이 B→C→D로 3번 바뀌면, 다시 STARTED가 된 UI는 D만 받고 B·C는 보지 못한다."
+    },
+    {
+      "id": "F21",
+      "text": "결제 완료 알림, 화면 이동 지시, 누적 집계, 분석 로그처럼 값 하나하나가 사건이면 StateFlow의 중간 값 유실이 문제가 된다."
+    },
+    {
+      "id": "F22",
+      "text": "`map`에 타입을 명시하는 이유는 `catch`가 `Error`를 내보내려면 흐름의 타입이 `Success`가 아니라 `ProductUiState`여야 하기 때문이다."
+    },
+    {
+      "id": "F23",
+      "text": "`SharingStarted.Eagerly`는 즉시 시작하고 중단하지 않는다."
+    },
+    {
+      "id": "F24",
+      "text": "`SharingStarted.Lazily`는 첫 구독자가 생길 때 시작하고 중단하지 않는다."
+    },
+    {
+      "id": "F25",
+      "text": "`WhileSubscribed(5_000)`은 첫 구독자가 생길 때 시작하고 구독자가 0명이 된 뒤 5초 후 중단한다."
+    },
+    {
+      "id": "F26",
+      "text": "\"중단하지 않음\"은 `viewModelScope`가 취소될 때까지 계속 돈다는 뜻이다."
+    },
+    {
+      "id": "F27",
+      "text": "`WhileSubscribed(5_000)`은 화면 회전처럼 구독이 끊겼다가 곧바로 다시 붙으면 상위 스트림을 유지하고, 정말 백그라운드로 가면 멈추며, 5초는 공식 문서가 구성 변경 대비로 쓰는 값이다."
+    },
+    {
+      "id": "F28",
+      "text": "`repeatOnLifecycle(STARTED)`는 STARTED 이상이 될 때마다 블록을 새 코루틴으로 시작하고, STOPPED가 되면 취소한다."
+    },
+    {
+      "id": "F29",
+      "text": "`repeatOnLifecycle` 블록이 취소되면 상위 Flow 수집도 멈추므로 `WhileSubscribed`와 결합하면 데이터 소스까지 정리된다."
+    },
+    {
+      "id": "F30",
+      "text": "`repeatOnLifecycle`은 `suspend` 함수라 호출한 코루틴을 바로 반환하지 않는다."
+    },
+    {
+      "id": "F31",
+      "text": "`repeatOnLifecycle` 블록이 onStart마다 새로 시작되므로 재수집 때 StateFlow의 최신 값을 다시 받는다."
+    },
+    {
+      "id": "F32",
+      "text": "`collect`는 끝나지 않는 suspend 함수라 Flow가 여러 개면 각각 `launch`로 감싸야 하며, 순차로 쓰면 두 번째는 시작되지 않는다."
+    },
+    {
+      "id": "F33",
+      "text": "Flow가 하나면 `flowWithLifecycle(lifecycle, STARTED)`로 줄여 쓸 수 있고, 내부는 `repeatOnLifecycle`이다."
+    },
+    {
+      "id": "F34",
+      "text": "`launchWhenStarted`는 STARTED 미만에서 코루틴을 취소하지 않고 일시 중단만 한다."
+    },
+    {
+      "id": "F35",
+      "text": "공식 문서는 `launchWhenX` 안에서 Flow를 수집하지 말고 `repeatOnLifecycle`을 쓰라고 경고한다."
+    },
+    {
+      "id": "F36",
+      "text": "일시 중단은 상위 Flow를 계속 살려 두어 백그라운드에서 새 값을 만들고 자원을 낭비할 수 있다."
+    },
+    {
+      "id": "F37",
+      "text": "Fragment는 뷰보다 오래 살아서, 백스택으로 가면 `onDestroyView`로 뷰만 파괴되고 인스턴스는 남으며, 돌아오면 `onViewCreated`가 다시 불려 새 뷰가 만들어진다."
+    },
+    {
+      "id": "F38",
+      "text": "Fragment 기준(`lifecycleScope`, `this`)으로 수집하면 뷰 파괴 후에도 수집 ①이 죽은 뷰를 참조한 채 실행되어 뷰 트리 누수나 죽은 뷰 접근 크래시가 날 수 있다."
+    },
+    {
+      "id": "F39",
+      "text": "Fragment 기준 수집은 복귀 후 `onViewCreated`가 또 불려 수집 ②가 추가되고, ①·②가 동시에 수집해 렌더링이 2번 일어나거나 스낵바·이동 이벤트가 2번 처리될 수 있다."
+    },
+    {
+      "id": "F40",
+      "text": "Fragment 기준 lifecycle에서는 `repeatOnLifecycle`로 감싸도 ①의 블록이 다시 STARTED에서 되살아나 같은 중복이 생길 수 있다."
+    },
+    {
+      "id": "F41",
+      "text": "`viewLifecycleOwner`는 뷰가 파괴될 때 함께 끝나 ①의 코루틴이 정리되고, 복귀하면 새 `viewLifecycleOwner`에서 ②만 시작된다."
+    },
+    {
+      "id": "F42",
+      "text": "수집을 Fragment 수명에 두면 `onDestroyView`에서 해제된 binding을 읽다가 NPE가 날 수 있다."
+    },
+    {
+      "id": "F43",
+      "text": "`collectAsState()`는 컴포지션에 있는 동안 계속 수집한다."
+    },
+    {
+      "id": "F44",
+      "text": "`collectAsStateWithLifecycle()`(lifecycle-runtime-compose)은 내부적으로 `repeatOnLifecycle`을 사용해 기본값으로 STARTED가 되면 수집을 시작하고 STOPPED가 되면 멈추며, `minActiveState`로 상태를 바꿀 수 있다."
+    },
+    {
+      "id": "F45",
+      "text": "`collectAsState()`는 생명주기가 없는 멀티플랫폼 공통 코드에, `collectAsStateWithLifecycle()`은 안드로이드 앱의 기본 선택에, `repeatOnLifecycle + collect`는 View 시스템에 적합하다."
+    },
+    {
+      "id": "F46",
+      "text": "Compose에서 Flow로 이벤트를 받을 때는 `LaunchedEffect`의 키에 `lifecycle`을 넣으며, 키 없이 `Unit`을 쓰면 LifecycleOwner가 바뀌어도 수집이 재시작되지 않는다."
+    },
+    {
+      "id": "F47",
+      "text": "`LocalLifecycleOwner`는 lifecycle-runtime-compose 2.8.0부터 `androidx.lifecycle.compose` 패키지에 있다."
+    },
+    {
+      "id": "F48",
+      "text": "SharedFlow(replay=0)로 보낸 이벤트는 STOPPED 중에 구독자가 없어 버려져 복귀해도 받지 못하고, `replay`를 늘리면 재구독 때 중복 처리될 수 있다."
+    },
+    {
+      "id": "F49",
+      "text": "Channel은 버퍼가 있으면 STOPPED 중 이벤트를 보관했다가 복귀 시 전달하고, 버퍼 없는 RENDEZVOUS면 `send`가 수신자를 기다린다."
+    },
+    {
+      "id": "F50",
+      "text": "Channel은 수신이 취소되는 순간 꺼낸 값이 사라질 수 있고 여러 구독자에게 방송할 수 없다."
+    },
+    {
+      "id": "F51",
+      "text": "UI 상태로 보낸 이벤트는 STOPPED 중에도 상태에 남아 있지만, 소비했다고 알리는 코드가 필요하다."
+    },
+    {
+      "id": "F52",
+      "text": "이벤트 유실의 최악의 결과는 결제 완료 안내가 안 뜨거나 로그인 후 화면 이동이 일어나지 않는 것으로, 앱은 정상인데 사용자만 결과를 모르는 상태가 된다."
+    },
+    {
+      "id": "F53",
+      "text": "공식 문서는 생산자(ViewModel)가 소비자(UI)보다 오래 살 때 Channel 같은 방식은 전달과 처리를 보장하지 않는다고 지적한다."
+    },
+    {
+      "id": "F54",
+      "text": "구글은 ViewModel 이벤트를 항상 UI 상태 갱신으로 만들라고 권장한다."
+    },
+    {
+      "id": "F55",
+      "text": "이벤트를 UI 상태로 만들면 구성 변경 뒤에도 이벤트를 재현할 수 있고 UI 동작이 유실되지 않으며 단방향 데이터 흐름과 맞는다는 것이 공식 문서의 이점이다."
+    },
+    {
+      "id": "F56",
+      "text": "UI 상태 방식의 보장은 유실 방지이고 중복 방지가 아니다."
+    },
+    {
+      "id": "F57",
+      "text": "UI가 처리를 끝내면 ViewModel에 알려 상태를 비우며, 예를 들어 `onMessageShown()`에서 `userMessage = null`로 갱신한다."
+    },
+    {
+      "id": "F58",
+      "text": "스낵바 표시 도중 회전하면 `LaunchedEffect`가 소비 알림 전에 취소되어 같은 메시지가 다시 표시될 수 있다."
+    },
+    {
+      "id": "F59",
+      "text": "상태 기반 이벤트 방식은 이벤트마다 상태 필드와 소비 함수가 필요한 보일러플레이트가 생긴다."
+    },
+    {
+      "id": "F60",
+      "text": "프로세스 종료 뒤의 이벤트 재현은 선택 사항이며, `SavedStateHandle` 같은 saved state 모듈에 상태를 저장할 때만 가능하다."
+    },
+    {
+      "id": "F61",
+      "text": "`lifecycleScope.launch { x.collect {} }` 단독 사용은 `repeatOnLifecycle`로 감싸도록 고친다."
+    },
+    {
+      "id": "F62",
+      "text": "Fragment에서 `lifecycleScope`를 쓰고 있으면 `viewLifecycleOwner.lifecycleScope`로 고친다."
+    },
+    {
+      "id": "F63",
+      "text": "`onStart`·`onResume`에서 `repeatOnLifecycle`을 호출하면 호출이 겹쳐 중복 수집이 될 수 있으므로 `onCreate`·`onViewCreated`처럼 한 번만 불리는 곳에서 호출한다."
+    },
+    {
+      "id": "F64",
+      "text": "Compose의 `collectAsState()`는 `collectAsStateWithLifecycle()`로, `stateIn(Eagerly)` 남용은 `WhileSubscribed(5_000)`로 고친다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "note_sha": "8f56ff4c40b70dd6"
+}

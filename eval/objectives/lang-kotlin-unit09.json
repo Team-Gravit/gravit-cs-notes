@@ -1,0 +1,469 @@
+{
+  "note": "lang-kotlin/unit09",
+  "unit_id": 204,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Kotlin 선언(최상위 함수, 프로퍼티, const val, object, companion object, 기본 인자)이 자바에서 어떤 형태와 호출 코드로 보이는지 예측할 수 있다.",
+      "concepts": [
+        "자바 상호운용",
+        "JVM 변환 규칙"
+      ],
+      "facts": [
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F16",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "자바에서 Kotlin API를 호출할 때 생기는 불편이나 컴파일 에러에 맞는 @Jvm*·@Throws 어노테이션을 비교해 고를 수 있다.",
+      "concepts": [
+        "@Jvm 어노테이션",
+        "@Throws"
+      ],
+      "facts": [
+        "F5",
+        "F7",
+        "F9",
+        "F10",
+        "F11",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F3",
+        "F57",
+        "F58"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "@JvmOverloads가 붙은 함수가 자바에 만드는 오버로드 목록을 계산할 수 있다.",
+      "concepts": [
+        "@JvmOverloads"
+      ],
+      "facts": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "Kotlin의 기본값(final 클래스, 무인자 생성자 없음)이 Spring·JPA·Jackson과 충돌하는 이유와 all-open, no-arg, jackson-module-kotlin이 이를 해결하는 방식을 설명할 수 있다.",
+      "concepts": [
+        "all-open·no-arg 플러그인",
+        "jackson-module-kotlin"
+      ],
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "프레임워크가 읽는 위치(생성자 파라미터, 필드, getter, setter)에 맞는 어노테이션 사용 지점 대상을 판단할 수 있다.",
+      "concepts": [
+        "어노테이션 use-site target"
+      ],
+      "facts": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "인터페이스 종류(자바 SAM, fun interface, Kotlin 일반 인터페이스, 함수 타입)와 호출 언어에 따라 람다 전달이 가능한지 판단할 수 있다.",
+      "concepts": [
+        "SAM 변환",
+        "fun interface"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "상황(Kotlin 내부 사용, 자바 호출자 다수, 전용 멤버 필요, 추상 메서드 개수)에 따라 함수 타입과 fun interface 중 알맞은 것을 비교해 고를 수 있다.",
+      "concepts": [
+        "fun interface",
+        "함수 타입"
+      ],
+      "facts": [
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F42",
+        "F47"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "자바 코드의 널 어노테이션 종류와 설정(JSpecify, JSR-305, -Xjsr305)에 따라 Kotlin이 해당 타입을 어떻게 처리하는지 예측할 수 있다.",
+      "concepts": [
+        "널 어노테이션",
+        "플랫폼 타입"
+      ],
+      "facts": [
+        "F4",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "자바 API(getter/setter, void·정적 멤버, 배열·가변 인자, 검사 예외)를 Kotlin에서 호출할 때의 형태와 호출 코드를 예측할 수 있다.",
+      "concepts": [
+        "자바 상호운용"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Kotlin은 JVM 바이트코드로 컴파일되어 자바 코드와 양방향으로 호출할 수 있다."
+    },
+    {
+      "id": "F2",
+      "text": "자바의 getName()/setName() 쌍은 Kotlin에서 name 프로퍼티로 보이고, boolean isActive()는 isActive 그대로 보인다."
+    },
+    {
+      "id": "F3",
+      "text": "자바의 throws IOException은 Kotlin에서 try/catch를 강제하지 않는다. Kotlin에는 검사 예외가 없다."
+    },
+    {
+      "id": "F4",
+      "text": "자바에서 널 어노테이션이 없는 타입은 Kotlin에서 플랫폼 타입 T!로 보인다."
+    },
+    {
+      "id": "F5",
+      "text": "Kotlin 최상위 함수(Utils.kt)는 자바에서 파일명+Kt 클래스의 static 메서드(UtilsKt.fn())로 보이며, @file:JvmName(\"Utils\")로 클래스 이름을 바꾼다."
+    },
+    {
+      "id": "F6",
+      "text": "JVM에서 함수는 반드시 클래스 안에 있어야 하므로 Kotlin 파일 하나가 `파일명Kt` 클래스가 된다."
+    },
+    {
+      "id": "F7",
+      "text": "Kotlin의 val/var는 자바에서 getX()/setX()로 보이며, @JvmField를 붙이면 필드가 직접 노출된다."
+    },
+    {
+      "id": "F8",
+      "text": "const val은 컴파일 시점 상수라 static 필드로 나가므로 Obj.CONST(최상위는 파일명Kt.CONST)로 읽고 어노테이션이 필요 없다."
+    },
+    {
+      "id": "F9",
+      "text": "object Foo의 함수 bar()는 자바에서 Foo.INSTANCE.bar()로 호출하며, @JvmStatic으로 static 호출을 만들 수 있다."
+    },
+    {
+      "id": "F10",
+      "text": "companion object의 함수 bar()는 자바에서 Foo.Companion.bar()로 호출하며, @JvmStatic으로 보완한다."
+    },
+    {
+      "id": "F11",
+      "text": "기본 인자가 있는 Kotlin 함수는 자바에서 전체 인자를 받는 메서드 하나뿐이며, @JvmOverloads로 보완한다."
+    },
+    {
+      "id": "F12",
+      "text": "JVM 메서드 시그니처에는 기본값이 없다."
+    },
+    {
+      "id": "F13",
+      "text": "@JvmOverloads는 기본값이 있는 파라미터마다, 그 파라미터와 오른쪽 파라미터를 모두 뺀 오버로드를 만든다."
+    },
+    {
+      "id": "F14",
+      "text": "Kotlin 함수에는 throws 선언이 없어서 @Throws가 없으면 자바에서 IOException을 잡는 catch 코드가 컴파일 에러다. 해결책은 @Throws(IOException::class)다."
+    },
+    {
+      "id": "F15",
+      "text": "타입 소거 후 JVM 시그니처가 같은 오버로드는 컴파일 에러이며, @JvmName(\"fnForInts\")로 이름을 바꿔 해결한다."
+    },
+    {
+      "id": "F16",
+      "text": "@JvmStatic이 없는 companion 함수 zero()는 자바에서 Money.zero()가 컴파일 에러이고 Money.Companion.zero()로 호출해야 한다."
+    },
+    {
+      "id": "F17",
+      "text": "@JvmStatic을 붙인 companion 함수는 바깥 클래스에 진짜 static 메서드가 추가로 생기고, Companion의 인스턴스 메서드도 남아 호출할 수 있다."
+    },
+    {
+      "id": "F18",
+      "text": "companion object 멤버는 자바 static과 같지 않고 Money.Companion 객체의 인스턴스 메서드다."
+    },
+    {
+      "id": "F19",
+      "text": "Spring·JPA·Jackson은 리플렉션과 런타임 프록시로 동작한다."
+    },
+    {
+      "id": "F20",
+      "text": "Kotlin의 클래스·멤버는 기본이 final이라 프록시용 하위 클래스를 만들 수 없고(트랜잭션·AOP, 지연 로딩), 해결책은 all-open이다."
+    },
+    {
+      "id": "F21",
+      "text": "all-open은 등록한 어노테이션이 붙은 클래스의 클래스·멤버를 컴파일할 때 open으로 바꾸는 컴파일러 플러그인이다."
+    },
+    {
+      "id": "F22",
+      "text": "kotlin-spring 플러그인이 Spring 어노테이션에 all-open을 적용한다."
+    },
+    {
+      "id": "F23",
+      "text": "JPA는 리플렉션으로 빈 객체를 만든 뒤 필드를 채우는데 Kotlin 클래스에는 인자 없는 생성자가 기본으로 없어서 no-arg가 필요하다."
+    },
+    {
+      "id": "F24",
+      "text": "no-arg는 등록한 어노테이션이 붙은 클래스에 자바와 리플렉션만 호출할 수 있는 무인자 생성자를 만들어 주는 플러그인이다."
+    },
+    {
+      "id": "F25",
+      "text": "kotlin-jpa 플러그인이 @Entity 등에 no-arg를 적용한다."
+    },
+    {
+      "id": "F26",
+      "text": "Jackson은 기본 생성자가 없으면 역직렬화하지 못한다."
+    },
+    {
+      "id": "F27",
+      "text": "jackson-module-kotlin은 생성자가 하나인 클래스에서 생성자 파라미터 이름으로 JSON 필드를 매핑해 기본 생성자 없이 역직렬화한다."
+    },
+    {
+      "id": "F28",
+      "text": "jackson-module-kotlin은 ObjectMapper().registerKotlinModule()로 등록한다."
+    },
+    {
+      "id": "F29",
+      "text": "JPA 엔티티는 식별자 기준 동일성을 쓰는데 data class는 모든 생성자 프로퍼티로 equals·hashCode·toString을 만들어 지연 로딩이나 무한 재귀를 일으킬 수 있으므로 엔티티를 data class로 만들지 않는다."
+    },
+    {
+      "id": "F30",
+      "text": "Kotlin 프로퍼티 하나는 생성자 파라미터 + 필드 + getter(+setter)로 컴파일된다."
+    },
+    {
+      "id": "F31",
+      "text": "어노테이션 대상을 쓰지 않으면 @Target에 맞는 대상 중 param → property → field 순서로 하나 이상 고르고, 셋 다 안 맞으면 오류다."
+    },
+    {
+      "id": "F32",
+      "text": "프레임워크가 getter를 읽는데 어노테이션이 getter에 붙지 않으면 '붙였는데 동작하지 않는' 현상이 생기며, 이때 대상을 직접 쓴다."
+    },
+    {
+      "id": "F33",
+      "text": "@param:은 생성자 파라미터에 붙으며 생성자 바인딩(Jackson 생성자, 생성자 주입)에 쓴다."
+    },
+    {
+      "id": "F34",
+      "text": "@field:는 백킹 필드에 붙으며 필드를 읽는 프레임워크(JPA 필드 접근 등)에 쓴다."
+    },
+    {
+      "id": "F35",
+      "text": "@get:은 getter 메서드에 붙으며 getter를 읽는 프레임워크(직렬화, 검증 등)에 쓴다."
+    },
+    {
+      "id": "F36",
+      "text": "@set:은 setter 메서드에 붙으며 setter를 읽는 프레임워크에 쓴다."
+    },
+    {
+      "id": "F37",
+      "text": "SAM(Single Abstract Method) 인터페이스는 추상 메서드가 하나뿐인 인터페이스이며, 람다를 넘기면 컴파일러가 구현 객체로 바꿔 준다."
+    },
+    {
+      "id": "F38",
+      "text": "자바 SAM 인터페이스 자리에는 Kotlin에서 람다를 자동 변환해 넘길 수 있고, 변수에 담을 때는 SAM 생성자 Runnable { }로 타입을 밝힌다."
+    },
+    {
+      "id": "F39",
+      "text": "Kotlin 1.4부터 fun을 붙인 Kotlin 인터페이스만 SAM 변환 대상이다."
+    },
+    {
+      "id": "F40",
+      "text": "Kotlin 일반 인터페이스는 추상 메서드가 하나여도 Kotlin에서 람다로 전달할 수 없고 object 표현식이 필요하다."
+    },
+    {
+      "id": "F41",
+      "text": "Kotlin 일반 인터페이스도 자바에서는 추상 메서드가 하나면 람다로 전달할 수 있다."
+    },
+    {
+      "id": "F42",
+      "text": "Kotlin 함수 타입 (Int) -> String은 자바에서 Function1<Integer, String>으로 보이고, Unit을 반환하는 람다는 return Unit.INSTANCE;를 써야 한다."
+    },
+    {
+      "id": "F43",
+      "text": "Kotlin 코드끼리 함수 하나를 넘길 때는 새 타입이 필요 없고 가장 가벼운 함수 타입 (A) -> B를 고른다."
+    },
+    {
+      "id": "F44",
+      "text": "이름 있는 계약, 전용 확장 함수, 기본 구현 멤버가 필요하면 새 타입인 fun interface를 고른다."
+    },
+    {
+      "id": "F45",
+      "text": "자바 호출자가 많으면 fun interface 또는 java.util.function을 써서 Function1과 Unit.INSTANCE를 피한다."
+    },
+    {
+      "id": "F46",
+      "text": "fun interface는 추상 멤버가 정확히 하나여야 하며, 추상 메서드가 둘 이상이면 일반 인터페이스를 쓴다."
+    },
+    {
+      "id": "F47",
+      "text": "같은 모양의 람다를 두 번 쓰면 서로 다른 객체이므로, 해제가 필요한 리스너는 변수에 담아 같은 인스턴스로 등록·해제한다."
+    },
+    {
+      "id": "F48",
+      "text": "자바 코드에 인식되는 널 어노테이션이 있으면 Kotlin은 플랫폼 타입 대신 일반 널 가능·널 불가 타입으로 읽어 컴파일 시점 검사를 적용한다."
+    },
+    {
+      "id": "F49",
+      "text": "JSpecify의 @NullMarked 범위는 널 불가가 기본이며, 위반은 기본이 오류(strict)다."
+    },
+    {
+      "id": "F50",
+      "text": "JSpecify를 strict로 처리하는 것은 Kotlin 2.1부터다."
+    },
+    {
+      "id": "F51",
+      "text": "JSR-305(javax.annotation) 어노테이션 위반은 기본이 경고(-Xjsr305=warn)다."
+    },
+    {
+      "id": "F52",
+      "text": "-Xjsr305=strict로 JSR-305 위반을 오류로 승격할 수 있으며, 공식 문서는 이를 실험적 기능으로 분류한다."
+    },
+    {
+      "id": "F53",
+      "text": "Kotlin은 널 불가 파라미터를 받는 공개 함수에 런타임 null 검사를 넣어, 자바가 null을 넘기면 즉시 NullPointerException이 난다."
+    },
+    {
+      "id": "F54",
+      "text": "Spring Framework는 5에서 JSR-305 메타 어노테이션 기반의 자체 널 어노테이션(org.springframework.lang)을 도입했고, 7에서 이를 deprecated 처리하고 JSpecify로 이전했다."
+    },
+    {
+      "id": "F55",
+      "text": "Spring 7 이전의 JSR-305 기반 어노테이션을 Kotlin에서 오류로 받으려면 -Xjsr305=strict가 필요하다."
+    },
+    {
+      "id": "F56",
+      "text": "자바 라이브러리의 반환값이 T!로 보이면 널 어노테이션이 인식되지 않은 것이다."
+    },
+    {
+      "id": "F57",
+      "text": "Kotlin의 List<out T>는 자바에서 파라미터 위치에서 List<? extends T>로 변환되고, 반환 타입은 와일드카드 없이 내보낸다."
+    },
+    {
+      "id": "F58",
+      "text": "@JvmSuppressWildcards로 와일드카드를 제거하고, @JvmWildcard로 와일드카드를 강제한다."
+    },
+    {
+      "id": "F59",
+      "text": "suspend fun은 자바에서 마지막 파라미터로 Continuation이 추가된 메서드로 보인다 (suspend fun load(): User는 Object load(Continuation<? super User> c))."
+    },
+    {
+      "id": "F60",
+      "text": "자바 협업 라이브러리는 suspend 함수를 Kotlin 전용으로 두고 자바에는 CompletableFuture나 블로킹 래퍼 같은 언어별 진입점을 따로 제공하는 것이 관례다."
+    },
+    {
+      "id": "F61",
+      "text": "runBlocking으로 만든 블로킹 래퍼는 호출 스레드를 점유하므로 요청 스레드에서는 지양한다."
+    },
+    {
+      "id": "F62",
+      "text": "자바의 int[]는 Kotlin에서 IntArray로 보인다."
+    },
+    {
+      "id": "F63",
+      "text": "자바의 Integer[]는 Kotlin에서 Array<Int>로 보인다."
+    },
+    {
+      "id": "F64",
+      "text": "Kotlin에서 가변 인자에 배열을 넘길 때는 스프레드 연산자 *를 사용한다."
+    },
+    {
+      "id": "F65",
+      "text": "자바의 void 메서드는 Kotlin에서 Unit을 반환하는 것으로 보인다."
+    },
+    {
+      "id": "F66",
+      "text": "자바의 정적 멤버는 Kotlin에서 ClassName.member 형태로 접근한다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [
+      "F62",
+      "F63",
+      "F64",
+      "F65",
+      "F66"
+    ],
+    "decisions": [
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "노트 1절의 자바→Kotlin 호출 규칙은 '양방향 호출'이라는 유닛 본론의 한 축인데 Kotlin→자바 방향인 O1로는 다뤄지지 않으므로 별도 목표를 더합니다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": false,
+        "reason": "7절의 와일드카드 변환은 유닛이 핵심으로 요약한 널 정보·호출 편의·람다 호환에 들지 않는 제네릭 세부 규칙이라 심화로 보며, O1의 선언 형태 예측 범위를 넓히지 않습니다."
+      }
+    ]
+  },
+  "note_sha": "11f6ddbbb63147da"
+}

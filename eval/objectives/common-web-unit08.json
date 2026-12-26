@@ -1,0 +1,447 @@
+{
+  "note": "common-web/unit08",
+  "unit_id": 89,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "XSS와 CSRF를 악용하는 대상과 공격자가 할 수 있는 일을 기준으로 구분할 수 있다.",
+      "concepts": [
+        "XSS",
+        "CSRF"
+      ],
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "XSS가 뚫리면 CSRF 방어가 무력화되는 이유를 설명할 수 있다.",
+      "concepts": [
+        "XSS",
+        "CSRF 방어"
+      ],
+      "facts": [
+        "F8",
+        "F9",
+        "F5",
+        "F41",
+        "F10",
+        "F1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "사례가 저장형, 반사형, DOM 기반 중 어느 XSS 유형인지 구분할 수 있다.",
+      "concepts": [
+        "XSS 유형"
+      ],
+      "facts": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "사용자 입력을 DOM에 넣는 코드에서 XSS 취약점을 찾아 안전한 대안(textContent, 정제, 스킴 검사)을 고를 수 있다.",
+      "concepts": [
+        "XSS",
+        "출력 이스케이프"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F19",
+        "F20",
+        "F23",
+        "F24",
+        "F18",
+        "F22"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "CSP의 스크립트 허용 설정(nonce, 'unsafe-inline')을 보고 주입된 스크립트가 차단되는지 판단할 수 있다.",
+      "concepts": [
+        "CSP",
+        "nonce"
+      ],
+      "facts": [
+        "F25",
+        "F26",
+        "F28",
+        "F29",
+        "F35"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "CSRF 방어 기법(SameSite, Double Submit, Origin 검증)이 서브도메인 같은 상황에서 뚫리거나 막히는지 판단할 수 있다.",
+      "concepts": [
+        "CSRF 방어",
+        "SameSite"
+      ],
+      "facts": [
+        "F39",
+        "F40",
+        "F42",
+        "F43",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F44"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "LocalStorage, HttpOnly 쿠키, 메모리 저장 방식을 XSS 노출과 CSRF 자동 첨부 기준으로 비교할 수 있다.",
+      "concepts": [
+        "토큰 저장 위치",
+        "HttpOnly"
+      ],
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F21",
+        "F4",
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "프론트와 API의 사이트 관계와 클라이언트 종류에 따라 적절한 토큰 저장 방식을 골라 판단할 수 있다.",
+      "concepts": [
+        "토큰 저장 위치",
+        "인증 토큰"
+      ],
+      "facts": [
+        "F58",
+        "F59",
+        "F60",
+        "F54",
+        "F55",
+        "F57",
+        "F61",
+        "F62"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "공격 상황이나 증상에 맞춰 그 피해를 막는 방어 수단(CSP, HttpOnly, SameSite, CSRF 토큰)을 고를 수 있다.",
+      "concepts": [
+        "XSS",
+        "CSRF 방어"
+      ],
+      "facts": [
+        "F17",
+        "F21",
+        "F26",
+        "F39",
+        "F41",
+        "F49",
+        "F51"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "XSS는 공격자의 코드가 피해 사이트 안에서 실행되는 공격이다."
+    },
+    {
+      "id": "F2",
+      "text": "CSRF는 공격자가 바깥에서 피해자의 브라우저가 요청을 보내게 만드는 공격이다."
+    },
+    {
+      "id": "F3",
+      "text": "XSS는 사용자 입력을 그대로 코드로 해석하는 것을 악용한다."
+    },
+    {
+      "id": "F4",
+      "text": "CSRF는 브라우저가 쿠키를 자동 첨부하는 것을 악용한다."
+    },
+    {
+      "id": "F5",
+      "text": "XSS로는 토큰·화면 데이터를 읽을 수 있고 피해자 권한으로 모든 요청을 보낼 수 있다."
+    },
+    {
+      "id": "F6",
+      "text": "CSRF로는 피해자 권한으로 쓰기(송금·비밀번호 변경)만 할 수 있고 응답은 읽지 못한다."
+    },
+    {
+      "id": "F7",
+      "text": "CSRF가 성립하려면 로그인 상태이고 쿠키처럼 자동 첨부되는 인증을 써야 한다."
+    },
+    {
+      "id": "F8",
+      "text": "XSS가 뚫리면 CSRF 방어가 모두 무력화된다. 주입된 스크립트는 같은 출처에서 돌기 때문에 CSRF 토큰을 읽을 수 있다."
+    },
+    {
+      "id": "F9",
+      "text": "XSS로 주입된 스크립트가 보낸 요청은 SameSite와 Origin 검사도 통과한다."
+    },
+    {
+      "id": "F10",
+      "text": "XSS 방어가 CSRF 방어보다 먼저다."
+    },
+    {
+      "id": "F11",
+      "text": "저장형 XSS는 스크립트가 DB에 저장된 뒤 다른 사용자에게 출력되는 유형이다(예: 댓글에 <script> 삽입)."
+    },
+    {
+      "id": "F12",
+      "text": "반사형 XSS는 요청 파라미터가 응답에 그대로 반영되는 유형이다(예: ?q=<script>… 링크를 피해자가 클릭)."
+    },
+    {
+      "id": "F13",
+      "text": "DOM 기반 XSS는 서버와 무관하게 클라이언트 JS가 DOM에 삽입하는 유형이다(예: location.hash 값을 innerHTML에 넣음)."
+    },
+    {
+      "id": "F14",
+      "text": "사용자 입력을 innerHTML에 넣으면 onerror 핸들러가 달린 이미지 태그로 document.cookie가 외부로 전송될 수 있다(HttpOnly 쿠키는 제외)."
+    },
+    {
+      "id": "F15",
+      "text": "textContent로 삽입하면 태그가 글자 그대로 보인다."
+    },
+    {
+      "id": "F16",
+      "text": "HTML이 꼭 필요하면 DOMPurify 같은 정제(sanitize) 라이브러리를 거쳐 innerHTML에 넣는다."
+    },
+    {
+      "id": "F17",
+      "text": "XSS 방어는 스크립트로 해석되지 않게 하기와 뚫려도 피해 줄이기의 두 겹이다."
+    },
+    {
+      "id": "F18",
+      "text": "출력 시점에 넣는 위치(문맥)에 맞는 규칙으로 이스케이프한다."
+    },
+    {
+      "id": "F19",
+      "text": "innerHTML, outerHTML, document.write, eval, new Function, setTimeout('문자열')은 피해야 할 위험한 API다."
+    },
+    {
+      "id": "F20",
+      "text": "dangerouslySetInnerHTML과 v-html은 정제한 HTML에만 사용한다."
+    },
+    {
+      "id": "F21",
+      "text": "HttpOnly 쿠키는 세션 쿠키 탈취를 막지만, 그 세션으로 요청을 보내는 것은 막지 못한다."
+    },
+    {
+      "id": "F22",
+      "text": "이스케이프를 저장 시점이 아니라 출력 시점에 하는 이유는 HTML 본문·속성·URL·JS 문자열 중 어디에 들어가느냐에 따라 위험한 문자가 다르고, 저장 시점에는 어디에 쓰일지 알 수 없기 때문이다."
+    },
+    {
+      "id": "F23",
+      "text": "대부분의 뷰 라이브러리는 텍스트 바인딩을 자동으로 이스케이프한다."
+    },
+    {
+      "id": "F24",
+      "text": "<a href={userUrl}>은 HTML 이스케이프를 해도 javascript:alert(1)이 바뀌지 않아 클릭하면 실행될 수 있으므로, 스킴이 http·https인지 허용 목록으로 검사한다."
+    },
+    {
+      "id": "F25",
+      "text": "CSP는 이 페이지에서 어떤 스크립트·스타일·이미지를 실행·로드할 수 있는지 서버가 응답 헤더로 선언하는 정책이다."
+    },
+    {
+      "id": "F26",
+      "text": "XSS로 스크립트가 주입돼도 CSP 정책에 맞지 않으면 브라우저가 실행하지 않는다."
+    },
+    {
+      "id": "F27",
+      "text": "default-src는 따로 지정하지 않은 리소스 유형의 기본 허용 출처다."
+    },
+    {
+      "id": "F28",
+      "text": "nonce는 서버가 응답마다 새로 만드는 난수이며, 고정값이면 공격자가 알아내 붙일 수 있다."
+    },
+    {
+      "id": "F29",
+      "text": "헤더와 nonce가 같은 인라인 스크립트만 실행된다."
+    },
+    {
+      "id": "F30",
+      "text": "'strict-dynamic'은 nonce로 허용한 스크립트가 동적으로 추가한 스크립트도 신뢰한다."
+    },
+    {
+      "id": "F31",
+      "text": "'strict-dynamic'을 쓰면 'self'나 도메인 허용 목록은 무시된다."
+    },
+    {
+      "id": "F32",
+      "text": "object-src 'none'은 플러그인(<object>, <embed>)을 차단한다."
+    },
+    {
+      "id": "F33",
+      "text": "base-uri 'none'은 <base> 태그로 상대 URL의 기준을 바꾸는 공격을 차단한다."
+    },
+    {
+      "id": "F34",
+      "text": "report-to는 CSP 위반 내역을 보낼 곳을 지정한다."
+    },
+    {
+      "id": "F35",
+      "text": "'unsafe-inline'으로 인라인을 전부 허용하면 브라우저가 개발자의 코드와 주입된 코드를 구분할 수 없어 위험하다."
+    },
+    {
+      "id": "F36",
+      "text": "Content-Security-Policy-Report-Only 헤더는 차단 없이 위반 보고만 수집하므로, 정책을 다듬은 뒤 강제 모드로 전환한다."
+    },
+    {
+      "id": "F37",
+      "text": "CSP를 처음 켜면 기존 인라인 스크립트, onclick 속성, 서드파티 위젯이 한꺼번에 차단될 수 있다."
+    },
+    {
+      "id": "F38",
+      "text": "폼 제출은 CORS 프리플라이트 대상이 아니어서, 공격자가 응답은 못 읽어도 요청은 서버에 도착해 실행된다."
+    },
+    {
+      "id": "F39",
+      "text": "SameSite 쿠키는 크로스 사이트 요청에 쿠키를 붙이지 않지만(Lax 이상), Lax는 링크 클릭 같은 GET 페이지 이동에는 쿠키를 붙인다."
+    },
+    {
+      "id": "F40",
+      "text": "SameSite의 한계는 같은 사이트의 서브도메인에서 온 요청과 SameSite 미지원 구형 브라우저다."
+    },
+    {
+      "id": "F41",
+      "text": "CSRF 토큰(Synchronizer)은 서버가 페이지에 심은 난수를 요청 때 검증하며, 공격자는 그 값을 읽지 못한다."
+    },
+    {
+      "id": "F42",
+      "text": "Double Submit Cookie는 쿠키의 토큰과 헤더·본문의 토큰이 같은지 확인하며, 서브도메인이 쿠키를 심으면 우회된다."
+    },
+    {
+      "id": "F43",
+      "text": "Origin/Referer 검증은 요청을 보낸 출처가 허용 목록인지 확인하며, Referer는 누락될 수 있어 Origin을 우선한다."
+    },
+    {
+      "id": "F44",
+      "text": "커스텀 헤더 요구는 폼이 헤더를 못 붙이고 다른 출처의 JS가 붙이면 프리플라이트에서 걸러지는 점을 이용하지만, CORS가 공격자 출처를 허용하면 무의미하다."
+    },
+    {
+      "id": "F45",
+      "text": "상태 변경에 GET을 쓰지 않으면 링크·이미지 태그만으로 부작용이 생기지 않지만, POST 위조는 막지 못한다."
+    },
+    {
+      "id": "F46",
+      "text": "blog.example.com과 app.example.com은 같은 사이트라서, 블로그 서브도메인에 XSS가 있으면 거기서 보낸 요청에는 Strict 쿠키도 실린다. 반면 Origin 값은 서로 달라 Origin 검증으로 걸러진다."
+    },
+    {
+      "id": "F47",
+      "text": "Double Submit은 서버가 두 값이 같은지만 보고 누가 만든 값인지 모르므로, 서브도메인을 장악한 공격자가 자기가 정한 토큰을 Domain=example.com 쿠키로 심고 같은 값을 요청에 담으면 통과한다. 토큰을 세션 ID와 묶어 서버 비밀키로 서명(HMAC)하는 방식으로 막는다."
+    },
+    {
+      "id": "F48",
+      "text": "Origin 검증 코드는 Origin이 없으면 Referer에서 출처를 구하고, 둘 다 없으면 요청을 거부한다."
+    },
+    {
+      "id": "F49",
+      "text": "SameSite만으로는 충분하지 않아 SameSite=Lax + Origin 검증을 기본으로 하고, 결제처럼 민감한 동작에는 CSRF 토큰을 더한다."
+    },
+    {
+      "id": "F50",
+      "text": "LocalStorage는 XSS로 읽을 수 있고, 자동 첨부가 없어 CSRF에는 안전하다."
+    },
+    {
+      "id": "F51",
+      "text": "HttpOnly 쿠키는 XSS로 읽을 수 없지만, 자동 첨부되므로 SameSite 등으로 CSRF를 방어해야 한다."
+    },
+    {
+      "id": "F52",
+      "text": "메모리(JS 변수)는 실행 중에는 XSS로 읽을 수 있고, 새로고침하면 사라지며, 자동 첨부는 없다."
+    },
+    {
+      "id": "F53",
+      "text": "LocalStorage가 특히 위험한 것은 <script>로 불러온 서드파티 코드도 내 페이지의 권한으로 실행되어, 그 업체나 CDN이 한 번만 침해돼도 토큰을 읽어 갈 수 있기 때문이다."
+    },
+    {
+      "id": "F54",
+      "text": "HttpOnly + Secure + SameSite 쿠키가 기본 권장 구성이며 서버 세션·JWT 모두 가능하다."
+    },
+    {
+      "id": "F55",
+      "text": "액세스 토큰은 메모리, 리프레시 토큰은 HttpOnly 쿠키에 두면 XSS로 직접 읽히는 것은 액세스 토큰뿐이다."
+    },
+    {
+      "id": "F56",
+      "text": "이 구성에서도 페이지가 열려 있는 동안 주입된 스크립트가 재발급 요청을 직접 보내 새 액세스 토큰을 계속 받을 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "이 구성에서 CSRF는 쿠키로 인증하는 재발급 엔드포인트만 방어하면 된다."
+    },
+    {
+      "id": "F58",
+      "text": "프론트와 API가 같은 사이트(서브도메인 포함)이면 HttpOnly; Secure; SameSite=Lax 쿠키 + Origin 검증을 쓴다."
+    },
+    {
+      "id": "F59",
+      "text": "사이트가 다른 API를 호출하면 쿠키에 SameSite=None; Secure와 CORS credentials 설정이 필요하고 CSRF 방어를 서버에서 해야 하며, 서드파티 쿠키를 차단하는 브라우저(Safari, Firefox)가 있으므로 가능하면 리버스 프록시로 같은 출처에 둔다."
+    },
+    {
+      "id": "F60",
+      "text": "모바일 앱·서드파티 클라이언트와 API를 공유하면 헤더 기반 토큰이 필요하며, 웹에서는 LocalStorage 대신 메모리에 둔다."
+    },
+    {
+      "id": "F61",
+      "text": "탈취된 토큰은 만료될 때까지 쓸 수 있으므로 액세스 토큰 수명은 짧게 둔다."
+    },
+    {
+      "id": "F62",
+      "text": "JWT는 토큰의 형식일 뿐 저장 위치와 무관하며, HttpOnly 쿠키에 담아 보내도 서버가 서명을 검증하면 되므로 무상태(stateless) 이점은 그대로다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O5"
+    ],
+    "added": [
+      "O9"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "two_actions",
+        "objective": "O5",
+        "accept": true,
+        "reason": "nonce와 'unsafe-inline'은 모두 CSP 설정이 주입 스크립트를 막는지를 가르는 조건이라, 사실 한두 줄짜리 목표 둘로 쪼개지 않고 O5를 '차단 여부 판단'이라는 한 행동으로 고쳤다."
+      },
+      {
+        "kind": "too_narrow",
+        "objective": "O5",
+        "accept": false,
+        "reason": "Report-Only를 통한 단계적 도입은 CSP 운영 팁에 가까운 심화 내용이므로 목표를 넓히지 않고 O5에서 F36·F37 연결을 뺐다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "각 방어 수단이 어떤 위협을 막고 무엇은 못 막는지 가려 고르는 것은 노트의 핵심이며, 저장 위치 비교(O7)나 CSRF 우회 판단(O6)만으로는 다 다뤄지지 않는다."
+      }
+    ]
+  },
+  "note_sha": "9098bcbaa90f54b6"
+}

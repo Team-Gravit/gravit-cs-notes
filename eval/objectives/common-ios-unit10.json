@@ -1,0 +1,514 @@
+{
+  "note": "common-ios/unit10",
+  "unit_id": 111,
+  "base_commit": "00d91dc16319cbcfa0c1c50d08651351ce77ebfd",
+  "model": "sonnet",
+  "created": "2026-12-21",
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "권한 상태(notDetermined·denied·restricted)에 따라 권한 요청의 결과와 가능한 안내 방법을 판단할 수 있다",
+      "concepts": [
+        "권한 요청 동작",
+        "권한 상태"
+      ],
+      "facts": [
+        "F2",
+        "F3",
+        "F4",
+        "F6",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "권한 요청 시점을 맥락 기반(Just-in-Time)과 사전 설명 화면 기준으로 판단할 수 있다",
+      "concepts": [
+        "권한 요청 시점",
+        "Pre-permission"
+      ],
+      "facts": [
+        "F18",
+        "F26",
+        "F27",
+        "F28",
+        "F30",
+        "F31",
+        "F13"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "권한 상태를 시작 시 한 번만 읽지 않고 기능 진입·포그라운드 복귀 때 다시 확인해야 하는 이유를 설명할 수 있다",
+      "concepts": [
+        "권한 상태 변화"
+      ],
+      "facts": [
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F32"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "권한이 거부된 상황에서 기능을 줄여 남기는 대안 흐름을 고를 수 있다",
+      "concepts": [
+        "최소 권한",
+        "권한 거부 대응"
+      ],
+      "facts": [
+        "F29",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F19",
+        "F25",
+        "F15"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "위치 권한의 단계(사용 중·항상·임시 항상 허용)별 동작을 구분할 수 있다",
+      "concepts": [
+        "위치 권한"
+      ],
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "사진 접근 상태(limited 포함)에 따라 앱이 처리해야 할 동작을 판단할 수 있다",
+      "concepts": [
+        "사진 제한 접근",
+        "PHPicker"
+      ],
+      "facts": [
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F19"
+      ]
+    },
+    {
+      "id": "O7",
+      "text": "토큰·개인정보 같은 민감 정보를 저장할 위치를 선택하고 그 이유를 설명할 수 있다",
+      "concepts": [
+        "민감 정보 저장",
+        "Keychain"
+      ],
+      "facts": [
+        "F20",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F64"
+      ]
+    },
+    {
+      "id": "O8",
+      "text": "ATT와 프라이버시 매니페스트 등 정책 요건이 적용되는 상황을 판단할 수 있다",
+      "concepts": [
+        "ATT",
+        "프라이버시 매니페스트"
+      ],
+      "facts": [
+        "F12",
+        "F65",
+        "F66",
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F72",
+        "F73",
+        "F74"
+      ]
+    },
+    {
+      "id": "O9",
+      "text": "사용 목적 설명 키가 빠진 상태에서 권한을 요청할 때의 결과를 예측할 수 있다",
+      "concepts": [
+        "사용 목적 설명 키"
+      ],
+      "facts": [
+        "F5",
+        "F11"
+      ]
+    },
+    {
+      "id": "O10",
+      "text": "기능 요구에 맞는 최소 권한 범위(권한 없는 시스템 선택 UI 포함)를 비교해 고를 수 있다",
+      "concepts": [
+        "최소 권한",
+        "PHPicker"
+      ],
+      "facts": [
+        "F10",
+        "F19",
+        "F25",
+        "F43",
+        "F50"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "text": "iOS는 카메라·위치·사진·연락처 같은 샌드박스 밖 자원에 대해 시스템이 사용자에게 대신 물어보고 그 답을 기억한다."
+    },
+    {
+      "id": "F2",
+      "text": "앱은 권한 대화상자를 마음대로 다시 띄울 수 없다."
+    },
+    {
+      "id": "F3",
+      "text": "권한 요청 흐름에서 대화상자를 띄우는 것은 권한 상태가 notDetermined일 때의 요청뿐이다."
+    },
+    {
+      "id": "F4",
+      "text": "사용자의 선택은 시스템이 저장하고, 이후 호출은 저장된 상태를 그대로 돌려준다."
+    },
+    {
+      "id": "F5",
+      "text": "사용 목적 설명 키(NS...UsageDescription)가 없으면 요청하는 순간 앱이 종료되고 심사에서도 리젝된다."
+    },
+    {
+      "id": "F6",
+      "text": "거부된 권한을 되돌리는 방법은 사용자가 설정 앱에서 직접 바꾸는 것뿐이다."
+    },
+    {
+      "id": "F7",
+      "text": "카메라·마이크 권한의 Info.plist 키는 NSCameraUsageDescription, NSMicrophoneUsageDescription이다."
+    },
+    {
+      "id": "F8",
+      "text": "사진 라이브러리 권한의 키는 NSPhotoLibraryUsageDescription, NSPhotoLibraryAddUsageDescription이며, iOS 14부터 선택한 사진만 허용하는 제한 접근이 있다."
+    },
+    {
+      "id": "F9",
+      "text": "위치 권한의 키는 NSLocationWhenInUseUsageDescription, NSLocationAlwaysAndWhenInUseUsageDescription이며, iOS 14부터 정확한 위치와 대략적 위치로 나뉜다."
+    },
+    {
+      "id": "F10",
+      "text": "캘린더 권한은 iOS 17부터 쓰기 전용과 전체 접근으로 세분화되었다."
+    },
+    {
+      "id": "F11",
+      "text": "알림 권한은 Info.plist 키 없이 UNUserNotificationCenter로 요청한다."
+    },
+    {
+      "id": "F12",
+      "text": "추적(ATT) 권한의 키는 NSUserTrackingUsageDescription이며 iOS 14.5부터 IDFA 접근에 필수다."
+    },
+    {
+      "id": "F13",
+      "text": "사용 목적 설명에는 \"카메라 접근이 필요합니다\" 같은 문구 대신 사용자가 얻는 이익을 적는다."
+    },
+    {
+      "id": "F14",
+      "text": "restricted는 사용자가 거부한 상태가 아니라 보호자 제한·MDM 정책 등으로 막힌 상태다."
+    },
+    {
+      "id": "F15",
+      "text": "restricted 상태는 설정 앱으로 보내도 사용자가 바꿀 수 없으므로 \"이 기기에서는 사용할 수 없습니다\" 같은 다른 안내가 필요하다."
+    },
+    {
+      "id": "F16",
+      "text": "거부 후 앱이 다시 요청해도 대화상자 없이 denied가 돌아온다."
+    },
+    {
+      "id": "F17",
+      "text": "notDetermined가 아니면 대화상자 없이 실패하며, 설정 앱 안내만 가능하다."
+    },
+    {
+      "id": "F18",
+      "text": "첫 요청의 승인율이 기능의 성패를 좌우한다."
+    },
+    {
+      "id": "F19",
+      "text": "PHPickerViewController는 앱 밖 프로세스에서 뜨고 사용자가 고른 항목만 앱에 전달하므로 사진 권한이 필요 없다."
+    },
+    {
+      "id": "F20",
+      "text": "UserDefaults는 평문 plist이므로 토큰은 Keychain에 둔다."
+    },
+    {
+      "id": "F21",
+      "text": "사용자는 앱 사용 중 설정 앱에서 권한을 껐다 켤 수 있어 권한 상태는 앱 밖에서 바뀐다."
+    },
+    {
+      "id": "F22",
+      "text": "권한 상태를 시작 시 한 번만 읽어 저장해 두면 실제 상태와 어긋난다."
+    },
+    {
+      "id": "F23",
+      "text": "권한 상태는 기능에 진입할 때마다 authorizationStatus로 읽고, 설정 앱을 다녀오는 흐름이면 포그라운드 복귀 시점에도 다시 확인한다."
+    },
+    {
+      "id": "F24",
+      "text": "설정에서 사진·카메라 같은 권한을 바꾸면 시스템이 실행 중인 앱을 종료하는 경우가 있으며, 앱은 상태를 저장해 두었다가 재실행 때 화면을 복원해야 한다."
+    },
+    {
+      "id": "F25",
+      "text": "시스템 선택 UI(PHPicker 등)는 권한 자체가 필요 없다."
+    },
+    {
+      "id": "F26",
+      "text": "맥락 안에서 요청(Just-in-Time) 원칙: 사용자가 기능을 실행하려는 순간에 요청해야 왜 필요한지 이해하고 허용하며, 첫 실행 일괄 요청은 맥락이 없다."
+    },
+    {
+      "id": "F27",
+      "text": "사전 설명 화면(Pre-permission)은 거부가 치명적인 권한(알림·위치 항상)에 쓰며, 앱 화면에서 먼저 설명하고 \"나중에\"를 고를 수 있게 하고 동의한 사용자에게만 시스템 대화상자를 띄운다."
+    },
+    {
+      "id": "F28",
+      "text": "시스템 대화상자는 한 번뿐이므로 사전 설명 화면이 필요하다."
+    },
+    {
+      "id": "F29",
+      "text": "거부 상태에서 기능을 시도하면 설정 앱 이동 버튼을 제공한다."
+    },
+    {
+      "id": "F30",
+      "text": "앱 시작 시 상태 확인 없이 카메라·위치·알림 권한을 일괄 요청하는 코드는 안티패턴이다."
+    },
+    {
+      "id": "F31",
+      "text": "개선 코드는 authorizationStatus로 분기해 notDetermined일 때만 requestAccess를 호출하고, denied·restricted는 설정 안내로 처리한다."
+    },
+    {
+      "id": "F32",
+      "text": "설정 앱 이동은 UIApplication.openSettingsURLString URL을 열어 구현한다."
+    },
+    {
+      "id": "F33",
+      "text": "심사 지침 5.1.1(iv)는 앱이 사용자의 권한 설정을 존중해야 하고 불필요한 데이터 접근 동의를 조작하거나 강요하면 안 되며 가능하면 동의하지 않은 사용자를 위한 대안을 제공하라고 한다."
+    },
+    {
+      "id": "F34",
+      "text": "카메라가 거부되면 PHPicker 앨범 선택으로 대체하고 촬영 버튼만 숨긴다."
+    },
+    {
+      "id": "F35",
+      "text": "위치가 거부되면 지역·주소 직접 입력으로 대체한다."
+    },
+    {
+      "id": "F36",
+      "text": "알림이 거부되면 앱 안의 알림 목록으로 같은 내용을 확인하게 한다."
+    },
+    {
+      "id": "F37",
+      "text": "사용 중 허용(When In Use)은 포그라운드일 때만 위치를 수신하며 requestWhenInUseAuthorization()으로 요청한다."
+    },
+    {
+      "id": "F38",
+      "text": "항상 허용(Always)은 백그라운드에서도 위치를 수신하며 사용 중 허용 뒤 requestAlwaysAuthorization()으로 요청한다."
+    },
+    {
+      "id": "F39",
+      "text": "정확한 위치가 일시적으로 필요하면 requestTemporaryFullAccuracyAuthorization으로 일시 요청한다."
+    },
+    {
+      "id": "F40",
+      "text": "첫 대화상자에서 \"앱 사용 중 허용\"을 고르면 임시(Provisional) 항상 허용이 부여되어 델리게이트에는 authorizedAlways가 전달된다."
+    },
+    {
+      "id": "F41",
+      "text": "영구 항상 허용은 Core Location이 Always 권한이 필요한 이벤트를 전달하려 할 때 뜨는 두 번째 대화상자에서 사용자가 \"Always 허용으로 변경\"을 골라야 확정되며, 앱은 이 시점을 정할 수 없다."
+    },
+    {
+      "id": "F42",
+      "text": "두 번째 대화상자에서 \"사용 중에만 허용\"을 고르면 When In Use로 내려간다."
+    },
+    {
+      "id": "F43",
+      "text": "내비게이션·지오펜스처럼 백그라운드 위치가 꼭 필요한 기능이 아니면 항상 허용을 요청하지 않는다."
+    },
+    {
+      "id": "F44",
+      "text": "사용자가 대략적 위치를 골랐다면 앱은 그 정확도로 동작하도록 설계하는 것이 기본이고, 정확한 위치가 꼭 필요한 순간에만 일시 요청을 쓴다."
+    },
+    {
+      "id": "F45",
+      "text": "사진 권한 authorized는 라이브러리 전체에 접근하고, limited는 사용자가 고른 사진·동영상만 접근하며 앨범 생성·조회는 안 된다."
+    },
+    {
+      "id": "F46",
+      "text": "limited 상태에서는 목록이 비어 있을 수 있고 앨범 UI는 가려야 한다."
+    },
+    {
+      "id": "F47",
+      "text": "PHPhotoLibrary.authorizationStatus()는 제한 접근도 .authorized로 보고하므로 .limited를 구분하려면 authorizationStatus(for: .readWrite)처럼 접근 수준을 넘기는 API를 쓴다."
+    },
+    {
+      "id": "F48",
+      "text": "선택이 비어 있으면 \"사진 더 선택\" 버튼을 두고 presentLimitedLibraryPicker(from:)로 선택 UI를 열며, 사용자가 선택을 바꾸면 PHPhotoLibraryChangeObserver로 목록을 갱신한다."
+    },
+    {
+      "id": "F49",
+      "text": "시스템은 제한 접근 앱에 선택을 넓힐지 묻는 알림을 자동으로 띄우며, Info.plist의 PHPhotoLibraryPreventAutomaticLimitedAccessAlert로 끌 수 있다."
+    },
+    {
+      "id": "F50",
+      "text": "전체 사진 접근이 필요한 앱은 라이브러리 전체를 탐색·정리·백업하는 갤러리·클라우드 백업류이고, 사진 한 장 올리기나 프로필 사진 선택은 PHPicker로 충분하다."
+    },
+    {
+      "id": "F51",
+      "text": "PHPicker로 받은 asset identifier로 PHAsset을 조회하려면 라이브러리 접근이 필요하다."
+    },
+    {
+      "id": "F52",
+      "text": "액세스·리프레시 토큰과 비밀번호는 Keychain(WhenUnlockedThisDeviceOnly)에 저장하고, UserDefaults·plist·로그에 두지 않으며 로그아웃 시 즉시 삭제한다."
+    },
+    {
+      "id": "F53",
+      "text": "주민번호·카드번호 등 식별 정보는 가능하면 저장하지 않고 서버 토큰화로 대체하며, 저장 시 Keychain에 최소 기간만 둔다."
+    },
+    {
+      "id": "F54",
+      "text": "위치·건강·사진 등 권한 데이터는 처리 후 파기하고 보관 시 Data Protection 파일을 쓰며, 수집 목적 외 사용 금지, 서버 전송 시 최소 필드만 보낸다."
+    },
+    {
+      "id": "F55",
+      "text": "캐시·임시 파일은 Caches/tmp에 두고 개인화 응답은 no-store를 확인한다."
+    },
+    {
+      "id": "F56",
+      "text": "탈옥 기기에서는 OS의 접근 통제가 약해지므로 Keychain만으로는 막지 못한다."
+    },
+    {
+      "id": "F57",
+      "text": "Keychain의 한계에 대한 핵심 보완책은 기기에 남는 값의 가치를 줄이는 것으로, 토큰 수명을 짧게 하고 서버에서 폐기할 수 있게 한다."
+    },
+    {
+      "id": "F58",
+      "text": "앱 삭제 후 재설치 때 Keychain 항목이 남는지는 보장되지 않으므로 첫 실행 시 정리 로직을 둔다."
+    },
+    {
+      "id": "F59",
+      "text": "토큰을 UserDefaults에 저장하고 응답 전문을 print로 로그에 남기는 코드는 안티패턴이다."
+    },
+    {
+      "id": "F60",
+      "text": "os.Logger의 privacy: .private는 릴리스 빌드의 통합 로그에서 값을 <private>로 치환한다."
+    },
+    {
+      "id": "F61",
+      "text": "sceneWillResignActive에서 가림 화면을 보여 앱 전환기 스냅샷에 민감 정보가 노출되지 않게 한다."
+    },
+    {
+      "id": "F62",
+      "text": "isSecureTextEntry를 켜면 복사가 막히고 UITextField는 입력 문자를 가리지만, 화면 녹화·방송 차단은 \"경우에 따라\"만 적용되어 보장되지 않는다."
+    },
+    {
+      "id": "F63",
+      "text": "비밀번호 자동 완성은 isSecureTextEntry가 아니라 textContentType으로 지정한다."
+    },
+    {
+      "id": "F64",
+      "text": "민감 정보를 애초에 기기에 두지 않는 것이 가장 강력한 원칙이며, 카드번호는 결제 대행사 토큰으로, 사용자 식별은 서버 발급 불투명 토큰으로 대체한다."
+    },
+    {
+      "id": "F65",
+      "text": "iOS 14.5부터 IDFA 접근이나 타 앱·웹사이트 간 사용자 추적에는 ATTrackingManager.requestTrackingAuthorization으로 허락을 받아야 한다."
+    },
+    {
+      "id": "F66",
+      "text": "추적하지 않는 앱은 ATT 요청을 하지 않아도 된다."
+    },
+    {
+      "id": "F67",
+      "text": "ATT 대화상자는 앱이 Active 상태여야 뜨므로 첫 화면이 안정된 뒤에 호출한다."
+    },
+    {
+      "id": "F68",
+      "text": "프라이버시 매니페스트 PrivacyInfo.xcprivacy에는 수집 데이터·추적 여부·필수 사유 API 사용 근거를 선언하며, WWDC23에서 도입되었다."
+    },
+    {
+      "id": "F69",
+      "text": "필수 사유 API 범주는 핑거프린팅에 악용될 수 있는 파일 타임스탬프, 시스템 부팅 시간, 디스크 공간, 활성 키보드, UserDefaults 5개다."
+    },
+    {
+      "id": "F70",
+      "text": "Apple은 2024년 봄부터 필수 사유 API를 쓰는 앱은 매니페스트에 승인된 사유를 적어야 업로드할 수 있다고 공지했다."
+    },
+    {
+      "id": "F71",
+      "text": "2024년 5월 1일부터 Apple 목록의 서드파티 SDK를 새로 추가한 앱에는 SDK의 사유·매니페스트와 바이너리면 서명을 요구한다."
+    },
+    {
+      "id": "F72",
+      "text": "앱 프라이버시 정보(영양 라벨)는 App Store Connect에서 수집 데이터 유형·목적을 신고하며, 실제 동작과 다르면 리젝·삭제 사유다."
+    },
+    {
+      "id": "F73",
+      "text": "계정 생성을 지원하는 앱은 앱 안에서 계정 삭제를 제공해야 한다(지침 5.1.1(v))."
+    },
+    {
+      "id": "F74",
+      "text": "국내 법규로 개인정보 보호법·정보통신망법에 따른 수집·이용 동의, 처리방침 고지, 만 14세 미만 처리 제한 등이 있다."
+    }
+  ],
+  "linked": "2026-12-21",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-22",
+    "from": "full-v1",
+    "changed": [
+      "O1",
+      "O8"
+    ],
+    "added": [
+      "O9",
+      "O10"
+    ],
+    "retired": [],
+    "fact_updates": [],
+    "new_facts": [],
+    "decisions": [
+      {
+        "kind": "too_narrow",
+        "objective": "O1",
+        "accept": true,
+        "reason": "restricted를 denied와 구분해 다른 안내를 하는 것은 노트가 §1·§2·§7에서 거듭 강조하는 핵심이므로, O1을 상태별 요청 결과와 복구 방법을 판단하는 목표로 넓혔습니다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "사용 목적 설명 키가 없으면 앱이 종료되고 심사에서 리젝된다는 것은 권한을 쓰는 학습자가 반드시 예측할 수 있어야 하며, 상태별 동작을 묻는 O1과는 문제 유형이 다릅니다."
+      },
+      {
+        "kind": "missing_objective",
+        "objective": "-",
+        "accept": true,
+        "reason": "§3의 최소 권한 원칙은 유닛의 본론인데, 거부 후 대안(O4)이나 사진 상태 처리(O6)로는 요청 전에 권한 범위를 고르는 판단을 확인할 수 없습니다."
+      }
+    ]
+  },
+  "note_sha": "1409e83558a7be04"
+}
