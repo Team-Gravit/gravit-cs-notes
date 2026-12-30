@@ -35,7 +35,7 @@ class CameraFragment : Fragment() {
     ) { granted ->
         if (granted) openCamera()
         else if (!shouldShowRequestPermissionRationale(Manifest.permission.CAMERA))
-            showCameraUnavailable()   // 영구 거부: 대화상자가 더는 뜨지 않음
+            showCameraUnavailable()   // 영구 거부로 보고 대체 경로 안내
         else showRationale()          // 다음 시도 전에 필요성 설명
     }
 
@@ -50,7 +50,7 @@ class CameraFragment : Fragment() {
 }
 ```
 
-`shouldShowRequestPermissionRationale`은 **거부 이력이 있고 영구 거부가 아닐 때 true일 수 있다**. 그래서 같은 `false`가 "아직 안 물어봄"과 "영구 거부" 두 상태를 뜻하고, 요청 결과 콜백이 이미 왔는지로 구분해야 한다. 공식 문서는 같은 권한을 **두 번 거부(Deny)**하면 대화상자가 다시 뜨지 않고 영구 거부로 취급된다고 설명한다.
+`shouldShowRequestPermissionRationale`은 **거부 이력이 있고 영구 거부가 아닐 때 true일 수 있다**. 그래서 같은 `false`가 "아직 안 물어봄"과 "영구 거부" 두 상태를 뜻하고, 요청 결과 콜백이 이미 왔는지로 구분해야 한다. 다만 첫 대화상자를 선택 없이 닫은 경우에도 거부 결과와 `false`가 올 수 있어 영구 거부로 확정할 수는 없다. 공식 문서는 같은 권한을 **두 번 거부(Deny)**하면 대화상자가 다시 뜨지 않고 영구 거부로 취급된다고 설명한다.
 
 | **상황**                | **rationale** | **`launch()` 결과**                |
 | ----------------------- | ------------- | ---------------------------------- |
@@ -172,7 +172,7 @@ object TokenCipher {
 
 ### 4-2. 네트워크와 로그에서의 노출 방지
 
-- **평문 HTTP 차단**: Android 9(API 28)부터 기본으로 `cleartext` 트래픽이 금지된다. 개발 서버용 예외는 `network_security_config.xml`에 도메인 단위로만 열고, 릴리스에는 포함하지 않는다
+- **평문 HTTP 차단**: targetSdk 28(Android 9) 이상인 앱은 기본으로 `cleartext` 트래픽이 금지된다. 개발 서버용 예외는 `network_security_config.xml`에 도메인 단위로만 열고, 릴리스에는 포함하지 않는다
 - **인증서 고정**: `<pin-set>` 또는 OkHttp `CertificatePinner`로 중간자 공격을 막을 수 있으나, 인증서 교체 시 앱 업데이트 없이는 통신이 끊기므로 백업 핀이 필요하다 (network unit19·web-security unit10 참고)
 - **로그**: 로그는 `adb logcat`으로 읽을 수 있으므로, 릴리스 빌드에서 토큰·개인정보가 `Log`나 로깅 인터셉터로 출력되지 않게 `BuildConfig.DEBUG`로 분기한다 (unit08 참고)
 - **백업 제외**: `android:allowBackup`·`dataExtractionRules`로 민감 파일을 클라우드 백업·기기 이전 대상에서 제외한다
@@ -228,14 +228,14 @@ com.example.app.data.TokenStore -> a.b.c.d:
 | **보증**          | **내용**                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------- |
 | **출처·무결성**   | 인증서가 곧 개발자 신원이다. 서명 후 내용이 바뀌면 서명 검증에 실패한다               |
-| **업데이트 동일성** | 새 버전의 인증서가 기존 앱과 **같을 때만** 업데이트를 허용한다. 다른 키로 서명하려면 패키지명을 바꿔 새 앱으로 설치해야 한다 |
+| **업데이트 동일성** | 새 버전의 인증서가 기존 앱과 **같아야** 업데이트를 허용한다. 예외로 Android 9부터는 이전 키로 새 키를 증명하는 **키 교체**(서명 체계 v3)가 가능하다. 그 증명이 없는 다른 키라면 패키지명을 바꿔 새 앱으로 설치해야 한다 |
 | **권한 공유**     | 같은 인증서의 앱끼리는 `signature` 권한으로 기능을 공유한다 (3절)                     |
 
 Play App Signing은 키를 둘로 나눈다.
 
 | **키**         | **용도**                                                  | **보관**                    |
 | -------------- | --------------------------------------------------------- | --------------------------- |
-| **앱 서명 키** | 사용자 기기에 설치되는 APK 서명. 앱 수명 동안 바뀌지 않음 | Google이 보관               |
+| **앱 서명 키** | 사용자 기기에 설치되는 APK 서명. 키 업그레이드를 요청하지 않는 한 바뀌지 않음 | Google이 보관               |
 | **업로드 키**  | 개발자가 AAB를 올릴 때 서명. Google이 업로더 신원 확인    | 개발자가 보관               |
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-aos/unit10/play-app-signing.png" width="100%">
@@ -252,7 +252,7 @@ Play App Signing은 키를 둘로 나눈다.
 
 | **질문**                                    | **핵심 답변**                                                                                                  |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **영구 거부는 어떻게 판별하고, 왜 매번 확인하나?** | 거부 결과 후 `shouldShowRequestPermissionRationale`이 **false**면 영구 거부(요청 전에도 false이므로 요청 이력과 함께 판단). 권한은 **언제든 회수**되고 회수 시 프로세스가 종료되므로 매 사용 시점에 `checkSelfPermission` |
+| **영구 거부는 어떻게 판별하고, 왜 매번 확인하나?** | 거부 결과 후 `shouldShowRequestPermissionRationale`이 **false**면 영구 거부로 추정(요청 전이나 대화상자를 선택 없이 닫은 뒤에도 false일 수 있어 요청 이력과 함께 판단). 권한은 **언제든 회수**되고 회수 시 프로세스가 종료되므로 매 사용 시점에 `checkSelfPermission` |
 | **자사 앱끼리만 통신하려면?**               | `protectionLevel="signature"` 커스텀 권한. 키 유출 시 무력해지고, 앱들이 같은 서명 키를 써야 함                |
 | **토큰 저장과 Keystore가 안전한 이유는?**   | Keystore 키로 암호화해 내부 저장소에. 키가 앱 프로세스에 들어오지 않아 연산만 요청하고, 기기가 지원하면 TEE·StrongBox에 묶임. `EncryptedSharedPreferences`는 폐기됨 |
 | **R8의 한계, 크래시 복원, 서명 키 분실은?** | 이름만 바뀌고 문자열·로직은 남음(비밀은 클라이언트에 두지 않음). 로그는 `mapping.txt`로 복원. Play App Signing이면 업로드 키만 재설정, 자체 관리 키는 업데이트 불가 |

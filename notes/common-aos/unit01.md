@@ -51,7 +51,7 @@ UI 없이 **백그라운드에서 오래 걸리는 작업**을 수행한다.
 | **바인드 서비스(Bound)**   | `bindService()` → 모든 클라이언트가 `unbindService()`    | 음악 재생 제어, IPC   |
 | **포그라운드 서비스**      | `startForegroundService()` → 알림 표시 필수, 명시적 중지 | 내비게이션, 음악 재생 |
 
-- Android 8.0(API 26)부터 백그라운드 상태의 앱은 `startService()`로 서비스를 시작할 수 없고, 포그라운드 서비스 또는 `WorkManager`를 사용해야 한다
+- targetSdk 26(Android 8.0) 이상인 앱은 백그라운드 상태에서 `startService()`로 서비스를 시작할 수 없다(일시 예외 있음). 대안은 `WorkManager`다. targetSdk 31 이상이면 백그라운드에서 포그라운드 서비스를 시작하는 것도 대부분 막힌다
 - 포그라운드 서비스의 시작 조건과 대안은 unit06에서 다룬다
 
 <br>
@@ -242,7 +242,7 @@ override fun onNewIntent(intent: Intent) {
 
 **매니페스트 vs 인텐트 플래그**
 
-- 같은 효과를 호출 쪽 `Intent`의 플래그로도 낼 수 있다: `FLAG_ACTIVITY_SINGLE_TOP`은 `singleTop`, `FLAG_ACTIVITY_NEW_TASK`는 `singleTask`와 같은 동작이다. `FLAG_ACTIVITY_CLEAR_TOP`(대상 위를 제거)은 매니페스트에 대응 값이 없다
+- 같은 효과를 호출 쪽 `Intent`의 플래그로도 낼 수 있다: `FLAG_ACTIVITY_SINGLE_TOP`은 `singleTop`과 같다. `FLAG_ACTIVITY_NEW_TASK`는 `singleTask`처럼 새 태스크에서 시작하거나 기존 태스크를 앞으로 가져오지만, 대상 위의 액티비티까지 제거하려면 `FLAG_ACTIVITY_CLEAR_TOP`을 함께 쓴다. `CLEAR_TOP`은 매니페스트에 대응 값이 없다
 - 둘이 충돌하면 **호출 쪽 플래그가 이긴다**
 - 매니페스트는 그 액티비티를 **누가 열어도** 같은 방식으로 만들고, 플래그는 **그 호출 지점에만** 적용된다. 특정 경로만 다르게 하려면 플래그가 낫다
 
@@ -263,7 +263,7 @@ override fun onNewIntent(intent: Intent) {
 
 **프로바이더 접근 제어**
 
-권한을 설정하지 않으면 기본적으로 **모든 앱이 프로바이더를 읽고 쓸 수 있다**. `<provider>`에 다음을 설정한다. 범위가 좁은 설정이 넓은 설정보다 우선한다.
+`exported="true"`인 프로바이더에 권한을 설정하지 않으면 **모든 앱이 읽고 쓸 수 있다**(targetSdk 17 이상이면 `exported` 기본값은 `false`). `<provider>`에 다음을 설정한다. 범위가 좁은 설정이 넓은 설정보다 우선한다.
 
 | **설정**                                | **범위**                        | **비고**                                       |
 | --------------------------------------- | ------------------------------- | ---------------------------------------------- |
@@ -273,7 +273,7 @@ override fun onNewIntent(intent: Intent) {
 | `grantUriPermissions`                   | 임시 권한                       | `true`면 전체, `false`면 `<grant-uri-permission>`으로 지정한 URI만 |
 
 - 임시 권한은 권한이 없는 앱에게 특정 URI만 잠시 열어 준다. 인텐트에 `FLAG_GRANT_READ_URI_PERMISSION`·`FLAG_GRANT_WRITE_URI_PERMISSION`을 달아 보내면 받는 앱이 그 URI에 접근할 수 있다
-- 잘못 노출하면 최악의 경우 데이터가 통째로 유출되거나 변조된다. 권한 없는 provider는 누구나 접근하고, `selection`을 SQL에 그대로 이어 붙이면 SQL 인젝션도 가능하다 (web-security unit02 참고). `selectionArgs`로 바인딩한다
+- 잘못 노출하면 최악의 경우 데이터가 통째로 유출되거나 변조된다. 권한 없이 `exported`된 provider는 누구나 접근하고, `selection`을 SQL에 그대로 이어 붙이면 SQL 인젝션도 가능하다 (web-security unit02 참고). `selectionArgs`로 바인딩한다
 - 외부 저장소 파일은 provider 권한으로 보호되지 않는다. provider가 쓰는 파일과 DB는 앱 전용 저장소에 두어야 한다
 
 **FileProvider — 파일을 안전하게 넘기기**

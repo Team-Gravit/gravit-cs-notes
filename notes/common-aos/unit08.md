@@ -178,7 +178,7 @@ suspend fun <T> retryWithBackoff(
 | --- | --- | --- |
 | **`IOException`** (연결 끊김, 타임아웃) | GET 등 멱등 요청만 | 서버 도달 여부 불명 — POST는 중복 생성 위험. 서버가 **멱등성 키(Idempotency-Key)**를 지원할 때만 POST도 가능 |
 | **503·429** | `Retry-After` 존중 후 | 서버가 일시 과부하임을 알림 |
-| **500·502** | 제한적으로 | 게이트웨이 오류는 일시적일 수 있음 |
+| **500·502** | 제한적으로 | 502(게이트웨이 오류)는 일시적일 때가 많지만, 500(서버 내부 오류)은 서버 버그면 반복해도 실패 |
 | **400·404·422** | 하지 않음 | 같은 요청은 같은 실패 |
 | **401** | 토큰 갱신 후 1회 | `Authenticator` 담당 |
 
@@ -200,15 +200,15 @@ suspend fun <T> safeApiCall(call: suspend () -> T): Result<T> = try {
     Result.success(call())
 } catch (e: HttpException) {                    // 4xx·5xx
     Result.failure(ApiException(NetworkError.Http(e.code(), e.message())))
-} catch (e: SocketTimeoutException) {
+} catch (e: InterruptedIOException) {           // SocketTimeout, callTimeout 초과
     Result.failure(ApiException(NetworkError.Timeout))
 } catch (e: IOException) {                      // UnknownHost, Connect 등
     Result.failure(ApiException(NetworkError.NoConnection))
 }
 ```
 
-- `SocketTimeoutException`은 `IOException`의 하위 타입이라 **더 구체적인 쪽을 먼저** 잡아야 한다
-- `CancellationException`은 `IOException`이 아니라서 위 `catch`에 걸리지 않고 그대로 전파된다. `catch (e: Throwable)`로 넓게 잡는다면 반드시 다시 던진다. 삼키면 화면이 닫혀도 코루틴이 취소되지 않는다
+- `InterruptedIOException`(`SocketTimeoutException`의 상위 타입)은 `IOException`의 하위 타입이라 **더 구체적인 쪽을 먼저** 잡아야 한다. `callTimeout` 초과는 `SocketTimeoutException`이 아니라 `InterruptedIOException`으로 온다
+- `CancellationException`은 `IOException`이 아니라서 위 `catch`에 걸리지 않고 그대로 전파된다. `catch (e: Throwable)`로 넓게 잡는다면 반드시 다시 던진다. 삼키면 취소가 일반 오류처럼 처리되고, 화면이 닫힌 뒤에도 다음 취소 확인 지점까지 남은 코드가 실행된다
 - 오프라인 여부는 예외에만 기대지 말고 `ConnectivityManager`의 네트워크 콜백으로 **사전 상태**를 보여 주면 사용자 경험이 좋다
 
 > 💡 `Level.BODY`는 요청·응답 본문을 읽어 로그로 남기므로 릴리스 빌드에 남기면 성능 저하와 토큰·개인정보 노출로 이어진다. `BuildConfig.DEBUG`로 분기한다 (unit10 참고).

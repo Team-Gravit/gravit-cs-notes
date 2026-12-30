@@ -27,12 +27,13 @@
     },
     {
       "id": "O2",
-      "text": "B가 투명하거나 다이얼로그 테마일 때 A에서 호출되는 콜백 범위를 예측할 수 있다.",
+      "text": "투명·다이얼로그 테마 액티비티나 같은 액티비티의 AlertDialog가 화면 위에 뜰 때 원래 액티비티에서 호출되는 콜백 범위를 예측할 수 있다.",
       "concepts": [
         "액티비티 생명주기"
       ],
       "facts": [
         "F32",
+        "F82",
         "F4",
         "F8",
         "F11",
@@ -189,7 +190,7 @@
     },
     {
       "id": "F8",
-      "text": "onPause()는 다이얼로그나 다른 화면 때문에 포커스를 잃을 때 호출되며 카메라·센서 해제 같은 가벼운 일을 매우 짧게 해야 한다."
+      "text": "onPause()는 다른 액티비티가 앞에 오거나 멀티 윈도우에서 다른 창을 선택하는 등 포커스를 잃을 때 호출되며 카메라·센서 해제나 진행 동작 일시 정지 같은 가벼운 일을 매우 짧게 해야 한다."
     },
     {
       "id": "F9",
@@ -261,7 +262,7 @@
     },
     {
       "id": "F26",
-      "text": "반드시 남길 데이터는 onStop() 전까지 저장한다."
+      "text": "반드시 남길 데이터는 늦어도 onStop()에서 저장한다."
     },
     {
       "id": "F27",
@@ -357,7 +358,7 @@
     },
     {
       "id": "F50",
-      "text": "액티비티 onCreate 중에 프래그먼트가 생성되어 onAttach → onCreate → onCreateView → onViewCreated가 호출된다."
+      "text": "액티비티 onCreate 중에 프래그먼트가 생성되어 onAttach → onCreate가 호출된다."
     },
     {
       "id": "F51",
@@ -482,32 +483,62 @@
     {
       "id": "F81",
       "text": "영속 데이터는 포그라운드에서 저장할 기회가 있을 때 저장하고, 그런 기회가 없으면 onStop()에서 저장한다."
+    },
+    {
+      "id": "F82",
+      "text": "같은 액티비티가 띄운 AlertDialog로는 onPause()가 호출되지 않는다."
+    },
+    {
+      "id": "F83",
+      "text": "트랜잭션으로 추가한 프래그먼트의 뷰는 보통 액티비티의 onStart 시점에 생성되며, 처음이면 onCreateView → onViewCreated 뒤에 프래그먼트의 onStart가 호출된다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O5"
+      "O2"
     ],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F81"
+    "fact_updates": [
+      "F8",
+      "F26",
+      "F50"
     ],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O5",
-        "accept": true,
-        "reason": "onPause에 무거운 작업을 두면 안 되는 이유를 설명하는 문제와 데이터를 저장할 시점을 판단하는 문제는 유형이 다르고 둘 다 노트 본론(2-1, 2-3절)이므로, O5는 이유 설명에 두고 저장 시점 판단을 새 목표로 분리한다."
-      }
-    ]
+    "new_facts": [
+      "F82",
+      "F83"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "89fd321823bcdfeb"
+  "note_sha": "a6bf3c84933e49ef",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O5"
+      ],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F81"
+      ],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O5",
+          "accept": true,
+          "reason": "onPause에 무거운 작업을 두면 안 되는 이유를 설명하는 문제와 데이터를 저장할 시점을 판단하는 문제는 유형이 다르고 둘 다 노트 본론(2-1, 2-3절)이므로, O5는 이유 설명에 두고 저장 시점 판단을 새 목표로 분리한다."
+        }
+      ]
+    }
+  ]
 }

@@ -191,11 +191,11 @@
     },
     {
       "id": "F10",
-      "text": "StateFlow와 SharedFlow는 둘 다 뜨거운(Hot) 스트림으로, 구독자가 없어도 값이 존재하고 여러 구독자가 같은 값을 공유한다."
+      "text": "StateFlow와 SharedFlow는 둘 다 뜨거운(Hot) 스트림으로, 구독자가 없어도 스트림이 활성 상태로 존재하고 여러 구독자가 같은 방출을 공유한다."
     },
     {
       "id": "F11",
-      "text": "Hot 스트림은 수집을 멈춘 동안에도 값이 계속 바뀔 수 있다."
+      "text": "Hot 스트림은 수집을 멈춘 동안에도 새 값이 계속 나올 수 있다."
     },
     {
       "id": "F12",
@@ -408,8 +408,29 @@
     {
       "id": "F64",
       "text": "Compose의 `collectAsState()`는 `collectAsStateWithLifecycle()`로, `stateIn(Eagerly)` 남용은 `WhileSubscribed(5_000)`로 고친다."
+    },
+    {
+      "id": "F65",
+      "text": "차가운(Cold) Flow는 수집할 때마다 처음부터 새로 실행되지만, Hot 스트림은 수집자가 늘고 줄어도 스트림이 하나로 유지된다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "8f56ff4c40b70dd6"
+  "note_sha": "cb2570d682d08d4b",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F10",
+      "F11"
+    ],
+    "new_facts": [
+      "F65"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

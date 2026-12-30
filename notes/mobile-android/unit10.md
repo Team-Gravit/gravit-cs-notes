@@ -27,13 +27,13 @@
 | **조건**               | **막고 있는 것**                         | **해결**                                      |
 | ---------------------- | ---------------------------------------- | --------------------------------------------- |
 | **인터페이스 의존**    | 구현체(네트워크·DB)를 바꿀 수 없음       | DI로 주입, 테스트는 Fake 주입 (unit07 참고)   |
-| **프레임워크 분리**    | `Context`·`Activity` 때문에 JVM 실행 불가 | 리소스는 ID로 넘기고 UI에서 해석              |
+| **프레임워크 분리**    | `Context`·`Activity` 때문에 순수 JVM 테스트가 어려움 | 리소스는 ID로 넘기고 UI에서 해석              |
 | **디스패처 주입**      | `Dispatchers.IO` 하드코딩은 제어 불가    | 생성자로 `CoroutineDispatcher`를 받음         |
 | **시간·난수 주입**     | `System.currentTimeMillis()`는 결과가 매번 다름 | `Clock`을 주입해 결정적(Deterministic) 테스트 |
 | **단방향 데이터 흐름** | 입출력이 흩어져 검증 지점이 불명확       | 이벤트 호출 → `StateFlow` 값 확인 (unit03·unit06 참고) |
 
 ```kotlin
-// 안티패턴: 프레임워크·구현체·디스패처에 직접 결합 → JVM에서 실행 불가, 대체 불가
+// 안티패턴: 프레임워크·구현체·디스패처에 직접 결합 → JVM 테스트가 어렵고 대체 불가
 class OrderViewModel(private val context: Context) : ViewModel() {
     private val api = RetrofitClient.orderApi                       // 싱글턴 구현체 직접 참조
     fun load() = viewModelScope.launch(Dispatchers.IO) { /* ... */ }
@@ -141,7 +141,7 @@ StandardTestDispatcher     load() 호출 → 코루틴은 큐에 대기 → uiSt
                            advanceUntilIdle() → 큐 실행 → uiState = Success
 ```
 
-`stateIn(WhileSubscribed)`로 만든 StateFlow는 **구독자가 있어야 상위 수집이 시작**된다. 구독 없이 `value`를 읽으면 초기값 그대로이므로, `backgroundScope.launch { viewModel.uiState.collect() }`로 구독을 먼저 건다.
+`stateIn(WhileSubscribed)`로 만든 StateFlow는 **구독자가 있어야 상위 수집이 시작**된다. 구독 없이 `value`를 읽으면 초기값 그대로이므로, `backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }`로 구독을 먼저 건다. 디스패처를 넘기지 않으면 `runTest`가 수집 코루틴을 큐에 넣어 두므로 단언 전에 `runCurrent()`가 필요하다.
 
 > ⚠️ `UnconfinedTestDispatcher`는 코루틴을 호출 즉시 현재 스레드에서 실행한다. 테스트는 간단해지지만, 실제 Main은 작업을 큐에 넣고 순서대로 실행하므로 두 실행 순서가 다르다. 동시성 순서 자체를 검증하려면 `StandardTestDispatcher` + `advanceUntilIdle()`로 스케줄링을 명시적으로 제어한다.
 
@@ -190,7 +190,7 @@ class FakeOrderRepository : OrderRepository {
 }
 ```
 
-❗️**"Mock이 더 정석"은 오해다**: 공식 테스트 더블 문서는 Fake를 **선호**한다고 하고, Mock으로 `verify(repository).getOrder(1L)`처럼 내부 호출을 검증하면 리팩터링 때마다 테스트가 깨진다.
+❗️**"Mock이 더 정석"은 오해다**: 공식 테스트 더블 문서는 Fake를 **선호**한다고 하고, Mock으로 `verify(repository).getOrder(1L)`처럼 내부 호출을 검증하면 동작이 같아도 그 호출을 바꾸는 리팩터링에 테스트가 깨지기 쉽다.
 
 <br>
 

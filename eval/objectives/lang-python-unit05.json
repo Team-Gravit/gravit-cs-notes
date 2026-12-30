@@ -19,7 +19,8 @@
         "F6",
         "F7",
         "F8",
-        "F9"
+        "F9",
+        "F67"
       ]
     },
     {
@@ -175,7 +176,7 @@
     },
     {
       "id": "F6",
-      "text": "@log_call을 붙인 add는 add = log_call(add)와 완전히 동일하다."
+      "text": "@log_call을 붙인 add 정의는 add 함수를 정의한 뒤 add = log_call(add)를 실행하는 것과 사실상 같다."
     },
     {
       "id": "F7",
@@ -183,7 +184,7 @@
     },
     {
       "id": "F8",
-      "text": "데코레이터 본문(log_call(add))은 모듈이 import될 때 한 번 실행된다."
+      "text": "데코레이터 본문(log_call(add))은 호출할 때가 아니라 함수가 정의될 때 한 번 실행된다."
     },
     {
       "id": "F9",
@@ -263,7 +264,7 @@
     },
     {
       "id": "F28",
-      "text": "functools.update_wrapper는 클래스 버전의 wraps다."
+      "text": "functools.update_wrapper는 functools.wraps가 내부에서 호출하는 함수다."
     },
     {
       "id": "F29",
@@ -416,52 +417,77 @@
     {
       "id": "F66",
       "text": "클로저 변수를 wrapper 안에서 재대입하려면 nonlocal이 필요하다."
+    },
+    {
+      "id": "F67",
+      "text": "데코레이터 본문은 모듈 최상위 함수라면 import 시점에 실행되고, 함수 안에 정의한 함수라면 바깥 함수가 실행될 때마다 실행된다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O1",
-      "O3",
-      "O4",
-      "O8"
+      "O1"
     ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O1",
-        "accept": true,
-        "reason": "두 행동이 묶인 것은 맞지만 @ 문법의 g = f(g) 등가는 사실 한 줄 수준이자 실행 시점 판단의 전제라서, 새 목표로 쪼개지 않고 O1을 실행 시점 구분 하나로 정리한다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O3",
-        "accept": true,
-        "reason": "3중 구조를 설명하는 문제와 괄호 없이 썼을 때의 결과를 예측하는 문제는 유형이 달라, O3는 구조 설명으로 두고 예측은 새 목표로 분리한다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O4",
-        "accept": true,
-        "reason": "겹친 데코레이터의 실행 순서를 추적하는 문제와 캐시·권한 검사 배치를 판단하는 문제는 유형이 달라 분리한다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O8",
-        "accept": true,
-        "reason": "핵심은 wrapper 실수를 증상으로 찾아내는 것이므로 O8을 그 행동으로 좁히고, __wrapped__를 이용한 원인 분리와 테스트는 보조 수단이라 별도 목표로 올리지 않는다."
-      }
-    ]
+    "fact_updates": [
+      "F6",
+      "F8",
+      "F28"
+    ],
+    "new_facts": [
+      "F67"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "6ab867ab47e0b1fe"
+  "note_sha": "72d514d180bb2b8e",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1",
+        "O3",
+        "O4",
+        "O8"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O1",
+          "accept": true,
+          "reason": "두 행동이 묶인 것은 맞지만 @ 문법의 g = f(g) 등가는 사실 한 줄 수준이자 실행 시점 판단의 전제라서, 새 목표로 쪼개지 않고 O1을 실행 시점 구분 하나로 정리한다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O3",
+          "accept": true,
+          "reason": "3중 구조를 설명하는 문제와 괄호 없이 썼을 때의 결과를 예측하는 문제는 유형이 달라, O3는 구조 설명으로 두고 예측은 새 목표로 분리한다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O4",
+          "accept": true,
+          "reason": "겹친 데코레이터의 실행 순서를 추적하는 문제와 캐시·권한 검사 배치를 판단하는 문제는 유형이 달라 분리한다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O8",
+          "accept": true,
+          "reason": "핵심은 wrapper 실수를 증상으로 찾아내는 것이므로 O8을 그 행동으로 좁히고, __wrapped__를 이용한 원인 분리와 테스트는 보조 수단이라 별도 목표로 올리지 않는다."
+        }
+      ]
+    }
+  ]
 }

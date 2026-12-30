@@ -24,7 +24,7 @@ print(type(Dog))                    # <class 'type'> — 클래스는 type의 �
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-python/unit06/attr-lookup.png" width="100%">
 
-그림에서 **③에서 멈춘다**는 점을 보자. `bark`는 인스턴스 `__dict__`에 없고 클래스에서 발견되며, 이때 함수가 `__get__`을 호출해 `self`가 묶인 **바운드 메서드**가 된다. `d.bark()`가 `Dog.bark(d)`와 같은 이유다. 우선순위(①이 ②보다 앞)는 [공식 Descriptor HowTo](https://docs.python.org/3/howto/descriptor.html)가 "데이터 디스크립터 → 인스턴스 변수 → 비데이터 디스크립터 → 클래스 변수 → `__getattr__`"로 정의한다.
+그림에서 **③에서 멈춘다**는 점을 보자. `bark`는 인스턴스 `__dict__`에 없고 클래스에서 발견되며, 이때 파이썬이 함수의 `__get__`을 호출해 `self`가 묶인 **바운드 메서드**가 된다. `d.bark()`가 `Dog.bark(d)`와 같은 이유다. 우선순위(①이 ②보다 앞)는 [공식 Descriptor HowTo](https://docs.python.org/3/howto/descriptor.html)가 "데이터 디스크립터 → 인스턴스 변수 → 비데이터 디스크립터 → 클래스 변수 → `__getattr__`"로 정의한다.
 
 ❗️**가변 클래스 속성 공유 함정**: `class A: items = []`처럼 클래스 속성에 리스트를 두고 `self.items.append()`하면 모든 인스턴스가 하나의 리스트를 공유한다. 인스턴스별 상태는 반드시 `__init__`에서 `self.items = []`로 만든다(unit03 참고).
 
@@ -103,7 +103,7 @@ class Temp:
         self._c = v                 # 저장은 다른 이름(_c)에
 ```
 
-- 장점: `t.celsius`라는 **속성 문법을 유지**한 채 나중에 검증·계산을 넣을 수 있다. getter 메서드(`get_celsius()`)로 시작하면 호출하는 쪽을 모두 고쳐야 한다
+- 장점: `t.celsius`라는 **속성 문법을 유지**한 채 나중에 검증·계산을 넣을 수 있다. `property`가 없다면 공개 속성을 나중에 getter 메서드(`get_celsius()`)로 바꿀 때 호출하는 쪽을 모두 고쳐야 한다
 - 주의: 읽기만 해도 함수가 실행되므로, 비싼 계산·I/O가 속성 접근 뒤에 숨는다. 호출 비용이 크면 메서드로 드러내거나 `cached_property`(첫 호출 결과를 인스턴스 `__dict__`에 저장)를 쓴다
 - 주의: setter 안에서 같은 이름(`self.celsius = v`)에 저장하면 setter가 자기 자신을 재귀 호출한다
 
@@ -164,7 +164,7 @@ D()        # D → B → C → A  (B의 super()가 A가 아닌 C를 가리킴)
 | **`A.__init__(self)` 직접 호출** | 특정 클래스를 고정해서 호출  | 다이아몬드에서 A가 **두 번 호출**되거나 C가 누락됨 |
 | **`super().__init__()`**         | MRO의 **다음 클래스**에 위임 | 모든 클래스가 협력해야 하며 시그니처를 맞춰야 함   |
 
-> ⚠️ 협력적 다중 상속에서는 모든 클래스의 메서드가 `super()`를 호출하고 **`*args, **kwargs`를 그대로 넘겨야** 체인이 끊기지 않는다. 믹스인(Mixin) 클래스를 만들 때 `super().__init__(**kwargs)`를 빼먹으면 뒤쪽 클래스의 초기화가 통째로 사라진다.
+> ⚠️ 협력적 다중 상속에서는 모든 클래스의 메서드가 `super()`를 호출하고 **자신이 쓸 인자만 꺼내고 나머지 `**kwargs`를 넘겨야** 체인이 끊기지 않는다. 남은 인자가 마지막 `object.__init__`까지 가면 `TypeError`가 난다. 믹스인(Mixin) 클래스를 만들 때 `super().__init__(**kwargs)`를 빼먹으면 뒤쪽 클래스의 초기화가 통째로 사라진다.
 
 <br>
 
@@ -174,7 +174,7 @@ D()        # D → B → C → A  (B의 super()가 A가 아닌 C를 가리킴)
 
 | **분류**          | **매직 메서드**                                      | **트리거 문법**                           |
 | ----------------- | ---------------------------------------------------- | ----------------------------------------- |
-| **생성·소멸**     | `__new__`, `__init__`, `__del__`                     | `Cls()`                                   |
+| **생성·소멸**     | `__new__`, `__init__`, `__del__`                     | `Cls()`, 객체가 회수될 때(`__del__`)      |
 | **표현**          | `__repr__`, `__str__`, `__format__`                  | `repr()`, `print()`, f-string             |
 | **비교·해시**     | `__eq__`, `__lt__`, `__hash__`                       | `==`, `<`, `dict` 키·`set` 원소           |
 | **컨테이너**      | `__len__`, `__getitem__`, `__contains__`, `__iter__` | `len()`, `obj[i]`, `in`, `for`(unit04 참고) |

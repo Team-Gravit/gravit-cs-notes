@@ -48,7 +48,7 @@ def log_call(func):                       # 데코레이터: 함수를 받아
 def add(a, b):
     return a + b
 
-def add(a, b):                            # 위 @ 구문은 아래와 완전히 동일함
+def add(a, b):                            # 위 @ 구문은 아래와 사실상 같음
     return a + b
 add = log_call(add)
 
@@ -59,7 +59,7 @@ add(2, 3)          # 호출: add(2, 3) / 반환: 5
 
 그림에서 볼 것은 두 가지다. 위쪽 정의 시점에 이름 `add`가 `wrapper`로 바뀌고, 원본은 wrapper의 클로저 셀에 남는다. 아래쪽 호출 시점에는 모든 호출이 wrapper를 거쳐 원본에 닿는다.
 
-> 💡 **흔한 오해**: "데코레이터는 함수를 호출할 때 실행된다" → 실제로 데코레이터 본문(`log_call(add)`)은 **모듈이 import될 때 한 번** 실행된다. 호출 때마다 도는 것은 그 안에서 만들어진 `wrapper`뿐이다. 이 차이(정의 시 1회 vs 호출 시 매번)를 구분해 설명하면 데코레이터를 이해한 것이다.
+> 💡 **흔한 오해**: "데코레이터는 함수를 호출할 때 실행된다" → 실제로 데코레이터 본문(`log_call(add)`)은 **함수가 정의될 때 한 번** 실행된다. 모듈 최상위 함수라면 import 시점이고, 함수 안에 정의한 함수라면 바깥 함수가 실행될 때마다다. 호출 때마다 도는 것은 그 안에서 만들어진 `wrapper`뿐이다. 이 차이(정의 시 1회 vs 호출 시 매번)를 구분해 설명하면 데코레이터를 이해한 것이다.
 
 <br>
 
@@ -140,7 +140,7 @@ def fetch():
 ```python
 class CountCalls:
     def __init__(self, func):
-        functools.update_wrapper(self, func)   # 클래스 버전의 wraps
+        functools.update_wrapper(self, func)   # wraps가 내부에서 호출하는 함수
         self.func = func
         self.count = 0
 

@@ -447,7 +447,7 @@
     },
     {
       "id": "F75",
-      "text": "PyPy 등 다른 구현체는 파일을 즉시 닫지 않으므로 with가 유일하게 이식 가능한 보장이다."
+      "text": "PyPy 등 다른 구현체는 파일을 즉시 닫지 않으므로, 구현체와 관계없이 해제를 보장하려면 with(또는 try/finally)로 명시적으로 닫아야 한다."
     },
     {
       "id": "F76",
@@ -459,5 +459,19 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "7af830d435b049be"
+  "note_sha": "c4f222a9cf6531ad",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F75"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

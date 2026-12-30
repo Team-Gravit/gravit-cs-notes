@@ -290,7 +290,7 @@ Hilt의 코드 생성은 `Application`을 컴파일하는 Gradle 모듈에서 �
 | **`@ViewModelScoped`는 ViewModel끼리 공유** | ViewModel 인스턴스마다 따로다. 공유는 `@ActivityRetainedScoped`·`@Singleton` |
 | **Assisted로 넘긴 값도 프로세스 종료를 견딘다** | 저장되지 않는다. 복원이 필요하면 `SavedStateHandle`                     |
 
-- **Activity Context를 `@Singleton` 객체에 주입**: Activity가 종료돼도 싱글턴이 붙들어 누수된다. `@ApplicationContext`를 쓴다
+- **`@Singleton` 객체가 Activity Context를 보관**: 메서드 인자 등으로 받아 필드에 담으면 Activity가 종료돼도 싱글턴이 붙들어 누수된다(`@ActivityContext`로 주입하려 하면 7-1처럼 빌드 오류). `@ApplicationContext`를 쓴다
 - **`@Binds` 메서드에 본문 작성 또는 매개변수 2개**: 컴파일 오류. 생성 로직이 필요하면 `@Provides`로 전환한다
 - **스코프 없는 무거운 객체**(OkHttpClient, Room DB)를 매번 생성: 커넥션 풀·캐시가 분리된다. 이런 객체는 `@Singleton`이 적절하다
 - **테스트에서 모듈 교체 누락**: `@TestInstallIn(replaces = [...])`으로 가짜 모듈을 설치해야 실제 네트워크를 타지 않는다 (unit10 참고)

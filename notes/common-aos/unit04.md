@@ -56,7 +56,7 @@ class App : Application() {
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        // 값이 커질수록 압력이 심하다: 정확히 같은지가 아니라 이상인지로 비교
+        // 중간 값이 추가될 수 있으므로 정확히 같은지가 아니라 이상인지로 비교
         when {
             level >= TRIM_MEMORY_BACKGROUND -> memoryCache.evictAll()
             level >= TRIM_MEMORY_UI_HIDDEN ->
@@ -70,16 +70,16 @@ class App : Application() {
 | ------------------------------------ | ---------------------------------------------- | ---------------------------------------- |
 | `TRIM_MEMORY_UI_HIDDEN` (20)         | 모든 UI가 사라짐 — UI용 비트맵 등을 해제       | 유효                                     |
 | `TRIM_MEMORY_BACKGROUND` (40)        | LRU 캐시 목록에 진입 — 다시 만들 수 있는 것을 해제 | 유효                                  |
-| `RUNNING_LOW` (10)·`RUNNING_CRITICAL` (15) | 실행 중인데 기기 메모리 부족             | API 34부터 앱에 통지되지 않음            |
+| `RUNNING_LOW` (10)·`RUNNING_CRITICAL` (15) | 실행 중인데 기기 메모리 부족 (API 33까지의 의미) | API 34~37에서는 통지되지 않음. API 38부터 **앱별 메모리 한도** 신호로 다시 쓰임 |
 | `RUNNING_MODERATE`·`MODERATE`·`COMPLETE` | 중간 단계들                                | API 35에서 deprecated, API 34부터 통지 안 됨 |
 
-`onLowMemory()`도 API 34부터는 호출되지 않는다. 그래서 실무에서 의미 있는 신호는 `UI_HIDDEN`과 `BACKGROUND` 두 가지다.
+`onLowMemory()`도 API 34부터는 호출되지 않는다. 그래서 API 34~37에서 의미 있는 신호는 `UI_HIDDEN`과 `BACKGROUND` 두 가지다.
 
 <br>
 
 ### 3-2. 프로세스 종료를 전제로 설계하기
 
-- **`onDestroy()`를 믿지 않는다**: LMK는 프로세스를 `kill`하므로 콜백 없이 사라진다. 중요한 데이터는 `onStop()` 이전에 영속화한다 (unit02·unit03 참고)
+- **`onDestroy()`를 믿지 않는다**: LMK는 프로세스를 `kill`하므로 콜백 없이 사라진다. 중요한 데이터는 늦어도 `onStop()`에서 영속화한다 (unit02·unit03 참고)
 - **싱글턴·정적 변수는 캐시일 뿐**: 프로세스가 재생성되면 초기 상태로 돌아간다. "로그인 정보를 싱글턴에만 저장"하면 백그라운드에서 복귀 시 로그아웃된 것처럼 보인다
 - **복원 경로를 테스트**한다: `adb shell am kill <패키지>` 또는 개발자 옵션의 "백그라운드 프로세스 제한"으로 캐시 프로세스 종료를 재현한다 (unit03 참고)
 
