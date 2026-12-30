@@ -144,7 +144,7 @@ LIMIT    1;
 
 ### 5. NULL과 3값 논리
 
-**NULL**은 "값이 없음(알 수 없음)"이라는 표시다. 0이나 빈 문자열은 NULL이 아니라 **값**이다. MySQL에서 `0 IS NULL`과 `'' IS NULL`은 둘 다 거짓이다.
+**NULL**은 "값이 없음(알 수 없음)"이라는 표시다. 0이나 빈 문자열은 NULL이 아니라 **값**이다(Oracle은 예외로 빈 문자열을 NULL로 다룬다). MySQL에서 `0 IS NULL`과 `'' IS NULL`은 둘 다 거짓이다.
 
 NULL이 낀 비교는 TRUE도 FALSE도 아닌 **UNKNOWN**이 되고, WHERE는 결과가 TRUE인 행만 통과시킨다. 그래서 `= NULL`은 어떤 행도 고르지 못한다.
 

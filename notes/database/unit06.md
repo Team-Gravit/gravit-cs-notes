@@ -13,7 +13,7 @@
 | **DROP** | 객체 전체 | 외래키가 있을 때 지우는 순서 |
 | **TRUNCATE** | 테이블의 모든 행 | 테이블을 다시 만드는 방식 |
 
-네 명령어에 공통인 특성이 하나 있다. **실행하는 순간 확정되고 되돌릴 수 없다**(4절). 그래서 DDL은 DML보다 실행 전 확인이 훨씬 중요하다.
+MySQL에서는 네 명령어에 공통인 특성이 하나 있다. **실행하는 순간 확정되고 되돌릴 수 없다**(4절). PostgreSQL·SQL Server는 트랜잭션 안에서 실행한 DDL을 대부분 롤백할 수 있다(unit15 참고). 그래서 DDL은 DML보다 실행 전 확인이 훨씬 중요하다.
 
 <br>
 
@@ -83,7 +83,7 @@ DML은 COMMIT 전까지 ROLLBACK으로 취소할 수 있다. DDL은 다르다. M
 
 그림에서 보라. ②의 ALTER가 ①의 INSERT까지 확정해 버려서, ③의 ROLLBACK에는 되돌릴 것이 남지 않는다. DDL만 못 되돌리는 것이 아니라 **그 앞에서 하던 작업도 함께 확정**된다.
 
-> ⚠️ "DDL을 트랜잭션으로 감싸면 실패 시 되돌릴 수 있다"는 오해다. 잘못 실행한 DROP·TRUNCATE는 ROLLBACK으로 되돌릴 수 없다. 트랜잭션 자체는 unit13 참고.
+> ⚠️ "DDL을 트랜잭션으로 감싸면 실패 시 되돌릴 수 있다"는 MySQL에서는 오해다. 잘못 실행한 DROP·TRUNCATE는 ROLLBACK으로 되돌릴 수 없다. 트랜잭션 자체는 unit13 참고.
 
 <br>
 
@@ -111,7 +111,7 @@ TRUNCATE TABLE t;       → 다음 INSERT의 id = 1   (카운터 초기화)
 
 > 💡 DELETE로 비운 뒤에도 id가 이어지는 것은 카운터를 테이블이 따로 기억하기 때문이다. id를 처음부터 다시 쓰고 싶을 때만 TRUNCATE를 고려한다.
 
-**외래키가 있으면 부모를 먼저 지울 수 없다.** 자식이 부모 행을 참조 중이므로 MySQL(InnoDB)이 부모의 DROP과 TRUNCATE를 막는다.
+**외래키가 있으면 부모를 먼저 지울 수 없다.** 외래키 제약이 부모를 가리키고 있으면 자식 테이블이 비어 있어도 MySQL(InnoDB)이 부모의 DROP과 TRUNCATE를 막는다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit06/fk-drop-order.png" width="100%">
 
@@ -144,4 +144,4 @@ DROP INDEX idx_students_dept ON students;
 
 인덱스는 많을수록 좋은 것이 아니다. INSERT·UPDATE·DELETE마다 인덱스도 함께 고쳐야 하고 저장 공간도 차지한다(unit14 참고). 쓰이지 않는 인덱스는 `DROP INDEX`로 정리한다.
 
-> 💡 외래키가 사용하는 인덱스는 지울 수 없다. 외래키 제약을 먼저 지워야 한다. `CREATE INDEX`와 `DROP INDEX`도 암묵적 커밋을 일으킨다.
+> 💡 외래키에 필요한 인덱스는 지울 수 없다. 외래키 컬럼으로 시작하는 다른 인덱스를 먼저 만들거나 외래키 제약을 먼저 지워야 한다. `CREATE INDEX`와 `DROP INDEX`도 암묵적 커밋을 일으킨다.

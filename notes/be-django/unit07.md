@@ -82,7 +82,7 @@ event = serializer.save(organizer=request.user)
 | ----------------------- | --------------------------- | ---------------------------------- |
 | **`required` 필드 누락** | 400 ("필수 항목")            | 건너뜀(`SkipField`), 검사 안 함     |
 | **`default` 적용**       | 누락된 필드에 기본값 적용     | 적용 안 함                          |
-| **`validate()`의 attrs** | 모든 필드가 있음             | 보낸 필드만 있음                    |
+| **`validate()`의 attrs** | 필수 필드와 `default`가 있는 필드는 항상 있음 | 보낸 필드만 있음                    |
 
 **클라이언트가 바꾸면 안 되는 필드**(`owner`, 생성일)는 `read_only`로 선언한다. `read_only` 필드는 입력 파싱 대상(쓰기 가능 필드 목록)에서 빠지므로 PUT·PATCH 어느 쪽에서든 **오류 없이 조용히 무시된다**. 모델에서 `editable=False`인 필드와 `AutoField`는 `ModelSerializer`가 자동으로 읽기 전용으로 만든다. 무시하지 않고 400으로 거절하고 싶다면 `validate()`에서 `self.initial_data`의 키를 확인한다. 수정용 시리얼라이저에 수정 가능한 필드만 담는 방법도 있다.
 
@@ -93,9 +93,11 @@ event = serializer.save(organizer=request.user)
 검증이 실패하면 `is_valid(raise_exception=True)`가 `ValidationError`를 던지고 DRF 예외 핸들러가 **400 응답**으로 바꾼다. 본문은 필드 이름을 키로, 메시지 리스트를 값으로 한다. 특정 필드에 속하지 않는 오류(`validate()`에서 문자열로 던진 경우)는 `non_field_errors` 키에 담긴다(키 이름은 `NON_FIELD_ERRORS_KEY` 설정으로 바꿀 수 있음).
 
 ```json
-{"capacity": ["정원은 1 이상이어야 합니다."],
- "non_field_errors": ["같은 시간대에 이미 일정이 있습니다."]}
+{"capacity": ["정원은 1 이상이어야 합니다."]}
+{"non_field_errors": ["같은 시간대에 이미 일정이 있습니다."]}
 ```
+
+위 두 줄은 서로 다른 응답이다. 필드 오류가 있으면 `validate()`가 실행되지 않아 함께 나오지 않는다(2절).
 
 **`raise_exception=True`를 선호하는 이유**: 직접 `serializer.errors`를 확인해 분기하면 뷰마다 `Response(errors, 400)`을 반복하게 되고, 형식이 뷰별로 어긋나기 쉽다. `raise_exception=True`는 실패 처리를 예외 핸들러 한 곳으로 모은다. 직접 분기가 맞는 경우는 목록 일괄 등록처럼 일부 실패를 허용하거나 400이 아닌 처리가 필요할 때다.
 

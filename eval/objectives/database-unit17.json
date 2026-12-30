@@ -292,7 +292,7 @@
     },
     {
       "id": "F35",
-      "text": "조건 컬럼에 쓸 인덱스가 없으면 InnoDB는 테이블 전체를 훑으며 훑은 모든 레코드에 락을 걸고 다른 사용자의 INSERT도 막는다."
+      "text": "REPEATABLE READ 기준으로, 조건 컬럼에 쓸 인덱스가 없으면 InnoDB는 테이블 전체를 훑으며 WHERE 조건에서 제외되는 행까지 훑은 모든 레코드에 락을 걸고 다른 사용자의 INSERT도 막는다."
     },
     {
       "id": "F36",
@@ -404,7 +404,7 @@
     },
     {
       "id": "F63",
-      "text": "InnoDB의 SERIALIZABLE은 읽기에 공유 락을 걸어 서로의 UPDATE를 막으므로 데드락이 날 수 있고, 그러면 한쪽이 롤백된다."
+      "text": "InnoDB의 SERIALIZABLE은 autocommit이 꺼진 트랜잭션에서 읽기에 공유 락을 걸어 서로의 UPDATE를 막으므로 데드락이 날 수 있고, 그러면 한쪽이 롤백된다."
     },
     {
       "id": "F64",
@@ -450,32 +450,48 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O6"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F35",
+      "F63"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "데드락의 정의와 4가지 발생 조건은 operating-system 유닛 몫이지만, 행 락을 서로 다른 순서로 잡아 생기는 데드락과 락 순서 통일로 막는 것은 노트 7·8절이 다루는 이 유닛의 실무 적용이라 목표를 더한다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O6",
-        "accept": true,
-        "reason": "낙관적 잠금의 버전 조건과 영향 행 수 확인은 핵심이지만 방식 선택과 문제 유형이 다르므로, O6 문장을 넓히지 않고 구현의 안전성을 판단하는 목표를 새로 만든다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "e03ea1772d8a5e47"
+  "note_sha": "a71b8052e26b9e04",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O6"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "데드락의 정의와 4가지 발생 조건은 operating-system 유닛 몫이지만, 행 락을 서로 다른 순서로 잡아 생기는 데드락과 락 순서 통일로 막는 것은 노트 7·8절이 다루는 이 유닛의 실무 적용이라 목표를 더한다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O6",
+          "accept": true,
+          "reason": "낙관적 잠금의 버전 조건과 영향 행 수 확인은 핵심이지만 방식 선택과 문제 유형이 다르므로, O6 문장을 넓히지 않고 구현의 안전성을 판단하는 목표를 새로 만든다."
+        }
+      ]
+    }
+  ]
 }

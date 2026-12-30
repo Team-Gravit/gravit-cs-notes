@@ -231,7 +231,7 @@
     },
     {
       "id": "F15",
-      "text": "큐 모델은 익스체인지·라우팅 키 등으로 메시지를 분배하고, 로그 모델은 토픽·파티션 기준의 단순한 구조다."
+      "text": "큐 모델인 RabbitMQ는 익스체인지·라우팅 키로 유연하게 메시지를 분배하고, 로그 모델은 토픽·파티션 기준의 단순한 구조다."
     },
     {
       "id": "F16",
@@ -437,44 +437,59 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O6"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F15"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "일시 오류와 영구 실패를 가려 재시도·재시도 토픽·DLQ를 고르는 것은 노트 6절의 본론인 메시징 핵심 능력인데, 이를 확인하는 목표가 없어 새로 더한다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": false,
-        "reason": "랙은 노트가 관측성(unit12)으로 연결하는 운영 지표이고 대응의 바탕인 파티션·컨슈머 병렬 처리는 O4가 이미 다루므로, 목표 10개 한도에서 별도 핵심 목표로 올리지 않는다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "Exactly-once와 중복 방지가 어디까지 성립하는지는 전달 보장의 핵심 판단이므로, O6에서 분리하는 외부 시스템 범위 목표에 함께 담는다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O6",
-        "accept": true,
-        "reason": "원리 설명과 보장 범위 판단은 문제 유형이 달라, O6에는 원리를 남기고 외부 시스템 한계는 새 목표로 나눈다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "ff8a9134948692fc"
+  "note_sha": "3c3dc289d2e33c70",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O6"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "일시 오류와 영구 실패를 가려 재시도·재시도 토픽·DLQ를 고르는 것은 노트 6절의 본론인 메시징 핵심 능력인데, 이를 확인하는 목표가 없어 새로 더한다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": false,
+          "reason": "랙은 노트가 관측성(unit12)으로 연결하는 운영 지표이고 대응의 바탕인 파티션·컨슈머 병렬 처리는 O4가 이미 다루므로, 목표 10개 한도에서 별도 핵심 목표로 올리지 않는다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "Exactly-once와 중복 방지가 어디까지 성립하는지는 전달 보장의 핵심 판단이므로, O6에서 분리하는 외부 시스템 범위 목표에 함께 담는다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O6",
+          "accept": true,
+          "reason": "원리 설명과 보장 범위 판단은 문제 유형이 달라, O6에는 원리를 남기고 외부 시스템 한계는 새 목표로 나눈다."
+        }
+      ]
+    }
+  ]
 }

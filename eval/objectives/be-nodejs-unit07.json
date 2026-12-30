@@ -249,7 +249,7 @@
     },
     {
       "id": "F28",
-      "text": "검증한 사용자 정보는 req.user에 붙여 뒤 단계로 넘기며, 모든 단계가 같은 요청 객체를 공유하므로 뒤의 가드·파이프·핸들러가 읽을 수 있다."
+      "text": "검증한 사용자 정보는 req.user에 붙여 뒤 단계로 넘기며, 모든 단계가 같은 요청 객체를 공유하므로 뒤의 가드·인터셉터·핸들러가 읽을 수 있다."
     },
     {
       "id": "F29",
@@ -277,7 +277,7 @@
     },
     {
       "id": "F35",
-      "text": "인터셉터는 핸들러 실행 전과 후 모두에 개입하는 유일한 구성요소이며, next.handle()은 RxJS Observable을 반환해 연산자로 응답을 가공한다."
+      "text": "인터셉터는 핸들러 실행을 감싸 전과 후 모두에 개입하고 핸들러가 반환한 값을 받아 가공할 수 있으며, next.handle()은 RxJS Observable을 반환해 연산자로 응답을 가공한다."
     },
     {
       "id": "F36",
@@ -321,7 +321,7 @@
     },
     {
       "id": "F46",
-      "text": "ValidationPipe의 기본 응답은 400 Bad Request와 { statusCode, error, message: [...] }(message는 배열)이고, 직접 던진 HttpException의 기본은 { statusCode, message }(message는 문자열)라서 형식이 다르다."
+      "text": "ValidationPipe의 기본 응답은 400 Bad Request와 { statusCode, error, message: [...] }(message는 배열)이고, 직접 던진 예외는 message가 문자열이며 new HttpException('…', 400)처럼 만들면 error 필드도 없어서 형식이 서로 다르다."
     },
     {
       "id": "F47",
@@ -365,5 +365,21 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "74555a446df2821b"
+  "note_sha": "abfe5bbfb8a3ded0",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F28",
+      "F35",
+      "F46"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

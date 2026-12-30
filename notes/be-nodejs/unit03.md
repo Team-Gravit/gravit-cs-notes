@@ -41,8 +41,11 @@ const { monitorEventLoopDelay, performance } = require('node:perf_hooks');
 const h = monitorEventLoopDelay({ resolution: 20 }); // 20ms 간격 샘플링
 h.enable();
 
+let last = performance.eventLoopUtilization();
 setInterval(() => {
-  const elu = performance.eventLoopUtilization();
+  const now = performance.eventLoopUtilization();
+  const elu = performance.eventLoopUtilization(now, last); // 최근 10초 구간
+  last = now;
   console.log({
     p99ms: (h.percentile(99) / 1e6).toFixed(1),
     maxms: (h.max / 1e6).toFixed(1),
@@ -94,7 +97,7 @@ function sumSliced(items, budgetMs = 10) {
 }
 ```
 
-**청크 크기는 건수가 아니라 시간으로 정한다.** 항목마다 처리 시간이 다르면 "1,000건씩"은 어떤 때는 1ms, 어떤 때는 1초가 된다. 위 코드처럼 청크당 시간 예산(`budgetMs`)을 두면 항목 비용과 무관하게 한 번의 점유 시간이 고정된다.
+**청크 크기는 건수가 아니라 시간으로 정한다.** 항목마다 처리 시간이 다르면 "1,000건씩"은 어떤 때는 1ms, 어떤 때는 1초가 된다. 위 코드처럼 청크당 시간 예산(`budgetMs`)을 두면 항목 비용이 들쭉날쭉해도 한 번의 점유 시간이 예산 근처로 제한된다. 단, 예산은 항목 사이에서만 검사하므로 항목 하나가 예산보다 오래 걸리면 그만큼 넘는다.
 
 | **청크 크기**  | **효과**                                                    | **비용**                                      |
 | -------------- | ----------------------------------------------------------- | --------------------------------------------- |
@@ -198,7 +201,7 @@ if (cluster.isPrimary) {
 }
 ```
 
-- 프라이머리가 연결을 받아 워커에 라운드 로빈으로 분배한다
+- 프라이머리가 연결을 받아 워커에 라운드 로빈으로 분배한다 (Windows는 기본적으로 운영체제가 분배)
 - 프로세스 메모리가 분리되므로 **인메모리 세션·캐시·카운터가 워커마다 따로** 존재한다 → Redis 등 외부 저장소로 공유한다
 - 실무에서는 PM2 클러스터 모드나 쿠버네티스 레플리카로 같은 효과를 얻는다. 컨테이너에서는 "컨테이너 1개 = 프로세스 1개"로 두고 오케스트레이터가 스케일하는 방식이 일반적이다
 

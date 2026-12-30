@@ -49,7 +49,8 @@
         "F34",
         "F35",
         "F36",
-        "F38"
+        "F38",
+        "F62"
       ]
     },
     {
@@ -174,7 +175,7 @@
     },
     {
       "id": "F5",
-      "text": "migrate app 0006은 해당 번호까지 되돌리는 역방향 실행이고, sqlmigrate는 실제 실행될 SQL을 출력한다."
+      "text": "migrate app 0006은 DB를 0006 상태로 맞추며, 그 뒤까지 적용돼 있으면 역방향 실행으로 되돌리고, sqlmigrate는 실제 실행될 SQL을 출력한다."
     },
     {
       "id": "F6",
@@ -294,7 +295,7 @@
     },
     {
       "id": "F35",
-      "text": "컬럼 추가는 마이그레이션을 먼저 실행하고 코드를 배포하며, 컬럼 삭제는 코드에서 참조를 제거해 배포한 뒤 RemoveField를 실행한다."
+      "text": "컬럼 추가는 마이그레이션(nullable 또는 db_default)을 먼저 실행하고 코드를 배포하며, 컬럼 삭제는 NOT NULL이고 DB 기본값이 없으면 먼저 NULL 허용으로 바꾼 뒤 코드에서 참조를 제거해 배포하고 RemoveField를 실행한다."
     },
     {
       "id": "F36",
@@ -318,7 +319,7 @@
     },
     {
       "id": "F41",
-      "text": "이력 모델(historical model)에는 사용자 정의 메서드·save() 오버라이드·시그널이 없어 순수 필드 조작만 가능하다."
+      "text": "이력 모델(historical model)에는 사용자 정의 메서드·save() 오버라이드가 없고 sender를 실제 모델로 지정한 시그널 수신자도 호출되지 않아 순수 필드 조작만 가능하다."
     },
     {
       "id": "F42",
@@ -399,45 +400,70 @@
     {
       "id": "F61",
       "text": "테스트는 마이그레이션을 처음부터 전부 재생하므로 테스트 DB 생성 시간이 길어지면 마이그레이션 수를 의심한다."
+    },
+    {
+      "id": "F62",
+      "text": "컬럼 이름 변경의 읽기 전환을 롤링으로 배포하면 옛 컬럼을 읽는 구버전이 신버전이 쓴 값을 보지 못하므로, 이 불일치까지 막으려면 읽기 전환 배포와 옛 컬럼 쓰기 중단 배포로 나눈다(배포 3번)."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O6"
+      "O3"
     ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
     "fact_updates": [
-      "F22"
+      "F5",
+      "F35",
+      "F41"
     ],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O6",
-        "accept": true,
-        "reason": "이력 모델에 save() 오버라이드 등이 없다는 것(F41)은 RunPython의 핵심 성질이므로, 같은 ID의 O6를 이력 모델의 동작을 예측하는 목표로 넓혔다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O7",
-        "accept": true,
-        "reason": "되돌리기는 유닛의 본론이지만 역방향 migrate의 결과 예측은 코드 롤백을 택하는 이유 설명과 문제 유형이 다르므로, O7은 유지하고 새 목표로 분리했다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "파일 이력과 models.py의 비교, django_migrations 기록으로 makemigrations와 migrate의 동작을 판단하는 것은 1절의 핵심 원리인데, 기존 목표는 이를 직접 확인하지 않는다."
-      }
-    ]
+    "new_facts": [
+      "F62"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "73fc3620a38db254"
+  "note_sha": "8e1a6c09a006aa59",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O6"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [
+        "F22"
+      ],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O6",
+          "accept": true,
+          "reason": "이력 모델에 save() 오버라이드 등이 없다는 것(F41)은 RunPython의 핵심 성질이므로, 같은 ID의 O6를 이력 모델의 동작을 예측하는 목표로 넓혔다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O7",
+          "accept": true,
+          "reason": "되돌리기는 유닛의 본론이지만 역방향 migrate의 결과 예측은 코드 롤백을 택하는 이유 설명과 문제 유형이 다르므로, O7은 유지하고 새 목표로 분리했다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "파일 이력과 models.py의 비교, django_migrations 기록으로 makemigrations와 migrate의 동작을 판단하는 것은 1절의 핵심 원리인데, 기존 목표는 이를 직접 확인하지 않는다."
+        }
+      ]
+    }
+  ]
 }

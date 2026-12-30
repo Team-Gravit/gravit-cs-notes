@@ -88,7 +88,7 @@ Session 요청 →  (도달하지 못함)
 | **`process_template_response`** | 뷰가 `render()` 메서드가 있는 응답(`TemplateResponse`)을 반환했을 때 | 응답 객체 (렌더링 전이라 템플릿·컨텍스트 수정 가능) |
 
 - `process_view`는 요청 단계라서 **위→아래**, `process_exception`·`process_template_response`는 응답 단계라서 **아래→위** 순서로 호출된다
-- `process_view`가 `HttpResponse`를 반환하면 뷰를 호출하지 않고, 그 응답이 응답 단계로 올라가 바깥쪽 미들웨어의 응답 처리를 거친다
+- `process_view`가 `HttpResponse`를 반환하면 뷰를 호출하지 않고, 그 응답은 **모든** 미들웨어의 응답 단계를 거친다. 모든 미들웨어의 요청 단계가 끝난 뒤에 호출되기 때문이다
 
 ```python
 class BlockBannedIPMiddleware:
@@ -131,12 +131,12 @@ class BlockBannedIPMiddleware:
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-django/unit01/exception-flow.png" width="100%">
 
-- Django는 `get_response` 호출 앞뒤(각 층 사이)에서 예외를 응답으로 바꾼다. `Http404`는 404, `PermissionDenied`는 403, 그 밖의 예외는 500이다
+- Django는 `get_response` 호출 앞뒤(각 층 사이)에서 예외를 응답으로 바꾼다. `Http404`는 404, `PermissionDenied`는 403, `BadRequest`·`SuspiciousOperation`은 400, 그 밖의 예외는 500이다
 - 그래서 **`__call__`에서 `get_response`를 `try/except`로 감싸도 뷰의 예외는 잡히지 않는다**. 예외 객체가 아니라 이미 변환된 응답이 돌아오기 때문이다
 - `process_exception`은 뷰(와 `TemplateResponse`의 `render`)에서 난 예외에만 호출된다. 다른 미들웨어가 낸 예외는 응답으로 변환되어 다음 미들웨어에 전달될 뿐이다
 - 한 미들웨어가 응답을 반환하면 그보다 **바깥쪽의** `process_exception`은 호출되지 않는다
 
-> ⚠️ 응답이 돌아왔다고 성공은 아니다. 변환된 응답은 `status_code`가 404·403·500이므로 응답 단계 코드는 상태 코드를 확인해야 한다.
+> ⚠️ 응답이 돌아왔다고 성공은 아니다. 변환된 응답은 `status_code`가 404·403·400·500 등이므로 응답 단계 코드는 상태 코드를 확인해야 한다.
 
 **공통 처리를 어디에 둘 것인가**
 

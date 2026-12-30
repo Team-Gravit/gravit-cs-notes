@@ -136,7 +136,7 @@ console.log(card.offsetWidth);  // 읽기: 즉시 레이아웃 실행 → 320
 
 브라우저는 페이지를 여러 **레이어(Layer)**로 나눠 따로 래스터화한 뒤, **합성 스레드(Compositor Thread)**가 GPU를 통해 하나의 프레임으로 합친다. 합성 스레드는 JavaScript·레이아웃·페인트를 처리하는 **메인 스레드와 별개**다.
 
-`transform`(이동·확대·회전)과 `opacity`만 변경하면 레이아웃·페인트를 건너뛰고 합성만 다시 한다. 따로 그려 둔 레이어의 **위치나 투명도만 바꾸면** 되기 때문이다(unit02 참고).
+별도 레이어로 분리된 요소는 `transform`(이동·확대·회전)과 `opacity`만 변경하면 레이아웃·페인트를 건너뛰고 합성만 다시 한다. 따로 그려 둔 레이어의 **위치나 투명도만 바꾸면** 되기 때문이다(unit02 참고).
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-web/unit01/compositor-thread.png" width="100%">
 

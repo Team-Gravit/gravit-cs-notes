@@ -89,7 +89,7 @@ class NotFoundError extends AppError {
 - **`uncaughtException`**: 리스너가 없으면 스택을 stderr에 출력하고 종료 코드 1로 종료한다. 리스너가 있으면 리스너가 실행되고 프로세스는 계속된다
 - **`unhandledRejection`**: 리스너가 있으면 리스너가 실행되고 프로세스는 계속된다. 리스너가 없으면 `uncaughtException`으로 승격되며, 이때 `uncaughtException` 리스너가 있으면 그쪽이 받아 **종료되지 않을 수 있다**
 - **Node 15 이전**에는 미처리 거부가 경고만 출력했지만, **15부터 기본 모드가 `throw`**다(`--unhandled-rejections` 플래그의 `strict`·`warn`·`none` 등으로 바꿀 수 있으나 기본값을 유지한다)
-- `uncaughtException`의 올바른 용도는 **자원을 동기적으로 정리한 뒤 프로세스를 종료**하는 것이다. 예외가 어디서 났는지 알 수 없으므로 이후 상태를 신뢰할 수 없고, 공식 문서도 이 이벤트 뒤에 정상 동작을 재개하는 것이 안전하지 않다고 경고한다
+- `uncaughtException`의 올바른 용도는 **자원을 동기적으로 정리한 뒤 프로세스를 종료**하는 것이다. 예외가 어디서 났는지 알 수 없으므로 이후 상태를 신뢰할 수 없고, 공식 문서도 이 이벤트 뒤에 정상 동작을 재개하는 것이 안전하지 않다고 경고한다. 아래 코드가 진행 중인 요청을 마무리하고 종료하는 것은 상한 시간을 둔 실무적 절충이다
 - 핸들러 안에서 다시 throw된 예외는 잡히지 않고 프로세스가 0이 아닌 코드로 종료된다
 - 종료 없이 관찰만 하려면 `'uncaughtExceptionMonitor'`(Node 13.7+)를 쓴다. 기본 종료 동작을 바꾸지 않는다
 
@@ -230,7 +230,7 @@ process.on('SIGINT', () => shutdown(0));
 
 - `server.close()`는 새 연결을 막고, Node 19 이상에서는 호출 시점의 유휴 연결도 닫는다(공식 문서 v19.0.0 변경 이력). Node 18.2 이상 19 미만에서는 `close()` 뒤에 `closeIdleConnections()`를 호출해야 유휴 keep-alive 연결이 정리된다(18.2 미만에는 이 메서드가 없다). 유휴 연결이 남아 있으면 `close` 콜백이 늦어져 종료가 지연될 수 있다
 - 강제 종료 타이머는 Kubernetes의 유예 시간보다 짧게 둔다. `unref()`는 이 타이머가 정상 종료를 막지 않게 한다
-- 종료 중에는 헬스체크가 실패를 반환해 로드밸런서가 먼저 트래픽을 빼도록 한다. Kubernetes에서는 `preStop` 훅으로 몇 초 대기해 엔드포인트 갱신 시간을 확보하는 방식이 흔하다
+- 위 예제는 503 전환과 동시에 새 연결을 거부한다. 로드밸런서가 먼저 트래픽을 빼게 하려면 503으로 바꾼 뒤 몇 초 기다렸다가 `close()`를 호출한다. Kubernetes에서는 `preStop` 훅으로 몇 초 대기해 엔드포인트 갱신 시간을 확보하는 방식이 흔하다
 - NestJS는 `app.enableShutdownHooks()`를 호출하면 SIGTERM 시 `OnModuleDestroy → beforeApplicationShutdown → OnApplicationShutdown` 훅을 순서대로 실행하며, TypeORM·Prisma 등의 연결 종료를 여기서 처리한다
 - 작업 큐 워커라면 "새 작업 가져오기 중단 → 처리 중인 작업 완료 → 종료" 순서가 동일하게 적용된다
 

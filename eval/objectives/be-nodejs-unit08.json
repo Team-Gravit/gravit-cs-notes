@@ -400,7 +400,7 @@
     },
     {
       "id": "F63",
-      "text": "종료 중에는 /health가 503을 반환해 로드밸런서가 먼저 트래픽을 빼도록 한다."
+      "text": "종료 중에는 /health가 503을 반환해 로드밸런서가 보고 제외하게 하며, 로드밸런서가 먼저 트래픽을 빼게 하려면 503으로 바꾼 뒤 몇 초 기다렸다가 close()를 호출한다."
     },
     {
       "id": "F64",
@@ -448,23 +448,17 @@
   "revised": {
     "date": "2026-12-30",
     "from": "sync",
-    "changed": [
-      "O3"
-    ],
+    "changed": [],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F12",
-      "F64",
-      "F66"
+      "F63"
     ],
-    "new_facts": [
-      "F73"
-    ],
+    "new_facts": [],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "44ef4a2305762e85",
+  "note_sha": "4504f5c0703648d7",
   "history": [
     {
       "date": "2026-12-22",
@@ -489,6 +483,25 @@
           "reason": "process.exit()가 플러시되지 않은 로그·응답을 유실시킨다는 점은 노트가 우아한 종료 절에서 경고하는 핵심이고 종료 결과를 예측하는 같은 유형의 능력이므로, O8의 ID를 유지한 채 범위를 넓힌다."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [
+        "O3"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F12",
+        "F64",
+        "F66"
+      ],
+      "new_facts": [
+        "F73"
+      ],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

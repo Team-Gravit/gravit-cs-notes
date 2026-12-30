@@ -15,7 +15,7 @@
 | ---------------------------- | ---------------------------------------------------------- |
 | **`makemigrations`**         | 모델 변경을 감지해 마이그레이션 파일 생성                   |
 | **`migrate`**                | 미적용 마이그레이션 실행                                    |
-| **`migrate app 0006`**       | 해당 번호까지 **되돌리기**(역방향 실행)                      |
+| **`migrate app 0006`**       | DB를 0006 상태로 맞춤. 그 뒤까지 적용돼 있으면 **되돌리기**(역방향 실행) |
 | **`sqlmigrate app 0007`**    | 실제 실행될 **SQL 출력**                                    |
 | **`showmigrations`**         | 적용 상태 확인                                              |
 | **`migrate --fake`**         | SQL 실행 없이 적용된 것으로만 기록 (남용하면 상태 테이블이 어긋나 수동 복구가 필요함) |
@@ -110,12 +110,14 @@ class Migration(migrations.Migration):
 | **변경**        | **마이그레이션과 배포 순서**                                   |
 | --------------- | -------------------------------------------------------------- |
 | **컬럼 추가**   | 마이그레이션 먼저(nullable 또는 `db_default`) → 코드 배포       |
-| **컬럼 삭제**   | 코드에서 참조 제거 후 배포 → `RemoveField` 마이그레이션         |
+| **컬럼 삭제**   | (NOT NULL이고 DB 기본값이 없으면 먼저 NULL 허용으로 변경) → 코드에서 참조 제거 후 배포 → `RemoveField` 마이그레이션 |
 | **컬럼 이름 변경** | 아래 5단계 (마이그레이션 3번, 배포 2번)                       |
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-django/unit05/rename-five-steps.png" width="100%">
 
-❗️**`RenameField`를 운영에서 바로 쓰지 말 것**: SQL 한 줄(`ALTER ... RENAME`)이라 편해 보이지만, 실행 순간 구버전은 옛 이름을, 신버전은 새 이름을 찾는다. 롤링 중에는 둘 다 살아 있어 어느 쪽이든 실패한다.
+④를 롤링으로 배포하면 아직 `name`을 읽는 구버전이 신버전이 쓴 값을 보지 못한다. 이 불일치까지 막으려면 ④를 **읽기 전환 배포 → `name` 쓰기 중단 배포**로 나눈다(배포 3번).
+
+❗️**`RenameField`를 운영에서 바로 쓰지 말 것**: SQL 한 줄(`ALTER ... RENAME`)이라 편해 보이지만, 실행 순간 구버전은 옛 이름을, 신버전은 새 이름을 찾는다. 롤링 중에는 둘 다 살아 있어 실행 전에는 신버전이, 실행 후에는 구버전이 실패한다.
 
 ```
 t0  DB: name         v1 Pod: SELECT name       → 정상
@@ -157,7 +159,7 @@ class Migration(migrations.Migration):
 ```
 
 - **`apps.get_model()`을 반드시 사용**한다. `from accounts.models import User`로 직접 임포트하면 "현재 코드의 모델"이 실행되어, 나중에 추가된 필드를 참조하다 실패한다
-- 이력 모델(historical model)에는 사용자 정의 메서드·`save()` 오버라이드·시그널이 **없다**. 순수 필드 조작만 가능하다
+- 이력 모델(historical model)에는 사용자 정의 메서드·`save()` 오버라이드가 **없고**, `sender`를 실제 모델로 지정한 시그널 수신자도 호출되지 않는다. 순수 필드 조작만 가능하다
 - 역방향 함수(`reverse_code`)를 주지 않으면 되돌릴 수 없는 연산이 된다. 되돌릴 게 없으면 `RunPython.noop`을 명시한다
 - 스키마 마이그레이션과 데이터 마이그레이션은 **파일을 분리**한다. PostgreSQL에서 한 마이그레이션에 섞으면 `cannot ALTER TABLE "mytable" because it has pending trigger events` 같은 오류가 날 수 있다(Django 문서가 경고하는 사례)
 

@@ -130,6 +130,7 @@
       "facts": [
         "F57",
         "F58",
+        "F71",
         "F59",
         "F60",
         "F61",
@@ -400,7 +401,7 @@
     },
     {
       "id": "F58",
-      "text": "'Nest can't resolve dependencies of ... (argument at index [n])' 오류는 두 파일이 서로 import하는 파일 순환으로 한쪽 클래스가 undefined로 읽힐 때 난다."
+      "text": "'Nest can't resolve dependencies of ... (argument at index [n])' 오류는 주입할 클래스가 undefined로 읽힐 때 나며, 두 파일이 서로 import하는 파일 순환이 대표 원인이다."
     },
     {
       "id": "F59",
@@ -449,37 +450,60 @@
     {
       "id": "F70",
       "text": "REQUEST 스코프 의존의 버블링으로 싱글톤이라 믿은 서비스가 요청마다 재생성되면, 요청 데이터를 별도 REQUEST 프로바이더나 AsyncLocalStorage로 분리해 해결한다."
+    },
+    {
+      "id": "F71",
+      "text": "'Nest can't resolve dependencies of ...' 오류에 토큰 이름이 함께 나오면 순환이 아니라 대개 프로바이더 등록·exports·imports 누락이 원인이다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
-    "added": [
-      "O9",
-      "O10"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O8"
     ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F70"
+    "fact_updates": [
+      "F58"
     ],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "exports하지 않은 프로바이더는 주입할 수 없다는 모듈 캡슐화는 §1의 본론이고 주입 가능 여부 판단은 반드시 할 수 있어야 하므로, 이를 목표로 더하되 @Global()은 imports 없이 주입되는 예외로만 연결한다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O5",
-        "accept": true,
-        "reason": "요청별 값을 어디에 둘지 고르는 것은 §3·§5에 근거한 실무 핵심이지만 버블링 판단과는 문제 유형이 달라, O5를 넓히지 않고 별도 목표로 더한다."
-      }
-    ]
+    "new_facts": [
+      "F71"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "4e82f2f86e02b306"
+  "note_sha": "e7d3cf64c9a2140d",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F70"
+      ],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "exports하지 않은 프로바이더는 주입할 수 없다는 모듈 캡슐화는 §1의 본론이고 주입 가능 여부 판단은 반드시 할 수 있어야 하므로, 이를 목표로 더하되 @Global()은 imports 없이 주입되는 예외로만 연결한다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O5",
+          "accept": true,
+          "reason": "요청별 값을 어디에 둘지 고르는 것은 §3·§5에 근거한 실무 핵심이지만 버블링 판단과는 문제 유형이 달라, O5를 넓히지 않고 별도 목표로 더한다."
+        }
+      ]
+    }
+  ]
 }

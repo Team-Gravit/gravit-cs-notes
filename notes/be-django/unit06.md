@@ -30,7 +30,7 @@ Django의 `AuthenticationMiddleware`는 세션에서 사용자를 찾아 `reques
 
 **왜 처음부터 커스텀 모델을 써야 하는가**
 
-Django 공식 문서는 **프로젝트 시작 시점에 반드시 커스텀 사용자 모델을 설정**할 것을 강력히 권장한다. 기본 `auth.User`를 쓰다가 중간에 바꾸면 `auth_user` 테이블을 참조하는 모든 FK·M2M(권한, 세션, 관리자 로그 등)을 수동으로 옮겨야 하며, 마이그레이션 이력을 수술해야 한다.
+Django 공식 문서는 **프로젝트 시작 시점에 반드시 커스텀 사용자 모델을 설정**할 것을 강력히 권장한다. 기본 `auth.User`를 쓰다가 중간에 바꾸면 `auth_user` 테이블을 참조하는 모든 FK·M2M(그룹·권한, 관리자 로그 등)을 수동으로 옮겨야 하며, 마이그레이션 이력을 수술해야 한다.
 
 ```python
 # settings.py — 첫 migrate 전에 설정해야 함
@@ -45,10 +45,10 @@ AUTH_USER_MODEL = "accounts.User"
 
 | **항목**              | **AbstractUser**                                        | **AbstractBaseUser + PermissionsMixin**                    |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
-| **포함 필드**         | username, email, first/last_name, is_staff, is_active, date_joined 등 **전부** | password, last_login **만**. 나머지는 직접 정의     |
+| **포함 필드**         | username, email, first/last_name, is_staff, is_active, date_joined 등 **전부** | password, last_login과 권한 필드(is_superuser, groups, user_permissions)**만**. 나머지는 직접 정의 |
 | **로그인 식별자**     | 기본 username (변경 가능)                               | `USERNAME_FIELD`로 **자유롭게 지정** (이메일·전화번호 등)   |
 | **매니저**            | 기본 `UserManager` 제공                                 | `BaseUserManager` 상속해 **직접 작성**                      |
-| **관리자 화면·폼**    | 기본 제공                                               | `UserAdmin`·생성/변경 폼 커스터마이징 필요                  |
+| **관리자 화면·폼**    | 기본 `UserAdmin`을 직접 등록해 재사용, 생성·변경 폼은 상속해 모델만 교체 | `UserAdmin`·생성/변경 폼 커스터마이징 필요                  |
 | **적합한 경우**       | 기본 구조를 유지하며 필드만 추가                        | username 없이 이메일 로그인, 필드 구성을 완전히 통제할 때   |
 
 ```python
@@ -98,12 +98,12 @@ class Post(models.Model):
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
-# 그 외(뷰·서비스·시리얼라이저) — 호출 시점에 모델 클래스 획득
+# 그 외(뷰·서비스·시리얼라이저) — 모델 클래스를 바로 획득
 from django.contrib.auth import get_user_model
 User = get_user_model()
 ```
 
-- 모델 정의에서는 `settings.AUTH_USER_MODEL`(문자열)을 쓴다. `get_user_model()`을 모듈 최상단에서 호출하면 앱 로딩 순서에 따라 `AppRegistryNotReady`가 날 수 있음
+- 모델 정의에서는 `settings.AUTH_USER_MODEL`(문자열)을 쓴다. 문자열은 Django가 나중에 해석해 앱 로딩 순서나 순환 임포트에 영향받지 않는다. `get_user_model()`은 앱 레지스트리가 준비되기 전에 호출되면 `AppRegistryNotReady`가 남
 - 재사용 가능한 앱·라이브러리를 만들 때 `from django.contrib.auth.models import User`를 직접 임포트하면 커스텀 모델을 쓰는 프로젝트에서 깨짐
 
 <br>
@@ -113,7 +113,7 @@ User = get_user_model()
 | **함수**                    | **하는 일**                                                         | **세션을 바꾸나** |
 | --------------------------- | ------------------------------------------------------------------- | ----------------- |
 | **`authenticate(**자격증명)`** | 설정된 백엔드에 자격 증명을 물어 `User`(성공) 또는 `None`(실패)을 반환 | 아니오            |
-| **`login(request, user)`**  | 사용자 pk·백엔드 경로·세션 해시를 세션에 저장하고, 기존 세션이 없으면 세션 키를 새로 발급(`cycle_key`)하며 다른 사용자의 세션이면 비운(`flush`) 뒤 CSRF 토큰을 회전 | 예                |
+| **`login(request, user)`**  | 사용자 pk·백엔드 경로·세션 해시를 세션에 저장하고, 로그인된 사용자가 없는 세션이면 세션 키를 새로 발급(`cycle_key`)하며 다른 사용자의 세션이면 비운(`flush`) 뒤 CSRF 토큰을 회전 | 예                |
 
 두 함수가 나뉜 이유는 **인증만 필요한 경우**가 있기 때문이다. 토큰을 발급하는 API는 `authenticate()`로 비밀번호만 확인하고 세션은 만들지 않는다. 브라우저 로그인은 `authenticate()` 다음에 `login()`을 호출해 세션을 연다.
 
