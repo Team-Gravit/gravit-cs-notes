@@ -7,6 +7,6 @@
 <line class="solid" x1="195" y1="472" x2="195" y2="506" marker-end="url(#k)"/><line class="solid" x1="525" y1="472" x2="525" y2="506" marker-end="url(#k)"/>
 <rect class="ok" x="40" y="510" width="310" height="100" rx="14"/><text class="t" x="195" y="560">참 → 찾음</text>
 <rect class="box" x="370" y="510" width="310" height="100" rx="14"/><text class="t" x="525" y="542">거짓 →</text><text class="ts" x="525" y="580">다음 엔트리</text>
-<rect class="bad" x="40" y="650" width="640" height="110" rx="14"/><text class="t" x="360" y="684">hashCode가 다르면 ①에서</text><text class="ts" x="360" y="724">다른 버킷으로 가 equals는 호출 안 됨</text>
+<rect class="bad" x="40" y="650" width="640" height="110" rx="14"/><text class="t" x="360" y="684">hashCode가 다르면</text><text class="ts" x="360" y="724">①이나 ③에서 걸러져 equals는 호출 안 됨</text>
 <text class="cap" x="360" y="800">hashCode로 칸을 고르고, equals로 확정한다</text>
 </svg>

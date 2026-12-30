@@ -12,7 +12,7 @@
 | **DI** | IoC를 구현하는 기법. 의존 객체를 생성자·세터·필드로 **밖에서 넣어 줌** | 생성자 주입 |
 
 - 전통적인 코드는 `new OrderService(new OrderRepository())`처럼 **사용하는 쪽이 의존 객체를 직접 생성**해서, 구현체가 바뀌면 사용하는 코드도 함께 고쳐야 한다
-- DI를 쓰면 인터페이스에만 의존하므로 구현 교체와 Mock 주입이 쉽고, 객체 조립 코드가 설정 한 곳에 모인다
+- 의존 타입을 인터페이스로 선언하고 DI로 구현체를 받으면 구현 교체와 Mock 주입이 쉽고, 객체 조립 코드가 설정 한 곳에 모인다
 
 ```java
 // 안티패턴: 사용하는 쪽이 구현체를 직접 생성 → 결합도 높음, 테스트 시 교체 불가
@@ -44,7 +44,7 @@ public class OrderService {
 그림에서 볼 것은 ②다. 컨테이너는 객체를 바로 만들지 않고 **BeanDefinition(설계도)**을 먼저 모은다. 그래서 ③에서 설계도를 고칠 수 있고(프로퍼티 값 치환 등), ④에서야 객체가 만들어진다.
 
 - 싱글톤 빈은 기본적으로 **기동 시점에 미리 생성(pre-instantiation)**되므로 설정 오류·순환 참조를 시작 단계에서 바로 발견할 수 있다
-- `@Lazy`를 붙이면 최초 조회 시점으로 생성을 미룰 수 있으나, 오류 발견 시점도 함께 늦어진다
+- 빈 정의에 `@Lazy`를 붙이면 그 빈이 처음 필요해질 때까지 생성을 미룰 수 있으나, 오류 발견 시점도 함께 늦어진다
 
 **ApplicationContext가 BeanFactory에 더하는 기능**
 
@@ -152,7 +152,7 @@ public class RequestLogger {
 
 ### 5. 같은 타입의 빈이 여러 개일 때
 
-`PaymentGateway` 타입 빈이 둘 이상이면 컨테이너는 주입 대상을 정하지 못해 **`NoUniqueBeanDefinitionException`**으로 기동에 실패한다. 이를 풀어 주는 단서(해결 지표)는 세 가지다.
+`PaymentGateway` 하나를 주입받는 곳이 있는데 그 타입 빈이 둘 이상이고 고를 단서가 없으면, 컨테이너는 주입 대상을 정하지 못해 **`NoUniqueBeanDefinitionException`**으로 기동에 실패한다. 이 단서(해결 지표)는 세 가지다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-spring/unit01/candidate-selection.png" width="100%">
 
@@ -235,7 +235,7 @@ A가 B를, B가 A를 필요로 하는 상태다. **인스턴스화와 주입이 
 - **Spring Boot 2.6부터 순환 참조는 기본 금지**다. 릴리스 노트는 의존 사이클을 끊도록 설정을 고치라고 권고하며, `spring.main.allow-circular-references=true`로 이전 동작(사이클을 자동으로 끊으려 시도)을 되살릴 수 있다
 - 금지 이전에는 세터·필드 주입 덕에 순환이 에러 없이 통과했다. 그러나 순환 의존 자체가 한쪽을 **초기화가 끝나기 전에** 상대에게 넘기는 구조이고(공식 문서도 세터로 풀 수는 있으나 권장하지 않는다고 명시), 이를 조용히 허용하면 설계 문제가 드러나지 않는다. 릴리스 노트는 금지 이유를 밝히지 않고 사이클을 끊도록 권고만 한다
 
-> ⚠️ `@Lazy`를 한쪽에 붙이거나 `allow-circular-references=true`로 켜면 기동은 되지만, 두 클래스가 서로의 책임을 나눠 갖고 있다는 **설계 신호를 무시하는 것**이다. 공통 로직을 제3의 클래스로 추출하거나, 이벤트(`ApplicationEventPublisher`)로 한 방향 의존을 끊는 것이 정석이다.
+> ⚠️ 한쪽 주입 지점에 `@Lazy`를 붙이거나, 세터·필드 주입 순환을 `allow-circular-references=true`로 허용하면 기동은 되지만, 두 클래스가 서로의 책임을 나눠 갖고 있다는 **설계 신호를 무시하는 것**이다. 공통 로직을 제3의 클래스로 추출하거나, 이벤트(`ApplicationEventPublisher`)로 한 방향 의존을 끊는 것이 정석이다.
 
 <br>
 

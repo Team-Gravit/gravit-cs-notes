@@ -305,7 +305,7 @@
     },
     {
       "id": "F34",
-      "text": "shareIn·stateIn은 업스트림 cold Flow를 주어진 scope에서 한 번만 실행하고 여러 수집자에게 공유한다."
+      "text": "shareIn·stateIn은 업스트림 cold Flow를 주어진 scope에서 수집자 수와 관계없이 하나만 실행하고 여러 수집자에게 공유한다."
     },
     {
       "id": "F35",
@@ -515,39 +515,54 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O5",
-      "O7"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F34"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "종단 연산자 호출 시의 지연 실행과 값 단위 순차 실행은 Flow의 기본 동작이자 이 유닛의 핵심이며, 실행 순서를 예측하는 문제 유형을 맡는 목표가 없으므로 추가한다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O7",
-        "accept": true,
-        "reason": "catch의 업스트림 범위만 묻는 문제도 같은 능력을 확인하므로, 예외가 어디에서 잡히는지 판단하는 목표로 넓힌다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O5",
-        "accept": true,
-        "reason": "상황에 맞는 전략을 고르는 문제와 업스트림의 시작·중지 시점을 예측하는 문제는 유형이 달라, O5는 선택에 두고 시점 예측은 새 목표로 나눈다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "f07b81af92e01c8e"
+  "note_sha": "fc165b8ce6d905e5",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O5",
+        "O7"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "종단 연산자 호출 시의 지연 실행과 값 단위 순차 실행은 Flow의 기본 동작이자 이 유닛의 핵심이며, 실행 순서를 예측하는 문제 유형을 맡는 목표가 없으므로 추가한다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O7",
+          "accept": true,
+          "reason": "catch의 업스트림 범위만 묻는 문제도 같은 능력을 확인하므로, 예외가 어디에서 잡히는지 판단하는 목표로 넓힌다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O5",
+          "accept": true,
+          "reason": "상황에 맞는 전략을 고르는 문제와 업스트림의 시작·중지 시점을 예측하는 문제는 유형이 달라, O5는 선택에 두고 시점 예측은 새 목표로 나눈다."
+        }
+      ]
+    }
+  ]
 }

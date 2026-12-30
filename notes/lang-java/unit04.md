@@ -29,7 +29,7 @@ static int hash(Object key) {
 // 인덱스 = (table.length - 1) & hash   → 용량이 2^n이므로 나머지 연산 대신 비트 AND로 계산
 ```
 
-- 배열 길이가 2의 거듭제곱이면 `(n - 1) & hash`가 `hash % n`과 같은 결과를 훨씬 싸게 낸다
+- 배열 길이가 2의 거듭제곱이면 `(n - 1) & hash`로 나머지를 `hash % n`보다 훨씬 싸게 구하고, 해시가 음수여도 0~n-1 인덱스가 나온다(Java의 `%`는 음수를 낸다)
 - 이 방식은 **해시의 하위 비트만** 인덱스에 쓰므로, 상위 비트를 XOR로 섞어 충돌을 줄인다 (사용자 `hashCode`가 나쁠 때의 보완 장치)
 - `null` 키는 해시 0으로 항상 0번 버킷에 저장되어 하나만 허용된다
 
@@ -91,7 +91,7 @@ Map<String, User> b = new HashMap<>((int) Math.ceil(100_000 / 0.75));
 | **LinkedHashMap / LinkedHashSet** (해시 + 이중 연결 리스트) | **삽입 순서**(또는 접근 순서) · 평균 `O(1)` | 순서 유지, LRU 캐시(`accessOrder=true`)       |
 | **TreeMap / TreeSet** (레드-블랙 트리)               | **키 정렬 순서** · `O(log n)`     | 범위 검색(`subMap`, `ceilingKey`), 정렬 순회   |
 
-- `TreeMap`은 키가 `Comparable`이거나 생성자에 `Comparator`를 넘겨야 하며, `null` 키를 허용하지 않는다
+- `TreeMap`은 키가 `Comparable`이거나 생성자에 `Comparator`를 넘겨야 하며, 자연 순서에서는 `null` 키를 허용하지 않는다
 - `HashMap`의 순회 순서는 리사이징 후 바뀔 수 있으므로 **순서에 의존하는 코드는 버그**다
 
 <br>

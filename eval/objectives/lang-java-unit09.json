@@ -544,7 +544,7 @@
     },
     {
       "id": "F99",
-      "text": "InterruptedException을 catch하고 삼키면 shutdownNow를 해도 스레드가 멈추지 않으므로, Thread.currentThread().interrupt()로 상태를 복원하고 return한다."
+      "text": "반복 작업에서 InterruptedException을 catch하고 삼키면 풀이 shutdownNow를 해도 작업이 계속 돌므로, Thread.currentThread().interrupt()로 인터럽트 상태를 복원하고 return한다."
     },
     {
       "id": "F100",
@@ -566,25 +566,40 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O6"
-    ],
-    "added": [
-      "O9"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F99"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O6",
-        "accept": true,
-        "reason": "CAS 재시도 추적(F58·F59)은 원자 클래스의 핵심 동작이고 방식 선택과는 문제 유형이 달라 O6을 넓히지 않고 새 목표로 분리하며, ABA(F65)는 CAS의 예외적인 경우라 심화로 남깁니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "6fb56c9c6fb36b7d"
+  "note_sha": "f3c2ac1275c1dcb9",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O6"
+      ],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O6",
+          "accept": true,
+          "reason": "CAS 재시도 추적(F58·F59)은 원자 클래스의 핵심 동작이고 방식 선택과는 문제 유형이 달라 O6을 넓히지 않고 새 목표로 분리하며, ABA(F65)는 CAS의 예외적인 경우라 심화로 남깁니다."
+        }
+      ]
+    }
+  ]
 }

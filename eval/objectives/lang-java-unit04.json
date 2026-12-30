@@ -19,6 +19,7 @@
         "F11",
         "F12",
         "F13",
+        "F93",
         "F14",
         "F15"
       ]
@@ -239,7 +240,7 @@
     },
     {
       "id": "F13",
-      "text": "배열 길이가 2의 거듭제곱이면 (n - 1) & hash가 hash % n과 같은 결과를 훨씬 싸게 낸다."
+      "text": "배열 길이가 2의 거듭제곱이면 (n - 1) & hash로 나머지를 hash % n보다 훨씬 싸게 구할 수 있다."
     },
     {
       "id": "F14",
@@ -363,7 +364,7 @@
     },
     {
       "id": "F44",
-      "text": "TreeMap은 키가 Comparable이거나 생성자에 Comparator를 넘겨야 하며 null 키를 허용하지 않는다."
+      "text": "TreeMap은 키가 Comparable이거나 생성자에 Comparator를 넘겨야 하며, 자연 순서를 쓸 때는 null 키를 허용하지 않는다."
     },
     {
       "id": "F45",
@@ -556,28 +557,52 @@
     {
       "id": "F92",
       "text": "인덱스 접근·순회 위주 리스트에는 ArrayList를, 양 끝 삽입·삭제에는 ArrayDeque를 쓴다."
+    },
+    {
+      "id": "F93",
+      "text": "배열 길이가 2의 거듭제곱이면 해시가 음수여도 (n - 1) & hash는 0~n-1 범위의 인덱스를 낸다(Java의 % 연산은 음수를 낼 수 있다)."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
-    "added": [
-      "O9"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O1"
     ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O5",
-        "accept": true,
-        "reason": "내부 구조에서 순서·조회 복잡도·인덱스 접근 비용을 판별하는 것은 이 유닛의 본론이지만 요구 사항에 맞춰 고르는 O5와는 문제 유형이 다르므로, O5 문장을 넓히지 않고 O5는 유지한 채 새 목표로 더한다."
-      }
-    ]
+    "fact_updates": [
+      "F13",
+      "F44"
+    ],
+    "new_facts": [
+      "F93"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "6c77cf6cf1ecd707"
+  "note_sha": "a4173999fc0fc1f0",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O5",
+          "accept": true,
+          "reason": "내부 구조에서 순서·조회 복잡도·인덱스 접근 비용을 판별하는 것은 이 유닛의 본론이지만 요구 사항에 맞춰 고르는 O5와는 문제 유형이 다르므로, O5 문장을 넓히지 않고 O5는 유지한 채 새 목표로 더한다."
+        }
+      ]
+    }
+  ]
 }

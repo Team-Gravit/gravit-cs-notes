@@ -69,7 +69,7 @@ int bulkAgePlus(@Param("age") int age);
 | **IDENTITY**   | DB가 INSERT 때 부여(AUTO_INCREMENT). **persist() 즉시 INSERT**        | **불가**. INSERT를 해야 ID를 알 수 있다. MySQL의 AUTO_INCREMENT가 이 전략에 대응한다 |
 | **SEQUENCE**   | persist 때 시퀀스에서 ID를 받음. INSERT는 flush 시 (쓰기 지연 유지)    | **가능**. PostgreSQL·Oracle·H2 등 시퀀스 지원 DB에서 쓰며, `allocationSize`로 DB 왕복 감소 |
 | **TABLE**      | 키 전용 테이블로 시퀀스를 흉내. INSERT는 flush 시                      | 가능. 시퀀스 없는 DB에서도 되지만 **락 경합으로 느림**   |
-| **UUID**       | 애플리케이션이 **객체 생성 시점**에 UUID 생성. INSERT는 flush 시        | 가능. 분산 환경에 유리, 인덱스 크기·정렬에는 불리. JPA 3.1의 `GenerationType.UUID`는 Hibernate 6.2부터 지원 |
+| **UUID**       | 애플리케이션이 UUID 생성. `GenerationType.UUID`는 **persist 때**, 생성자에서 직접 할당하면 **객체 생성 시점**. INSERT는 flush 시 | 가능. 분산 환경에 유리, 인덱스 크기·정렬에는 불리. JPA 3.1의 `GenerationType.UUID`는 Hibernate 6.2부터 지원 |
 | **AUTO**       | 공급자(Hibernate)가 고름. ID 타입이 `UUID`면 UUID 생성, 숫자 타입(`Long`·`Integer`)이면 시퀀스 지원 DB에서 SEQUENCE, 시퀀스 미지원 DB에서는 시퀀스를 흉내 낸 테이블 사용 | 선택된 전략에 따름 |
 
 - `@SequenceGenerator(allocationSize = 50)`처럼 ID 범위를 한 번에 받아 메모리에서 배분하면 DB 왕복이 준다. `allocationSize`(기본 50)는 **DB 시퀀스의 `INCREMENT BY`와 일치**해야 한다. 다르면 ID 충돌이나 큰 공백이 생긴다
@@ -87,7 +87,7 @@ int bulkAgePlus(@Param("age") int age);
 
 ### 4. equals/hashCode와 식별자
 
-식별자 전략은 엔티티의 `equals/hashCode` 설계에도 영향을 준다. DB가 ID를 부여하는 전략(IDENTITY·SEQUENCE·TABLE)에서는 `persist()` 전까지 ID가 `null`이라, ID 기반 `hashCode`가 저장 전후로 바뀌고 `null` ID끼리 `equals`가 `true`가 되는 문제가 생긴다. UUID처럼 생성 시점에 ID가 정해지면 이 문제가 없다. 비교 코드는 `getClass()` 대신 `instanceof`와 getter를 쓴다. 지연 로딩 프록시가 엔티티의 서브클래스이고 필드가 비어 있기 때문이다. 계약과 비교 필드 선택은 lang-java unit03, 프록시는 unit07 참고.
+식별자 전략은 엔티티의 `equals/hashCode` 설계에도 영향을 준다. `@GeneratedValue`로 ID를 받는 전략(IDENTITY·SEQUENCE·TABLE·UUID)에서는 `persist()` 전까지 ID가 `null`이라, ID 기반 `hashCode`가 저장 전후로 바뀌고 `null` ID끼리 `equals`가 `true`가 되는 문제가 생긴다. 생성자에서 UUID를 직접 할당해 생성 시점에 ID가 정해지면 이 문제가 없다. 비교 코드는 `getClass()` 대신 `instanceof`와 getter를 쓴다. 지연 로딩 프록시가 엔티티의 서브클래스이고 필드가 비어 있기 때문이다. 계약과 비교 필드 선택은 lang-java unit03, 프록시는 unit07 참고.
 
 <br>
 
@@ -119,7 +119,7 @@ spring:
 | **PERSIST·REMOVE·MERGE** | `persist()`·`remove()`·`merge()`       | 부모에 한 작업을 자식에게도 그대로 수행                  |
 | **REFRESH / DETACH**    | `refresh()` / `detach()`                | 상태 동기화·분리 전파                                    |
 | **ALL**                 | 위 전부                                 | 부모가 자식의 생명주기를 **완전히 소유**할 때만 사용     |
-| **orphanRemoval=true**  | 컬렉션에서 **제거된 자식**을 DELETE      | Cascade와 별개 옵션. `REMOVE`는 부모 삭제 시, orphanRemoval은 **참조가 끊길 때** |
+| **orphanRemoval=true**  | 컬렉션에서 **제거된 자식**을 DELETE      | Cascade와 별개 옵션. `REMOVE`는 부모 삭제 시에만, orphanRemoval은 부모 삭제 시와 **참조가 끊길 때** 모두 |
 
 ```java
 @Entity
@@ -160,7 +160,7 @@ orderRepository.save(order);
 | 컬렉션에서 자식 제거 + `orphanRemoval`     | 그 자식만 DELETE                                                    |
 | DB의 `ON DELETE CASCADE`에 맡김            | JPA는 모르므로 1차 캐시에 삭제된 자식이 남음 (§2와 같은 불일치)      |
 
-`CascadeType.REMOVE`·`orphanRemoval`은 자식을 **하나씩 조회해 DELETE**하므로 대량 삭제 시 성능에 주의한다.
+`CascadeType.REMOVE`·`orphanRemoval`은 자식을 조회한 뒤 **한 건씩 DELETE**하므로 대량 삭제 시 성능에 주의한다.
 
 | **메서드**               | **동작**                                          | **엔티티 없을 때**                                     |
 | ------------------------ | ------------------------------------------------- | ------------------------------------------------------ |
@@ -177,6 +177,6 @@ orderRepository.save(order);
 - `save()`는 **isNew**로 persist/merge를 고르고, 버전 필드 없이 ID를 직접 할당하면 merge 경로로 가서 SELECT가 추가될 수 있다 (`Persistable`로 해결)
 - 벌크 연산은 **컨텍스트를 우회**하므로 `clearAutomatically`(필요 시 `flushAutomatically`)로 1차 캐시를 맞춘다
 - **IDENTITY는 persist 즉시 INSERT**라 배치 불가, **SEQUENCE는 allocationSize**로 왕복을 줄이고 배치가 가능하다
-- DB 생성 ID는 persist 전 `null`이라 ID 기반 `hashCode`가 흔들린다. 비즈니스 키·앱 생성 UUID는 생성 시점에 정해진다
+- `@GeneratedValue` ID는 persist 전 `null`이라 ID 기반 `hashCode`가 흔들린다. 비즈니스 키나 생성자에서 할당한 UUID는 생성 시점에 정해진다
 - `remove()`는 삭제 상태로 바꾸고 DELETE는 flush 때 나간다. 자식이 먼저 지워져야 한다
 - 영속성 컨텍스트는 unit06, 조회 성능은 unit07 참고

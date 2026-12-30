@@ -34,7 +34,7 @@ JVM에는 프로퍼티·기본 인자·파일 단위 함수가 없다. 컴파일
 각 변환의 이유는 JVM의 제약이다.
 
 - **최상위 함수**: JVM에서 함수는 반드시 클래스 안에 있어야 하므로 파일 하나가 `파일명Kt` 클래스가 된다.
-- **기본 인자**: JVM 메서드 시그니처에는 기본값이 없다. `@JvmOverloads`는 기본값이 있는 파라미터마다, 그 파라미터와 오른쪽 파라미터를 모두 뺀 오버로드를 만든다.
+- **기본 인자**: JVM 메서드 시그니처에는 기본값이 없다. `@JvmOverloads`는 기본값이 있는 파라미터마다, 그 파라미터와 오른쪽의 기본값 있는 파라미터를 뺀 오버로드를 만든다.
 - **예외**: 자바 컴파일러는 `throws` 선언을 보고 `catch` 가능 여부를 판단한다. Kotlin 함수에는 선언이 없어서 `@Throws`가 없으면 자바에서 `IOException`을 잡는 코드가 컴파일 에러다.
 - **`const val`**: 컴파일 시점 상수라 static 필드로 나가므로 `Obj.CONST`(최상위는 `파일명Kt.CONST`)로 바로 읽고 어노테이션이 필요 없다.
 
@@ -194,7 +194,7 @@ val u3 = repo.findOrNull(1)?.name    // 안전 호출 필요
 
 ### 7. 제네릭 가변성과 와일드카드
 
-자바에는 선언 지점 변성이 없고 사용 지점 와일드카드만 있다. 그래서 Kotlin의 `List<out T>`는 **파라미터 위치에서 `List<? extends T>`** 로 변환되고, 반환 타입은 와일드카드 없이 내보낸다. 번거로우면 `@JvmSuppressWildcards`로 제거하고(`List<@JvmSuppressWildcards Item>` → 자바 `List<Item>`), 필요하면 `@JvmWildcard`로 강제한다.
+자바에는 선언 지점 변성이 없고 사용 지점 와일드카드만 있다. 그래서 Kotlin의 `List<out T>`는 **파라미터 위치에서 `List<? extends T>`** 로 변환되고(`T`가 `String`처럼 final 타입이면 와일드카드 없음), 반환 타입은 와일드카드 없이 내보낸다. 번거로우면 `@JvmSuppressWildcards`로 제거하고(`List<@JvmSuppressWildcards Item>` → 자바 `List<Item>`), 필요하면 `@JvmWildcard`로 강제한다.
 
 <br>
 

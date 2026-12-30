@@ -188,7 +188,7 @@ public void outer() {
 | **현상**                    | **원인**                                                       | **대응**                                          |
 | --------------------------- | -------------------------------------------------------------- | ------------------------------------------------- |
 | 내부 호출에서 트랜잭션 안 걸림 | self-invocation은 프록시를 거치지 않음                         | 다른 빈으로 분리 (unit02)                         |
-| `private`·`final`에 적용 불가 | 프록시가 오버라이드·위임할 수 없음. JDK 프록시는 인터페이스 메서드만 | 메서드 가시성 확인                                |
+| `private`·`final`에 적용 불가 | CGLIB는 서브클래스라 오버라이드할 수 없음. JDK 프록시는 인터페이스 메서드만(구현이 `final`이어도 적용) | 메서드 가시성 확인                                |
 | 빈이 아닌 객체에서 트랜잭션 안 걸림 | `new`로 직접 만든 객체는 컨테이너가 프록시로 감싸지 않아 `@Transactional`이 적용되지 않음 | 스프링이 관리하는 빈으로 주입받아 사용              |
 | 새 스레드에서 트랜잭션 없음   | 자원이 `ThreadLocal`에 묶여 `@Async`·`CompletableFuture`는 호출자 트랜잭션에 참여 안 함 | 스레드 경계 설계 (unit11)                         |
 | 예외를 잡았는데 커밋됨        | 프록시는 전파된 예외만 보고 판단                                | 다시 던지거나 `setRollbackOnly()`                 |
@@ -204,6 +204,7 @@ public void outer() {
 @RequiredArgsConstructor
 public class OrderFacade {
     private final TransactionTemplate txTemplate;
+    private final OrderService orderService;
     private final PaymentClient paymentClient;
 
     public void placeOrder(OrderRequest req) {
@@ -225,7 +226,7 @@ public class OrderFacade {
 | **방법**                                                       | **동작**                                                                              | **주의**                                                                                 |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **`TransactionSynchronization.afterCommit()`**                 | `registerSynchronization`으로 등록하면 커밋 성공 직후 실행                            | 이 시점의 DB 작업은 끝난 트랜잭션에 얹히므로 **REQUIRES_NEW**를 써야 함. 예외는 호출자에게 전파되는데 이미 커밋된 뒤임 |
-| **`@TransactionalEventListener`** (기본 `AFTER_COMMIT`)        | 트랜잭션 안에서 발행한 이벤트를 커밋 뒤에 리스너가 처리                                | 트랜잭션 밖에서 발행한 이벤트는 기본(`fallbackExecution=false`)으로 **버려짐**. 리스너 안의 DB 변경은 커밋되지 않음 |
+| **`@TransactionalEventListener`** (기본 `AFTER_COMMIT`)        | 트랜잭션 안에서 발행한 이벤트를 커밋 뒤에 리스너가 처리                                | 트랜잭션 밖에서 발행한 이벤트는 기본(`fallbackExecution=false`)으로 **버려짐**. 리스너 안의 DB 변경은 **REQUIRES_NEW**로 새 트랜잭션을 열지 않으면 커밋되지 않음 |
 | **트랜잭셔널 아웃박스**                                        | 보낼 메시지를 업무 데이터와 같은 트랜잭션에 저장하고 별도 릴레이가 발행               | 커밋과 발송 사이에 프로세스가 죽어도 메시지가 남음 (common-server unit04 참고)            |
 
 ```java

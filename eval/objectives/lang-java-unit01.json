@@ -313,7 +313,7 @@
     },
     {
       "id": "F42",
-      "text": "static final int X = 10;처럼 컴파일 시점에 값이 확정되는 상수는 클래스 초기화 없이 상수 풀에서 직접 읽는다."
+      "text": "static final int X = 10;처럼 컴파일 시점에 값이 확정되는 상수는 사용하는 쪽 클래스의 바이트코드에 값이 박히므로, 읽어도 클래스가 초기화되지 않는다."
     },
     {
       "id": "F43",
@@ -361,7 +361,7 @@
     },
     {
       "id": "F54",
-      "text": "new의 넷째 단계는 생성자를 실행하고 객체 참조를 호출한 프레임의 피연산자 스택에 올리는 것이다."
+      "text": "new의 넷째 단계는 객체 참조를 호출한 프레임의 피연산자 스택에 올리고(여기까지 new 명령), 그다음 생성자를 실행하는(invokespecial) 것이다."
     },
     {
       "id": "F55",
@@ -429,7 +429,7 @@
     },
     {
       "id": "F71",
-      "text": "OutOfMemoryError: unable to create native thread의 흔한 원인은 스레드 과다 생성, OS의 스레드·프로세스 수 한도, 네이티브 메모리 부족이며, 메모리 부족이면 -Xss를 줄인다."
+      "text": "OutOfMemoryError: unable to create native thread의 흔한 원인은 스레드 과다 생성, OS의 스레드·프로세스 수 한도, 네이티브 메모리 부족이며, 1차 대응은 스레드 풀 사용과 OS 한도 확인이고 메모리 부족이면 -Xss를 줄인다."
     },
     {
       "id": "F72",
@@ -445,5 +445,21 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "da37630cb0353342"
+  "note_sha": "2decda758cdbe2bc",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F42",
+      "F54",
+      "F71"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

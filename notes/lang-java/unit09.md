@@ -8,7 +8,7 @@
 
 ### 1-1. 왜 스레드를 직접 만들지 않는가
 
-플랫폼 스레드는 생성마다 OS 스레드와 스택 메모리(Linux x64 기본 1MB, unit01)를 할당하므로 요청마다 `new Thread()`를 하면 **생성 비용과 무제한 스레드 수**가 문제가 된다. **Executor**는 작업 제출과 실행을 분리해 스레드를 **재사용**하고 **개수를 제한**한다.
+플랫폼 스레드는 생성마다 OS 스레드와 스택 메모리(Linux x64 기본 1MB, unit01)를 할당하므로 요청마다 `new Thread()`를 하면 **생성 비용과 무제한 스레드 수**가 문제가 된다. **Executor**는 작업 제출과 실행을 분리하고, 크기를 정한 스레드 풀을 쓰면 스레드를 **재사용**하면서 **개수를 제한**한다.
 
 ```java
 // 안티패턴: 요청마다 스레드 생성 — 부하가 몰리면 스레드 수천 개 → OOM(unable to create native thread)
@@ -303,7 +303,7 @@ while (!Thread.currentThread().isInterrupted() && hasNext()) {
     process(next());
 }
 
-// 안티패턴: InterruptedException을 삼킴 — 풀이 종료(shutdownNow)해도 스레드가 안 멈춤
+// 안티패턴: InterruptedException을 삼킴 — 반복 작업이면 풀이 종료(shutdownNow)해도 계속 돎
 try { Thread.sleep(1000); } catch (InterruptedException e) { }
 
 // 개선: 상태를 복원해 상위 코드·풀이 종료 의사를 알 수 있게 함

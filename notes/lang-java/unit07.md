@@ -48,7 +48,7 @@ Comparator<String> c3 = Comparator.comparingInt(String::length);
 - `IntFunction`, `ToIntFunction`, `IntPredicate` 등 **기본형 특화 인터페이스**는 오토박싱 비용을 피하기 위해 존재함
 - 람다는 익명 클래스와 달리 `this`가 **바깥 인스턴스**를 가리키며, 컴파일 시 클래스 파일을 따로 만들지 않고 `invokedynamic`으로 런타임에 구현체를 만듦
 
-> 💡 함수형 인터페이스는 Checked 예외를 선언하지 않으므로 람다 본문에서 `IOException` 같은 예외를 던지면 컴파일되지 않는다. 람다 안에서 `try-catch`로 감싸 Unchecked 예외로 번역하거나, 예외를 선언한 자체 함수형 인터페이스를 정의해야 한다. Checked/Unchecked 설계 기준은 **unit05** 참고.
+> 💡 `java.util.function`의 인터페이스는 Checked 예외를 선언하지 않으므로 람다 본문에서 `IOException` 같은 예외를 던지면 컴파일되지 않는다. 람다 안에서 `try-catch`로 감싸 Unchecked 예외로 번역하거나, 예외를 선언한 자체 함수형 인터페이스를 정의해야 한다. Checked/Unchecked 설계 기준은 **unit05** 참고.
 
 <br>
 
@@ -61,7 +61,7 @@ Comparator<String> c3 = Comparator.comparingInt(String::length);
 | **분류**                 | **연산 예시**                                                    | **특징**                                     |
 | ------------------------ | ---------------------------------------------------------------- | -------------------------------------------- |
 | **중간 연산 (무상태)**     | `filter`, `map`, `flatMap`, `peek`, `mapToInt`                    | 원소 하나씩 독립적으로 처리 가능               |
-| **중간 연산 (상태 있음)**  | `sorted`, `distinct`, `limit`, `skip`                             | 이전 원소 정보가 필요 → 전체 또는 일부를 버퍼링 |
+| **중간 연산 (상태 있음)**  | `sorted`, `distinct`, `limit`, `skip`                             | 이전 원소 정보가 필요 → 순차 기준 `sorted`는 전체를 버퍼링, `distinct`는 본 원소를 기억, `limit`·`skip`은 개수만 셈 |
 | **최종 연산**             | `collect`, `forEach`, `reduce`, `count`, `findFirst`, `anyMatch`  | 파이프라인 실행을 촉발, 스트림 소비             |
 | **단락(short-circuit)**   | `findFirst`, `anyMatch`, `limit`, `allMatch`                      | 결과가 확정되면 나머지 원소를 처리하지 않음     |
 
@@ -112,7 +112,7 @@ Stream.of("a", "bb", "ccc", "dddd")
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-java/unit07/vertical-processing.png" width="100%">
 
-> ⚠️ `sorted()`·`distinct()` 같은 **상태 있는 연산은 배리어(barrier)**가 된다. `sorted()`는 모든 원소를 받아야 정렬할 수 있으므로, `sorted().findFirst()`는 전체를 정렬한 뒤에야 첫 원소를 낸다. 무한 스트림에 `sorted()`를 걸면 끝나지 않으며, 지연 평가의 이점을 살리려면 `filter`·`limit`을 **가능한 앞쪽**에 두어야 한다.
+> ⚠️ `sorted()`는 **배리어(barrier)**가 된다(순차 스트림의 `distinct()`는 처음 보는 원소를 바로 넘긴다). 모든 원소를 받아야 정렬할 수 있으므로, `sorted().findFirst()`는 전체를 정렬한 뒤에야 첫 원소를 낸다. 무한 스트림에 `sorted()`를 걸면 끝나지 않으며, 지연 평가의 이점을 살리려면 **결과가 달라지지 않는 범위에서** `filter`·`limit`을 앞쪽에 두어야 한다(`sorted().limit(3)`과 `limit(3).sorted()`는 결과가 다르다).
 
 <br>
 
@@ -239,11 +239,11 @@ List<String> result2 = names.stream()
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-java/unit07/parallel-split.png" width="100%">
 
-워커는 `ForkJoinPool.commonPool()` 소속이며 호출 스레드도 작업에 참여한다. commonPool 크기는 시스템 프로퍼티 `java.util.concurrent.ForkJoinPool.common.parallelism`이 없으면 `max(1, CPU 코어 수 - 1)`(JDK 소스)이고 JVM 전체가 하나를 공유한다. commonPool 병렬도가 2 이상이면 `CompletableFuture`의 Executor 없는 `*Async` 메서드도 같은 풀을 쓴다(그보다 작으면 작업마다 새 스레드를 만든다, Javadoc).
+워커는 `ForkJoinPool.commonPool()` 소속이며 호출 스레드도 작업에 참여한다. commonPool 크기는 시스템 프로퍼티 `java.util.concurrent.ForkJoinPool.common.parallelism`이 없으면 `max(1, CPU 코어 수 - 1)`(JDK 소스)이고 JVM 전체가 하나를 공유한다. `CompletableFuture`의 Executor 없는 `*Async` 메서드도 같은 풀을 쓴다(JDK 24까지는 commonPool 병렬도가 2 미만이면 작업마다 새 스레드를 만들었다).
 
 | **함정**                       | **설명**                                                           | **대응**                                  |
 | ------------------------------ | ------------------------------------------------------------------ | ----------------------------------------- |
-| **공용 풀 공유**                | commonPool 병렬도가 2 이상이면 병렬 스트림과 기본 `CompletableFuture`가 **하나의 풀**을 씀. 한 작업이 점유하면 다른 곳이 지연 | 오래 걸리거나 막히는 작업은 전용 `ExecutorService`(unit09) |
+| **공용 풀 공유**                | 병렬 스트림과 기본 `CompletableFuture`가 **하나의 풀**을 씀(JDK 24까지는 병렬도 2 이상일 때). 한 작업이 점유하면 다른 곳이 지연 | 오래 걸리거나 막히는 작업은 전용 `ExecutorService`(unit09) |
 | **블로킹 I/O**                  | 워커가 DB·HTTP 대기에 묶이면 코어 수만큼밖에 없는 풀이 **고갈**       | 병렬 스트림은 **CPU 연산 전용**             |
 | **분할이 어려운 소스**           | `LinkedList`·`Stream.iterate`·`BufferedReader.lines()`는 크기를 모르거나 순차 접근이라 분할 비용이 큼 | `ArrayList`·배열·`IntStream.range`          |
 | **작은 데이터·가벼운 연산**      | 분할·스레드 전달·결합 오버헤드가 이득보다 큼                          | 원소 수 × 원소당 비용이 클 때만. 순차와 **직접 측정해 비교** |

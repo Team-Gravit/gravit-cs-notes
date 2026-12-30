@@ -95,7 +95,7 @@ public SecurityFilterChain apiChain(HttpSecurity http,
 
 - 6.x의 기본은 `RequestAttribute`와 `HttpSession`을 함께 쓰는 `DelegatingSecurityContextRepository`다
 - `STATELESS`면 세션에 저장하지 않으므로 **매 요청마다 토큰을 검증해 Holder를 채워야** 한다
-- 6부터 `SecurityContextHolderFilter`는 컨텍스트를 **읽기만** 하고 자동 저장하지 않는다(`requireExplicitSave`). 세션에 인증을 유지하려면 `saveContext()`를 **명시적으로 호출**해야 하고, 무상태 JWT는 영향이 없다
+- 6부터 `SecurityContextHolderFilter`는 컨텍스트를 **읽기만** 하고 자동 저장하지 않는다(`requireExplicitSave`). 폼 로그인 필터는 성공 시 직접 저장하지만, 컨트롤러나 커스텀 필터에서 직접 인증했다면 `saveContext()`를 **명시적으로 호출**해야 세션에 유지된다. 무상태 JWT는 영향이 없다
 
 > ⚠️ `@Async`·`CompletableFuture`·별도 스레드 풀의 코드는 인증 정보를 볼 수 없다. `DelegatingSecurityContextExecutor`(또는 `DelegatingSecurityContextAsyncTaskExecutor`)로 실행기를 감싸 전파한다 (unit11 참고).
 
@@ -147,7 +147,7 @@ public class JwtAuthenticationFilter
 | `GET /api/posts` 만료 토큰 | JwtFilter가 `JwtException` → resolver로 위임 (`EntryPoint`는 건너뜀) | Advice가 정한 응답 (보통 401) |
 | `GET /api/admin/users` admin 토큰 | Holder=admin → `ROLE_ADMIN` 일치 | 컨트롤러 도달 |
 
-> ⚠️ 필터를 `@Component`로 만들면 스프링 부트가 **서블릿 컨테이너 필터로도 자동 등록**해 체인 안과 밖에서 **두 번 실행**된다. `FilterRegistrationBean`으로 `setEnabled(false)`를 주거나, `@Component` 없이 설정 클래스에서 `new`로 만들어 `addFilterBefore`에만 넘긴다.
+> ⚠️ 필터를 `@Component`로 만들면 스프링 부트가 **서블릿 컨테이너 필터로도 자동 등록**해 체인 안과 밖에 **두 번 등록**된다. 일반 필터는 두 번 실행되고, 위처럼 `OncePerRequestFilter`를 상속하면 두 번째 실행은 건너뛰지만 체인이 맡지 않는 요청에서도 실행된다. `FilterRegistrationBean`으로 `setEnabled(false)`를 주거나, `@Component` 없이 설정 클래스에서 `new`로 만들어 `addFilterBefore`에만 넘긴다.
 
 <br>
 

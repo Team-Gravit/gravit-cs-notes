@@ -6,7 +6,7 @@
 
 ### 1. 예외 전파의 기본 규칙
 
-자식 코루틴에서 잡히지 않은 예외가 발생하면 **부모를 취소**하고, 부모는 **나머지 자식(형제)을 모두 취소**한 뒤 자신의 부모로 예외를 올려 보낸다. 이 전파는 **루트 코루틴**(부모 Job이 없는 코루틴)에 닿을 때까지 이어지며, 루트에서 최종 처리된다. "하나가 실패하면 전부 실패"가 기본 정책이며, 구조화된 동시성(unit02 참고)이 의도한 동작이다.
+자식 코루틴에서 잡히지 않은 예외가 발생하면 **부모를 취소**하고, 부모는 **나머지 자식(형제)을 모두 취소**한 뒤 자신의 부모로 예외를 올려 보낸다. 이 전파는 **루트 코루틴**(다른 코루틴의 자식이 아닌 코루틴)에 닿을 때까지 이어지며, 루트에서 최종 처리된다. "하나가 실패하면 전부 실패"가 기본 정책이며, 구조화된 동시성(unit02 참고)이 의도한 동작이다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-kotlin/unit03/failure-propagation.png" width="100%">
 
@@ -122,7 +122,7 @@ scope.launch { println("B는 정상 실행") }
 
 ### 5-2. 흔한 함정 — 취소 예외를 삼키는 catch
 
-`catch (e: Exception)`이나 `runCatching { }`은 `CancellationException`까지 잡는다. 취소 신호가 삼켜지면 코루틴은 취소된 줄 모르고 계속 실행되어 **취소가 무력화**된다.
+`catch (e: Exception)`이나 `runCatching { }`은 `CancellationException`까지 잡는다. 취소 신호가 삼켜지면 Job은 이미 취소 상태인데도 코드가 끝나지 않고 계속 실행되어 **취소가 무력화**된다.
 
 ```kotlin
 scope.launch {
