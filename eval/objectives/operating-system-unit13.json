@@ -317,7 +317,7 @@
     },
     {
       "id": "F41",
-      "text": "완전 연관 매핑은 충돌 미스가 없고(용량 미스만 남지만), 모든 라인의 태그를 비교해야 해서 하드웨어가 복잡하고 느리다."
+      "text": "완전 연관 매핑은 충돌 미스가 없지만(강제 미스와 용량 미스는 남음), 모든 라인의 태그를 비교해야 해서 하드웨어가 복잡하고 느리다."
     },
     {
       "id": "F42",
@@ -431,33 +431,48 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O1",
-      "O4"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F67",
-      "F68"
+    "fact_updates": [
+      "F41"
     ],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": true,
-        "reason": "히트·미스 횟수로 적중률을 구하는 것은 평균 접근 시간 계산의 바탕이자 노트의 핵심이고 같은 계산 유형이므로, O1이 적중률 계산까지 포함하도록 넓힌다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O4",
-        "accept": true,
-        "reason": "블록 번호로 라인·집합 위치를 구하는 것은 히트·미스 예측의 핵심 단계이고 같은 계산 유형이므로, O4를 위치 계산까지 다루도록 넓힌다."
-      }
-    ]
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "fa2316e934693da8"
+  "note_sha": "1d24a0020d26844e",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1",
+        "O4"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F67",
+        "F68"
+      ],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": true,
+          "reason": "히트·미스 횟수로 적중률을 구하는 것은 평균 접근 시간 계산의 바탕이자 노트의 핵심이고 같은 계산 유형이므로, O1이 적중률 계산까지 포함하도록 넓힌다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O4",
+          "accept": true,
+          "reason": "블록 번호로 라인·집합 위치를 구하는 것은 히트·미스 예측의 핵심 단계이고 같은 계산 유형이므로, O4를 위치 계산까지 다루도록 넓힌다."
+        }
+      ]
+    }
+  ]
 }

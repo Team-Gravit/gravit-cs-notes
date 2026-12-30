@@ -415,32 +415,45 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O5"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
     "fact_updates": [],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O5",
-        "accept": true,
-        "reason": "재귀 스택 때문에 공간이 O(1)이 아님을 설명하는 것과 작은 쪽만 재귀하는 기법의 깊이 보장을 설명하는 것은 서로 다른 문제로 확인되므로, O5에는 스택 공간을 남기고 기법은 새 목표로 나눈다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "같은 O(n log n)인데 퀵 정렬이 보통 더 빠른 이유는 §10에 근거가 있는 이 유닛의 핵심 비교이며, 조건에 맞는 정렬을 고르는 O8과는 문제 유형이 다른 설명 능력이다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "14a72a633a7b2d55"
+  "note_sha": "05ff8e56e238af89",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O5"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O5",
+          "accept": true,
+          "reason": "재귀 스택 때문에 공간이 O(1)이 아님을 설명하는 것과 작은 쪽만 재귀하는 기법의 깊이 보장을 설명하는 것은 서로 다른 문제로 확인되므로, O5에는 스택 공간을 남기고 기법은 새 목표로 나눈다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "같은 O(n log n)인데 퀵 정렬이 보통 더 빠른 이유는 §10에 근거가 있는 이 유닛의 핵심 비교이며, 조건에 맞는 정렬을 고르는 O8과는 문제 유형이 다른 설명 능력이다."
+        }
+      ]
+    }
+  ]
 }

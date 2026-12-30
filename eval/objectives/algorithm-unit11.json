@@ -332,7 +332,7 @@
     },
     {
       "id": "F48",
-      "text": "추가 공간은 기수 정렬 O(n + b), 퀵 O(log n), 병합 O(n), 힙 O(1)이다."
+      "text": "추가 공간은 기수 정렬 O(n + b), 퀵 평균 O(log n), 병합 O(n), 힙 O(1)이다."
     },
     {
       "id": "F49",
@@ -352,5 +352,19 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "00ba4e79d8e88ef8"
+  "note_sha": "c5e7dd38f5623f76",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F48"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

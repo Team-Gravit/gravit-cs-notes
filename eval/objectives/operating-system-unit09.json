@@ -160,7 +160,7 @@
     },
     {
       "id": "F2",
-      "text": "데드락에 빠진 프로세스는 CPU를 쓰지 않고 잠들어 있어서 에러 없이 요청만 쌓이는 서비스 멈춤으로 나타난다."
+      "text": "잠들어 기다리는 락에서 데드락에 빠진 프로세스는 CPU도 쓰지 않아서, 에러 없이 요청만 쌓이는 서비스 멈춤으로 나타난다."
     },
     {
       "id": "F3",
@@ -362,32 +362,47 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O3"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F2"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O3",
-        "accept": true,
-        "reason": "순서 규칙이 순환을 막는 이유를 설명하는 문제와 코드에서 락 순서가 어긋나는지 판단하는 문제는 유형이 달라, O3은 이유 설명에 두고 코드 판단은 새 목표로 나눈다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "네 조건을 각각 어떻게 깨고 어떤 대가를 치르는지는 노트 2-1의 본론인 예방의 핵심인데, 순환 대기 외의 조건은 다루는 목표가 없다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "f6c456c6ee0ee9af"
+  "note_sha": "05739123c62f8c1b",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O3"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O3",
+          "accept": true,
+          "reason": "순서 규칙이 순환을 막는 이유를 설명하는 문제와 코드에서 락 순서가 어긋나는지 판단하는 문제는 유형이 달라, O3은 이유 설명에 두고 코드 판단은 새 목표로 나눈다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "네 조건을 각각 어떻게 깨고 어떤 대가를 치르는지는 노트 2-1의 본론인 예방의 핵심인데, 순환 대기 외의 조건은 다루는 목표가 없다."
+        }
+      ]
+    }
+  ]
 }
