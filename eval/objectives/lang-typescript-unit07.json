@@ -183,11 +183,11 @@
     },
     {
       "id": "F6",
-      "text": "value instanceof SomeInterface는 인터페이스가 런타임에 없어 쓸 수 없고, 대안은 클래스로 정의하거나 타입 서술 함수를 쓰는 것이다."
+      "text": "value instanceof SomeInterface는 인터페이스가 런타임에 없어 쓸 수 없으며, 대안은 클래스 정의, 타입 서술 함수, 판별자 프로퍼티(kind) 비교, 스키마처럼 런타임에 남는 값으로 검사하는 것이다."
     },
     {
       "id": "F7",
-      "text": "typeof value === \"User\"는 typeof가 JS 원시 타입 문자열만 반환하므로 쓸 수 없고, 대안은 판별자 프로퍼티(kind) 비교이다."
+      "text": "typeof value === \"User\"는 typeof가 \"string\"·\"object\" 등 정해진 JS 타입 문자열만 반환하므로 쓸 수 없고, 대안은 판별자 프로퍼티(kind) 비교이다."
     },
     {
       "id": "F8",
@@ -223,7 +223,7 @@
     },
     {
       "id": "F16",
-      "text": "enum은 양방향 매핑 객체(IIFE)를 생성하며, 값이므로 import가 실제 로드를 유발한다."
+      "text": "enum은 이름→값 객체(IIFE)를 생성하고 숫자 멤버만 값→이름 매핑도 추가하며, 값이므로 import가 실제 로드를 유발한다."
     },
     {
       "id": "F17",
@@ -327,7 +327,7 @@
     },
     {
       "id": "F42",
-      "text": "isolatedModules는 단일 파일 변환기가 처리할 수 없는 구문을 오류로 바꿔 줄 뿐, 출력 동작을 바꾸지는 않는다."
+      "text": "isolatedModules는 단일 파일 변환기가 처리할 수 없는 구문을 오류로 바꿔 줄 뿐이며, const enum 선언을 남기는 것 말고는 출력 동작을 바꾸지 않는다."
     },
     {
       "id": "F43",
@@ -421,23 +421,41 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F6",
+      "F7",
+      "F16",
+      "F42"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O7",
-        "accept": true,
-        "reason": "타입은 소거돼도 스키마는 값으로 남아 런타임에 검증하고 실패하면 throw한다는 동작은 노트 7-2절의 본론이지만, O7에 합치면 '고르기'와 '예측하기' 두 행동이 묶이므로 O7은 그대로 두고 새 목표로 더한다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "f70b3c916076fa1f"
+  "note_sha": "626d2f186dd12f23",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O7",
+          "accept": true,
+          "reason": "타입은 소거돼도 스키마는 값으로 남아 런타임에 검증하고 실패하면 throw한다는 동작은 노트 7-2절의 본론이지만, O7에 합치면 '고르기'와 '예측하기' 두 행동이 묶이므로 O7은 그대로 두고 새 목표로 더한다."
+        }
+      ]
+    }
+  ]
 }

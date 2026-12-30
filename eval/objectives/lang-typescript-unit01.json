@@ -102,7 +102,8 @@
         "F34",
         "F35",
         "F40",
-        "F39"
+        "F39",
+        "F63"
       ]
     },
     {
@@ -300,7 +301,7 @@
     },
     {
       "id": "F40",
-      "text": "private·protected 멤버가 있는 클래스와 enum은 선언 출처로 구분되므로, 라이브러리 사본이 다르면 구조가 같아도 불호환 오류가 난다."
+      "text": "private·protected 멤버가 있는 클래스는 선언 출처로 구분되므로, 라이브러리 사본이 다르면 구조가 같아도 불호환 오류가 난다."
     },
     {
       "id": "F41",
@@ -389,8 +390,30 @@
     {
       "id": "F62",
       "text": "키 순회의 대안은 순회할 키를 상수 배열로 직접 명시하거나 `(obj as Record<string, unknown>)[key]`처럼 값을 unknown으로 읽는 것이다."
+    },
+    {
+      "id": "F63",
+      "text": "라이브러리 사본이 달라도 이름과 멤버가 같은 enum끼리는 호환되지만, 버전 사이에 멤버가 달라졌으면 오류가 날 수 있다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "d09b7099ad8f7a9f"
+  "note_sha": "c55b711f6d69a870",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O6"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F40"
+    ],
+    "new_facts": [
+      "F63"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

@@ -10,7 +10,7 @@ React 애플리케이션의 버그와 복잡도는 대부분 **상태를 어디�
 
 | **질문**                                              | **예**                        | **결론**                                    |
 | ----------------------------------------------------- | ----------------------------- | ------------------------------------------- |
-| **시간이 지나도 변하지 않는가?**                      | 설정 상수, 라우트 파라미터    | 상태가 아님 — props·상수로 둠               |
+| **시간이 지나도 변하지 않는가?**                      | 설정 상수, 고정된 메뉴 목록   | 상태가 아님 — props·상수로 둠               |
 | **부모에게서 props로 받는가?**                        | `user`, `items`               | 상태가 아님 — 복사하지 말고 그대로 사용     |
 | **다른 상태·props로 계산할 수 있는가?**               | `total`, `filteredList`       | 상태가 아님 — 렌더 중 계산(파생 값)         |
 | **바뀌어도 화면이 그대로인가?**                       | 타이머 id, 이전 스크롤 위치   | 상태가 아님 — `useRef`(unit07)              |
@@ -30,7 +30,7 @@ function Cart({ items }: { items: Item[] }) {
   const [total, setTotal] = useState(0);
   useEffect(() => {
     setTotal(items.reduce((sum, i) => sum + i.price, 0));
-  }, [items]);  // items → 렌더 → 이펙트 → setTotal → 또 렌더 (2회 렌더, 잠깐 낡은 total 노출)
+  }, [items]);  // items → 렌더 → 이펙트 → setTotal → 또 렌더 (2회 렌더, 낡은 total이 잠깐 보일 수 있음)
   return <p>{total}</p>;
 }
 ```
@@ -45,7 +45,7 @@ function Cart({ items }: { items: Item[] }) {
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/fe-react/unit03/derived-state-flow.png" width="100%">
 
-- 위쪽 빨간 상자가 핵심이다. 이펙트로 동기화하면 **낡은 total로 한 번 그린 뒤** 다시 그린다
+- 위쪽 빨간 상자가 핵심이다. 이펙트로 동기화하면 **낡은 total로 한 번 렌더한 뒤** 다시 렌더한다
 - 계산이 실제로 느릴 때만 `useMemo`로 감싼다(unit06). React 문서는 측정 기준으로 한 번에 약 1ms 이상을 예로 든다. 느리다고 상태로 승격시키는 것이 아니다
 - "props를 `useState` 초기값으로 복사"하는 것도 파생 상태다. React는 초기값을 **처음 마운트 때 한 번만** 쓰고 이후 렌더에서는 무시하므로 props 변경이 반영되지 않는다
 

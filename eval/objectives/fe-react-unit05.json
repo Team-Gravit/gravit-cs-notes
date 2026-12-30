@@ -264,7 +264,7 @@
     },
     {
       "id": "F24",
-      "text": "\"이펙트가 두 번 실행돼요\"는 버그가 아니라 클린업이 빠졌거나 이벤트 처리가 이펙트에 들어갔다는 신호다."
+      "text": "개발 모드에서 이펙트가 두 번 실행되는 것 자체는 정상이며, 그 때문에 중복 연결·중복 요청이 보이면 클린업이 빠졌거나 이벤트 처리가 이펙트에 들어갔다는 신호다."
     },
     {
       "id": "F25",
@@ -308,7 +308,7 @@
     },
     {
       "id": "F35",
-      "text": "이펙트는 커밋 뒤에 실행되므로, 이펙트로 파생 값을 계산하면 첫 렌더의 낡은 값이 이미 화면에 반영된 상태다."
+      "text": "이펙트는 커밋 뒤에 실행되므로, 이펙트로 파생 값을 계산하면 첫 렌더의 낡은 값이 이미 DOM에 반영된 상태다."
     },
     {
       "id": "F36",
@@ -316,7 +316,7 @@
     },
     {
       "id": "F37",
-      "text": "submitted 상태가 되면 요청을 보내는 이펙트는 새로고침·StrictMode·재마운트 시 요청이 중복 전송될 수 있다."
+      "text": "submitted 상태가 되면 요청을 보내는 이펙트는 submitted가 true로 복원된 채 마운트되면(새로고침·재마운트·StrictMode) 요청을 중복 전송한다."
     },
     {
       "id": "F38",
@@ -442,39 +442,56 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O4",
-      "O7"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F24",
+      "F35",
+      "F37"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O7",
-        "accept": true,
-        "reason": "재연결이 일어나는 이유를 설명하는 문제와 useEffectEvent의 올바른 사용처를 판단하는 문제는 유형이 달라, O7은 이유 설명에 두고 사용처 판단은 새 목표로 나눕니다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O4",
-        "accept": false,
-        "reason": "원인과 고칠 방향은 같은 증상 상황 문제에서 함께 확인되므로 나누지 않고, 동사가 하나가 되도록 O4의 문장만 다듬습니다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "'하나의 이펙트는 하나의 동기화'는 노트 체크리스트에 근거가 있고, 동기화 관점을 이펙트 작성에 바로 적용하는 핵심 원칙입니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "9c0cf47173f33bfc"
+  "note_sha": "601bd55d6e50de27",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O4",
+        "O7"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O7",
+          "accept": true,
+          "reason": "재연결이 일어나는 이유를 설명하는 문제와 useEffectEvent의 올바른 사용처를 판단하는 문제는 유형이 달라, O7은 이유 설명에 두고 사용처 판단은 새 목표로 나눕니다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O4",
+          "accept": false,
+          "reason": "원인과 고칠 방향은 같은 증상 상황 문제에서 함께 확인되므로 나누지 않고, 동사가 하나가 되도록 O4의 문장만 다듬습니다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "'하나의 이펙트는 하나의 동기화'는 노트 체크리스트에 근거가 있고, 동기화 관점을 이펙트 작성에 바로 적용하는 핵심 원칙입니다."
+        }
+      ]
+    }
+  ]
 }

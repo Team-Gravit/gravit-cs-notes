@@ -1,6 +1,6 @@
 ## 생명주기와 DOM 접근 시점
 
-컴포넌트는 생성 → 마운트 → 갱신 → 언마운트를 거치고, 각 단계에 개입하는 **생명주기 훅(lifecycle hook)**을 제공한다. 이 유닛이 풀려는 문제는 세 가지다. `<script setup>` 최상위에서 `querySelector`나 템플릿 ref를 읽으면 `null`이다. 상태를 바꾼 다음 줄에서 DOM을 읽으면 옛 값이다. 타이머와 리스너를 정리하지 않으면 컴포넌트가 사라진 뒤에도 콜백이 계속 돈다.
+컴포넌트는 생성 → 마운트 → 갱신 → 언마운트를 거치고, 각 단계에 개입하는 **생명주기 훅(lifecycle hook)**을 제공한다. 이 유닛이 풀려는 문제는 세 가지다. `<script setup>` 최상위에서 자기 템플릿의 요소를 `querySelector`나 템플릿 ref로 읽으면 `null`이다. 상태를 바꾼 다음 줄에서 DOM을 읽으면 옛 값이다. 타이머와 리스너를 정리하지 않으면 컴포넌트가 사라진 뒤에도 콜백이 계속 돈다.
 
 <br>
 
@@ -24,20 +24,23 @@
 - 에러 처리용 훅으로 `onErrorCaptured`가 있다. 자손 컴포넌트에서 전파된 에러를 잡아 처리한다
 - `onMounted`·`onUpdated`·`onUnmounted` 등 대부분의 훅은 서버 사이드 렌더링 중에는 호출되지 않는다. `window`·`document` 접근은 이 훅 안에 둔다
 
-> 💡 `<script setup>` 안의 코드는 `setup()` 시점에 실행된다. 스크립트 최상위에서 `document.querySelector`나 템플릿 ref를 읽으면 항상 `null`이므로 DOM이 필요한 코드는 `onMounted` 안으로 옮긴다.
+> 💡 `<script setup>` 안의 코드는 `setup()` 시점에 실행된다. 스크립트 최상위에서는 자기 템플릿의 요소가 아직 없어 `document.querySelector`로 찾거나 템플릿 ref를 읽어도 `null`이므로, 그 DOM이 필요한 코드는 `onMounted` 안으로 옮긴다.
 
 <br>
 
 ### 2. 훅 등록 규칙
 
-생명주기 훅은 **`setup` 실행 중에 동기적으로** 호출해야 현재 컴포넌트 인스턴스에 등록된다. Vue는 "지금 setup 중인 컴포넌트"를 전역으로 추적하는데, `await`나 비동기 콜백 뒤에는 이 추적이 끝나 있기 때문이다(unit04 참고).
+생명주기 훅은 **`setup` 실행 중에 동기적으로** 호출해야 현재 컴포넌트 인스턴스에 등록된다. Vue는 "지금 setup 중인 컴포넌트"를 전역으로 추적하는데, `await`나 비동기 콜백 뒤에는 이 추적이 끝나 있기 때문이다. `<script setup>` 최상위 `await`만은 컴파일러가 인스턴스를 복원해 준다(unit04 참고).
 
 ```typescript
 import { onMounted } from 'vue'
 
-// 안티패턴: await 뒤에 훅 등록 → 경고와 함께 무시됨
-const data = await fetchData()
-onMounted(() => { /* 실행되지 않음 */ })
+// 안티패턴: async 함수의 await 뒤에 훅 등록 → 경고와 함께 무시됨
+async function init() {
+  const data = await fetchData()
+  onMounted(() => { /* 실행되지 않음 */ })
+}
+init()
 
 // 개선: 훅은 먼저 동기적으로 등록하고, 비동기 작업은 훅 안에서
 onMounted(async () => {

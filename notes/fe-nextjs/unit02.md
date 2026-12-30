@@ -113,7 +113,7 @@ export default Carousel;
 | **원시값·배열·일반 객체** | `string`, `number`, `boolean`, `null`, `bigint`, `{}` | **가능**               |
 | **내장 컬렉션·날짜**     | `Date`, `Map`, `Set`, `TypedArray`                    | **가능**               |
 | **JSX**                  | `<ServerComp />`, `children`                          | **가능**               |
-| **Promise**              | `fetch(...)`의 반환값 (클라이언트에서 `use()`로 언랩) | **가능**               |
+| **Promise**              | `fetch(...).then((r) => r.json())` (이행된 값도 직렬화 가능해야 함. 클라이언트에서 `use()`로 언랩) | **가능**               |
 | **서버 액션**            | `"use server"` 함수                                   | **가능** (참조로 전달) |
 | **일반 함수·클래스 인스턴스** | `() => {}`, `new UserModel()`                    | **불가**               |
 
@@ -151,7 +151,7 @@ export default function Page() {
 
 ### 4-2. Context Provider는 어디에 두는가
 
-서버 컴포넌트에서는 `createContext`·`useContext`를 쓸 수 없다(공식 문서: "React context is not supported in Server Components"). 서버 컴포넌트는 요청마다 한 번 렌더링되어 직렬화되고 브라우저에서 다시 렌더링되지 않는다. 값이 바뀌면 구독자를 다시 그리는 Context의 전제가 성립하지 않는다.
+서버 컴포넌트에서는 `createContext`·`useContext`를 쓸 수 없다(공식 문서: "React context is not supported in Server Components"). 서버 컴포넌트는 서버에서(빌드 시 또는 요청 시) 렌더링되어 직렬화되고 브라우저에서 다시 렌더링되지 않는다. 값이 바뀌면 구독자를 다시 그리는 Context의 전제가 성립하지 않는다.
 
 Provider는 **`children`을 받는 클라이언트 컴포넌트**로 따로 만들고, 서버 컴포넌트인 레이아웃에서 필요한 부분만 감싼다.
 

@@ -41,7 +41,7 @@ greet(raw);
 | **하고 싶은 것**                          | **왜 안 되는가**                        | **대안**                                          |
 | ----------------------------------------- | --------------------------------------- | ------------------------------------------------- |
 | **`value instanceof SomeInterface`**      | 인터페이스는 런타임에 없음              | 클래스로 정의하거나 **타입 서술 함수**(unit03)    |
-| **`typeof value === "User"`**             | `typeof`는 JS 원시 타입 문자열만 반환   | 판별자 프로퍼티(`kind`) 비교                      |
+| **`typeof value === "User"`**             | `typeof`는 `"string"`·`"object"` 등 정해진 JS 타입 문자열만 반환| 판별자 프로퍼티(`kind`) 비교                      |
 | **제네릭 `T`로 분기 `if (T === string)`** | `T`는 실행 시 존재하지 않음             | 생성자·판별자 같은 **값**을 인수로 넘겨 런타임에 판단 (`new Array<T>()`는 요소 타입을 검사하지 않음) |
 | **`as`로 값을 변환**                      | 단언은 컴파일러에게 하는 말일 뿐        | `Number(x)`, `String(x)` 같은 **실제 변환 함수**  |
 | **타입만으로 기본값 생성**                | 타입에서 값을 만들 수 없음              | 스키마(값)에서 타입을 **파생** (7절)              |
@@ -70,7 +70,7 @@ console.log(parsed + 1);  // 43
 | **문법**                                      | **런타임 산출물**                   | **주의**                                              |
 | --------------------------------------------- | ----------------------------------- | ----------------------------------------------------- |
 | **`interface`·`type`·표기·제네릭·`as`**       | 없음 (완전 소거)                    | 타입 전용                                             |
-| **`enum`**                                    | 양방향 매핑 객체(IIFE) 생성         | 값이므로 `import`가 실제 로드를 유발                  |
+| **`enum`**                                    | 이름→값 객체(IIFE) 생성. 숫자 멤버만 값→이름도 추가 | 값이므로 `import`가 실제 로드를 유발                  |
 | **`const enum`**                              | 사용처에 리터럴 인라인, 선언은 제거 | `isolatedModules` 환경에서 제약 있음 (아래)           |
 | **`namespace`**                               | IIFE 객체 생성                      | ES 모듈 시대에는 거의 안 씀. 타입만 담으면 소거       |
 | **매개변수 프로퍼티** `constructor(public x)` | `this.x = x` 대입 코드 생성         | 클래스 필드 초기화 순서와 얽힘                        |
@@ -114,7 +114,7 @@ type Role2 = (typeof ROLES)[number];           // "ADMIN" | "USER"
 | **`export { T } from "./types"`**       | `T`가 타입이면 JS에 없는 이름을 내보내려 함    | `export type { T }` (`isolatedModules`가 강제) |
 | **`type` 없이 타입을 import (Node 스트리핑)** | 값 import로 취급되어 런타임 오류          | `import type` 또는 `verbatimModuleSyntax` |
 
-`isolatedModules`는 위처럼 **단일 파일 변환기가 처리할 수 없는 구문을 오류로 바꿔 줄 뿐**, 출력 동작을 바꾸지는 않는다. 값이 없는 타입을 `export { T }`로 다시 내보내는 것, ambient `const enum` 참조, import/export 없는 파일의 `namespace`가 대표적이다.
+`isolatedModules`는 위처럼 **단일 파일 변환기가 처리할 수 없는 구문을 오류로 바꿔 줄 뿐**, 3절의 `const enum` 선언을 남기는 것 말고는 출력 동작을 바꾸지 않는다. 값이 없는 타입을 `export { T }`로 다시 내보내는 것, ambient `const enum` 참조, import/export 없는 파일의 `namespace`가 대표적이다.
 
 타입 import 제거는 **순환 참조**에도 영향을 준다. `import type`은 런타임 import가 아니므로 의존 관계 자체가 생기지 않아 순환에 참여하지 않는다. 반대로 `type` 없이 쓰고 `verbatimModuleSyntax`로 남긴 import는 실제 로드 순서에 들어가 순환이 터질 수 있다. 타입 전용 참조는 `import type`으로 적어 순환의 원인에서 빼는 것이 안전하다.
 

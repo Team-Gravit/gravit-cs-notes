@@ -11,11 +11,11 @@ Next.js는 한 애플리케이션 안에서 페이지(라우트)마다 **SSR·SS
 | **CSR**(Client-Side Rendering)            | 브라우저가 JavaScript를 실행한 뒤                               | 거의 빈 HTML                   |
 | **SSR**(Server-Side Rendering)            | 요청이 올 때마다 서버가                                         | 완성된 HTML                    |
 | **SSG**(Static Site Generation)           | 빌드 시점에 한 번                                               | 미리 만든 HTML (CDN 서빙)      |
-| **ISR**(Incremental Static Regeneration)  | SSG처럼 만들어 두고, 주기·이벤트에 따라 **백그라운드에서 재생성** | 캐시된 HTML                    |
+| **ISR**(Incremental Static Regeneration)  | SSG처럼 만들어 두고, 주기가 지나거나 무효화되면 **다음 요청 때 재생성** | 캐시된 HTML                    |
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/fe-nextjs/unit01/strategy-timing.png" width="100%">
 
-서버가 HTML을 만든 SSG·ISR·SSR은 브라우저에서 **하이드레이션**(unit07 참고)을 거쳐 동작하고, CSR은 이 단계 없이 JS가 화면을 처음부터 그린다. 연보라 칸이 앞쪽에 있을수록 사용자가 기다리는 일이 줄어든다.
+서버가 HTML을 만든 SSG·ISR·SSR은 브라우저에서 **하이드레이션**(unit07 참고)을 거쳐 동작하고, 순수 SPA 방식의 CSR은 이 단계 없이 JS가 화면을 처음부터 그린다. App Router의 CSR은 로딩 상태의 HTML을 하이드레이션한 뒤 브라우저에서 데이터를 채운다. 연보라 칸이 앞쪽에 있을수록 사용자가 기다리는 일이 줄어든다.
 
 > 💡 App Router에는 이 네 가지가 별도 API로 존재하지 않는다. 라우트가 **정적(Static)으로 렌더링되는지, 동적(Dynamic)으로 렌더링되는지**가 기본 축이다. 정적 라우트에 재검증 주기를 붙이면 ISR, 클라이언트 컴포넌트에서 `useEffect`로 데이터를 가져오면 CSR이 된다.
 
@@ -91,7 +91,7 @@ CSR은 첫 바이트가 빠를 뿐, 사용자가 보는 화면은 가장 늦게 
 | **전략**    | **신선도 · 서버 부하 · 개인화**                                          | **적합한 예**                |
 | ----------- | ------------------------------------------------------------------------ | ---------------------------- |
 | **SSG**     | 빌드 시점에 고정 · 부하 거의 없음 · 개인화 불가                          | 문서·랜딩·약관               |
-| **ISR**     | 재검증 주기만큼 지연 · 부하 낮음 · 개인화 불가(공용 캐시)                | 블로그·상품 목록·뉴스        |
+| **ISR**     | 주기가 지난 뒤 첫 요청까지는 옛 값 · 부하 낮음 · 개인화 불가(공용 캐시)                | 블로그·상품 목록·뉴스        |
 | **SSR**     | 항상 최신 · 요청마다 서버 연산 · 쿠키·헤더로 개인화 가능                 | 대시보드·검색 결과·장바구니  |
 | **CSR**     | 항상 최신 · API 서버만 부담 · 개인화 가능                                | 실시간 채팅·에디터·관리자 툴 |
 
@@ -177,11 +177,10 @@ SSR은 가장 느린 데이터 하나가 끝나야 HTML을 보내므로 그 API 
 
 ### 8. 하나의 페이지 안에서 전략 섞기
 
-App Router는 페이지가 아니라 **컴포넌트 단위**로 전략을 섞을 수 있다. 뼈대는 정적으로 만들고 개인화·실시간 영역만 동적으로 처리한다. 어느 컴포넌트를 클라이언트로 둘지는 unit02, 독립적인 요청을 병렬로 보내는 방법은 unit03을 참고한다.
+정적 라우트 안에 브라우저에서 조회하는 클라이언트 컴포넌트를 두면 **컴포넌트 단위**로 전략을 섞을 수 있다. 뼈대는 정적으로 만들고 개인화·실시간 영역만 브라우저에서 가져온다. 서버 컴포넌트끼리 정적·동적을 섞으려면 아래의 PPR이 필요하다. 어느 컴포넌트를 클라이언트로 둘지는 unit02, 독립적인 요청을 병렬로 보내는 방법은 unit03을 참고한다.
 
 ```tsx
 // app/products/[id]/page.tsx
-import { Suspense } from "react";
 import { ProductDetail } from "./product-detail";      // 서버 컴포넌트, ISR
 import { LiveStock } from "./live-stock";              // 클라이언트 컴포넌트, CSR
 
@@ -199,9 +198,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <ProductDetail id={id} />
-      <Suspense fallback={<p>재고 확인 중...</p>}>
-        <LiveStock id={id} /> {/* 브라우저에서 주기적으로 폴링 */}
-      </Suspense>
+      <LiveStock id={id} /> {/* 브라우저에서 주기적으로 폴링. 로딩 표시는 컴포넌트 안의 상태로 처리 */}
     </>
   );
 }

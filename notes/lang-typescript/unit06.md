@@ -52,7 +52,7 @@ type Mutable<T> = { -readonly [P in keyof T]: T[P] };   // readonly 제거
 type Concrete<T> = { [P in keyof T]-?: T[P] };            // ? 제거 → Required와 동일
 ```
 
-> 💡 `[P in keyof T]`처럼 **`keyof T`를 그대로 순회하는 매핑 타입을 동형(homomorphic) 매핑 타입**이라 한다. 동형 매핑은 원본의 `readonly`·`?`를 **자동으로 물려받고**, `T`가 배열·튜플이면 결과도 배열·튜플이 되며, 원시 타입은 그대로 통과시킨다. `[P in "a" | "b"]`처럼 임의의 유니온을 순회하면 물려받을 원본이 없다. 내장 `Partial`·`Readonly`·`Pick`이 이 성질에 의존한다.
+> 💡 `[P in keyof T]`처럼 **`keyof T`를 그대로 순회하는 매핑 타입을 동형(homomorphic) 매핑 타입**이라 한다. 동형 매핑은 원본의 `readonly`·`?`를 **자동으로 물려받고**, `T`가 배열·튜플이면 결과도 배열·튜플이 되며, 원시 타입은 그대로 통과시킨다. `[P in "a" | "b"]`처럼 임의의 유니온을 순회하면 물려받을 원본이 없다. 단 `Pick`처럼 `K extends keyof T`인 `K`를 순회하면 `readonly`·`?`를 물려받는다. 내장 `Partial`·`Readonly`·`Pick`이 이 성질에 의존한다.
 
 <br>
 
@@ -199,7 +199,7 @@ type NewUser = Flat<PartialBy<User, "name" | "email">>;
 
 ### 8. 정리 — 면접·실무 체크포인트
 
-- **매핑 타입**은 `[P in K]: V`로 키를 순회하고, `keyof T`를 그대로 순회하는 **동형 매핑**만 제어자·배열 구조를 물려받는다. `Omit`의 `K`는 느슨해 **오타를 못 잡는다**
+- **매핑 타입**은 `[P in K]: V`로 키를 순회하고, `keyof T`를 그대로 순회하는 **동형 매핑**은 제어자·배열 구조를 물려받는다(`Pick`처럼 `K extends keyof T`를 순회하면 제어자만). `Omit`의 `K`는 느슨해 **오타를 못 잡는다**
 - `Exclude`·`Extract`는 분배 조건부 타입, `NonNullable`은 4.8부터 `T & {}`, `Omit`은 분배되지 않는다
 - `ReturnType`·`Parameters`·`Awaited`는 `infer` 기반이고, 오버로드는 **마지막 시그니처**만 본다
 - 매핑·조건부 타입의 기반인 제네릭·`keyof`·`infer`는 **unit02**, 인터페이스·타입 별칭 선택은 **unit05**를 참고할 것
