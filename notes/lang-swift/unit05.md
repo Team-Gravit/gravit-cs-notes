@@ -20,7 +20,7 @@ swapValues(&x, &y)             // T = Int 로 추론
 
 - `<T>`의 `T`를 **타입 매개변수(type parameter)**라 하며, 호출부의 인자로부터 추론됨
 - **제네릭이 `Any`보다 나은 이유**: ① 컴파일 타임 타입 검사가 유지되고 ② 캐스팅이 필요 없으며 ③ 컴파일러가 실제 사용된 타입별로 코드를 생성하는 **특수화(specialization)**를 수행할 수 있어, `Any`·existential처럼 박스와 위트니스 테이블을 거치는 간접 호출을 피할 여지가 있다
-- `Array<Element>`, `Dictionary<Key, Value>`, `Optional<Wrapped>` 등 표준 라이브러리 컬렉션은 모두 제네릭 타입임
+- `Array<Element>`, `Dictionary<Key, Value>`, `Optional<Wrapped>` 등 표준 라이브러리의 대표 타입도 제네릭 타입임
 
 <br>
 
@@ -171,7 +171,7 @@ func fill(_ c: inout some Container<Int>) { c.append(1) }   // where 절 없이 
 let anyContainers: [any Container<String>] = []             // existential에도 적용 가능
 ```
 
-> ⚠️ `Container<Int>`는 제네릭 타입 인스턴스화가 아니라 **제약의 축약 표현**이다. `where C.Item == Int`를 짧게 쓴 것이므로, 반드시 `some` 또는 `any` 뒤에서 사용해야 한다. 프로토콜은 여전히 타입 매개변수를 갖지 않는다.
+> ⚠️ `Container<Int>`는 제네릭 타입 인스턴스화가 아니라 **제약의 축약 표현**이다. `where C.Item == Int`를 짧게 쓴 것이므로, `<C: Container<Int>>` 같은 제약 자리나 `some`·`any` 뒤에서 사용한다. 프로토콜은 여전히 타입 매개변수를 갖지 않는다.
 
 <br>
 
@@ -203,7 +203,7 @@ func printAll(_ items: some Collection<String>) { items.forEach { print($0) } }
 let shapes: [any Shape] = [Circle(), Square()]
 ```
 
-> 💡 SwiftUI의 `var body: some View`가 대표 사례다. 구체 타입(`VStack<TupleView<...>>`)이 수십 줄이라 적을 수 없지만 "항상 같은 하나의 타입"이므로 `some`으로 숨긴다. `if` 분기로 서로 다른 뷰를 반환하면 "하나의 타입" 조건이 깨져 컴파일 오류가 나고, `@ViewBuilder`나 `AnyView`(타입 소거)가 필요해진다.
+> 💡 SwiftUI의 `var body: some View`가 대표 사례다. 구체 타입(`VStack<TupleView<...>>`)이 수십 줄이라 적을 수 없지만 "항상 같은 하나의 타입"이므로 `some`으로 숨긴다. `body`에는 `@ViewBuilder`가 이미 적용되어 `if` 분기로 다른 뷰를 써도 하나의 타입으로 묶인다. `@ViewBuilder`가 없는 함수나 프로퍼티에서 분기마다 다른 뷰를 `return`하면 "하나의 타입" 조건이 깨져 컴파일 오류가 나고, `@ViewBuilder`나 `AnyView`(타입 소거)가 필요해진다.
 
 <br>
 
@@ -216,7 +216,7 @@ let shapes: [any Shape] = [Circle(), Square()]
 | 런타임에 구현을 교체해 프로퍼티에 저장 (의존성 주입) | `any` (`let repository: any UserRepository`) | 저장 시점에 구체 타입이 정해지지 않음 |
 
 - **`any` → `some` 전달**: Swift 5.7의 **암묵적 existential 열기(SE-0352)** 덕분에 `any P` 값을 `some P` 매개변수 함수에 그대로 넘길 수 있다. `some P` 매개변수도 제네릭이므로 같은 규칙이 적용된다. "`any`로 보관하다가 처리 함수에서는 `some`으로 받는" 조합이 실무 관용구다.
-- **`any` 키워드 필수화는 보류**: `any`는 5.6(SE-0335)에서 도입되었고, 생략을 오류로 만드는 변경은 "미래 언어 모드"로 계획되었다. 언어 조정 그룹(Language Steering Group)이 SE-0335의 소스 비호환 변경을 "미래 언어 버전으로 미룬다"고 결정해, Swift 6 언어 모드에서도 `any` 생략은 허용된다. `-enable-upcoming-feature ExistentialAny`(5.8 구현)로 강제할 수 있으므로, 처음부터 `any`를 명시해 두면 나중에 필수화되어도 코드를 고칠 일이 없다.
+- **`any` 키워드 필수화는 보류**: `any`는 5.6(SE-0335)에서 도입되었고, 생략을 오류로 만드는 변경은 "미래 언어 모드"로 계획되었다. 언어 조정 그룹(Language Steering Group)이 SE-0335의 소스 비호환 변경을 "미래 언어 버전으로 미룬다"고 결정해, Swift 6 언어 모드에서도 `any` 생략은 허용된다(연관 타입·`Self` 요구사항이 있는 프로토콜은 6.0 컴파일러까지 오류, 6.1부터 경고). `-enable-upcoming-feature ExistentialAny`(5.8 구현)로 강제할 수 있으므로, 처음부터 `any`를 명시해 두면 나중에 필수화되어도 코드를 고칠 일이 없다.
 
 > ⚠️ `any P` 값끼리는 `==`로 비교할 수 없다. `Equatable`은 `Self` 요구사항이라 서로 다른 구체 타입이 섞일 수 있는 existential에서는 성립하지 않기 때문이다(SE-0309). 비교가 필요하면 제네릭(`some`)으로 받거나 `AnyHashable` 같은 타입 소거 래퍼를 쓴다.
 

@@ -206,7 +206,7 @@ struct ProfileBadge: View {
 
 ### 5. @Environment: 시스템·커스텀 환경값
 
-`@Environment`는 객체가 아니라 **키 경로(KeyPath)로 식별되는 값**을 뷰 트리에서 읽는다. 다크 모드, 동적 타입, `dismiss` 같은 시스템 값이 대표적이며, 커스텀 키도 정의할 수 있다.
+`@Environment`는 주로 **키 경로(KeyPath)로 식별되는 값**을 뷰 트리에서 읽는다. 다크 모드, 동적 타입, `dismiss` 같은 시스템 값이 대표적이며, 커스텀 키도 정의할 수 있다.
 
 ```swift
 struct DetailView: View {
@@ -245,7 +245,7 @@ struct DetailView: View {
 | **실수** | **증상** | **해결** |
 | --- | --- | --- |
 | **`@State`에 일반 클래스 인스턴스를 담기** | 프로퍼티를 바꿔도 화면이 안 바뀜 (`@State`는 값이 교체될 때만 감지) | `ObservableObject` + `@StateObject`. iOS 17+ `@Observable`이면 `@State`가 정답 |
-| **`@Binding`에 초기값 주기** | 원본과 끊긴 값이 생김 | 외부에서 주입. 고정값이 필요하면 `Binding.constant(_:)` (값이 바뀌지 않는 고정 바인딩. 문서는 프리뷰에서 유용하다고 예시함) |
+| **`@Binding`에 초기값 주기** | `@Binding var isOn: Bool = false`처럼 일반 값을 주면 컴파일 오류 | 외부에서 주입. 고정값이 필요하면 `Binding.constant(_:)` (값이 바뀌지 않는 고정 바인딩. 문서는 프리뷰에서 유용하다고 예시함) |
 | **`@ObservedObject`를 `init`·초기값으로 생성** | 뷰가 다시 만들어질 때 객체가 새로 생겨 상태가 사라질 수 있음 | `@StateObject`로 바꾸거나 외부에서 생성해 넘김 |
 | **`@EnvironmentObject` 주입 누락** | 프리뷰·테스트에서 주입이 빠져도 컴파일 시점에는 드러나지 않음 | 4-2처럼 목 객체 주입 |
 | **뷰모델에 UI 상태까지 몰아넣기** | 토글 하나에도 객체 구독 뷰 전체 재평가 | UI 상태는 `@State`, 뷰모델은 도메인 상태만 |

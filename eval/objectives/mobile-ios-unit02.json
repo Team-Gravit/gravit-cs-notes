@@ -34,8 +34,7 @@
         "F10",
         "F11",
         "F12",
-        "F13",
-        "F49"
+        "F13"
       ]
     },
     {
@@ -316,7 +315,7 @@
     },
     {
       "id": "F42",
-      "text": "@Environment는 객체가 아니라 키 경로(KeyPath)로 식별되는 값을 뷰 트리에서 읽는다."
+      "text": "@Environment는 주로 키 경로(KeyPath)로 식별되는 값을 뷰 트리에서 읽는다."
     },
     {
       "id": "F43",
@@ -344,7 +343,7 @@
     },
     {
       "id": "F49",
-      "text": "@Binding에 초기값을 주면 원본과 끊긴 값이 생기며, 고정값이 필요하면 값이 바뀌지 않는 고정 바인딩인 Binding.constant(_:)를 쓴다."
+      "text": "@Binding var isOn: Bool = false처럼 @Binding에 일반 값을 초기값으로 주면 컴파일 오류가 나므로 외부에서 주입해야 하며, 고정값이 필요하면 값이 바뀌지 않는 고정 바인딩인 Binding.constant(_:)를 쓴다."
     },
     {
       "id": "F50",
@@ -354,23 +353,41 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O5"
+      "O2"
     ],
     "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F42",
+      "F49"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O5",
-        "accept": true,
-        "reason": "노트는 ObservableObject 채택 클래스의 @Published 변경이 objectWillChange를 발행해 뷰를 무효화한다고 설명하며 이는 이 유닛의 핵심 원리이므로, O5를 같은 ID로 두고 갱신이 일어나는 조건까지 넓힙니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "4b4a5d240828fb5b"
+  "note_sha": "2e6d24c99802d9b4",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O5"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O5",
+          "accept": true,
+          "reason": "노트는 ObservableObject 채택 클래스의 @Published 변경이 objectWillChange를 발행해 뷰를 무효화한다고 설명하며 이는 이 유닛의 핵심 원리이므로, O5를 같은 ID로 두고 갱신이 일어나는 조건까지 넓힙니다."
+        }
+      ]
+    }
+  ]
 }

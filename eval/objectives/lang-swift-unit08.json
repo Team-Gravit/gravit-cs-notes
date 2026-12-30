@@ -405,22 +405,17 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "from": "sync",
     "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [
-      "F55",
-      "F56",
-      "F59",
-      "F60"
-    ],
+    "fact_updates": [],
     "new_facts": [],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "0ff684c9407f5728",
+  "note_sha": "b6c4aab53454081f",
   "history": [
     {
       "date": "2026-12-22",
@@ -447,6 +442,22 @@
           "reason": "실패를 값으로 다루는 Result는 유닛의 핵심 축이고, throws와의 변환·가공 결과를 예측하는 능력은 방식 선택(O1)과 문제 유형이 다르므로 목표를 더한다."
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "from": "sync",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F55",
+        "F56",
+        "F59",
+        "F60"
+      ],
+      "new_facts": [],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

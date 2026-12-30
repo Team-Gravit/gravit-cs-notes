@@ -132,8 +132,8 @@ actor ImageCache {
 | **값 타입 (struct·enum)**              | 모든 저장 프로퍼티가 Sendable이면 **암묵적 준수**    | `public` 타입은 명시 선언 필요                                  |
 | **actor**                              | **항상 Sendable**                                    | 상태 접근이 직렬화되므로 참조를 넘겨도 안전                     |
 | **final class, 모든 프로퍼티가 `let`** | 명시적으로 `Sendable` 채택 가능                      | 불변이므로 공유해도 안전                                        |
-| **가변 프로퍼티가 있는 class**         | **불가**                                             | 락으로 직접 보호했다면 `@unchecked Sendable`로 책임 선언        |
-| **클로저**                             | `@Sendable`로 표시 시 캡처 값도 Sendable이어야 함    | `Task { }`·`TaskGroup.addTask`의 클로저는 `@Sendable`           |
+| **가변 프로퍼티가 있는 class**         | **불가**. 단, `@MainActor` 같은 전역 액터로 격리하면 암묵적 준수 | 락으로 직접 보호했다면 `@unchecked Sendable`로 책임 선언        |
+| **클로저**                             | `@Sendable`로 표시 시 캡처 값도 Sendable이어야 함    | `Task { }`·`TaskGroup.addTask`의 클로저는 Swift 6.0부터 `@Sendable` 대신 `sending`이라, 넘긴 뒤 다시 쓰지 않는 비Sendable 값도 캡처 가능 |
 | **표준 라이브러리 컬렉션**             | 요소가 Sendable이면 **조건부 준수**                  | `[Int]`는 Sendable, `[NSMutableArray]`는 아님                   |
 
 ```swift
@@ -173,13 +173,13 @@ final class ProfileViewModel: ObservableObject {
 await MainActor.run { label.text = "완료" }   // 특정 블록만 메인에서 실행
 ```
 
-> 💡 `DispatchQueue.main.async { }`로 감싸던 UI 갱신은 `@MainActor` 격리로 대체된다. 차이는 **컴파일러가 강제**한다는 점이다. 격리되지 않은 곳에서 `@MainActor` 프로퍼티에 접근하면 실행 전에 오류로 잡힌다.
+> 💡 `DispatchQueue.main.async { }`로 감싸던 UI 갱신은 `@MainActor` 격리로 대체된다. 차이는 **컴파일러가 강제**한다는 점이다. 격리되지 않은 곳에서 `await` 없이 `@MainActor` 프로퍼티에 접근하면 실행 전에 오류로 잡힌다.
 
 <br>
 
 ### 4-1. Task { }와 Task.detached — 격리를 물려받는가
 
-`Task { }`는 주변 **액터 격리를 상속**하므로 `Task { self.count += 1 }`처럼 액터의 가변 상태와 비Sendable 값을 그대로 다룰 수 있다. 반면 `Task.detached { }`는 격리를 상속하지 않아 경계를 넘겨 캡처하는 값이 Sendable이어야 한다(unit06 참고).
+`Task { }`는 주변 **액터 격리를 상속**하므로 `Task { self.count += 1 }`처럼 액터의 가변 상태와 비Sendable 값을 그대로 다룰 수 있다. 반면 `Task.detached { }`는 격리를 상속하지 않아 캡처하는 값이 Sendable이거나 넘긴 뒤 다시 쓰지 않는 값이어야 한다(unit06 참고).
 
 <br>
 
@@ -213,7 +213,7 @@ final class ReportViewModel {
 
 | **항목**                         | **Swift 5 언어 모드**                                  | **Swift 6 언어 모드**                                  |
 | -------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| **격리 위반·비Sendable 전달**    | 기본 무시, `-strict-concurrency=complete`로 **경고**   | **컴파일 오류**                                        |
+| **비Sendable 값 전달** (`await` 없이 액터 상태에 접근하는 격리 위반은 두 모드 모두 오류) | 기본 무시, `-strict-concurrency=complete`로 **경고**   | **컴파일 오류**                                        |
 | **전역 가변 변수 (`var`)**       | 허용                                                   | 오류 — 액터 격리하거나 `let`, 또는 `nonisolated(unsafe)` |
 | **점진적 적용**                  | 타깃별 경고 확인 후 정리                               | 타깃(모듈) 단위로 언어 모드 전환 (SwiftPM `.swiftLanguageMode(.v6)`) |
 | **Swift 6.2 완화 옵션**          | -                                                      | 기본 격리를 `MainActor`로 두는 설정(SE-0466) 등 도입   |
@@ -261,7 +261,7 @@ final class ReportViewModel {
 | **actor는 재진입이 가능한가?**                        | 가능하다. `await` 중 다른 요청이 처리되므로 `await` 후 상태를 재확인하고, 진행 중 `Task`를 저장해 중복을 막음 |
 | **액터 안에서 블로킹하면?**                           | 그 액터가 멈추고 협력 풀 스레드가 고갈될 수 있음. `async` API·`nonisolated` 분리로 회피            |
 | **Sendable이란?**                                     | 격리 경계를 넘어도 안전한 타입임을 나타내는 마커 프로토콜. 값 타입은 대부분 자동 준수          |
-| **`Task { }`와 `Task.detached`의 차이는?**            | 앞은 주변 격리·우선순위를 상속하고, 뒤는 상속하지 않아 Sendable만 캡처 가능                    |
+| **`Task { }`와 `Task.detached`의 차이는?**            | 앞은 주변 격리·우선순위를 상속하고, 뒤는 상속하지 않아 캡처 값이 격리 경계를 넘음                   |
 | **메인에서 무거운 계산이 UI를 멈추면?**               | `nonisolated`/`@concurrent` 함수나 `detached`로 메인 밖에서 계산하고 결과만 메인에서 대입       |
 | **컴파일러가 못 잡는 경합은?**                        | 논리적 경쟁, `@unchecked Sendable`·`nonisolated(unsafe)`, 표시 없는 레거시·ObjC 코드           |
 | **레거시 코드는 어떻게 다루나?**                      | `@preconcurrency import`, 경계에서 Sendable 값으로 복사. 최후에 `@unchecked`                     |

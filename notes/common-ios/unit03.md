@@ -171,7 +171,7 @@ func downsampledImage(at url: URL, maxPixel: CGFloat) -> UIImage? {
 }
 ```
 
-> 💡 `UIImage(contentsOfFile:)`로 열어 `draw`로 줄이면 축소 중에 **원본 크기의 버퍼**가 잠시 생긴다. `ImageIO` 썸네일 생성은 원본을 디코딩하지 않아 메모리 피크가 훨씬 낮다.
+> 💡 `UIImage(contentsOfFile:)`로 열어 `draw`로 줄이면 축소 중에 **원본 크기의 버퍼**가 잠시 생긴다. `ImageIO` 썸네일 생성은 원본 크기의 버퍼를 만들지 않고 축소하며 디코딩하므로 메모리 피크가 훨씬 낮다.
 
 <br>
 

@@ -65,10 +65,11 @@ UIKit은 화면이 나타나고 사라지는 각 단계를 콜백으로 알려 �
 | **방문**   | **등록된 옵저버 수** | **알림 1회당 `refresh` 호출** |
 | ---------- | -------------------- | ----------------------------- |
 | 첫 진입    | 1                    | 1                             |
-| 2번째 복귀 | 2                    | 2                             |
-| 3번째 복귀 | 3                    | 3                             |
+| 1번째 복귀 | 2                    | 2                             |
+| 2번째 복귀 | 3                    | 3                             |
+| 3번째 복귀 | 4                    | 4                             |
 
-위 표는 `viewWillAppear`에서 `addObserver`만 호출한 경우다. 아래처럼 해제를 짝으로 두면 방문마다 옵저버는 항상 1개다.
+위 표는 `viewWillAppear`에서 `addObserver`만 호출한 경우다. 아래처럼 해제를 짝으로 두면 화면을 오가도 옵저버는 1개로 유지된다. 다만 스와이프로 뒤로 가다 취소하면 `viewDidDisappear` 없이 `viewWillAppear`가 다시 불리므로, 등록 직전에 `removeObserver`를 한 번 더 호출하면 이때도 중복되지 않는다.
 
 ```swift
 // 개선: 등록과 해제를 대칭으로 배치
@@ -182,10 +183,10 @@ func remove(_ child: UIViewController) {
 | **단계**                  | **왜 이 순서인가**                                                                     |
 | ------------------------- | -------------------------------------------------------------------------------------- |
 | 1. `addChild`             | 부모-자식 관계를 먼저 만들어야, 뒤이어 뷰가 계층에 들어갈 때 부모가 자식에게 콜백을 전달할 수 있다. 자식에게 `willMove(toParent:)`도 자동으로 보낸다 |
-| 2. `addSubview`           | 관계가 있는 상태에서 뷰를 넣어야 자식이 appear 콜백을 받는다                           |
+| 2. `addSubview`           | 관계가 있는 상태에서 뷰를 넣어야 부모가 appear 콜백을 제대로 전달한다                         |
 | 3. `didMove(toParent:)`   | 크기까지 맞춘 뒤 "이동 끝"을 알려, 자식이 부모 크기에 의존한 작업을 시작할 수 있게 한다 |
 
-- `addChild` 없이 `view`만 추가하면 관계가 없으므로 자식은 `viewWillAppear` 등을 받지 못하고 회전·트레이트 변화도 전달되지 않는다. 부모의 자식 목록에도 없어서 별도로 강한 참조를 두지 않으면 컨트롤러가 먼저 해제될 수 있다.
+- `addChild` 없이 `view`만 추가하면 부모가 이벤트를 전달할 자식으로 인식하지 못한다. 뷰가 화면에 붙을 때 `viewWillAppear`가 불리더라도 부모의 콜백 순서와 맞는다는 보장이 없고, 회전·크기 변화(`viewWillTransition`)는 전달되지 않는다. 부모의 자식 목록에도 없어서 별도로 강한 참조를 두지 않으면 컨트롤러가 먼저 해제될 수 있다.
 - `UIPageViewController`처럼 자식이 자주 교체되는 구조에서 이 규칙을 어기면 메모리 누수와 콜백 누락이 함께 생긴다.
 - 제거는 역순이다. `willMove(toParent: nil)`로 예고하고, 뷰를 뺀 다음, `removeFromParent()`로 관계를 끊는다.
 
@@ -209,7 +210,7 @@ viewModel.onUpdate = { [weak self] in
 
 `[weak self]`는 `self`가 먼저 해제되면 `nil`이 되어 `self?` 호출을 건너뛰고, `[unowned self]`는 해제된 뒤 접근하면 런타임 오류로 앱이 종료된다. `viewModel.onUpdate`처럼 `self`가 아닌 객체가 클로저를 쥐면 화면이 닫힌 뒤에도 클로저가 호출될 수 있으므로 `weak`가 안전하고, 수명이 함께 끝난다는 보장이 없으면 `unowned`를 쓰지 않는다(상세는 lang-swift unit02 참고).
 
-- `Timer.scheduledTimer(target:selector:)`는 타겟을 강하게 보유하므로 `viewDidDisappear`에서 `invalidate()`하지 않으면 뷰 컨트롤러가 해제되지 않는다.
+- 반복 타이머(`repeats: true`)는 `invalidate()`할 때까지 타겟을 강하게 보유하므로, `viewDidDisappear`처럼 화면을 벗어나는 시점에 `invalidate()`하지 않으면 뷰 컨트롤러가 해제되지 않는다.
 - 델리게이트 프로퍼티는 `weak var delegate: SomeDelegate?`로 선언해 부모와 자식이 서로를 강하게 잡지 않도록 한다.
 - Xcode의 Memory Graph Debugger로 해제되지 않은 인스턴스와 참조 경로를 확인할 수 있고, `deinit`에 `print`를 넣어 두면 화면을 닫았는데 로그가 찍히지 않는 경우를 바로 알아챈다.
 

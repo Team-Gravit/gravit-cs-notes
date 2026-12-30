@@ -77,7 +77,9 @@
         "F33",
         "F34",
         "F35",
+        "F76",
         "F36",
+        "F77",
         "F37"
       ]
     },
@@ -132,6 +134,7 @@
       ],
       "facts": [
         "F54",
+        "F78",
         "F55",
         "F56",
         "F57"
@@ -277,11 +280,11 @@
     },
     {
       "id": "F35",
-      "text": "가변 프로퍼티가 있는 class는 Sendable을 준수할 수 없으며, 락으로 직접 보호했다면 @unchecked Sendable로 책임을 선언한다."
+      "text": "가변 프로퍼티가 있는 class는 전역 액터로 격리하지 않으면 Sendable을 준수할 수 없으며, 락으로 직접 보호했다면 @unchecked Sendable로 책임을 선언한다."
     },
     {
       "id": "F36",
-      "text": "클로저는 @Sendable로 표시하면 캡처 값도 Sendable이어야 하며, Task { }와 TaskGroup.addTask의 클로저는 @Sendable이다."
+      "text": "클로저를 @Sendable로 표시하면 캡처 값도 Sendable이어야 한다."
     },
     {
       "id": "F37",
@@ -301,7 +304,7 @@
     },
     {
       "id": "F41",
-      "text": "격리되지 않은 곳에서 @MainActor 프로퍼티에 접근하면 실행 전에 컴파일 오류로 잡히며, 이것이 DispatchQueue.main.async 방식과의 차이다."
+      "text": "격리되지 않은 곳에서 await 없이 @MainActor 프로퍼티에 접근하면 실행 전에 컴파일 오류로 잡히며, 컴파일러가 강제한다는 점이 DispatchQueue.main.async 방식과의 차이다."
     },
     {
       "id": "F42",
@@ -317,7 +320,7 @@
     },
     {
       "id": "F45",
-      "text": "Task.detached { }는 격리를 상속하지 않아, 경계를 넘겨 캡처하는 값이 Sendable이어야 한다."
+      "text": "Task.detached { }는 격리를 상속하지 않아, 캡처하는 값이 Sendable이거나 넘긴 뒤 다시 쓰지 않는 값이어야 한다."
     },
     {
       "id": "F46",
@@ -357,7 +360,7 @@
     },
     {
       "id": "F54",
-      "text": "격리 위반·비Sendable 전달은 Swift 5 언어 모드에서 기본 무시되고 -strict-concurrency=complete로 경고가 나며, Swift 6 언어 모드에서는 컴파일 오류다."
+      "text": "비Sendable 값 전달은 Swift 5 언어 모드에서 기본 무시되고 -strict-concurrency=complete로 경고가 나며, Swift 6 언어 모드에서는 컴파일 오류다."
     },
     {
       "id": "F55",
@@ -445,45 +448,47 @@
     {
       "id": "F75",
       "text": "격리의 세 도구는 actor(자체 상태 보호), Sendable(경계 통과 허가), @MainActor(UI 격리)다."
+    },
+    {
+      "id": "F76",
+      "text": "가변 프로퍼티가 있는 class도 @MainActor 같은 전역 액터로 격리하면 암묵적으로 Sendable을 준수한다."
+    },
+    {
+      "id": "F77",
+      "text": "Task { }와 TaskGroup.addTask의 클로저는 Swift 6.0부터 @Sendable 대신 sending이라, 넘긴 뒤 다시 쓰지 않는 비Sendable 값도 캡처할 수 있다."
+    },
+    {
+      "id": "F78",
+      "text": "await 없이 액터 상태에 접근하는 격리 위반은 Swift 5와 Swift 6 언어 모드 모두에서 오류다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "from": "sync",
     "changed": [
-      "O6",
-      "O8"
+      "O5",
+      "O9"
     ],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F43",
-      "F44",
+      "F35",
+      "F36",
+      "F41",
       "F45",
-      "F51",
-      "F53",
-      "F63",
-      "F65",
-      "F69",
-      "F71",
-      "F72",
-      "F73"
+      "F54"
     ],
-    "new_facts": [],
-    "gone_facts": [
-      "F46",
-      "F47",
-      "F50",
-      "F52",
-      "F66",
-      "F67",
-      "F70"
+    "new_facts": [
+      "F76",
+      "F77",
+      "F78"
     ],
+    "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "bb039896458aec5d",
+  "note_sha": "b2e18192c01d801b",
   "history": [
     {
       "date": "2026-12-22",
@@ -511,6 +516,40 @@
           "reason": "노트의 해결 원리는 '확인과 상태 반영 사이에 await를 두지 않는 것'이고 inFlight Task 등록은 그 한 예이므로, 같은 ID를 유지한 채 문장을 원리 수준으로 넓힌다."
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "from": "sync",
+      "changed": [
+        "O6",
+        "O8"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F43",
+        "F44",
+        "F45",
+        "F51",
+        "F53",
+        "F63",
+        "F65",
+        "F69",
+        "F71",
+        "F72",
+        "F73"
+      ],
+      "new_facts": [],
+      "gone_facts": [
+        "F46",
+        "F47",
+        "F50",
+        "F52",
+        "F66",
+        "F67",
+        "F70"
+      ],
+      "decisions": []
     }
   ]
 }

@@ -75,7 +75,7 @@ final class ProfileViewModel {
 
 ### 3. 같은 값을 다시 대입하면
 
-setter는 `withMutation`을 바로 부르지 않는다. 매크로가 만드는 setter는 먼저 `shouldNotifyObservers(old, new)`로 값을 비교하고, 같으면 값만 저장한 채 알림 없이 끝난다. (Swift 컴파일러 저장소의 `@Observable` 매크로 구현 기준)
+Swift 6.1까지의 setter는 비교 없이 `withMutation`을 불러 같은 값에도 알린다. Swift 6.2부터 매크로가 만드는 setter는 먼저 `shouldNotifyObservers(old, new)`로 값을 비교하고, 같으면 값만 저장한 채 알림 없이 끝난다. (Swift 컴파일러 저장소의 `@Observable` 매크로 구현 기준)
 
 | **프로퍼티 타입**           | **비교 방식**  | **같은 값 대입 시**       |
 | --------------------------- | -------------- | ------------------------- |
