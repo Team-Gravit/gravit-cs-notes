@@ -45,13 +45,14 @@ React의 갱신은 두 단계로 나뉘고, 동시성 렌더링은 **첫 단계�
 ```tsx
 function Search() {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Item[]>([]);
+  const [filter, setFilter] = useState("");       // 목록용 검색어
   const [isPending, startTransition] = useTransition();
+  const results = useMemo(() => filterHeavy(filter), [filter]);  // 무거운 계산은 렌더 중에
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setQuery(e.target.value);                     // 긴급: 입력창은 즉시 반영
     startTransition(() => {
-      setResults(filterHeavy(e.target.value));    // 전환: 느려도 되고, 새 입력이 오면 다시 시작
+      setFilter(e.target.value);                  // 전환: 이 값의 렌더는 느려도 되고, 새 입력이 오면 다시 시작
     });
   }
 
@@ -67,7 +68,7 @@ function Search() {
 - `startTransition` 안의 setter는 **전환 갱신**이다. 렌더가 백그라운드에서 진행되고, 다른 갱신이 끼어들면 React가 전환 렌더를 **처음부터 다시** 한다. 완료될 때까지 화면은 이전 결과를 유지한다
 - React 19부터 `startTransition`에 **async 함수**를 넘길 수 있다(`useActionState`·`useOptimistic`과 함께 "Actions"). 단 `await` 뒤의 setter는 전환으로 표시되지 않으므로 한 번 더 `startTransition`으로 감싸야 한다
 
-> ⚠️ transition으로 **텍스트 입력의 state**를 제어할 수 없다. 입력 갱신은 동기여야 하므로 위 예시처럼 입력용 state(긴급)와 결과용 state(전환)를 나눈다.
+> ⚠️ transition으로 **텍스트 입력의 state**를 제어할 수 없다. 입력 갱신은 동기여야 하므로 위 예시처럼 입력용 state(긴급)와 목록용 state(전환)를 나눈다. `startTransition` 콜백은 즉시 실행되므로 무거운 계산을 그 안에 넣으면 입력이 막힌다. 렌더도 컴포넌트 사이에서만 끊기므로, 한 컴포넌트의 계산이 길면 여러 컴포넌트로 나눈다.
 
 ### 3-2. useDeferredValue
 
@@ -97,7 +98,7 @@ function List({ query }: { query: string }) {
 | **진행 중 표시** | `isPending` 등을 제공 | 직접 구현해야 함 |
 | **줄이는 것** | 렌더가 입력을 막는 시간 | 호출(요청) 횟수 |
 
-> ⚠️ 두 훅은 **렌더 비용**을 다루는 도구이지 **요청 횟수**를 줄이지 않는다. 키 입력마다 API를 부르는 문제는 디바운스나 서버 상태 라이브러리(unit04)로 해결한다.
+> ⚠️ 두 훅은 **렌더 비용**을 다루는 도구이지 **요청 횟수**를 줄이지 않는다. 키 입력마다 API를 부르는 문제는 디바운스로 해결한다. 서버 상태 라이브러리(unit04)는 같은 검색어의 중복 요청만 줄인다.
 
 <br>
 
@@ -174,7 +175,7 @@ function Comments({ commentsPromise }: { commentsPromise: Promise<Comment[]> }) 
 
 ### 7. createRoot 마이그레이션
 
-`ReactDOM.render`를 쓰면 경고와 함께 17 모드로 동작한다. `createRoot`로 바꾸면 동시성 기능을 쓰지 않아도 아래가 달라진다.
+React 18에서 `ReactDOM.render`를 쓰면 경고와 함께 17 모드로 동작하고, React 19에서는 제거되어 쓸 수 없다. `createRoot`로 바꾸면 동시성 기능을 쓰지 않아도 아래가 달라진다.
 
 ```tsx
 import { createRoot } from "react-dom/client";

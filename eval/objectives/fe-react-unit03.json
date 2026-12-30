@@ -157,7 +157,7 @@
     },
     {
       "id": "F2",
-      "text": "시간이 지나도 변하지 않는 값(설정 상수, 라우트 파라미터)은 상태가 아니라 props·상수로 둔다."
+      "text": "시간이 지나도 변하지 않는 값(설정 상수, 고정된 메뉴 목록)은 상태가 아니라 props·상수로 둔다."
     },
     {
       "id": "F3",
@@ -418,33 +418,48 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "6c2a91d23ef16505",
+  "note_sha": "3b11408b602fc710",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "from": "sync",
-    "changed": [
-      "O6",
-      "O7"
-    ],
+    "changed": [],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F44",
-      "F46",
-      "F47",
-      "F52",
-      "F56",
-      "F63"
+      "F2"
     ],
     "new_facts": [],
-    "gone_facts": [
-      "F45",
-      "F48",
-      "F55",
-      "F62",
-      "F64"
-    ],
+    "gone_facts": [],
     "decisions": []
-  }
+  },
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "sync",
+      "changed": [
+        "O6",
+        "O7"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F44",
+        "F46",
+        "F47",
+        "F52",
+        "F56",
+        "F63"
+      ],
+      "new_facts": [],
+      "gone_facts": [
+        "F45",
+        "F48",
+        "F55",
+        "F62",
+        "F64"
+      ],
+      "decisions": []
+    }
+  ]
 }

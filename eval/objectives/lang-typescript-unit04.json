@@ -75,7 +75,8 @@
         "F27",
         "F28",
         "F29",
-        "F3"
+        "F3",
+        "F52"
       ]
     },
     {
@@ -172,11 +173,11 @@
     },
     {
       "id": "F6",
-      "text": "any는 다른 타입 어디에든 대입할 수 있고, 담긴 값으로 할 수 있는 일에 제한이 없다(검사 생략)."
+      "text": "any는 never를 뺀 어떤 타입에든 대입할 수 있고, 담긴 값으로 할 수 있는 일에 제한이 없다(검사 생략)."
     },
     {
       "id": "F7",
-      "text": "unknown은 unknown과 any에만 대입할 수 있고, 좁히기 전에는 담긴 값으로 할 수 있는 일이 없다."
+      "text": "unknown은 unknown과 any에만 대입할 수 있고, 좁히기 전에는 담긴 값으로 비교·typeof 검사 정도만 할 수 있다."
     },
     {
       "id": "F8",
@@ -188,7 +189,7 @@
     },
     {
       "id": "F10",
-      "text": "any 값은 어떤 멤버에 접근하든, 어디에 대입하든 오류가 나지 않는다."
+      "text": "any 값은 어떤 멤버에 접근하든, never를 뺀 어떤 타입에 대입하든 오류가 나지 않는다."
     },
     {
       "id": "F11",
@@ -228,7 +229,7 @@
     },
     {
       "id": "F20",
-      "text": "unknown은 모든 값을 받지만 좁히기 없이는 아무것도 할 수 없다."
+      "text": "unknown은 모든 값을 받지만 좁히기 없이는 멤버 접근·호출·산술 연산을 할 수 없다."
     },
     {
       "id": "F21",
@@ -304,7 +305,7 @@
     },
     {
       "id": "F39",
-      "text": "any는 집합이 아니므로 string | any와 string & any 모두 any가 된다."
+      "text": "any는 집합이 아니므로 string | any와 string & any처럼 유니온·교차 양쪽에서 any가 이기며, never & any만 never다."
     },
     {
       "id": "F40",
@@ -353,8 +354,34 @@
     {
       "id": "F51",
       "text": "pickAny(obj: any, key: string): any는 안티패턴이다."
+    },
+    {
+      "id": "F52",
+      "text": "항상 예외를 던지는 function 선언문은 반환 타입 never를 직접 적어야 하며, 적지 않으면 void로 추론된다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "b522a26b1fa0c1df"
+  "note_sha": "f03465c0db6d2597",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O4"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F6",
+      "F7",
+      "F10",
+      "F20",
+      "F39"
+    ],
+    "new_facts": [
+      "F52"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

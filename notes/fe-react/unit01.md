@@ -17,7 +17,7 @@ React에서 **렌더링(Rendering)**은 "DOM을 그리는 것"이 아니라 **�
 | **커밋**   | 계산된 최소한의 변경만 DOM에 반영                               | 동기적, 중단되지 않음       |
 
 - 흔히 "트리거 → 렌더 → 재조정 → 커밋" 4단계로 설명하지만, 공식 문서의 단계는 트리거·렌더·커밋 셋이다. **재조정(Reconciliation)은 렌더 단계 안에서** 이전 렌더 결과와 비교(diff)해 바뀐 부분을 계산하는 과정이고, 커밋은 그 결과를 DOM에 적용할 뿐이다
-- 커밋 이후 순서는 `useLayoutEffect`, 브라우저 페인트, `useEffect`다(unit05 참고)
+- DOM을 바꾼 뒤의 순서는 보통 `useLayoutEffect`, 브라우저 페인트, `useEffect`다. 클릭 같은 상호작용이 원인이면 `useEffect`가 페인트 전에 실행될 수 있다(unit05 참고)
 - 커밋 단계가 동기적이라 렌더 결과와 실제 DOM이 일관되게 유지된다. 커밋 도중에 다른 렌더가 끼어들어 DOM이 반쯤만 바뀐 모습이 화면에 나오는 일이 없다
 - 차이가 없으면 커밋에서 DOM을 건드리지 않는다. 입력창에 쓴 글자가 리렌더 후에도 남는 이유다
 
@@ -120,7 +120,7 @@ function Form() { return <Field />; }
 
 ### 5. key의 실제 역할
 
-`key`는 "경고를 없애는 장치"가 아니라 **엘리먼트의 정체성(identity)을 React에 알려주는 유일한 수단**이다.
+`key`는 "경고를 없애는 장치"가 아니라 **엘리먼트의 정체성(identity)을 개발자가 React에 직접 알려주는 수단**이다. `key`가 없으면 React는 타입과 위치로 판단한다.
 
 - **같은 key** = 같은 엘리먼트로 취급 → 상태·DOM·ref가 유지되고 props만 갱신됨
 - **다른 key** = 다른 엘리먼트로 취급 → 언마운트 후 새로 마운트됨
@@ -160,7 +160,7 @@ setter 호출은 즉시 렌더를 일으키지 않고 **예약(enqueue)**만 한
 function handleClick() {
   setCount((c) => c + 1);
   setFlag((f) => !f);
-  // 여기서 count를 읽어도 아직 이전 값 — 렌더는 핸들러가 끝난 뒤 한 번만 실행됨
+  // 여기서 count를 읽어도 이 렌더의 값 그대로 — 새 렌더는 핸들러가 끝난 뒤 한 번만 실행됨
 }
 ```
 
@@ -169,7 +169,7 @@ function handleClick() {
 | **React 17 이하**         | React 이벤트 핸들러 안에서만. `setTimeout`·Promise·네이티브 이벤트에서는 setter마다 렌더  |
 | **React 18 + `createRoot`** | 호출 위치와 무관하게 자동 배치(Automatic Batching). `createRoot`를 쓰지 않으면 적용되지 않음 |
 
-> ⚠️ 이전 상태에 의존하는 갱신은 `setCount(count + 1)`이 아니라 `setCount((c) => c + 1)` 형태로 써야 한다. 배치 때문에 같은 틱에서 `count`는 갱신되지 않은 옛 값이기 때문이다(stale closure, unit02 참고).
+> ⚠️ 이전 상태에 의존하는 갱신은 `setCount(count + 1)`이 아니라 `setCount((c) => c + 1)` 형태로 써야 한다. 핸들러 안의 `count`는 그 렌더의 값으로 고정되어 있어, 여러 번 호출해도 같은 옛 값을 읽기 때문이다(stale closure, unit02 참고).
 
 ### 6-1. 즉시 반영이 필요할 때 — flushSync
 

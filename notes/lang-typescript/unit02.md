@@ -314,7 +314,7 @@ dogs[1].bark();                    // 런타임 TypeError: bark is not a functio
 function tuple<const T extends readonly unknown[]>(...items: T): T {
   return items;
 }
-const t = tuple("a", "b"); // readonly ["a", "b"]  (const 없으면 string[])
+const t = tuple("a", "b"); // readonly ["a", "b"]  (const 없으면 [string, string])
 ```
 
 > ⚠️ `const` 타입 매개변수는 **호출에 직접 쓴 리터럴 표현식**에만 작용한다. 미리 `const arr = ["a", "b"]`로 만든 변수를 넘기면 `string[]` 그대로다. 제약이 `string[]`처럼 가변 배열이면 `readonly` 후보가 맞지 않아 제약으로 되돌아가므로 `readonly string[]`로 써야 한다.

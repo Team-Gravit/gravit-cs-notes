@@ -13,7 +13,7 @@
 | **JS 번들** (라우트 분할, `next/dynamic`)  | 첫 화면에 불필요한 코드 다운로드·실행         | **INP**, TTI, LCP |
 | **서드파티 스크립트** (`next/script`)      | 분석·광고 스크립트가 메인 스레드 점유         | INP, TTI          |
 
-> 💡 **LCP(Largest Contentful Paint)**는 대개 히어로 이미지나 큰 제목이, **CLS(Cumulative Layout Shift)**는 크기 미지정 이미지와 폰트 교체가, **INP(Interaction to Next Paint)**는 메인 스레드에서 실행되는 JS 양이 결정한다. 지표 정의와 측정은 common-web unit10을 참고한다.
+> 💡 **LCP(Largest Contentful Paint)**는 대개 히어로 이미지나 큰 제목이, **CLS(Cumulative Layout Shift)**는 주로 크기 미지정 이미지·광고·임베드, 나중에 삽입되는 콘텐츠, 폰트 교체가, **INP(Interaction to Next Paint)**는 메인 스레드에서 실행되는 JS 양이 결정한다. 지표 정의와 측정은 common-web unit10을 참고한다.
 
 **손대는 순서** — 먼저 측정으로 병목을 확인한 뒤, 보통 아래 순서가 효과가 크다. 공식 권장 순서가 아니라 경험적 기준이다.
 
@@ -75,7 +75,7 @@ export function Hero() {
 | ----------------------------------------- | ----------------------------------- | ---------------------------------------------- |
 | **첫 화면 이미지에 `preload` 누락**       | LCP 이미지가 지연 로딩되어 LCP 악화 | 뷰포트 안 가장 큰 이미지 1~2개에만 지정        |
 | **모든 이미지에 `preload`**               | preload 남발로 다른 리소스와 경합   | LCP 후보에만 사용                              |
-| **`sizes` 미지정 + 반응형**               | 모바일에서도 데스크톱 크기 다운로드 | 실제 렌더링 폭에 맞는 `sizes` 작성             |
+| **`sizes` 미지정 + 반응형**               | `width` 이미지는 모바일에서도 데스크톱 크기, `fill` 이미지는 슬롯이 작아도 화면 폭 크기를 다운로드 | 실제 렌더링 폭에 맞는 `sizes` 작성             |
 | **외부 도메인 이미지 에러**               | `hostname is not configured` 에러   | `images.remotePatterns`에 등록                 |
 | **`fill` 사용 시 부모에 `position` 없음** | 이미지가 화면 전체로 퍼짐           | 부모에 `position: relative`와 크기 지정        |
 
@@ -240,7 +240,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ③에서 요청한 파일이 ②에서 지워졌다는 점이 핵심이다. 이를 **버전 불일치(version skew)**라 하며, 사라진 JS·CSS 요청과 이전 빌드의 Server Function ID 불일치로 나타난다. 완화 방법은 두 가지다.
 
 1. **`deploymentId` 설정**: 정적 자산에 `?dpl=<deploymentId>`가 붙고 클라이언트 내비게이션 요청에 `x-deployment-id` 헤더가 실린다. 서버가 불일치를 감지하면 클라이언트 이동 대신 **전체 새로고침**을 한다. 이때 `useState` 같은 컴포넌트 상태는 사라진다.
-2. **옛 자산을 지우지 않기**: 해시 자산을 같은 폴더나 CDN 버킷에 계속 쌓으면 옛 HTML이 요청한 파일이 남아 있어 불일치 자체가 생기지 않는다.
+2. **옛 자산을 지우지 않기**: 해시 자산을 같은 폴더나 CDN 버킷에 계속 쌓으면 옛 HTML이 요청한 파일이 남아 있어 JS·CSS 누락이 생기지 않는다. Server Function ID 불일치는 이 방법으로 막지 못한다.
 
 <br>
 

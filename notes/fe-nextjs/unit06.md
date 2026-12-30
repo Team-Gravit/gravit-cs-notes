@@ -90,7 +90,7 @@ export function DeleteButton({ id }: { id: string }) {
   const [isPending, startTransition] = useTransition();   // form 없이 호출
   return (
     <button disabled={isPending}
-      onClick={() => startTransition(() => deletePost(id))}>삭제</button>
+      onClick={() => startTransition(() => deletePost({ id }))}>삭제</button>
   );
 }
 ```

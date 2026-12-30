@@ -28,7 +28,7 @@ function format(value: string | number | null) {
 
 ### 1-1. 좁히기가 유지되는 범위
 
-좁히기는 **같은 함수 안의 분기**에서는 항상 유지된다. 문제는 콜백처럼 나중에 실행될 수 있는 함수 안이다. 컴파일러는 "콜백이 실행될 때 값이 바뀌었을 수 있는가"를 따져서 유지 여부를 정한다.
+좁히기는 **같은 함수 안의 분기**에서는 변수에 다시 대입하지 않는 한 유지된다. 문제는 콜백처럼 나중에 실행될 수 있는 함수 안이다. 컴파일러는 "콜백이 실행될 때 값이 바뀌었을 수 있는가"를 따져서 유지 여부를 정한다.
 
 | **상황** | **좁히기** | **이유** |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ function printLater(value: string | undefined) {
 
 | **가드** | **좁힐 수 있는 대상** | **예시** |
 | --- | --- | --- |
-| **`typeof x === "..."`** | 원시 타입(`string`·`number`·`boolean`·`bigint`·`symbol`·`undefined`·`function`·`object`) | `typeof v === "number"` |
+| **`typeof x === "..."`** | 원시 타입(`string`·`number`·`boolean`·`bigint`·`symbol`·`undefined`)과 `function`·`object` | `typeof v === "number"` |
 | **`x instanceof C`** | 클래스 인스턴스(프로토타입 체인) | `err instanceof HttpError` |
 | **`"key" in x`** | 프로퍼티 유무로 객체 유니온 분기 | `"swim" in animal` |
 | **동등 비교(`===`, `!==`, `!= null`)** | 리터럴·`null`·`undefined` | `status === "done"` |

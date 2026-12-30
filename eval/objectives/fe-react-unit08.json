@@ -80,7 +80,8 @@
         "F27",
         "F28",
         "F29",
-        "F30"
+        "F30",
+        "F67"
       ]
     },
     {
@@ -266,7 +267,7 @@
     },
     {
       "id": "F30",
-      "text": "useTransition과 useDeferredValue는 렌더 비용을 다루는 도구이며 요청 횟수를 줄이지 않는다. 키 입력마다 API를 부르는 문제는 디바운스나 서버 상태 라이브러리로 해결한다."
+      "text": "useTransition과 useDeferredValue는 렌더 비용을 다루는 도구이며 요청 횟수를 줄이지 않는다. 키 입력마다 API를 부르는 문제는 디바운스로 해결한다."
     },
     {
       "id": "F31",
@@ -371,7 +372,7 @@
     },
     {
       "id": "F56",
-      "text": "ReactDOM.render를 쓰면 경고와 함께 17 모드로 동작한다."
+      "text": "React 18에서 ReactDOM.render를 쓰면 경고와 함께 17 모드로 동작한다."
     },
     {
       "id": "F57",
@@ -415,35 +416,38 @@
     {
       "id": "F66",
       "text": "useDeferredValue에 넘긴 값이 급히 바뀌어도 지연된 값은 곧바로 바뀌지 않고 여유 있을 때 따라온다."
+    },
+    {
+      "id": "F67",
+      "text": "서버 상태 라이브러리는 같은 검색어의 중복 요청만 줄인다."
+    },
+    {
+      "id": "F68",
+      "text": "React 19에서는 ReactDOM.render가 제거되어 쓸 수 없다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "from": "sync",
     "changed": [
-      "O8"
+      "O5"
     ],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F52",
-      "F54",
-      "F59",
-      "F60",
-      "F62"
+      "F30",
+      "F56"
     ],
-    "new_facts": [],
-    "gone_facts": [
-      "F53",
-      "F58",
-      "F63",
-      "F64"
+    "new_facts": [
+      "F67",
+      "F68"
     ],
+    "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "6db3a9909f33f750",
+  "note_sha": "50cee3ff283d471a",
   "history": [
     {
       "date": "2026-12-22",
@@ -465,6 +469,30 @@
           "reason": "전환·지연 갱신 때의 렌더 폐기와 이전 화면 유지는 3절의 본론이고, 화면과 렌더의 변화를 예측하는 문제는 적용 위치 판단(O3)이나 훅 선택(O4)과 유형이 달라 별도 목표로 둔다."
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "from": "sync",
+      "changed": [
+        "O8"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F52",
+        "F54",
+        "F59",
+        "F60",
+        "F62"
+      ],
+      "new_facts": [],
+      "gone_facts": [
+        "F53",
+        "F58",
+        "F63",
+        "F64"
+      ],
+      "decisions": []
     }
   ]
 }

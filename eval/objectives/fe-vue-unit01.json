@@ -112,6 +112,8 @@
         "F38",
         "F39",
         "F42",
+        "F64",
+        "F65",
         "F40",
         "F41"
       ]
@@ -284,7 +286,7 @@
     },
     {
       "id": "F28",
-      "text": "Vue 2에서 원시값의 반응성은 data의 속성으로만 가능하고, Vue 3에서는 ref로 감싼다."
+      "text": "원시값의 반응성은 Vue 2에서 data의 속성으로 가능하고(2.7은 ref도 지원), Vue 3에서는 ref로 감싼다."
     },
     {
       "id": "F29",
@@ -340,7 +342,7 @@
     },
     {
       "id": "F42",
-      "text": "반응형 객체를 structuredClone, JSON.stringify, 서드파티 라이브러리에 그대로 넘기면 예기치 않은 동작이나 추적 오버헤드가 생길 수 있어 structuredClone(toRaw(state))처럼 원본을 넘긴다."
+      "text": "반응형 객체를 structuredClone에 그대로 넘기면 Proxy를 복제하지 못해 오류가 나므로, structuredClone(toRaw(state))처럼 toRaw()로 원본을 꺼내 넘긴다."
     },
     {
       "id": "F43",
@@ -425,40 +427,69 @@
     {
       "id": "F63",
       "text": "렌더는 마이크로태스크에서 실행되므로 갱신된 DOM을 읽으려면 nextTick을 기다려야 한다."
+    },
+    {
+      "id": "F64",
+      "text": "반응형 객체를 JSON.stringify에 그대로 넘기면 결과는 맞지만 추적 오버헤드가 생긴다."
+    },
+    {
+      "id": "F65",
+      "text": "서드파티 라이브러리에 반응형 객체를 그대로 넘기면 Proxy 때문에 예기치 않게 동작할 수 있다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O8"
+      "O6"
     ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F62",
-      "F63"
+    "fact_updates": [
+      "F28",
+      "F42"
     ],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "같은 틱의 변경이 언제 몇 번 렌더되는지는 8절이 직접 다루는 반응성 동작의 본론이므로 렌더 횟수·시점을 예측하는 목표를 더하되, nextTick을 이용한 DOM 접근은 unit07에 맡긴다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O8",
-        "accept": true,
-        "reason": "await 뒤 읽기의 추적 여부를 설명하는 문제와 생성 위치에 따른 정리 방법을 판단하는 문제는 유형이 달라 O8을 쪼갠다."
-      }
-    ]
+    "new_facts": [
+      "F64",
+      "F65"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "4fafc0c042f46644"
+  "note_sha": "4860dd75d80e9f62",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O8"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F62",
+        "F63"
+      ],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "같은 틱의 변경이 언제 몇 번 렌더되는지는 8절이 직접 다루는 반응성 동작의 본론이므로 렌더 횟수·시점을 예측하는 목표를 더하되, nextTick을 이용한 DOM 접근은 unit07에 맡긴다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O8",
+          "accept": true,
+          "reason": "await 뒤 읽기의 추적 여부를 설명하는 문제와 생성 위치에 따른 정리 방법을 판단하는 문제는 유형이 달라 O8을 쪼갠다."
+        }
+      ]
+    }
+  ]
 }

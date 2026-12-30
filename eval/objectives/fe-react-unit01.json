@@ -173,7 +173,7 @@
     },
     {
       "id": "F8",
-      "text": "커밋 이후 순서는 useLayoutEffect, 브라우저 페인트, useEffect다."
+      "text": "DOM을 바꾼 뒤의 순서는 보통 useLayoutEffect, 브라우저 페인트, useEffect다."
     },
     {
       "id": "F9",
@@ -297,7 +297,7 @@
     },
     {
       "id": "F39",
-      "text": "key는 엘리먼트의 정체성(identity)을 React에 알려주는 유일한 수단이다."
+      "text": "key는 엘리먼트의 정체성(identity)을 개발자가 React에 직접 알려주는 수단이다."
     },
     {
       "id": "F40",
@@ -353,7 +353,7 @@
     },
     {
       "id": "F53",
-      "text": "이전 상태에 의존하는 갱신은 setCount(count + 1)이 아니라 setCount((c) => c + 1) 형태로 써야 한다. 배치 때문에 같은 틱에서 count는 갱신되지 않은 옛 값이기 때문이다."
+      "text": "이전 상태에 의존하는 갱신은 setCount(count + 1)이 아니라 setCount((c) => c + 1) 형태로 써야 한다. 핸들러 안의 count는 그 렌더의 값으로 고정되어 있어 여러 번 호출해도 같은 옛 값을 읽기 때문이다."
     },
     {
       "id": "F54",
@@ -382,8 +382,35 @@
     {
       "id": "F60",
       "text": "개발 모드 StrictMode는 컴포넌트 함수를 두 번 호출해 렌더 단계의 순수성 위반을 드러내며, 프로덕션에서는 한 번만 호출된다."
+    },
+    {
+      "id": "F61",
+      "text": "클릭 같은 상호작용이 렌더의 원인이면 useEffect가 브라우저 페인트 전에 실행될 수 있다."
+    },
+    {
+      "id": "F62",
+      "text": "key가 없으면 React는 타입과 위치로 엘리먼트의 정체성을 판단한다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "ba9cd8f07727f86a"
+  "note_sha": "f086634054eb8054",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F8",
+      "F39",
+      "F53"
+    ],
+    "new_facts": [
+      "F61",
+      "F62"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

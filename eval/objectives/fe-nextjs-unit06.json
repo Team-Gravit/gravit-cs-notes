@@ -90,7 +90,8 @@
         "F28",
         "F29",
         "F30",
-        "F23"
+        "F23",
+        "F62"
       ]
     },
     {
@@ -412,29 +413,50 @@
     {
       "id": "F61",
       "text": "조회는 서버 컴포넌트·라우트 핸들러가, 변경은 서버 액션이 담당한다."
+    },
+    {
+      "id": "F62",
+      "text": "`startTransition` 안에서 잡히지 않은 에러는 `useActionState` 액션의 throw와 같은 경로로 에러 바운더리까지 올라간다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
-    "added": [
-      "O9",
-      "O10"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O5"
     ],
+    "added": [],
     "retired": [],
     "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "useActionState 액션의 시그니처·prevState 흐름과 즉시 재검증의 단일 응답 원리는 모두 노트 본론이고, 기존 O4(훅 선택)·O6(순서·try/catch 예측)과 문제 유형이 달라 목표 두 개(값 예측, 이유 설명)로 나누어 더한다."
-      }
-    ]
+    "new_facts": [
+      "F62"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "8f5734580c759733"
+  "note_sha": "72c37c8dfebc9694",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "useActionState 액션의 시그니처·prevState 흐름과 즉시 재검증의 단일 응답 원리는 모두 노트 본론이고, 기존 O4(훅 선택)·O6(순서·try/catch 예측)과 문제 유형이 달라 목표 두 개(값 예측, 이유 설명)로 나누어 더한다."
+        }
+      ]
+    }
+  ]
 }

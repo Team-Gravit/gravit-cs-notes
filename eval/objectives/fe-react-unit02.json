@@ -296,7 +296,7 @@
     },
     {
       "id": "F40",
-      "text": "options 객체를 매 렌더 새로 만들어 의존성 배열에 넣으면 이펙트가 무한 재실행되므로, 원시값(roomId, serverUrl)만 의존하고 객체는 이펙트 안에서 생성한다."
+      "text": "매 렌더 새로 만들어지는 options 객체를 의존성 배열에 넣으면 이펙트가 렌더마다 재실행되므로, 원시값(roomId, serverUrl)만 의존하고 객체는 이펙트 안에서 생성한다."
     },
     {
       "id": "F41",
@@ -404,20 +404,17 @@
   "revised": {
     "date": "2026-12-30",
     "from": "sync",
-    "changed": [
-      "O1"
-    ],
+    "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F64",
-      "F65"
+    "fact_updates": [
+      "F40"
     ],
+    "new_facts": [],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "dfca28eebd571ae9",
+  "note_sha": "fc9472a3387edca0",
   "history": [
     {
       "date": "2026-12-22",
@@ -437,6 +434,22 @@
           "reason": "비공유 판단과 공유 방법 선택은 문제 유형이 달라 O8을 비공유 판단으로 좁히되, 공유 방법 선택은 노트가 unit03(끌어올리기)·unit04(Context·외부 스토어)로 넘긴 개념이라 이 유닛의 새 목표로 만들지 않습니다."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [
+        "O1"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F64",
+        "F65"
+      ],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

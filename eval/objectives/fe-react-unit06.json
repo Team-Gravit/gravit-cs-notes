@@ -260,7 +260,7 @@
     },
     {
       "id": "F24",
-      "text": "useMemo·useCallback은 그 자체로는 리렌더를 막지 않고, 참조를 고정해 memo된 자식이나 이펙트 의존성이 같다고 판단하게 만드는 보조 도구다."
+      "text": "useMemo·useCallback은 그 자체로는 리렌더를 막지 않고, 참조를 고정해 memo된 자식이나 다른 훅의 의존성 비교가 같다고 판단하게 만드는 보조 도구다."
     },
     {
       "id": "F25",
@@ -292,7 +292,7 @@
     },
     {
       "id": "F32",
-      "text": "memo가 아닌 자식이나 이펙트 의존성에 쓰이지 않는 함수에 useCallback을 쓰면 이득이 없다."
+      "text": "memo가 아닌 자식에 넘기고 훅 의존성에도 쓰이지 않는 함수에 useCallback을 쓰면 이득이 없다."
     },
     {
       "id": "F33",
@@ -416,7 +416,7 @@
     },
     {
       "id": "F63",
-      "text": "React 규칙을 어긴 코드(렌더 중 ref 읽기·쓰기, 렌더 중 setState, props·state 직접 변경)는 컴파일러가 빌드를 실패시키지 않고 건너뛴다."
+      "text": "React 규칙을 어긴 코드(렌더 중 ref 읽기·쓰기, 조건 없는 렌더 중 setState, props·state 직접 변경 등)는 컴파일러가 빌드를 실패시키지 않고 건너뛴다."
     },
     {
       "id": "F64",
@@ -462,25 +462,42 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F73"
+    "fact_updates": [
+      "F24",
+      "F32",
+      "F63"
     ],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "3절은 세 도구가 의미상 보장이 아니며 메모 없이도 코드가 정확해야 한다고 명시하고 8절에서도 다시 강조하는데, 이는 도구를 올바로 쓰기 위한 핵심 원칙이면서 기존 목표 어디에도 연결되어 있지 않습니다."
-      }
-    ]
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "c176ac7331e3d6cf"
+  "note_sha": "be6ac6e91e4a3050",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F73"
+      ],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "3절은 세 도구가 의미상 보장이 아니며 메모 없이도 코드가 정확해야 한다고 명시하고 8절에서도 다시 강조하는데, 이는 도구를 올바로 쓰기 위한 핵심 원칙이면서 기존 목표 어디에도 연결되어 있지 않습니다."
+        }
+      ]
+    }
+  ]
 }
