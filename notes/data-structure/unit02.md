@@ -123,7 +123,7 @@ def delete(head, target):
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit02/fast-slow-middle.png" width="100%">
 
-- 둘 다 O(n)이다. 차이는 **한 번 순회**로 끝난다는 점(약 n칸 vs 약 1.5n칸)이다
+- 둘 다 O(n)이다. 차이는 길이를 세지 않고 **한 번 순회**로 끝난다는 점이다. 포인터가 움직인 칸을 모두 더하면 둘 다 약 1.5n칸이다
 - 노드가 짝수 개면 중간이 둘이다. `while fast and fast.next:`로 돌면 slow는 **뒤쪽** 중간(6개면 4번째)에, `while fast.next and fast.next.next:`로 돌면 **앞쪽** 중간(3번째)에 선다. 어느 쪽이든 정하고 쓰면 된다
 
 ```python
@@ -169,4 +169,4 @@ def merge(a, b):
 
 - 시간 **O(n + m)**, 노드를 새로 만들지 않고 연결만 바꾸므로 추가 공간 **O(1)**
 - 같은 값이면 `a`를 먼저 떼므로 원래 순서가 유지된다(안정)
-- 연결리스트 정렬에는 **병합 정렬**이 맞다. 병합이 O(1) 추가 공간으로 끝나고, 반으로 나눌 때 7-2의 중간 노드 찾기를 쓰면 된다. 퀵·힙 정렬은 임의 접근에 의존해 연결리스트에서 성능이 나쁘다 (algorithm unit08, unit09 참고)
+- 연결리스트 정렬에는 **병합 정렬**이 맞다. 병합이 O(1) 추가 공간으로 끝나고, 반으로 나눌 때 7-2의 중간 노드 찾기를 쓰면 된다. 힙 정렬과 양 끝에서 좁혀 오는 퀵 정렬은 임의 접근에 맞춘 방식이라 연결리스트에서 불리하다 (algorithm unit08, unit09 참고)

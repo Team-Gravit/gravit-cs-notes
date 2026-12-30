@@ -108,7 +108,7 @@ import heapq
 
 def min_rooms(meetings):          # meetings: (시작, 종료) 리스트
     ends = []                      # 각 방의 마지막 종료 시각 (최소 힙)
-    for start, end in sorted(meetings):
+    for start, end in sorted(meetings, key=lambda m: m[0]):  # 시작 시간순
         if ends and ends[0] <= start:
             heapq.heapreplace(ends, end)   # 가장 일찍 끝나는 방 재사용
         else:
@@ -135,7 +135,7 @@ def min_rooms(meetings):          # meetings: (시작, 종료) 리스트
 **왜 시작 시간 순이 최적인가**: 최대 동시 회의 수를 **maxOverlap**이라 하자.
 
 1. 하한: 한 시각에 d개가 겹치면 방도 d개 필요하다. 방 수 ≥ maxOverlap
-2. 상한: 그리디가 (d+1)번째 방을 여는 시점은, 시작 시각 s인 회의 j가 기존 d개 방의 마지막 회의와 **모두** 겹칠 때다. 시작 순으로 처리했으므로 그 d개는 s보다 먼저 시작했고 s 이후에 끝나, j와 함께 d+1개가 동시에 열려 있다. 즉 d+1 ≤ maxOverlap이므로 그리디의 방 수 ≤ maxOverlap
+2. 상한: 그리디가 (d+1)번째 방을 여는 시점은, 시작 시각 s인 회의 j가 기존 d개 방의 마지막 회의와 **모두** 겹칠 때다. 시작 순으로 처리했으므로 그 d개는 s 이전이나 s와 같은 시각에 시작했고 s 이후에 끝나, j와 함께 d+1개가 동시에 열려 있다. 즉 d+1 ≤ maxOverlap이므로 그리디의 방 수 ≤ maxOverlap
 3. 하한과 상한이 같으므로 최적이다
 
 > ⚠️ **기준을 문제에 맞춰야 한다.** 한 방에서 **가장 많은 회의**를 고르는 활동 선택 문제에 "시작이 빠른 순"을 쓰면 틀린다. [0,10], [1,2], [3,4]에서 시작순은 [0,10] 하나만 고르지만 종료 시간순은 [1,2], [3,4] 둘을 고른다.

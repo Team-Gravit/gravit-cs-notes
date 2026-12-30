@@ -379,7 +379,7 @@
     },
     {
       "id": "F59",
-      "text": "파이프의 fd는 이름이 없어 fork로 상속하는 수밖에 없으므로 부모-자식 같은 관련 프로세스끼리만 쓴다."
+      "text": "파이프는 이름이 없어서 다른 프로세스가 open할 수 없고 보통 fork로 fd를 상속해 공유하므로, 부모-자식 같은 관련 프로세스끼리만 쓴다."
     },
     {
       "id": "F60",
@@ -419,7 +419,7 @@
     },
     {
       "id": "F69",
-      "text": "시그널은 프로세스에 이벤트가 생겼음을 알리는 비동기 알림이며, 번호 하나만 전달하고 데이터를 싣지 못해 데이터 교환이 아니라 종료 요청·상태 변화 같은 알림에 쓴다."
+      "text": "시그널은 프로세스에 이벤트가 생겼음을 알리는 비동기 알림이며, kill로 보내면 번호 하나만 전달하고 sigqueue()를 써도 정수나 포인터 값 하나를 더 실을 뿐이어서 데이터 교환이 아니라 종료 요청·상태 변화 같은 알림에 쓴다."
     },
     {
       "id": "F70",
@@ -457,23 +457,39 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O1"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F59",
+      "F69"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": false,
-        "reason": "Copy-on-Write는 노트가 콜아웃에서 unit12로 넘긴 개념이라 이 유닛의 목표로 넓히지 않고, 목표 행동과 맞지 않는 F13 연결만 O1에서 빼 심화 내용으로 남깁니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "df8933239aa16a2c"
+  "note_sha": "2d4a812916b9db48",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": false,
+          "reason": "Copy-on-Write는 노트가 콜아웃에서 unit12로 넘긴 개념이라 이 유닛의 목표로 넓히지 않고, 목표 행동과 맞지 않는 F13 연결만 O1에서 빼 심화 내용으로 남깁니다."
+        }
+      ]
+    }
+  ]
 }

@@ -349,7 +349,7 @@
     },
     {
       "id": "F47",
-      "text": "두 중간 노드 찾기 방법은 둘 다 O(n)이며, 차이는 빠른/느린 포인터가 한 번 순회로 끝난다는 점(약 n칸 vs 약 1.5n칸)이다."
+      "text": "두 중간 노드 찾기 방법은 둘 다 O(n)이며 포인터가 움직인 칸을 모두 더하면 둘 다 약 1.5n칸이고, 차이는 빠른/느린 포인터가 길이를 세지 않고 한 번 순회로 끝난다는 점이다."
     },
     {
       "id": "F48",
@@ -393,36 +393,52 @@
     },
     {
       "id": "F58",
-      "text": "퀵 정렬과 힙 정렬은 임의 접근에 의존해 연결리스트에서 성능이 나쁘다."
+      "text": "힙 정렬과 양 끝에서 좁혀 오는 퀵 정렬은 임의 접근에 맞춘 방식이라 연결리스트에서 불리하다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F47",
+      "F58"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "6절의 단일·이중·원형 구분은 이 유닛의 본론이고, O4는 삭제 조건만 다뤄 종류별 포인터 구성과 순회 특성을 확인하지 못하므로 목표를 더한다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "노드 구성과 비연속 배치는 학습자가 반드시 설명할 수 있어야 하는 기본 구조이며, 연산 복잡도나 자료구조 선택 목표와는 문제 유형이 달라 별도 목표로 둔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "6a876276692e4677"
+  "note_sha": "df1f40c988327bdd",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "6절의 단일·이중·원형 구분은 이 유닛의 본론이고, O4는 삭제 조건만 다뤄 종류별 포인터 구성과 순회 특성을 확인하지 못하므로 목표를 더한다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "노드 구성과 비연속 배치는 학습자가 반드시 설명할 수 있어야 하는 기본 구조이며, 연산 복잡도나 자료구조 선택 목표와는 문제 유형이 달라 별도 목표로 둔다."
+        }
+      ]
+    }
+  ]
 }

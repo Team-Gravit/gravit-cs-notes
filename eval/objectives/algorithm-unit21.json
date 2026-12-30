@@ -38,7 +38,7 @@
     },
     {
       "id": "O3",
-      "text": "양끝 투 포인터에 정렬이 필요한 이유를 설명할 수 있다",
+      "text": "두 수의 합처럼 대소 비교로 후보를 버리는 양끝 투 포인터에 정렬이 필요한 이유를 설명할 수 있다",
       "concepts": [
         "양끝 투 포인터",
         "단조성"
@@ -173,7 +173,7 @@
     },
     {
       "id": "F5",
-      "text": "양끝 투 포인터는 left = 0, right = n-1에서 안쪽으로 좁혀 가며, 배열이 정렬되어 있을 때 쓴다."
+      "text": "양끝 투 포인터는 left = 0, right = n-1에서 안쪽으로 좁혀 가며, 두 수의 합처럼 대소로 후보를 버리는 경우에는 정렬이 필요하고 팰린드롬 판별에는 정렬이 필요 없다."
     },
     {
       "id": "F6",
@@ -371,30 +371,47 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
-    "added": [
-      "O9",
-      "O10"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O3"
     ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F5"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "정렬 여부·원소 부호·구간 길이 고정 여부·순회 구조에 따라 방식을 고르는 것은 1절의 본론이며, 윈도우 유형만 구분하는 O6이나 개별 기법을 다루는 다른 목표로는 확인되지 않는다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "빠지는 값을 빼고 들어오는 값을 더하는 고정 윈도우 갱신은 핵심 계산이라 목표로 더하되, 누적 합 공식 계산은 비교 대상인 7절의 곁가지여서 별도 목표로 올리지 않고 선택 판단은 O7에 둔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "13f3a982ac1ac3ad"
+  "note_sha": "c12982ef7b8efc66",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "정렬 여부·원소 부호·구간 길이 고정 여부·순회 구조에 따라 방식을 고르는 것은 1절의 본론이며, 윈도우 유형만 구분하는 O6이나 개별 기법을 다루는 다른 목표로는 확인되지 않는다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "빠지는 값을 빼고 들어오는 값을 더하는 고정 윈도우 갱신은 핵심 계산이라 목표로 더하되, 누적 합 공식 계산은 비교 대상인 7절의 곁가지여서 별도 목표로 올리지 않고 선택 판단은 O7에 둔다."
+        }
+      ]
+    }
+  ]
 }
