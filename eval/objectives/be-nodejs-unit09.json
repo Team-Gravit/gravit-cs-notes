@@ -208,7 +208,7 @@
     },
     {
       "id": "F12",
-      "text": "객체의 Old Space 승격은 얼마나 오래 살았나로만 결정되므로, 요청 하나가 쓰고 버릴 객체도 Scavenge 두 번을 넘겨 살아 있으면 Old Space로 간다."
+      "text": "객체의 Old Space 승격은 기본적으로 얼마나 오래 살았나로 결정되므로, 요청 하나가 쓰고 버릴 객체도 Scavenge 두 번을 넘겨 살아 있으면 Old Space로 간다."
     },
     {
       "id": "F13",
@@ -436,7 +436,7 @@
     },
     {
       "id": "F69",
-      "text": "WeakMap/WeakSet은 키 객체가 다른 곳에서 참조되지 않으면 항목이 자동 회수되며, 키는 객체만 가능하고 순회할 수 없다."
+      "text": "WeakMap/WeakSet은 키 객체가 다른 곳에서 참조되지 않으면 항목이 자동 회수되며, 키는 객체(ES2023부터는 등록되지 않은 심벌도)만 가능하고 순회할 수 없다."
     },
     {
       "id": "F70",
@@ -466,23 +466,39 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F12",
+      "F69"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "노트 1절이 heapUsed를 누수 1차 지표로 두고 rss만 늘면 힙 밖을 의심하라고 하며, 이는 진단 방향을 정하는 첫 단계라 핵심이므로 목표를 더하되, 노트에 힙 밖 도구 대응이 구체적으로 없어 '도구 고르기'는 빼고 힙 안·밖 판단만 담는다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "b978cd6143f0976e"
+  "note_sha": "c8b48cc89111460f",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "노트 1절이 heapUsed를 누수 1차 지표로 두고 rss만 늘면 힙 밖을 의심하라고 하며, 이는 진단 방향을 정하는 첫 단계라 핵심이므로 목표를 더하되, 노트에 힙 밖 도구 대응이 구체적으로 없어 '도구 고르기'는 빼고 힙 안·밖 판단만 담는다."
+        }
+      ]
+    }
+  ]
 }

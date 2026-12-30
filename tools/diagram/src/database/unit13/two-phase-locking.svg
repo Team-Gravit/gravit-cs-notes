@@ -7,7 +7,7 @@
 <text class="w" x="250" y="262" text-anchor="middle">확장</text>
 <text class="r" x="520" y="262" text-anchor="middle">축소</text>
 <text class="m" x="104" y="76">락 수</text>
-<text class="l" x="30" y="340">Strict 2PL</text>
+<text class="l" x="30" y="340">Strict 2PL (그림은 Rigorous)</text>
 <line class="lane" x1="90" y1="350" x2="90" y2="526"/><line class="lane" x1="90" y1="526" x2="690" y2="526"/>
 <polyline class="solid" points="90,526 150,526 150,486 230,486 230,446 310,446 310,406 560,406"/>
 <line class="flowr" x1="560" y1="408" x2="560" y2="520" marker-end="url(#rd)"/>

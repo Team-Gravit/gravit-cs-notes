@@ -133,7 +133,7 @@ function spinFriendly() {
 }
 ```
 
-`setImmediate`로 미룬 콜백은 큐에 넣은 순회가 아니라 다음 순회에서 실행되므로, 그 사이에 poll 페이즈의 I/O 콜백이 처리된다. 큰 배열을 나눠 처리하는 "청크 처리"처럼 I/O에 양보해야 하는 반복에는 마이크로태스크가 아닌 매크로태스크로 미뤄야 한다 (unit03 참고). `setTimeout(fn, 0)`도 양보는 하지만 지연이 최소 1ms로 보정되어 `setImmediate`가 더 적합하다.
+`setImmediate` 콜백 안에서 다시 예약한 `setImmediate`는 같은 순회가 아니라 다음 순회에서 실행되므로, 그 사이에 poll 페이즈의 I/O 콜백이 처리된다. 큰 배열을 나눠 처리하는 "청크 처리"처럼 I/O에 양보해야 하는 반복에는 마이크로태스크가 아닌 매크로태스크로 미뤄야 한다 (unit03 참고). `setTimeout(fn, 0)`도 양보는 하지만 지연이 최소 1ms로 보정되어 `setImmediate`가 더 적합하다.
 
 <br>
 

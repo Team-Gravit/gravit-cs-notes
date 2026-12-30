@@ -196,7 +196,7 @@ export class UsersModule {}   // OrdersModule도 같은 CacheModule을 import
 
 ### 7. 순환 종속(Circular Dependency)
 
-`A → B → A`처럼 프로바이더끼리 서로를 주입하면, 공식 문서 설명대로 `forwardRef` 없이는 Nest가 필요한 메타데이터가 모자라 인스턴스를 만들지 못한다. `Nest can't resolve dependencies of ... (argument at index [n])` 오류는 이와 별개로, 두 파일이 서로 `import`하는 **파일 순환** 때문에 한쪽 클래스가 아직 정의되지 않은 `undefined`로 읽힐 때 난다. 원인이 다르면 해결책도 다르고, 두 순환이 겹치면 원인 파악이 더 어려우므로 구분해서 본다.
+`A → B → A`처럼 프로바이더끼리 서로를 주입하면, 공식 문서 설명대로 `forwardRef` 없이는 Nest가 필요한 메타데이터가 모자라 인스턴스를 만들지 못한다. `Nest can't resolve dependencies of ... (argument at index [n])` 오류는 주입할 클래스가 `undefined`로 읽힐 때 나며, 두 파일이 서로 `import`하는 **파일 순환**이 대표 원인이다. 같은 오류에 토큰 이름이 함께 나오면 순환이 아니라 대개 프로바이더 등록·`exports`·`imports` 누락이다. 원인이 다르면 해결책도 다르고, 두 순환이 겹치면 원인 파악이 더 어려우므로 구분해서 본다.
 
 | **원인**             | **증상**                                                          | **해결**                          |
 | -------------------- | ----------------------------------------------------------------- | --------------------------------- |

@@ -10,7 +10,7 @@ Node.js에는 원래부터 있던 **CommonJS(CJS)**와 ECMAScript 표준인 **ES
 | ---------------- | ------------------------------ | ------------------------------------------ |
 | **문법**         | `require()` / `module.exports` | `import` / `export`                        |
 | **로딩 방식**    | **동기**, 실행 중 어디서나 호출 | **비동기**, 정적 선언 (동적은 `import()`)  |
-| **바인딩**       | 값 복사                        | **라이브 바인딩** (참조)                   |
+| **바인딩**       | `exports` 객체 공유, 원시값은 대입할 때 복사 | **라이브 바인딩** (참조)                   |
 | **순환 참조**    | 미완성 `exports` 객체를 받음   | 링킹 때 연결, 초기화 전 접근 시 오류       |
 | **최상위 await** | 불가                           | 가능 (Node 14.8+)                          |
 | **파일 정보**    | `__filename`, `__dirname`      | `import.meta.url` (`.dirname`은 20.11+)    |
@@ -86,7 +86,7 @@ export const b = 2;
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-nodejs/unit04/binding-copy-vs-live.png" width="100%">
 
-CJS는 `require` 시점의 값을 가져오고, ESM은 내보낸 쪽 변수를 같이 본다. 두 번째 칸에서 `app.mjs`는 변수를 읽을 뿐이라 `count = 5`처럼 직접 바꿀 수 없다(읽기 전용).
+CJS에서 원시값은 `module.exports`에 대입한 시점의 값으로 고정되고, ESM은 내보낸 쪽 변수를 같이 본다. 두 번째 칸에서 `app.mjs`는 변수를 읽을 뿐이라 `count = 5`처럼 직접 바꿀 수 없다(읽기 전용).
 
 ```javascript
 // math.mjs
@@ -236,7 +236,7 @@ JSON import는 22.12 / 20.18.3부터 실험 상태가 아니다.
 | `require('./x')`         | 함수가 실행될 때                           | `if` 안에서 호출될 수 있고 인자도 변수일 수 있어 단정 불가 |
 | `import(경로 표현식)`    | 표현식이 계산될 때                         | 대상 파일을 특정할 수 없어 최적화 혜택이 사라짐          |
 
-CJS는 값 복사 구조라는 점도 걸린다. `module.exports`가 객체 하나이고 내용이 실행 중에 채워지므로, 그 객체의 어떤 프로퍼티가 안 쓰이는지 증명하기 어렵다.
+CJS는 export가 실행 중에 만들어지는 객체라는 점도 걸린다. `module.exports`가 객체 하나이고 내용이 실행 중에 채워지므로, 그 객체의 어떤 프로퍼티가 안 쓰이는지 증명하기 어렵다.
 
 > 💡 "왜 ESM은 정적이어야 하는가"에는 **트리 셰이킹과 순환 참조 처리**로 답한다. 실행 전에 의존 그래프와 export 이름이 확정되기 때문에 안 쓰는 export를 제거하고, 순환 구조에서도 바인딩을 미리 연결하며, 없는 이름 import를 실행 전에 잡을 수 있다.
 

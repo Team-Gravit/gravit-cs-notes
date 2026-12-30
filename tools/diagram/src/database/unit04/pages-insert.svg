@@ -14,6 +14,6 @@
 <rect class="ghost" x="260" y="418" width="200" height="90" rx="14"/><text class="t" x="360" y="448" style="fill:#999">페이지 2</text><text class="ts" x="360" y="482" style="font-weight:500;fill:#999">오래된 키</text>
 <rect class="ok" x="480" y="418" width="200" height="90" rx="14"/><text class="t" x="580" y="448">페이지 3</text><text class="ts" x="580" y="482" style="font-weight:500;fill:#555">최신 키</text>
 <line class="flow" x1="580" y1="588" x2="580" y2="516" marker-end="url(#p)"/>
-<text class="g" x="540" y="566" text-anchor="end">새 행은 맨 끝 페이지에만</text>
+<text class="g" x="540" y="566" text-anchor="end">새 행은 대부분 맨 끝에</text>
 <text class="cap" x="360" y="628">삽입 위치가 흩어질수록 페이지 분할이 늘어난다</text>
 </svg>

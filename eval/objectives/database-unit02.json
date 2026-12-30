@@ -88,7 +88,7 @@
     },
     {
       "id": "O6",
-      "text": "복합키 PK의 컬럼 순서에 따라 어떤 조회가 PK 인덱스를 사용하는지 판단할 수 있다.",
+      "text": "복합키 PK의 컬럼 순서에 따라 어떤 조회가 PK 인덱스로 읽을 구간을 좁힐 수 있는지 판단할 수 있다.",
       "concepts": [
         "복합키",
         "인덱스 컬럼 순서"
@@ -257,7 +257,7 @@
     },
     {
       "id": "F32",
-      "text": "PK (order_id, line_no)에서 order_id만으로 조회하는 쿼리는 PK 인덱스를 쓰지만, line_no만으로 조회하는 쿼리는 쓸 수 없다."
+      "text": "PK (order_id, line_no)에서 order_id만으로 조회하는 쿼리는 PK 인덱스를 쓰지만, line_no만으로 조회하는 쿼리는 이 인덱스로 읽을 구간을 좁힐 수 없다."
     },
     {
       "id": "F33",
@@ -323,23 +323,40 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O1"
+      "O6"
     ],
     "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F32"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": true,
-        "reason": "노트가 부모 키 위치와 함께 ERD 선 모양(IDEF1X 실선·점선)을 구분 표에 제시하고 ERD에서 두 관계를 읽는 것은 같은 구분 능력이므로, 같은 ID를 유지한 채 문장에 선 표기를 포함해 넓혔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "ae9d687d5b5ddef8"
+  "note_sha": "f0640eb5346d07f6",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": true,
+          "reason": "노트가 부모 키 위치와 함께 ERD 선 모양(IDEF1X 실선·점선)을 구분 표에 제시하고 ERD에서 두 관계를 읽는 것은 같은 구분 능력이므로, 같은 ID를 유지한 채 문장에 선 표기를 포함해 넓혔다."
+        }
+      ]
+    }
+  ]
 }

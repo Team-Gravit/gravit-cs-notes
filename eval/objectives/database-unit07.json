@@ -214,7 +214,7 @@
     },
     {
       "id": "F22",
-      "text": "INSERT에서 컬럼 목록을 명시하면 이름으로 짝이 정해지고, 컬럼이 추가되어도 그대로 동작하며 빠진 컬럼은 DEFAULT·NULL이 된다."
+      "text": "INSERT에서 컬럼 목록을 명시하면 이름으로 짝이 정해지고, 컬럼이 추가되어도 빠진 컬럼에 DEFAULT·NULL이 들어가 그대로 동작하지만, 추가된 컬럼이 기본값 없는 NOT NULL이면 실패한다."
     },
     {
       "id": "F23",
@@ -310,7 +310,7 @@
     },
     {
       "id": "F46",
-      "text": "InnoDB의 UPDATE·DELETE는 스캔한 인덱스 레코드마다 배타 락을 걸며, WHERE 조건에 걸리지 않는 행이라도 스캔했다면 잠긴다."
+      "text": "기본 격리 수준(REPEATABLE READ)에서 InnoDB의 UPDATE·DELETE는 스캔한 인덱스 레코드마다 배타 락을 걸며, WHERE 조건에 걸리지 않는 행이라도 스캔했다면 잠긴다."
     },
     {
       "id": "F47",
@@ -326,7 +326,7 @@
     },
     {
       "id": "F50",
-      "text": "모든 행을 비우는 것이 목적이면 TRUNCATE가 더 빠르지만, MySQL의 TRUNCATE TABLE은 트랜잭션 안에서 쓸 수 없다."
+      "text": "모든 행을 비우는 것이 목적이면 TRUNCATE가 더 빠르지만, MySQL의 TRUNCATE TABLE은 암묵적 커밋을 일으켜 트랜잭션 안에서 실행하면 앞선 작업까지 확정되고 롤백할 수 없다."
     },
     {
       "id": "F51",
@@ -371,23 +371,46 @@
     {
       "id": "F61",
       "text": "UPDATE의 SET에서 여러 컬럼을 수정할 때는 쉼표로 구분한다."
+    },
+    {
+      "id": "F62",
+      "text": "READ COMMITTED 격리 수준에서 InnoDB는 WHERE 조건에 맞지 않는 행의 락을 바로 푼다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F59",
-      "F60",
-      "F61"
+    "fact_updates": [
+      "F22",
+      "F46",
+      "F50"
     ],
+    "new_facts": [
+      "F62"
+    ],
+    "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "f78bb4c815f10fa6"
+  "note_sha": "ae759626559ce0b0",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F59",
+        "F60",
+        "F61"
+      ],
+      "decisions": []
+    }
+  ]
 }

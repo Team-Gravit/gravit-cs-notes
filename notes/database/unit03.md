@@ -80,7 +80,7 @@ Codd의 1970년 논문은 당시 주류였던 그래프(망) 형태의 모델이
 
 ### 4. NULL과 3값 논리
 
-**NULL**은 값이 **없거나 아직 모른다**는 표시다. 0도 빈 문자열도 아니다. 값을 모르므로 NULL과의 비교는 참인지 거짓인지 정할 수 없어 **UNKNOWN**이 된다. SQL의 논리값은 TRUE, FALSE, UNKNOWN 세 가지다 (MySQL은 UNKNOWN을 NULL로 보여 준다).
+**NULL**은 값이 **없거나 아직 모른다**는 표시다. 0도 빈 문자열도 아니다(Oracle은 빈 문자열을 NULL로 다룬다). 값을 모르므로 NULL과의 비교는 참인지 거짓인지 정할 수 없어 **UNKNOWN**이 된다. SQL의 논리값은 TRUE, FALSE, UNKNOWN 세 가지다 (MySQL은 UNKNOWN을 NULL로 보여 준다).
 
 | **식** | **결과** | **이유** |
 | --- | --- | --- |
@@ -180,7 +180,7 @@ SELECT 이름 FROM 학생 WHERE 학년 = 2;
 -- 학생에 (2024001, 김철수)가 이미 있고, 부서에는 부서ID 999가 없다
 INSERT INTO 학생(학번, 이름) VALUES (NULL, '이영희');                  -- 개체: 기본 키가 NULL
 INSERT INTO 학생(학번, 이름) VALUES ('2024001', '이영희');             -- 개체: 학번 중복
-INSERT INTO 사원(사원ID, 이름, 부서ID) VALUES (1, '김철수', '999');   -- 참조: 존재하지 않는 부서
+INSERT INTO 사원(사원ID, 이름, 부서ID) VALUES (4, '최지우', '999');   -- 참조: 존재하지 않는 부서
 INSERT INTO 학생(학번, 이름, 학년) VALUES ('2024005', '박민수', 7);    -- 도메인: 학년은 1~4
 ```
 

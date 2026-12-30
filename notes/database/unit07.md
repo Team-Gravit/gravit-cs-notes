@@ -90,7 +90,7 @@ VALUES (6, '정하늘', 'jung@example.com', 1),
 | **항목** | **목록 생략** | **목록 명시** |
 | --- | --- | --- |
 | **값의 짝** | 테이블 정의 순서에 의존 | 이름으로 짝이 정해진다 |
-| **컬럼이 추가되면** | 값 개수가 안 맞아 기존 INSERT가 실패한다 | 그대로 동작한다. 빠진 컬럼은 DEFAULT·NULL |
+| **컬럼이 추가되면** | 값 개수가 안 맞아 기존 INSERT가 실패한다 | 빠진 컬럼에 DEFAULT·NULL이 들어가 그대로 동작한다 (기본값 없는 NOT NULL 컬럼이면 실패) |
 | **읽기** | 값이 어느 컬럼인지 알 수 없다 | 문장만 보고 알 수 있다 |
 
 AUTO_INCREMENT나 DEFAULT가 있는 컬럼은 목록에서 빼면 된다. 기본값이 있는 컬럼을 굳이 넣지 않으면 서버가 파싱할 양도 줄어든다 (MySQL 공식 문서의 INSERT 최적화 항목).
@@ -178,7 +178,7 @@ UPDATE students SET department_id = 9;    -- 4행 모두 department_id = 9
 
 ### 3-1. 여러 사용자가 같은 행을 수정할 때
 
-InnoDB의 UPDATE·DELETE는 스캔한 인덱스 레코드마다 배타 락을 건다. **`WHERE` 조건에 걸리지 않는 행이라도 스캔했다면** 잠긴다. 적절한 인덱스가 없어 테이블 전체를 훑으면 모든 행이 잠기고, 다른 사용자의 INSERT까지 막힌다 (MySQL 공식 문서). 같은 행을 동시에 수정하면 늦게 온 쪽은 먼저 온 쪽이 COMMIT·ROLLBACK할 때까지 기다린다.
+기본 격리 수준(REPEATABLE READ)에서 InnoDB의 UPDATE·DELETE는 스캔한 인덱스 레코드마다 배타 락을 건다. **`WHERE` 조건에 걸리지 않는 행이라도 스캔했다면** 잠긴다. 적절한 인덱스가 없어 테이블 전체를 훑으면 모든 행이 잠기고, 다른 사용자의 INSERT까지 막힌다 (MySQL 공식 문서). READ COMMITTED에서는 조건에 맞지 않는 행의 락을 바로 푼다. 같은 행을 동시에 수정하면 늦게 온 쪽은 먼저 온 쪽이 COMMIT·ROLLBACK할 때까지 기다린다.
 
 락 종류와 데드락 예방은 unit17 참고. 데드락의 일반 원리는 operating-system unit09 참고.
 
@@ -193,7 +193,7 @@ DELETE FROM students;                        -- WHERE 없음: 모든 행 삭제 
 
 `WHERE`가 없으면 모든 행을 지운다 (MySQL 문서: "With no WHERE clause, all rows are deleted"). UPDATE와 같은 함정이고, 예방 장치도 같다.
 
-> ⚠️ 모든 행을 비우는 일이 목적이면 `TRUNCATE`가 더 빠르다. 다만 MySQL의 `TRUNCATE TABLE`은 트랜잭션 안에서 쓸 수 없다. DELETE·TRUNCATE·DROP의 차이는 unit15, TRUNCATE 문법은 unit06 참고.
+> ⚠️ 모든 행을 비우는 일이 목적이면 `TRUNCATE`가 더 빠르다. 다만 MySQL의 `TRUNCATE TABLE`은 암묵적 커밋을 일으켜, 트랜잭션 안에서 실행하면 앞선 작업까지 확정되고 롤백할 수 없다. DELETE·TRUNCATE·DROP의 차이는 unit15, TRUNCATE 문법은 unit06 참고.
 
 <br>
 

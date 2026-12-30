@@ -149,7 +149,7 @@ T2: WRITE A = 120   → 최종 120
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit13/two-phase-locking.png" width="100%">
 
-위 그림의 **락 포인트**는 마지막 락을 건 시점이고, 이 선을 넘으면 푸는 일만 남는다. 아래 그림(Strict 2PL)은 축소 단계 없이 끝에서 한꺼번에 푼다.
+위 그림의 **락 포인트**는 마지막 락을 건 시점이고, 이 선을 넘으면 푸는 일만 남는다. 아래 그림은 축소 단계 없이 모든 락을 끝에서 한꺼번에 푼다. Strict 2PL은 **배타 락**만 끝까지 쥐면 되고, 그림처럼 공유 락까지 끝까지 쥐는 방식은 Rigorous 2PL이라고 구분한다.
 
 | **프로토콜** | **락을 푸는 시점** | **추가로 막는 것** |
 | --- | --- | --- |

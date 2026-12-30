@@ -256,7 +256,7 @@ await pipeline(fs.createReadStream('big.csv'), new LineSplitter(), new Batcher(1
 | objectMode 스트림에 큰 객체 16개        | 예상보다 많은 메모리                       | `highWaterMark`를 객체 크기에 맞게 조정           |
 | 스트림을 소비하지 않고 방치             | 원천이 paused로 멈춰 요청이 끝나지 않음    | 사용하지 않는 `req` 본문은 `resume()`·`destroy()` |
 
-> 💡 HTTP 파일 업로드에서 `req`를 스트림으로 바로 S3 등 저장소에 `pipeline`으로 넘기면 서버 메모리·디스크를 거치지 않는다. 반대로 `multer`처럼 메모리 스토리지에 모으는 방식은 파일 크기 × 동시 업로드 수만큼 메모리를 쓰므로 크기 제한이 필수다.
+> 💡 HTTP 파일 업로드에서 `req`를 스트림으로 바로 S3 등 저장소에 `pipeline`으로 넘기면 파일 전체를 서버 메모리나 디스크에 저장하지 않는다(메모리에는 버퍼 크기만큼만 머문다). 반대로 `multer`처럼 메모리 스토리지에 모으는 방식은 파일 크기 × 동시 업로드 수만큼 메모리를 쓰므로 크기 제한이 필수다.
 
 <br>
 

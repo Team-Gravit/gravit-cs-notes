@@ -123,7 +123,7 @@ export class AuthGuard implements CanActivate {
 // 등록: { provide: APP_GUARD, useClass: AuthGuard }
 ```
 
-검증한 사용자 정보는 `req.user`에 붙여 뒤 단계로 넘긴다. 같은 요청 객체를 모든 단계가 공유하므로, 뒤의 가드·파이프·핸들러가 읽을 수 있다. 핸들러에서는 `req`를 직접 꺼내는 대신 `createParamDecorator`로 만든 `@CurrentUser()` 같은 파라미터 데코레이터로 읽는 것이 깔끔하다.
+검증한 사용자 정보는 `req.user`에 붙여 뒤 단계로 넘긴다. 같은 요청 객체를 모든 단계가 공유하므로, 뒤의 가드·인터셉터·핸들러가 읽을 수 있다. 핸들러에서는 `req`를 직접 꺼내는 대신 `createParamDecorator`로 만든 `@CurrentUser()` 같은 파라미터 데코레이터로 읽는 것이 깔끔하다.
 
 **자주 하는 실수**
 
@@ -140,7 +140,7 @@ export class AuthGuard implements CanActivate {
 
 ### 5. 인터셉터(Interceptor)
 
-인터셉터는 **핸들러 실행 전과 후 모두**에 개입하는 유일한 구성요소다. `intercept(ctx, next)`에서 `next.handle()`을 호출하면 RxJS `Observable`이 반환되고, 여기에 연산자를 붙여 응답을 가공한다.
+인터셉터는 핸들러 실행을 감싸 **전과 후 모두**에 개입하고, 핸들러가 반환한 값을 받아 가공할 수 있다. `intercept(ctx, next)`에서 `next.handle()`을 호출하면 RxJS `Observable`이 반환되고, 여기에 연산자를 붙여 응답을 가공한다.
 
 ```typescript
 @Injectable()
@@ -191,7 +191,7 @@ export class CreateUserDto {
 
 클라이언트 검증은 `curl` 같은 직접 요청으로 우회할 수 있으므로 서버 파이프가 마지막 검증선이다(인젝션 등 공격 유형은 web-security unit02 참고).
 
-**검증 실패 응답**: `ValidationPipe`의 기본 응답은 `400 Bad Request`와 `{ statusCode, error, message: [...] }`(`message`는 배열)이다. 직접 던진 `HttpException`은 기본이 `{ statusCode, message }`(`message`가 문자열)라서 형식이 서로 다르다. 클라이언트가 한 가지 형식만 처리하도록 **예외 필터에서 최종 형식을 통일**한다. 검증 예외의 모양만 바꿀 때는 `exceptionFactory`로 던질 예외를 직접 만들 수 있다.
+**검증 실패 응답**: `ValidationPipe`의 기본 응답은 `400 Bad Request`와 `{ statusCode, error, message: [...] }`(`message`는 배열)이다. 직접 던진 예외는 `message`가 문자열이고, `new HttpException('…', 400)`처럼 만들면 `error` 필드도 없어서 형식이 서로 다르다. 클라이언트가 한 가지 형식만 처리하도록 **예외 필터에서 최종 형식을 통일**한다. 검증 예외의 모양만 바꿀 때는 `exceptionFactory`로 던질 예외를 직접 만들 수 있다.
 
 <br>
 

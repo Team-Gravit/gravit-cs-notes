@@ -123,20 +123,21 @@ CASCADE      20 삭제          2행 모두 삭제
 ```sql
 CREATE TABLE comments (
     id        INT PRIMARY KEY,
-    parent_id INT NULL REFERENCES comments(id),   -- 루트 댓글은 NULL
-    body      TEXT NOT NULL
+    parent_id INT NULL,                           -- 루트 댓글은 NULL
+    body      TEXT NOT NULL,
+    FOREIGN KEY (parent_id) REFERENCES comments(id)
 );
 ```
 
 - 루트 행의 `parent_id`는 NULL이어야 한다. NOT NULL이면 첫 행을 넣을 수 없다
 - 삽입은 부모를 먼저, 삭제는 자식을 먼저 해야 한다 (CASCADE면 하위 전체가 같이 삭제됨)
-- MySQL에서는 한 컬럼이 자기 자신을 참조하는 것은 안 되고, 같은 테이블의 다른 컬럼은 가능하다
+- MySQL에서는 한 컬럼이 자기 자신을 참조하는 것은 안 되고, 같은 테이블의 다른 컬럼은 가능하다. MySQL 8.4까지는 컬럼 옆에 바로 쓴 `REFERENCES`를 무시하므로 위처럼 `FOREIGN KEY` 절로 적는다
 
 **순환 참조**는 `teams.leader_id → users`, `users.team_id → teams`처럼 서로를 가리킨다. 어느 쪽을 먼저 넣어도 상대 행이 없어서 검사에 걸린다. 해결책은 검사 시점에 달려 있다.
 
 | **검사 시점**           | **동작**                          | **순환 삽입**                         |
 | ----------------------- | --------------------------------- | ------------------------------------- |
-| **IMMEDIATE** (기본)    | 문장이 끝날 때마다 검사           | 한쪽 FK를 NULL로 넣고 나중에 UPDATE    |
+| **IMMEDIATE** (기본)    | 문장이 끝날 때마다 검사 (InnoDB는 행마다) | 한쪽 FK를 NULL로 넣고 나중에 UPDATE    |
 | **DEFERRED**            | 트랜잭션 COMMIT 때 한 번 검사     | 순서 상관없이 넣고 커밋 전에 맞추면 됨 |
 
 ```sql

@@ -423,23 +423,36 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O8"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
     "added": [],
     "retired": [],
     "fact_updates": [],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O8",
-        "accept": true,
-        "reason": "setInterval과 rAF의 타이밍 차이(F59·F60)는 노트 7절의 본론이고 알맞은 갱신 방식을 고르는 같은 능력이므로, 새 목표를 만들지 않고 O8의 비교 대상을 넓혔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "9b2531c004eca4cb"
+  "note_sha": "a9337b74b20f0f0a",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O8"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O8",
+          "accept": true,
+          "reason": "setInterval과 rAF의 타이밍 차이(F59·F60)는 노트 7절의 본론이고 알맞은 갱신 방식을 고르는 같은 능력이므로, 새 목표를 만들지 않고 O8의 비교 대상을 넓혔다."
+        }
+      ]
+    }
+  ]
 }
