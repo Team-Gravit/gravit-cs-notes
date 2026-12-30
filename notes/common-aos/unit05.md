@@ -10,7 +10,7 @@ ART의 GC는 **GC 루트(GC Root)**에서 도달 가능한 객체를 살아 있�
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-aos/unit05/gc-root-chain.png" width="100%">
 
-그림에서 볼 곳은 체인의 **맨 위가 static 필드**라는 점이다. 액티비티가 붙잡히면 액티비티가 쥔 뷰 계층·어댑터·비트맵·리스너가 전부 함께 남는다. 화면 회전마다 액티비티가 재생성되므로 (unit03 참고) 누수가 있으면 회전할 때마다 인스턴스가 하나씩 쌓인다.
+그림에서 볼 곳은 체인의 **맨 위가 static 필드**라는 점이다. 액티비티가 붙잡히면 액티비티가 쥔 뷰 계층·어댑터·비트맵·리스너가 전부 함께 남는다. 화면 회전마다 액티비티가 재생성되므로 (unit03 참고) 해제하지 않은 리스너처럼 참조가 누적되는 누수가 있으면 회전할 때마다 인스턴스가 하나씩 쌓인다. static 필드 하나를 덮어쓰는 누수라면 마지막 인스턴스만 남는다.
 
 > 💡 코틀린·자바에는 C처럼 해제를 잊는 누수는 없다. 안드로이드의 누수는 항상 "**수명이 긴 객체가 수명이 짧은 객체를 참조**"할 때 생긴다. 아래 모든 패턴이 이 한 문장으로 설명된다.
 
@@ -72,7 +72,7 @@ object AnalyticsTracker {
 
 ### 2-2. 리스너·콜백·옵저버 미해제
 
-등록을 받은 쪽(시스템 서비스, 이벤트 버스, 싱글턴)이 콜백을 통해 액티비티를 붙잡는다. 콜백이 익명 클래스나 람다라면 **외부 클래스(액티비티)에 대한 암묵적 참조**가 들어 있다.
+등록을 받은 쪽(시스템 서비스, 이벤트 버스, 싱글턴)이 콜백을 통해 액티비티를 붙잡는다. 액티비티의 멤버를 쓰는 익명 클래스나 람다 콜백에는 **외부 클래스(액티비티)에 대한 암묵적 참조**가 들어 있다.
 
 ```kotlin
 class MapActivity : AppCompatActivity() {
@@ -98,7 +98,7 @@ class MapActivity : AppCompatActivity() {
 
 | **등록**                                         | **해제**                    |
 | ------------------------------------------------ | --------------------------- |
-| `registerOnSharedPreferenceChangeListener()`     | `unregister…Listener()`     |
+| `registerOnSharedPreferenceChangeListener()`     | `unregister…Listener()` (약한 참조로 보관되어 누수 원인은 아니지만, 불필요한 콜백을 막으려고 해제) |
 | `registerReceiver()`                             | `unregisterReceiver()`      |
 | RxJava `subscribe()`                             | `Disposable.dispose()`      |
 | `LiveData.observeForever()`                      | `removeObserver()`          |
@@ -271,7 +271,7 @@ Activity 인스턴스 수 (수정 후)   : 1   1   1   1
 adb shell dumpsys meminfo com.example.app
 ```
 
-회전 직후 힙 덤프 예: `MainActivity`의 Total Count가 4이고, 그중 파괴된 3개의 References를 따라가면 모두 `AnalyticsTracker.context`(static)로 끝난다. 이 경로가 끊을 곳이다.
+회전 직후 힙 덤프 예: `MainActivity`의 Total Count가 4이고, 그중 파괴된 3개의 References를 따라가면 모두 싱글턴 이벤트 버스의 리스너 목록으로 이어진다. 이 경로가 끊을 곳이다.
 
 파괴됐어야 할 Activity 인스턴스가 **강제 GC 뒤에도 2개 이상 남아 있으면 누수일 가능성이 높으므로** 참조 경로를 확인한다. 구성 변경 직후에는 GC 전이라 이전 인스턴스가 잠시 남아 있을 수 있으므로, 강제 GC를 거치지 않은 개수만으로는 판단하지 않는다. 공식 문서도 회전을 여러 번 반복하고 다른 앱과 오가며 누수를 유발해 보라고 권한다.
 

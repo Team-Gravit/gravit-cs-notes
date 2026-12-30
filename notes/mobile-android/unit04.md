@@ -46,7 +46,7 @@
 | **불안정 인자를 가진 컴포저블**   | 건너뛸 수 없음               | 건너뛸 수 있음 (restartable이면 모두)     |
 | **불안정 인자의 비교**            | 비교하지 않음                | **참조 동일성(`===`)**                    |
 | **안정 인자의 비교**              | `equals()`                   | `equals()`                                |
-| **컴포저블 안의 람다**            | memoize하지 않음             | 캡처 값을 키로 **자동 `remember`**        |
+| **컴포저블 안의 람다**            | 안정 값만 캡처하면 memoize   | 캡처 값을 키로 **자동 `remember`**        |
 
 - 개별 예외 처리: 건너뛰기를 막으려면 `@NonSkippableComposable`, 람다 memoize를 막으려면 `@DontMemoize`
 - 값이 같은 새 인스턴스가 계속 만들어지는 구조(`items.filter { }` 결과를 매번 전달 등)는 `===`가 달라서 여전히 재실행됨
@@ -92,9 +92,9 @@ class ScrollController { var offset by mutableIntStateOf(0) }
 | ----------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------- |
 | **`@Immutable`**                                | 모든 공개 값이 생성 후 불변                           | 컴파일러는 검증 안 함 → 화면 갱신 누락 버그        |
 | **`@Stable`**                                   | 값이 바뀌어도 Snapshot에 통지됨                       | 통지 없이 바꾸면 갱신 누락                         |
-| **`ImmutableList`** (kotlinx.collections.immutable) | 인자가 stable로 분류됨                            | 재구성마다 **원소를 하나씩 `equals()` 비교**       |
+| **`ImmutableList`** (kotlinx.collections.immutable) | 인자가 stable로 분류됨                            | 다른 인스턴스가 넘어올 때마다 **원소를 하나씩 `equals()` 비교** |
 
-- 컬렉션을 든 모델에 `@Stable`·`@Immutable`을 붙이거나 `ImmutableList`로 바꾸면 비교 비용이 `===`(싸다)에서 **원소 전체 `equals()`**로 올라감. 큰 목록, 특히 `LazyColumn` 항목에서는 재구성하는 쪽이 더 쌀 수 있음
+- 컬렉션을 든 모델에 `@Stable`·`@Immutable`을 붙이거나 `ImmutableList`로 바꾸면 새 인스턴스가 올 때의 비교 비용이 `===`(싸다)에서 **원소 전체 `equals()`**로 올라감. 큰 목록, 특히 `LazyColumn` 항목에서는 재구성하는 쪽이 더 쌀 수 있음
 - 따라서 컬렉션은 **참조를 유지**(ViewModel 캐싱, `remember`)하는 쪽을 먼저 택하고, 참조를 못 지키고 벤치마크로 이득이 확인될 때만 불변 컬렉션을 씀
 - **안정성 설정 파일**(Compose Compiler 1.5.5부터): 직접 고칠 수 없는 클래스를 안정으로 취급하게 함. 텍스트 파일에 한 줄당 클래스 하나(`java.time.LocalDateTime`, 패키지 전체는 `com.datalayer.**`)를 적고, 패턴의 `*`·`**`는 이름 전체 단위로만 쓸 수 있음(`*Model*` 같은 부분 일치는 불가)
 
@@ -125,7 +125,7 @@ composeCompiler {
 
 - 컴파일러는 **람다를 항상 stable로 취급**함. 문제는 "불안정한 람다"가 아니라 **재구성마다 새 인스턴스가 할당되면 자식의 인자가 달라 보인다**는 점
 - Strong Skipping이 켜져 있으면 컴포저블 안의 모든 람다가 `remember(캡처 값들) { ... }`로 감싸짐. 키 비교 규칙은 인자와 같음 (불안정 키는 `===`, 안정 키는 `equals()`)
-- 꺼져 있으면 컴파일러가 memoize하지 않으므로 직접 `remember`해야 함
+- 꺼져 있으면 컴파일러가 안정적인 값만 캡처한 람다만 memoize하므로, 불안정한 값을 캡처한 람다는 직접 `remember`해야 함
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/mobile-android/unit04/lambda-memo.png" width="100%">
 
@@ -157,7 +157,7 @@ Header(onClick = { log(offsetState.value) })
 - 계산 결과가 이전과 같으면 이 값을 읽은 컴포저블을 **무효화하지 않음** → 재구성 횟수가 결과 변경 횟수로 줄어듦
 
 ```kotlin
-// 안티패턴: 스크롤 위치(매 프레임 변경)를 직접 읽음 → 버튼이 매 프레임 재구성됨
+// 안티패턴: 첫 항목 인덱스(스크롤 중 자주 변경)를 직접 읽음 → 인덱스가 바뀔 때마다 재구성됨
 val visible = listState.firstVisibleItemIndex > 0
 
 // 개선: 결과(Boolean)가 바뀔 때만 재구성됨
@@ -168,7 +168,7 @@ val visible by remember {
 
 | **상황**                                      | **적합한 도구**   | **이유**                                         |
 | --------------------------------------------- | ----------------- | ------------------------------------------------ |
-| **입력은 매 프레임, 결과는 가끔 변함**        | `derivedStateOf`  | 결과가 같으면 무효화를 막아 재구성을 줄임        |
+| **입력은 자주, 결과는 가끔 변함**             | `derivedStateOf`  | 결과가 같으면 무효화를 막아 재구성을 줄임        |
 | **입력 변경 = 결과 변경** (포매팅, 단순 매핑) | `remember(key) { }` | 매번 결과가 바뀌므로 파생 상태의 이점이 없음   |
 | **입력이 컴포저블 인자(상태 아님)**           | `remember(arg) { }` | 인자는 Snapshot 추적 대상이 아니므로 키로 갱신 |
 
@@ -179,7 +179,7 @@ val visible by remember {
 ### 5. LazyList key와 contentType
 
 - `LazyColumn`은 기본적으로 항목의 **위치(인덱스)**를 식별자로 씀
-- 맨 앞에 삽입하거나 순서가 바뀌면 위치마다 다른 항목이 오므로 **모든 항목이 새 항목으로 인식**되어 전체가 재구성됨
+- 맨 앞에 삽입하면 모든 위치에 다른 데이터가 들어와 **보이는 항목이 모두 재구성**되고, `remember` 상태는 항목이 아니라 위치에 남음
 - `key`로 고유 ID를 주면 이동한 항목의 컴포지션과 `remember` 상태를 그대로 재사용함
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/mobile-android/unit04/key-shift.png" width="100%">

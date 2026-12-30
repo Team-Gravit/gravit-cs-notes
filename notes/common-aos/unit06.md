@@ -217,9 +217,9 @@ override fun onTimeout(startId: Int, fgsType: Int) {
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-aos/unit06/standby-buckets.png" width="100%">
 
-Android 9(API 28)부터 시스템은 최근 사용 빈도로 앱을 다섯 버킷(Active → Working set → Frequent → Rare → Restricted)에 나누고, 버킷이 낮을수록 작업과 알람을 더 드물게 실행한다. 이 제한은 배터리를 쓰는 동안 적용되고 충전 중에는 풀린다.
+Android 9(API 28)부터 시스템은 최근 사용 빈도로 앱을 버킷(Active → Working set → Frequent → Rare, Android 12부터 Restricted 추가)에 나누고, 버킷이 낮을수록 작업과 알람을 더 드물게 실행한다. 이 제한은 배터리를 쓰는 동안 적용되고 충전 중에는 풀린다.
 
-**Restricted**는 Android 12에서 추가됐다. Android 13 이상에서는 사용자가 8일(12·12L은 45일) 동안 상호작용하지 않으면 진입한다(예외 앱 있음). 이 버킷에서는 작업이 하루 한 번 10분짜리 묶음 세션에서만 돌고, 알람은 하루 1회이며, expedited 작업 할당량도 줄어든다. 다른 버킷과 달리 충전 중에도 제한이 적용된다(충전·유휴·비종량 네트워크이면 완화). 버킷은 시스템이 정하므로 앱이 조작하지 않고, 어느 버킷에서든 동작하도록 설계한다.
+**Restricted**는 제한이 가장 강한 버킷이다. Android 13 이상에서는 사용자가 8일(12·12L은 45일) 동안 상호작용하지 않으면 진입한다(예외 앱 있음). 이 버킷에서는 작업이 하루 한 번 10분짜리 묶음 세션에서만 돌고, 알람은 하루 1회이며, expedited 작업 할당량도 줄어든다. 다른 버킷과 달리 충전 중에도 제한이 적용된다(충전·유휴·비종량 네트워크이면 완화). 버킷은 시스템이 정하므로 앱이 조작하지 않고, 어느 버킷에서든 동작하도록 설계한다.
 
 ### 5-3. 정확한 알람과 예외 요청
 
@@ -228,7 +228,7 @@ Android 9(API 28)부터 시스템은 최근 사용 빈도로 앱을 다섯 버�
 | **방법·권한**                         | **내용**                                                                         |
 | ------------------------------------- | -------------------------------------------------------------------------------- |
 | **`setExactAndAllowWhileIdle()`**     | Doze 중에도 울리지만 앱당 **9분에 한 번**보다 자주는 못 울린다 (`setAndAllowWhileIdle()`도 같다) |
-| **`SCHEDULE_EXACT_ALARM`** (API 31+)  | 사용자가 설정에서 허용해야 한다. 타깃 API 33+ 앱은 신규 설치 시 사전 부여되지 않아 기본적으로 거부 상태다. 권한이 철회되면 앱이 종료되고 예약된 정확한 알람이 취소되므로 `canScheduleExactAlarms()`로 확인 |
+| **`SCHEDULE_EXACT_ALARM`** (API 31+)  | 사용자가 설정에서 허용해야 한다. Android 14 이상 기기에 새로 설치한 타깃 API 33+ 앱은 대부분 기본적으로 거부 상태다. 권한이 철회되면 앱이 종료되고 예약된 정확한 알람이 취소되므로 `canScheduleExactAlarms()`로 확인 |
 | **`USE_EXACT_ALARM`** (API 33+)       | 자동 부여되고 사용자가 철회할 수 없지만, 허용 용도가 제한적이며 Play 정책 대상 |
 
 **배터리 최적화 제외 요청**(`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`)은 Play 정책상 Doze·대기 모드가 앱의 핵심 기능을 깨뜨릴 때만 허용된다. FCM으로 해결되는 메신저는 해당하지 않고, FCM을 쓸 수 없는 경우나 안전 앱·자동화 앱·주변기기 상시 연결 앱 같은 용도가 인정된다.

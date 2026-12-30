@@ -33,7 +33,7 @@ class UserActivity : AppCompatActivity() {
 
 ### 2-1. ViewModelStore와 소유자
 
-ViewModel은 `ViewModelStore`라는 맵에 보관되고, 이 저장소를 가진 객체가 **ViewModelStoreOwner**다. `ComponentActivity`와 `NavBackStackEntry`가 직접 구현하고, ViewModel의 수명은 이 owner에 묶인다.
+ViewModel은 `ViewModelStore`라는 맵에 보관되고, 이 저장소를 가진 객체가 **ViewModelStoreOwner**다. `ComponentActivity`·`Fragment`·`NavBackStackEntry`가 직접 구현하고, ViewModel의 수명은 이 owner에 묶인다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/mobile-android/unit01/viewmodel-lifetime.png" width="100%">
 
@@ -196,7 +196,7 @@ class SearchViewModel(
 
 > ⚠️ Compose에서는 Activity가 stop될 때 핸들의 값이 저장된다. stop 상태에서 쓴 값은 다시 `onStart` → `onStop`을 거쳐야 저장되므로, 백그라운드에서 갱신한 값은 프로세스가 먼저 죽으면 사라질 수 있다.
 
-> 💡 개발자 옵션의 **"액티비티 유지 안 함"**을 켜면 프로세스 종료 후 복원을 손쉽게 재현할 수 있다. 회전 테스트만으로는 SavedStateHandle 누락을 잡지 못한다.
+> 💡 개발자 옵션의 **"액티비티 유지 안 함"**을 켜면 화면을 떠날 때 Activity와 ViewModel이 파괴되어, 저장된 상태로 복원되는 흐름을 손쉽게 확인할 수 있다. 프로세스는 살아 있어 싱글톤은 남으므로, 실제 프로세스 종료는 `adb shell am kill`로 재현한다(common-aos unit03 참고). 회전 테스트만으로는 SavedStateHandle 누락을 잡지 못한다.
 
 <br>
 
@@ -227,7 +227,7 @@ class SearchViewModel(
 
 | **저장 위치** | **생존 범위** | **적합한 데이터** |
 | --- | --- | --- |
-| **Composable·View 로컬** | 재구성·뷰 재생성 전까지 | 드롭다운 펼침 여부 같은 순수 UI 일시 상태 |
+| **Composable·View 로컬** | 컴포지션에서 제거되거나 뷰가 재생성되기 전까지(`remember` 기준) | 드롭다운 펼침 여부 같은 순수 UI 일시 상태 |
 | **ViewModel** | 구성 변경 이후까지 | 사용자 목록, 로딩 플래그, 비동기 결과 |
 | **SavedStateHandle** | 프로세스 종료 이후까지 | 검색어, 선택한 탭, 화면 인자 등 소량의 복원 키 |
 | **영속 저장소(Room 등)** | 직접 지우거나 앱을 삭제하기 전까지 | 작성 중인 글 초안, 오프라인 캐시 |

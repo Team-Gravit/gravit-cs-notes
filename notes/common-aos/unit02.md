@@ -25,7 +25,7 @@
 | **onCreate()**  | 액티비티 최초 생성 (1회)               | 뷰 바인딩, ViewModel 연결, 저장 상태 복원            |
 | **onStart()**   | 화면이 사용자에게 **보이기 시작**      | 보이는 동안만 필요한 것 시작 (UI 갱신, 위치 업데이트) |
 | **onResume()**  | **포커스를 얻어 상호작용 가능**        | 포커스가 있을 때만 필요한 것 시작 (카메라 프리뷰)    |
-| **onPause()**   | 포커스를 잃음 (다이얼로그, 다른 화면)  | 카메라·센서 해제, 진행 동작 일시 정지 — **매우 짧게** |
+| **onPause()**   | 포커스를 잃음 (다른 액티비티가 앞에 옴, 멀티 윈도우에서 다른 창 선택). 같은 액티비티가 띄운 `AlertDialog`로는 불리지 않음 | 카메라·센서 해제, 진행 동작 일시 정지 — **매우 짧게** |
 | **onStop()**    | 화면이 **완전히 안 보임**              | 무거운 정리(DB 저장 등), 보이는 동안만 쓰던 것 해제  |
 | **onRestart()** | onStop 이후 다시 보이기 직전           | onStart 직전에 필요한 재초기화                       |
 | **onDestroy()** | 액티비티 파괴 직전                     | 남은 자원 정리 (`isFinishing`으로 원인 구분)         |
@@ -74,7 +74,7 @@ class PlayerActivity : AppCompatActivity() {
 ### 2-3. onDestroy와 상태 저장 시점
 
 - `onDestroy()`는 **종료(finish·뒤로 가기)**와 **구성 변경에 의한 재생성** 두 경우에 불린다. `isFinishing`으로 구분한다
-- 메모리 부족으로 **프로세스가 통째로 종료**되면 `onDestroy()`가 호출되지 않을 수 있다 (unit04 참고). 반드시 남길 데이터는 `onStop()` 전까지 저장한다
+- 메모리 부족으로 **프로세스가 통째로 종료**되면 `onDestroy()`가 호출되지 않을 수 있다 (unit04 참고). 반드시 남길 데이터는 늦어도 `onStop()`에서 저장한다
 - `onSaveInstanceState()`는 targetSdk 28(P) 이상에서 `onStop()` **이후**에 호출된다. 그 이전에는 `onStop()` 앞에서 불렸다. 사용자가 뒤로 가기나 `finish()`로 닫을 때는 호출되지 않는다 (상태 복원은 unit03 참고)
 - 영속 데이터는 포그라운드에서 저장할 기회가 있을 때 저장하고, 없으면 `onStop()`에서 저장한다
 
@@ -157,8 +157,8 @@ class ListFragment : Fragment(R.layout.fragment_list) {
 
 | **액티비티**      | **프래그먼트**                                       | **비고**                                  |
 | ----------------- | ---------------------------------------------------- | ----------------------------------------- |
-| **onCreate()**    | onAttach → onCreate → onCreateView → onViewCreated   | 액티비티 onCreate 중 프래그먼트가 생성됨  |
-| **onStart()**     | onStart()                                            | 호스트가 먼저 START 상태가 됨             |
+| **onCreate()**    | onAttach → onCreate                                  | 액티비티 onCreate 중 프래그먼트가 생성됨  |
+| **onStart()**     | (처음이면 onCreateView → onViewCreated) → onStart    | 트랜잭션으로 추가한 프래그먼트의 뷰는 보통 이때 생성됨 |
 | **onResume()**    | onResume()                                           | 호스트가 먼저 RESUMED가 됨                |
 | **onPause()**     | onPause()                                            | **프래그먼트가 먼저** 호출됨              |
 | **onStop()**      | onStop()                                             | 프래그먼트가 먼저 호출됨                  |

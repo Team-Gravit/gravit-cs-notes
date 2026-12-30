@@ -62,7 +62,7 @@ class ProductDetailViewModel @Inject constructor(
 }
 ```
 
-> ⚠️ 인자로는 **ID 같은 작은 값만** 전달한다. 객체 전체를 넘기면 저장 상태(Bundle) 크기 제한에 걸리고, 원본이 갱신돼도 목적지는 옛 복사본을 본다. 목적지는 ID로 저장소에서 **다시 조회**한다.
+> ⚠️ 인자로는 **ID 같은 작은 값만** 전달한다. 객체 전체를 넘기면 클 때 저장 상태(Bundle) 크기 제한에 걸리고, 원본이 갱신돼도 목적지는 옛 복사본을 본다. 목적지는 ID로 저장소에서 **다시 조회**한다.
 
 <br>
 
@@ -76,7 +76,7 @@ class ProductDetailViewModel @Inject constructor(
 | **inclusive**                | popUpTo 대상 자신도 제거                             | 로그인 화면 자체를 없앨 때 |
 | **launchSingleTop**          | 맨 위가 이미 같은 목적지면 새로 쌓지 않음            | 버튼 연타, 탭 반복 터치 |
 | **saveState / restoreState** | 걷어낸 항목의 상태 저장 / 재진입 시 복원             | 하단 탭 전환            |
-| **popBackStack()**           | 맨 위 제거(뒤로 가기와 동일). 이동했으면 `true`, 아니면 `false` | 완료 후 이전 화면 복귀  |
+| **popBackStack()**           | 맨 위 제거. 이전 목적지로 이동했으면 `true`, 아니면 `false`(마지막 항목이면 Activity를 닫아 주지 않음, 3-5 참고) | 완료 후 이전 화면 복귀  |
 
 <br>
 

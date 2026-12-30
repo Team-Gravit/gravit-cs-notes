@@ -79,7 +79,7 @@ class SettingsRepository(private val context: Context) {
 
 | **SharedPreferences의 문제**   | **DataStore의 해법**                                                         |
 | ------------------------------ | ---------------------------------------------------------------------------- |
-| 메인 스레드에서 I/O            | 모든 I/O가 `Dispatchers.IO`에서 수행되고 읽기·쓰기가 suspend/Flow            |
+| 메인 스레드에서 I/O            | I/O가 기본적으로 `Dispatchers.IO`에서 수행되고 읽기·쓰기가 suspend/Flow            |
 | 쓰기 실패를 모름               | `edit {}`가 예외로 알려 준다 (위 코드의 `catch`가 읽기 쪽 `IOException` 처리) |
 | 변경을 UI가 알아채기 어려움    | 읽기가 `Flow`라서 설정 변경이 UI에 자동 반영 (unit09 단방향 흐름과 맞음)      |
 | 기존 데이터·다중 프로세스      | `SharedPreferencesMigration`으로 첫 접근 때 자동 이전, 1.1.0부터 `MultiProcessDataStoreFactory`로 다중 프로세스 지원 |
@@ -114,6 +114,7 @@ data class ArticleEntity(
     @PrimaryKey val id: Long,
     val title: String,
     val savedAt: Long,
+    val fetchedAt: Long,   // 서버에서 받은 시각 (7-1의 TTL 계산용)
     @ColumnInfo(name = "is_read") val isRead: Boolean = false
 )
 
@@ -209,6 +210,7 @@ suspend fun thumbnail(id: String): File {
   </cloud-backup>
   <device-transfer>
     <exclude domain="sharedpref" path="auth.xml"/>
+    <exclude domain="file" path="datastore/session.preferences_pb"/>
   </device-transfer>
 </data-extraction-rules>
 ```

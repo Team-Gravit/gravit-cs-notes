@@ -135,7 +135,7 @@ class CounterViewModel(private val handle: SavedStateHandle) : ViewModel() {
 ```
 
 - `ViewModel`은 **메모리에만** 있어 프로세스가 종료되면 사라진다. `SavedStateHandle`이 `savedInstanceState` 메커니즘을 ViewModel 안으로 끌어와 **두 경우를 모두** 커버한다
-- `onCleared()`는 액티비티가 **완전히 끝날 때(finish)**만 호출되고, 회전 재생성 때는 호출되지 않는다
+- `onCleared()`는 액티비티가 **구성 변경이 아닌 이유로 파괴될 때**(`finish()` 등) 호출되고, 회전 재생성 때는 호출되지 않는다
 
 ❗️**ViewModel에 Context·View를 넣지 말 것**: ViewModel은 액티비티보다 오래 살기 때문에 액티비티 Context나 뷰를 참조하면 파괴된 액티비티가 GC되지 못하는 **메모리 누수**가 된다 (unit05 참고). Context가 꼭 필요하면 `AndroidViewModel`의 Application Context를 쓴다.
 
@@ -222,6 +222,6 @@ adb shell am kill com.example.app
 | **토스트·이동 이벤트는 어떻게 전달하나?**     | 상태로 모델링하고 소비 후 비운다. 소비 처리 없는 상태는 회전 때 재발행된다     |
 | **configChanges를 쓰면 안 되는 이유는?**      | 리소스 자동 적용이 끊기고, 프로세스 종료와 선언하지 않은 변경은 못 막는다      |
 
-상태는 **수명과 크기**에 따라 `savedInstanceState` → `ViewModel` → 영속 저장소로 계층화한다. 짧게 살고 작은 값은 앞쪽에, 오래 살아야 하거나 큰 데이터는 뒤쪽에 둔다.
+상태는 **수명과 크기**에 따라 나눠 둔다. 프로세스 종료까지 견뎌야 하는 작은 UI 상태는 `savedInstanceState`, 구성 변경만 넘기면 되는 큰 데이터는 `ViewModel`, 앱을 껐다 켜도 남아야 하는 데이터는 영속 저장소에 둔다.
 
 프로세스가 언제 종료되는지, 그 우선순위는 **unit04**에서 이어진다.

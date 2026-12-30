@@ -94,6 +94,7 @@
         "F41",
         "F42",
         "F43",
+        "F74",
         "F44",
         "F35",
         "F33"
@@ -256,7 +257,7 @@
     },
     {
       "id": "F27",
-      "text": "`property`를 쓰면 속성 문법을 유지한 채 나중에 검증·계산을 넣을 수 있지만, getter 메서드(`get_celsius()`)로 시작하면 호출하는 쪽을 모두 고쳐야 한다."
+      "text": "`property`를 쓰면 속성 문법을 유지한 채 나중에 검증·계산을 넣을 수 있고, `property`가 없다면 공개 속성을 나중에 getter 메서드(`get_celsius()`)로 바꿀 때 호출하는 쪽을 모두 고쳐야 한다."
     },
     {
       "id": "F28",
@@ -320,7 +321,7 @@
     },
     {
       "id": "F43",
-      "text": "협력적 다중 상속에서는 모든 클래스가 `super()`를 호출하고 `*args, **kwargs`를 그대로 넘겨야 체인이 끊기지 않는다."
+      "text": "협력적 다중 상속에서는 모든 클래스의 메서드가 `super()`를 호출하고, 자신이 쓸 인자만 꺼낸 뒤 나머지 `**kwargs`를 넘겨야 체인이 끊기지 않는다."
     },
     {
       "id": "F44",
@@ -441,8 +442,31 @@
     {
       "id": "F73",
       "text": "`isinstance(obj, collections.abc.Iterable)`처럼 표준 ABC는 `__iter__` 존재만으로 가상 서브클래스로 인정한다."
+    },
+    {
+      "id": "F74",
+      "text": "협력적 `super()` 체인에서 남은 인자가 마지막 `object.__init__`까지 전달되면 `TypeError`가 난다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "04d619cbe3299263"
+  "note_sha": "ee95871f23cd9377",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O5"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F27",
+      "F43"
+    ],
+    "new_facts": [
+      "F74"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

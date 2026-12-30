@@ -28,7 +28,7 @@ fun Counter(count: Int, onReset: () -> Unit) {
 | **UI 갱신 방식**    | 위젯 참조를 얻어 속성을 직접 변경        | 상태 변경 → 함수 재실행으로 **자동 갱신**     |
 | **진실의 원천**     | View 객체 내부 상태 + 앱 상태 (이중 관리) | 앱 상태 **하나**                              |
 | **흔한 버그**       | 갱신 누락으로 화면과 상태 불일치         | 불필요한 재구성으로 인한 성능 저하            |
-| **UI 정의 언어**    | XML + Kotlin                             | Kotlin만 사용                                 |
+| **UI 정의 언어**    | 주로 XML + Kotlin·Java                   | Kotlin만 사용                                 |
 
 > 💡 선언형은 개념적으로 화면 전체를 다시 만들되 **바뀐 부분만 반영**하는 방식이다. 전체를 다시 만들면 비용이 크므로 Compose는 아래 2~3절의 읽기 추적과 건너뛰기로 실제 실행 범위를 줄인다.
 
@@ -114,11 +114,11 @@ fun Parallax(scrollState: ScrollState) {
     val offset = scrollState.value / 2          // 컴포지션 단계에서 읽음
     Column {
         HeavyHeader()
-        Image(modifier = Modifier.offset(y = offset.dp), painter = bg, contentDescription = null)
+        Image(modifier = Modifier.offset(y = with(LocalDensity.current) { offset.toDp() }), painter = bg, contentDescription = null)
     }
 }
 
-// 개선: 배치 람다 안에서 읽어 레이아웃 단계만 다시 실행됨
+// 개선: 배치 람다 안에서 읽어 재구성 없이 레이아웃 단계부터 다시 실행됨
 @Composable
 fun Parallax(scrollState: ScrollState) {
     Column {

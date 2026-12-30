@@ -22,7 +22,8 @@
         "F9",
         "F10",
         "F11",
-        "F51"
+        "F51",
+        "F55"
       ]
     },
     {
@@ -188,7 +189,7 @@
     },
     {
       "id": "F9",
-      "text": "mutableStateOf만 쓰고 remember를 빼면 재구성마다 초기값으로 새 객체가 만들어져 값이 항상 초기값(0)으로 돌아간다."
+      "text": "mutableStateOf만 쓰고 remember를 빼면 해당 컴포저블(Counter)이 재구성될 때마다 초기값으로 새 객체가 만들어져 값이 초기값(0)으로 돌아간다."
     },
     {
       "id": "F10",
@@ -369,30 +370,53 @@
     {
       "id": "F54",
       "text": "ViewModel과 remember 양쪽에 같은 값을 두면 둘이 어긋나는 순간부터 버그가 된다."
+    },
+    {
+      "id": "F55",
+      "text": "remember 없는 mutableStateOf라도 count를 Button 람다 안에서만 읽으면 그 람다만 재구성되어 당장은 값이 증가해 보이지만, 부모가 Counter를 다시 실행하면 초기화된다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O3"
+      "O1"
     ],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O3",
-        "accept": true,
-        "reason": "사용자 정의 타입을 Saver로 저장하는 것은 노트가 코드 예시와 함께 다루는 rememberSaveable의 기본 사용법이지만 크기 제한 설명과는 문제 유형이 달라, O3를 넓히지 않고 새 목표로 분리하고 F17을 옮긴다."
-      }
-    ]
+    "fact_updates": [
+      "F9"
+    ],
+    "new_facts": [
+      "F55"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "f8551f0170f06204"
+  "note_sha": "bbc8e4ad05a5ecc3",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O3"
+      ],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O3",
+          "accept": true,
+          "reason": "사용자 정의 타입을 Saver로 저장하는 것은 노트가 코드 예시와 함께 다루는 rememberSaveable의 기본 사용법이지만 크기 제한 설명과는 문제 유형이 달라, O3를 넓히지 않고 새 목표로 분리하고 F17을 옮긴다."
+        }
+      ]
+    }
+  ]
 }
