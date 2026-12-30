@@ -289,7 +289,7 @@
     },
     {
       "id": "F34",
-      "text": "ServerHello에서 서버는 사용할 스위트 선택, 랜덤값, 자신의 키 교환 공개값, 인증서를 전달한다."
+      "text": "ServerHello에서 서버는 사용할 스위트 선택, 랜덤값, 자신의 키 교환 공개값을 전달하고, 뒤이어 별도 메시지로 인증서를 전달한다."
     },
     {
       "id": "F35",
@@ -333,7 +333,7 @@
     },
     {
       "id": "F45",
-      "text": "TLS 1.2는 RSA 키 교환과 ECDHE 중 협상하고, TLS 1.3은 ECDHE 등 순방향 비밀성 방식만 허용한다."
+      "text": "TLS 1.2는 RSA 키 교환과 ECDHE 중 협상하고, TLS 1.3은 공개키 기반 키 교환으로 ECDHE 등 순방향 비밀성 방식만 허용한다."
     },
     {
       "id": "F46",
@@ -481,5 +481,20 @@
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "431d5b86370d98bf"
+  "note_sha": "be3d38d3d515dc31",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F34",
+      "F45"
+    ],
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

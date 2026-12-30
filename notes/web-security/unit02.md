@@ -40,7 +40,7 @@ SELECT * FROM users WHERE id = 'admin' AND pw = '' OR '1'='1'
 
 위쪽 그림에서 볼 곳은 **묶이는 순서**다. SQL은 `AND`를 `OR`보다 먼저 계산하므로 `(id='admin' AND pw='')`가 먼저 거짓으로 묶이고, 뒤에 붙은 `OR '1'='1'`이 항상 참이라 WHERE 전체가 참이 된다. 이 쿼리는 users 전체 행을 반환하므로, 앱이 결과가 있으면 로그인 성공으로 처리하는 구조라면 비밀번호를 몰라도 통과한다.
 
-**주석으로 뒤를 잘라내는 변형**도 있다. id에 `admin'--`를 넣으면 `--` 뒤(비밀번호 조건과 닫는 따옴표)가 주석이 되어 `WHERE id = 'admin'`만 남는다. 아래쪽 그림처럼 Prepared Statement로 바인딩하면 `' OR '1'='1`을 넣어도 문자열 전체가 하나의 값(아이디나 비밀번호)으로 취급되어 일치하는 행이 없어 조회에 실패할 뿐, 쿼리 구조는 바뀌지 않는다.
+**주석으로 뒤를 잘라내는 변형**도 있다. id에 `admin'--`를 넣으면 `--` 뒤(비밀번호 조건과 닫는 따옴표)가 주석이 되어 `WHERE id = 'admin'`만 남는다(MySQL은 `--` 뒤에 공백이 있어야 주석이므로 공백을 붙이거나 `#`을 쓴다). 아래쪽 그림처럼 Prepared Statement로 바인딩하면 `' OR '1'='1`을 넣어도 문자열 전체가 하나의 값(아이디나 비밀번호)으로 취급되어 일치하는 행이 없어 조회에 실패할 뿐, 쿼리 구조는 바뀌지 않는다.
 
 <br>
 
@@ -83,7 +83,7 @@ SELECT * FROM users WHERE id = 'admin' AND pw = '' OR '1'='1'
 ' UNION SELECT username, password, NULL FROM users--
 ```
 
-테이블·컬럼 이름도 모르면 DB의 메타데이터를 먼저 조회한다. MySQL·PostgreSQL·SQL Server는 `information_schema.tables`, `information_schema.columns`를 읽고, Oracle은 `all_tables`, `all_tab_columns`를 쓴다. Oracle은 모든 SELECT에 FROM이 필요해 `UNION SELECT NULL FROM DUAL`처럼 써야 한다.
+테이블·컬럼 이름도 모르면 DB의 메타데이터를 먼저 조회한다. MySQL·PostgreSQL·SQL Server는 `information_schema.tables`, `information_schema.columns`를 읽고, Oracle은 `all_tables`, `all_tab_columns`를 쓴다. Oracle은 23ai 이전 버전에서 모든 SELECT에 FROM이 필요해 `UNION SELECT NULL FROM DUAL`처럼 써야 한다.
 
 > ⚠️ 공격자가 앱의 DB 계정으로 읽을 수 있는 범위가 곧 UNION으로 빼낼 수 있는 범위다. 앱 계정에 필요한 테이블 권한만 주면 다른 테이블은 컬럼 수와 타입을 맞춰도 읽지 못한다(8 참고).
 
@@ -188,7 +188,7 @@ String sql = "SELECT * FROM posts ORDER BY " + col + " " + dir;
 
 | **오해**                           | **실제**                                                                      |
 | ---------------------------------- | ----------------------------------------------------------------------------- |
-| **특수문자를 이스케이프하면 충분** | 이스케이프 규칙은 DB 방언마다 다르고 실수하기 쉬워 OWASP도 권하지 않는다. 식별자는 이스케이프할 수 없다 |
+| **특수문자를 이스케이프하면 충분** | 이스케이프 규칙은 DB 방언마다 다르고 실수하기 쉬워 OWASP도 권하지 않는다. 값에 쓰는 이스케이프로는 식별자를 막지 못한다 |
 | **입력 검증을 하면 안전**          | 검증은 보조다. 이름에 `O'Brien`처럼 정상적으로 따옴표가 들어가는 입력은 막을 수 없다 |
 | **ORM을 쓰면 안전**                | ORM의 바인딩 API를 쓰면 안전하지만 JPQL·HQL 문자열을 직접 연결하면 취약하다      |
 | **Prepared Statement면 끝**        | 값 자리에서만 안전하다. 식별자·ORDER BY와 저장 프로시저 안의 동적 SQL은 따로 막아야 한다 |

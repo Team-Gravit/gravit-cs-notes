@@ -202,7 +202,7 @@
     },
     {
       "id": "F9",
-      "text": "이중 확장자(image.jpg.php, image.php.jpg)는 첫 확장자만 보는 필터를 속인다."
+      "text": "이중 확장자 중 image.jpg.php는 첫 확장자만 보는 필터를 속이고, image.php.jpg는 마지막 확장자만 보는 필터를 속인다."
     },
     {
       "id": "F10",
@@ -408,58 +408,73 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O1",
-      "O3",
-      "O4"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F9"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "웹쉘이 서버에서 실행되어 명령 실행·파일 열람·DB 접근으로 이어진다는 점은 업로드 취약점이 위험한 이유인 1절의 본론이라 별도 목표로 두고, O1에서는 웹쉘 사실을 뺐다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "방어 축 하나로는 뚫리므로 겹쳐야 한다는 것은 3절과 8절의 핵심이며, 디렉토리 분리의 우선순위를 묻는 O6과는 문제 유형이 다르다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": true,
-        "reason": "세 조건을 적용하는 능력은 짝짓기뿐 아니라 로그나 설정 상황에서의 판단으로도 확인되므로 같은 ID로 문장을 넓혔다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O3",
-        "accept": true,
-        "reason": "블랙리스트와 화이트리스트의 차이는 2절 우회 방어의 핵심이며, 파일명과 새 확장자의 통과 여부를 예측하는 같은 행동으로 확인할 수 있어 O3을 넓혔다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O4",
-        "accept": true,
-        "reason": "선언한 형식과 첫 바이트를 비교해 거르는 기본 동작도 시그니처 검증의 핵심이므로 통과와 거부를 모두 판단하도록 넓혔다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O4",
-        "accept": true,
-        "reason": "판단과 이유 설명은 같은 문제로 확인되어 쪼갤 필요는 없지만, 행동 하나로 끝나도록 O4 문장을 '판단할 수 있다'로 고쳤다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "278e64436e5af0c5"
+  "note_sha": "cf226d2176bd0e27",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1",
+        "O3",
+        "O4"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "웹쉘이 서버에서 실행되어 명령 실행·파일 열람·DB 접근으로 이어진다는 점은 업로드 취약점이 위험한 이유인 1절의 본론이라 별도 목표로 두고, O1에서는 웹쉘 사실을 뺐다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "방어 축 하나로는 뚫리므로 겹쳐야 한다는 것은 3절과 8절의 핵심이며, 디렉토리 분리의 우선순위를 묻는 O6과는 문제 유형이 다르다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": true,
+          "reason": "세 조건을 적용하는 능력은 짝짓기뿐 아니라 로그나 설정 상황에서의 판단으로도 확인되므로 같은 ID로 문장을 넓혔다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O3",
+          "accept": true,
+          "reason": "블랙리스트와 화이트리스트의 차이는 2절 우회 방어의 핵심이며, 파일명과 새 확장자의 통과 여부를 예측하는 같은 행동으로 확인할 수 있어 O3을 넓혔다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O4",
+          "accept": true,
+          "reason": "선언한 형식과 첫 바이트를 비교해 거르는 기본 동작도 시그니처 검증의 핵심이므로 통과와 거부를 모두 판단하도록 넓혔다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O4",
+          "accept": true,
+          "reason": "판단과 이유 설명은 같은 문제로 확인되어 쪼갤 필요는 없지만, 행동 하나로 끝나도록 O4 문장을 '판단할 수 있다'로 고쳤다."
+        }
+      ]
+    }
+  ]
 }

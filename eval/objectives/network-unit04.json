@@ -324,7 +324,7 @@
     },
     {
       "id": "F42",
-      "text": "이더넷 FCS는 프레임 전체(CRC-32, 4B)를 검사하며, 틀리면 그 프레임을 버리고 링크 계층은 재전송하지 않는다."
+      "text": "이더넷 FCS는 프레임 전체(CRC-32, 4B)를 검사하며, 틀리면 그 프레임을 버리고 이더넷은 재전송하지 않는다."
     },
     {
       "id": "F43",
@@ -356,7 +356,7 @@
     },
     {
       "id": "F50",
-      "text": "하위 계층은 오류 데이터를 버리기만 하고, 되살리는 일은 TCP(또는 애플리케이션)가 한다."
+      "text": "이더넷과 IP는 오류 데이터를 버리기만 하고, 되살리는 일은 TCP(또는 애플리케이션)가 한다."
     },
     {
       "id": "F51",
@@ -402,23 +402,39 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F42",
+      "F50"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "계층별로 헤더·트레일러가 붙고 벗겨지는 순서와 방향은 노트 2·3절의 본론이며, 크기를 계산하는 O2나 헤더 필드로 전달 대상을 정하는 O3와는 문제 유형이 달라 새 목표로 둔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "d282cf5a620872b1"
+  "note_sha": "f475f844425761b3",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "계층별로 헤더·트레일러가 붙고 벗겨지는 순서와 방향은 노트 2·3절의 본론이며, 크기를 계산하는 O2나 헤더 필드로 전달 대상을 정하는 O3와는 문제 유형이 달라 새 목표로 둔다."
+        }
+      ]
+    }
+  ]
 }

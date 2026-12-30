@@ -70,7 +70,7 @@ CORS 요청은 아래 조건을 **모두** 만족하면 단순 요청이고, 하
 | **Content-Type 값**     | `application/x-www-form-urlencoded`, `multipart/form-data`, `text/plain`             |
 | **기타**                | `XMLHttpRequest.upload`에 리스너 없음, `ReadableStream` 본문 없음                    |
 
-헤더 값의 길이는 128 이하여야 한다. 그래서 `PUT`·`DELETE`, `Authorization` 같은 커스텀 헤더, `Content-Type: application/json` 요청은 모두 사전 요청이 된다. "JSON 본문"이라서가 아니라 **Content-Type이 위 세 가지 밖이라서** 사전 요청이 발생한다.
+헤더 값의 길이는 128 이하여야 한다. 그래서 `PUT`·`DELETE`, 허용 목록에 없는 헤더(`Authorization`, 커스텀 헤더), `Content-Type: application/json` 요청은 모두 사전 요청이 된다. "JSON 본문"이라서가 아니라 **Content-Type이 위 세 가지 밖이라서** 사전 요청이 발생한다.
 
 **왜 둘로 나누는가**: 단순 요청은 `<form>`으로 이미 보낼 수 있던 모양이다. 폼의 `enctype`이 바로 위 세 값이다. 반면 `PUT`이나 커스텀 헤더를 받는 교차 출처 요청은 CORS 이전의 서버가 예상하지 못한 요청이다. 그래서 브라우저는 실제 요청을 보내기 전에 `OPTIONS`로 서버가 이를 허용하는지 먼저 묻는다.
 
