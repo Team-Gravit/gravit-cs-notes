@@ -52,7 +52,8 @@
         "F23",
         "F24",
         "F25",
-        "F26"
+        "F26",
+        "F60"
       ]
     },
     {
@@ -210,15 +211,15 @@
     },
     {
       "id": "F20",
-      "text": "@Observable setter는 shouldNotifyObservers(old, new)로 값을 먼저 비교하고, 같으면 값만 저장한 채 알림 없이 끝난다."
+      "text": "Swift 6.2부터 @Observable 매크로가 만드는 setter는 먼저 shouldNotifyObservers(old, new)로 값을 비교하고, 같으면 값만 저장한 채 알림 없이 끝난다."
     },
     {
       "id": "F21",
-      "text": "Equatable 프로퍼티는 !=로 비교하며, 같은 값을 대입하면 알림이 없다."
+      "text": "Swift 6.2부터 Equatable 프로퍼티는 !=로 비교하며, 같은 값을 대입하면 알림이 없다."
     },
     {
       "id": "F22",
-      "text": "클래스 참조(AnyObject) 프로퍼티는 !==(동일성)로 비교하며, 같은 인스턴스면 알림이 없다."
+      "text": "Swift 6.2부터 클래스 참조(AnyObject) 프로퍼티는 !==(동일성)로 비교하며, 같은 인스턴스를 대입하면 알림이 없다."
     },
     {
       "id": "F23",
@@ -367,8 +368,32 @@
     {
       "id": "F59",
       "text": "배포 최소 버전이 iOS 16 이하이면 ObservableObject와 @Observable 두 방식이 섞이므로 모델 계층의 표준을 먼저 정한다."
+    },
+    {
+      "id": "F60",
+      "text": "Swift 6.1까지의 @Observable setter는 비교 없이 withMutation을 호출해 같은 값을 대입해도 알린다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "0a95077e66ebe565"
+  "note_sha": "fed13d27598e9e68",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O3"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F20",
+      "F21",
+      "F22"
+    ],
+    "new_facts": [
+      "F60"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

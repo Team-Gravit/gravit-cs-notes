@@ -9,7 +9,7 @@
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-ios/unit10/permission-flow.png" width="100%">
 
 - 그림의 둘째 줄만 대화상자를 띄운다. 사용자의 선택은 시스템이 저장하고, 이후 호출은 저장된 상태를 그대로 돌려준다
-- 사용 목적 설명 키(`NS...UsageDescription`)가 없으면 요청하는 순간 앱이 종료되고 심사에서도 리젝된다
+- 사용 목적 설명 키(`NS...UsageDescription`)가 없으면 카메라·마이크·사진 등은 요청하는 순간 앱이 종료되고, 위치는 대화상자 없이 요청이 실패한다. 심사에서도 리젝된다
 - 거부된 권한을 되돌리는 길은 사용자가 설정 앱에서 직접 바꾸는 것뿐이다
 
 | **권한**            | **Info.plist 키**                                                       | **비고**                                           |
@@ -75,7 +75,7 @@ func application(_ app: UIApplication, didFinishLaunchingWithOptions
 // 개선: 기능 진입 시점에 상태별로 분기
 @MainActor
 final class CameraPermission {
-    enum Outcome { case granted, deniedNeedsSettings }
+    enum Outcome { case granted, deniedNeedsSettings, restricted }
 
     func ensureAccess() async -> Outcome {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -84,8 +84,10 @@ final class CameraPermission {
         case .notDetermined:
             let ok = await AVCaptureDevice.requestAccess(for: .video)  // 이때만 대화상자
             return ok ? .granted : .deniedNeedsSettings
-        case .denied, .restricted:
+        case .denied:
             return .deniedNeedsSettings
+        case .restricted:
+            return .restricted          // 설정에서도 바꿀 수 없음 → 다른 안내
         @unknown default:
             return .deniedNeedsSettings
         }
@@ -116,11 +118,11 @@ final class CameraPermission {
 
 | **단계**                      | **의미**                          | **요청 방법**                              |
 | ----------------------------- | --------------------------------- | ------------------------------------------ |
-| **사용 중 허용(When In Use)** | 포그라운드일 때만 위치 수신        | `requestWhenInUseAuthorization()`          |
-| **항상 허용(Always)**         | 백그라운드에서도 수신              | 사용 중 허용 뒤 `requestAlwaysAuthorization()` |
+| **사용 중 허용(When In Use)** | 앱을 사용하는 동안 위치 수신. 백그라운드 위치 모드를 켜면 포그라운드에서 시작한 업데이트가 백그라운드에서도 이어짐 | `requestWhenInUseAuthorization()`          |
+| **항상 허용(Always)**         | 앱을 쓰지 않을 때도 수신. 일부 위치 이벤트는 종료된 앱을 다시 실행해 전달 | 사용 중 허용 뒤 `requestAlwaysAuthorization()` |
 | **정확한 / 대략적 위치**      | iOS 14+. 사용자가 정확도를 낮출 수 있음 | 필요 시 `requestTemporaryFullAccuracyAuthorization`으로 일시 요청 |
 
-- "항상 허용"은 요청해도 곧바로 확정되지 않는다. 첫 대화상자에서 "앱 사용 중 허용"을 고르면 **임시(Provisional) 항상 허용**이 부여되어 델리게이트에는 `authorizedAlways`가 전달된다. 영구 항상 허용은 Core Location이 Always 권한이 필요한 이벤트를 앱에 전달하려 할 때(주로 앱이 실행 중이 아닐 때) 뜨는 두 번째 대화상자에서 사용자가 "Always 허용으로 변경"을 골라야 확정되고, "사용 중에만 허용"을 고르면 When In Use로 내려간다. 앱은 이 시점을 정할 수 없다 (Apple `requestAlwaysAuthorization()` 문서). 그래서 내비게이션·지오펜스처럼 백그라운드 위치가 꼭 필요한 기능이 아니면 요청하지 않는다
+- 사용 중 허용을 받은 뒤 "항상 허용"을 요청하면 변경 여부를 묻는 대화상자가 바로 뜬다. 반면 `notDetermined`에서 곧바로 요청하면 한 번에 확정되지 않는다. 첫 대화상자에서 "앱 사용 중 허용"을 고르면 **임시(Provisional) 항상 허용**이 부여되어 델리게이트에는 `authorizedAlways`가 전달된다. 영구 항상 허용은 Core Location이 Always 권한이 필요한 이벤트를 앱에 전달하려 할 때(주로 앱이 실행 중이 아닐 때) 뜨는 두 번째 대화상자에서 사용자가 "Always 허용으로 변경"을 골라야 확정되고, "사용 중에만 허용"을 고르면 When In Use로 내려간다. 앱은 이 시점을 정할 수 없다 (Apple `requestAlwaysAuthorization()` 문서). 그래서 지오펜스 자동화·이동 기록처럼 앱을 쓰지 않을 때도 위치가 필요한 기능이 아니면 요청하지 않는다. 사용자가 직접 시작하는 내비게이션은 사용 중 허용과 백그라운드 위치 모드로 충분하다
 - 사용자가 대략적 위치를 골랐다면 앱은 그 정확도로 동작하도록 설계하는 것이 기본이다. 정확한 위치가 꼭 필요한 순간에만 일시 요청을 쓴다
 
 **사진 라이브러리**에는 "선택한 사진만 허용"(Limited Access, iOS 14+)이 있다.

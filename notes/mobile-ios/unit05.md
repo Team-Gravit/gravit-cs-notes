@@ -187,7 +187,7 @@ cell.contentConfiguration = UIHostingConfiguration {
 | **갱신 트리거** | 명령형 호출 (`label.text = ...`) | 상태 변경 → body 재평가                    |
 | **상태 저장소** | 객체 프로퍼티                    | `@State` 등 프레임워크 저장소 (unit02 참고) |
 
-UIKit 객체가 SwiftUI 뷰를 클로저로 **강하게 붙들면** 누수와 오래된 상태 참조가 생긴다. 클로저에서는 `[weak self]`를 쓴다.
+SwiftUI 뷰에 넘긴 클로저가 뷰 컨트롤러·Coordinator 같은 클래스 인스턴스를 **강하게 붙들면** 순환 참조로 누수가 생길 수 있으므로 `[weak self]`로 캡처한다. SwiftUI 뷰는 구조체라 `weak`로 캡처할 수 없고, UIKit 객체의 클로저가 뷰를 캡처해 두면 오래된 값을 참조할 수 있다.
 
 <br>
 

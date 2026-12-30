@@ -109,7 +109,8 @@
         "F37",
         "F31",
         "F22",
-        "F40"
+        "F40",
+        "F69"
       ]
     },
     {
@@ -307,11 +308,11 @@
     },
     {
       "id": "F35",
-      "text": "viewWillAppear에서 addObserver만 호출하면 첫 진입에 옵저버 1개, 2번째 복귀에 2개, 3번째 복귀에 3개로 늘어 알림 1회당 refresh가 1, 2, 3번 호출된다."
+      "text": "viewWillAppear에서 addObserver만 호출하면 목록 → 상세 → 뒤로를 반복할 때 등록된 옵저버 수와 알림 1회당 refresh 호출 수가 첫 진입 1, 1번째 복귀 2, 2번째 복귀 3, 3번째 복귀 4로 늘어난다."
     },
     {
       "id": "F36",
-      "text": "옵저버 등록과 해제를 viewWillAppear ↔ viewDidDisappear로 짝지어 두면 방문마다 옵저버는 항상 1개다."
+      "text": "옵저버 등록과 해제를 viewWillAppear ↔ viewDidDisappear로 짝지어 두면 화면을 오가도 옵저버는 1개로 유지된다."
     },
     {
       "id": "F37",
@@ -387,7 +388,7 @@
     },
     {
       "id": "F55",
-      "text": "addChild 없이 view만 추가하면 자식은 viewWillAppear 등 appear 콜백을 받지 못하고 회전·트레이트 변화도 전달받지 못한다."
+      "text": "addChild 없이 view만 추가하면 부모가 자식으로 인식하지 못해, viewWillAppear가 불리더라도 부모의 콜백 순서와 맞는다는 보장이 없고 회전·크기 변화(viewWillTransition)는 전달되지 않는다."
     },
     {
       "id": "F56",
@@ -419,7 +420,7 @@
     },
     {
       "id": "F63",
-      "text": "Timer.scheduledTimer(target:selector:)는 타겟을 강하게 보유하므로 viewDidDisappear에서 invalidate()하지 않으면 뷰 컨트롤러가 해제되지 않는다."
+      "text": "반복 타이머(repeats: true)는 invalidate()할 때까지 타겟을 강하게 보유하므로, viewDidDisappear처럼 화면을 벗어나는 시점에 invalidate()하지 않으면 뷰 컨트롤러가 해제되지 않는다."
     },
     {
       "id": "F64",
@@ -440,44 +441,70 @@
     {
       "id": "F68",
       "text": "viewWillAppear에서 재요청한 데이터의 결과로 뷰를 고치는 작업은 viewIsAppearing에서 한다."
+    },
+    {
+      "id": "F69",
+      "text": "스와이프로 뒤로 가다 취소하면 viewDidDisappear 없이 viewWillAppear가 다시 호출되므로, 등록 직전에 removeObserver를 한 번 더 호출하면 이때도 옵저버가 중복되지 않는다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O2",
-      "O6",
-      "O7"
+      "O6"
     ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
     "fact_updates": [
-      "F11"
+      "F35",
+      "F36",
+      "F55",
+      "F63"
     ],
     "new_facts": [
-      "F67",
-      "F68"
+      "F69"
     ],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O6",
-        "accept": true,
-        "reason": "해제 없이 반복 등록할 때의 실행 횟수를 계산하는 문제와 등록·해제 위치를 고르는 문제는 유형이 달라, O6은 배치에 두고 횟수 예측은 새 목표로 나눕니다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O7",
-        "accept": true,
-        "reason": "백그라운드 복귀 때 appear 콜백이 불리는지 예측하는 문제와 복귀 작업의 처리 방법을 고르는 문제는 따로 확인해야 하는 핵심 능력이라, O7은 예측에 두고 처리 방법 선택은 새 목표로 나눕니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "846f44c879c88a68"
+  "note_sha": "33e404d10abbf6b8",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O2",
+        "O6",
+        "O7"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [
+        "F11"
+      ],
+      "new_facts": [
+        "F67",
+        "F68"
+      ],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O6",
+          "accept": true,
+          "reason": "해제 없이 반복 등록할 때의 실행 횟수를 계산하는 문제와 등록·해제 위치를 고르는 문제는 유형이 달라, O6은 배치에 두고 횟수 예측은 새 목표로 나눕니다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O7",
+          "accept": true,
+          "reason": "백그라운드 복귀 때 appear 콜백이 불리는지 예측하는 문제와 복귀 작업의 처리 방법을 고르는 문제는 따로 확인해야 하는 핵심 능력이라, O7은 예측에 두고 처리 방법 선택은 새 목표로 나눕니다."
+        }
+      ]
+    }
+  ]
 }

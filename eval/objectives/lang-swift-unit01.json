@@ -188,7 +188,7 @@
     },
     {
       "id": "F12",
-      "text": "===는 같은 인스턴스인지(정체성)를 묻고, class 인스턴스에만 쓸 수 있다."
+      "text": "===는 같은 인스턴스인지(정체성)를 묻고, 참조 타입(class·actor) 인스턴스에만 쓸 수 있다."
     },
     {
       "id": "F13",
@@ -228,7 +228,7 @@
     },
     {
       "id": "F22",
-      "text": "값 타입이라도 클로저에 캡처되거나 프로토콜 타입(existential)에 담겨 인라인 버퍼에 들어가지 않는 크기면 힙에 박싱된다."
+      "text": "값 타입이라도 탈출 클로저에 캡처되거나 프로토콜 타입(existential)에 담겨 인라인 버퍼에 들어가지 않는 크기면 힙에 박싱된다."
     },
     {
       "id": "F23",
@@ -344,7 +344,7 @@
     },
     {
       "id": "F51",
-      "text": "struct·enum은 조건을 만족하면 암묵적으로 Sendable이 되지만 class는 그렇지 않다."
+      "text": "struct·enum은 조건을 만족하면 암묵적으로 Sendable이 되지만, class는 @MainActor 같은 전역 액터로 격리하지 않는 한 그렇지 않다."
     },
     {
       "id": "F52",
@@ -389,28 +389,51 @@
     {
       "id": "F62",
       "text": "값 타입의 장점은 예측 가능성이고, 참조 타입의 장점은 공유와 생명주기 관리다."
+    },
+    {
+      "id": "F63",
+      "text": "struct가 클래스의 프로퍼티인 경우에는 객체와 함께 힙에 놓인다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "6절의 struct·class 선택 기준은 이 유닛의 본론이고 학습자가 반드시 적용할 수 있어야 하는데 이를 다루는 목표가 없어 추가하며, enum 우선 기준은 곁가지라 연결하지 않았다."
-      }
-    ]
+    "fact_updates": [
+      "F12",
+      "F22",
+      "F51"
+    ],
+    "new_facts": [
+      "F63"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "7b36e1e0976b48e3"
+  "note_sha": "4799fe1018b4dcb5",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "6절의 struct·class 선택 기준은 이 유닛의 본론이고 학습자가 반드시 적용할 수 있어야 하는데 이를 다루는 목표가 없어 추가하며, enum 우선 기준은 곁가지라 연결하지 않았다."
+        }
+      ]
+    }
+  ]
 }

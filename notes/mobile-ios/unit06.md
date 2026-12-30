@@ -266,7 +266,7 @@ struct FlowLayout: Layout {
 | **충돌 처리**   | 우선순위가 낮은 쪽이 양보                | 충돌 개념 없음 — 자식이 넘치면 그냥 넘침     |
 | **콘텐츠 크기** | `intrinsicContentSize` + 허깅/압축 저항 | ideal size + `fixedSize`/`layoutPriority`    |
 | **정리**        | **제약 + 우선순위**                     | **제안 + 응답 + 우선순위**                   |
-| **디버깅**      | 경고 로그, `hasAmbiguousLayout`, 뷰 디버거 | `.border()`로 프레임 확인, `Self._printChanges()` |
+| **디버깅**      | 경고 로그, `hasAmbiguousLayout`, 뷰 디버거 | `.border()`로 각 뷰의 프레임 확인                |
 | **경계 통과**   | `UIHostingController.sizingOptions`(iOS 16+), `sizeThatFits(in:)` | `UIViewRepresentable.sizeThatFits`(iOS 16+) |
 
 > 💡 상호운용 시 UIKit의 `intrinsicContentSize`가 SwiftUI의 ideal size로, SwiftUI의 응답 크기가 UIKit의 호스팅 뷰 크기로 번역된다. 호스팅 뷰가 늘어나거나 0 크기로 잡히면 **어느 쪽이 크기를 결정하기로 했는지**부터 확인한다 (unit05 참고).

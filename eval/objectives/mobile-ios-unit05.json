@@ -331,7 +331,7 @@
     },
     {
       "id": "F42",
-      "text": "UIKit 객체가 SwiftUI 뷰를 클로저로 강하게 붙들면 누수와 오래된 상태 참조가 생기므로 클로저에서 [weak self]를 쓴다."
+      "text": "SwiftUI 뷰에 넘긴 클로저가 뷰 컨트롤러·Coordinator 같은 클래스 인스턴스를 강하게 붙들면 순환 참조로 누수가 생길 수 있으므로 [weak self]로 캡처한다."
     },
     {
       "id": "F43",
@@ -388,37 +388,58 @@
     {
       "id": "F56",
       "text": "양쪽에서 같은 모델을 공유할 때는 @Observable/ObservableObject 객체를 한 곳이 소유하고 참조로 전달한다."
+    },
+    {
+      "id": "F57",
+      "text": "SwiftUI 뷰는 구조체라 weak로 캡처할 수 없으며, UIKit 객체의 클로저가 뷰를 캡처해 두면 오래된 값을 참조할 수 있다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O1"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "자식 VC 계약과 HostingController의 상태 갱신·환경 주입·모델 공유는 SwiftUI를 UIKit에 넣는 방향의 본론인데 기존 목표의 사실에 연결되어 있지 않아, 붙이기 계약과 상태 전달을 두 목표로 더한다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": true,
-        "reason": "노트가 뷰 단위와 뷰 컨트롤러 단위의 Representable을 나눠 설명하고 같은 도구 구분 유형의 문제로 확인되므로, O1을 대상 단위 구분까지 넓힌다."
-      }
-    ]
+    "fact_updates": [
+      "F42"
+    ],
+    "new_facts": [
+      "F57"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "43edc4151665776a"
+  "note_sha": "ba5bd52e941a5176",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O1"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "자식 VC 계약과 HostingController의 상태 갱신·환경 주입·모델 공유는 SwiftUI를 UIKit에 넣는 방향의 본론인데 기존 목표의 사실에 연결되어 있지 않아, 붙이기 계약과 상태 전달을 두 목표로 더한다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": true,
+          "reason": "노트가 뷰 단위와 뷰 컨트롤러 단위의 Representable을 나눠 설명하고 같은 도구 구분 유형의 문제로 확인되므로, O1을 대상 단위 구분까지 넓힌다."
+        }
+      ]
+    }
+  ]
 }

@@ -71,7 +71,7 @@ try Data("...".utf8).write(
 
 ### 4. App Group — 같은 개발자의 앱·익스텐션 간 데이터 공유
 
-위젯·공유 익스텐션·워치 앱은 **별도 프로세스이자 별도 샌드박스**라 메인 앱의 Documents나 UserDefaults를 볼 수 없다. App Group은 이들이 함께 쓰는 **공유 컨테이너**를 만든다. Signing & Capabilities에서 `group.com.example.myapp` 식별자를 **모든 타깃에 동일하게** 추가한다.
+위젯·공유 익스텐션은 **별도 프로세스이자 별도 샌드박스**라 메인 앱의 Documents나 UserDefaults를 볼 수 없다. App Group은 이들이 함께 쓰는 **공유 컨테이너**를 같은 기기 안에 만든다. 워치 앱은 다른 기기에서 실행되므로 App Group이 아니라 WatchConnectivity 등으로 데이터를 주고받는다. Signing & Capabilities에서 `group.com.example.myapp` 식별자를 **모든 타깃에 동일하게** 추가한다.
 
 | **흔한 오해** | **실제** |
 | --- | --- |
@@ -124,7 +124,7 @@ func handle(_ url: URL) {   // myapp://order/123?ref=push
 
 - 다른 앱의 스킴이 열리는지 `canOpenURL(_:)`로 확인하려면 스킴을 `LSApplicationQueriesSchemes`에 선언해야 한다 (설치 앱 목록 추적을 막는 제한)
 - **스킴 충돌**: 스킴은 누구나 같은 이름으로 선언할 수 있어 어떤 앱이 열릴지 보장되지 않는다
-- **설치 여부를 알 수 없다**: 앱이 없으면 아무 일도 없어 스토어 이동 같은 대체 흐름을 만들기 어렵다
+- **앱이 없으면 열기가 실패한다**: Universal Link처럼 웹으로 넘어가지 않는다. 호출하는 쪽이 앱이면 `canOpenURL(_:)`이나 `open`의 실패 결과로 대체 흐름을 만들 수 있지만, 웹 페이지에서는 설치 여부를 확인하기 어렵다
 - 그래서 URL Scheme으로 **토큰·인증 코드를 전달하면 안 되고**, OAuth 콜백은 Universal Link나 `ASWebAuthenticationSession`을 쓴다 (인증 흐름은 웹 보안 unit06 참고)
 
 <br>
@@ -210,7 +210,7 @@ func documentPicker(_ c: UIDocumentPickerViewController,
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-ios/unit07/choose-mechanism.png" width="100%">
 
-- 내 앱과 익스텐션·워치 앱이 데이터를 함께 읽고 써야 하면 **App Group**을 쓰고, 민감 정보면 Keychain Access Group을 쓴다
+- 같은 기기에서 내 앱과 익스텐션이 데이터를 함께 읽고 써야 하면 **App Group**을 쓰고, 민감 정보면 Keychain Access Group을 쓴다
 - 외부에서 링크로 앱의 특정 화면을 열어야 하면 **Universal Link**를 쓴다
 - 앱 설치가 전제된 환경에서 가볍게 앱을 호출할 때는 **URL Scheme**을 쓴다
 

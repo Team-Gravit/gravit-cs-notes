@@ -251,7 +251,7 @@ final class FeedModel: ObservableObject {
 | **상황**                                                | **권장**                                                    |
 | ------------------------------------------------------- | ----------------------------------------------------------- |
 | 표준적인 목록(설정·피드·채팅)이며 SwiftUI 앱            | **`List`**                                                  |
-| 카드형·수평 캐러셀·격자 등 자유로운 레이아웃            | `ScrollView` + **`LazyVStack`/`LazyVGrid`**                 |
+| 카드형·수평 캐러셀·격자 등 자유로운 레이아웃            | `ScrollView` + **`LazyVStack`/`LazyVGrid`**, 수평은 **`LazyHStack`** |
 | 수만 개 항목, 정밀한 스크롤 제어, 복잡한 셀 애니메이션  | **`UICollectionView`** + Diffable + (선택) `UIHostingConfiguration` |
 | 기존 UIKit 화면 유지, 셀 UI만 현대화                    | `UITableView`/`UICollectionView` + `UIHostingConfiguration` |
 
