@@ -257,7 +257,7 @@
     },
     {
       "id": "F26",
-      "text": "현대 CPU가 메모리 접근 순서를 바꾸면 flag 쓰기와 turn 읽기 순서가 뒤집혀 피터슨 알고리즘의 상호 배제가 깨질 수 있어, 메모리 배리어 같은 명령이 필요하다."
+      "text": "현대 CPU가 성능을 위해 메모리 접근 순서를 바꾸면, 피터슨 알고리즘에서 내 flag[i] 쓰기가 다른 코어에 보이기 전에 상대의 flag[j]를 먼저 읽어 둘 다 임계 영역에 들어갈 수 있으므로 메모리 배리어 같은 명령이 필요하다."
     },
     {
       "id": "F27",
@@ -491,27 +491,35 @@
     {
       "id": "F84",
       "text": "조건을 기다리는 협력에는 락과 대기를 한 구조로 묶어 실수를 줄이는 모니터와 조건 변수를 쓴다."
+    },
+    {
+      "id": "F85",
+      "text": "CAS의 반환값은 구현마다 달라, 교재 의사코드는 이전 값을 돌려주고 Java AtomicInteger.compareAndSet은 성공 여부(boolean)를 돌려준다."
+    },
+    {
+      "id": "F86",
+      "text": "POSIX sem_wait는 교재 방식과 달리 세마포어 값을 음수로 만들지 않는다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "from": "sync",
     "changed": [],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F57",
-      "F78"
+      "F26"
     ],
-    "new_facts": [],
-    "gone_facts": [
-      "F80"
+    "new_facts": [
+      "F85",
+      "F86"
     ],
+    "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "267310271237fdf3",
+  "note_sha": "126c1b6fee8d15e4",
   "history": [
     {
       "date": "2026-12-22",
@@ -547,6 +555,22 @@
           "reason": "식사하는 철학자 문제는 노트가 한 절을 들여 다루는 고전 동기화 문제이고, 해결책을 교착 조건에 대응시키는 것은 이 유닛의 핵심 적용이다."
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "from": "sync",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F57",
+        "F78"
+      ],
+      "new_facts": [],
+      "gone_facts": [
+        "F80"
+      ],
+      "decisions": []
     }
   ]
 }
