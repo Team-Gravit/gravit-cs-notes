@@ -13,6 +13,6 @@
 <line class="flow" x1="222" y1="317" x2="262" y2="317" marker-end="url(#p)"/>
 <line class="flow" x1="457" y1="317" x2="497" y2="317" marker-end="url(#p)"/>
 <text class="w" x="360" y="400" text-anchor="middle">0.0.0.0/0 → NAT 게이트웨이</text>
-<text class="m" x="360" y="440" text-anchor="middle">NAT 게이트웨이는 퍼블릭 서브넷에 둔다</text>
+<text class="m" x="360" y="440" text-anchor="middle">NAT는 퍼블릭 서브넷에 둔다 (영역별 NAT 기준)</text>
 <text class="cap" x="360" y="496">퍼블릭 여부는 기본 경로의 목적지가 정한다</text>
 </svg>

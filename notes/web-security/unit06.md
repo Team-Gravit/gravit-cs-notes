@@ -26,8 +26,8 @@ HTTP는 요청 사이에 아무것도 기억하지 않는다(무상태). 로그�
 그림에서 ③의 쿠키에는 `abc`뿐이고, `abc → user1` 대응은 서버 안에만 있다는 점을 보자.
 
 - 서버가 상태를 갖는 **스테이트풀**(Stateful) 방식이다
-- 세션 ID 자체에는 정보가 없으므로 탈취되어도 **서버에서 즉시 무효화**할 수 있다
-- 서버가 여러 대로 늘어나면 세션 저장소를 **공유**(예: Redis)해야 한다
+- 세션 정보가 서버에 있고 요청마다 조회하므로, 세션 ID가 탈취되어도 **서버에서 즉시 무효화**할 수 있다
+- 서버가 여러 대로 늘어나면 세션 저장소 **공유**(예: Redis), 세션 복제, 스티키 세션 같은 대책이 필요하다
 
 > 💡 세션 ID를 훔치거나 미리 심어 두는 공격(하이재킹·고정)과 쿠키 속성·로그인 시 세션 ID 재발급 같은 방어는 unit07에서 다룬다.
 
@@ -72,7 +72,7 @@ eyJzdWIiOiJ1c2VyMSIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzEwMDAzNjAwfQ.
 
 ### 5. 서명 검증 원리
 
-서버는 받은 토큰의 `Header.Payload`를 자신의 비밀 키로 **다시 서명**해 보고, 토큰에 붙어 온 Signature와 같은지 비교한다. 위 토큰의 `role`을 `ADMIN`으로 바꿔 보내면 이렇게 된다.
+위 토큰처럼 HS256이면 서버는 받은 토큰의 `Header.Payload`를 자신의 비밀 키로 **다시 서명**해 보고, 토큰에 붙어 온 Signature와 같은지 비교한다(RS256·ES256은 공개키로 검증한다. 7절 참고). 위 토큰의 `role`을 `ADMIN`으로 바꿔 보내면 이렇게 된다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit06/jwt-tamper.png" width="100%">
 

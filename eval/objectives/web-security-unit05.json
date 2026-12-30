@@ -51,7 +51,8 @@
         "F19",
         "F20",
         "F21",
-        "F22"
+        "F22",
+        "F61"
       ]
     },
     {
@@ -217,7 +218,7 @@
     },
     {
       "id": "F19",
-      "text": "PUT·DELETE 메서드, Authorization 같은 커스텀 헤더, Content-Type: application/json 요청은 모두 사전 요청이 된다."
+      "text": "PUT·DELETE 메서드, 허용 목록에 없는 헤더(Authorization, 커스텀 헤더), Content-Type: application/json 요청은 모두 사전 요청이 된다."
     },
     {
       "id": "F20",
@@ -382,8 +383,30 @@
     {
       "id": "F60",
       "text": "사전 요청은 CSRF의 방어 수단이 아니라 부수 효과이므로 application/json이라서 안전하다고 판단하면 위험하다."
+    },
+    {
+      "id": "F61",
+      "text": "단순 요청에서 직접 설정 가능한 헤더는 Accept, Accept-Language, Content-Language, Content-Type, Range(단일 범위)다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "69a2826e97af7f23"
+  "note_sha": "bbe4b95ce56c72e4",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O3"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F19"
+    ],
+    "new_facts": [
+      "F61"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

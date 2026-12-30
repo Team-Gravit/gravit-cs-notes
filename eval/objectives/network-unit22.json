@@ -53,7 +53,7 @@
     },
     {
       "id": "O4",
-      "text": "헬스 체크의 확인 주기와 제외 기준 횟수로 장애 서버 감지 시간을 계산할 수 있다.",
+      "text": "헬스 체크의 확인 주기, 제외 기준 횟수, 타임아웃으로 장애 서버의 최대 감지 시간을 계산할 수 있다.",
       "concepts": [
         "헬스 체크"
       ],
@@ -293,7 +293,7 @@
     },
     {
       "id": "F33",
-      "text": "서버 장애 감지까지 최대 걸리는 시간은 확인 주기 × 제외 기준 횟수이다(예: 30초 × 2회 = 60초)."
+      "text": "서버 장애 감지까지 최대 걸리는 시간은 확인 주기 × 제외 기준 횟수 + 타임아웃이다(예: 30초 × 2회 + 5초 = 65초)."
     },
     {
       "id": "F34",
@@ -519,38 +519,55 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O2"
+      "O4"
     ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F33"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O2",
-        "accept": true,
-        "reason": "노트는 라운드 로빈의 약점으로 서버 성능 차이와 요청 무게 차이를 모두 들고 있어(F18), O2를 처리 시간 차이에만 묶지 않고 서버 성능 차이까지 넓힙니다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "CDN은 유닛 제목에 오른 세 축 중 하나이므로, 엣지 캐싱의 원리를 설명하는 목표와 캐시 키를 판단하는 목표를 더하고 Anycast·요청 병합·Origin Shield는 심화로 남깁니다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": false,
-        "reason": "수직·수평 확장 비교는 로드밸런서가 필요한 이유를 여는 도입 배경이어서, 목표 상한 10개 안에서는 이 유닛의 본론인 로드밸런싱·프록시·CDN 목표를 우선합니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "d10997fa8132191f"
+  "note_sha": "c4ad5517db4e80c4",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O2"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O2",
+          "accept": true,
+          "reason": "노트는 라운드 로빈의 약점으로 서버 성능 차이와 요청 무게 차이를 모두 들고 있어(F18), O2를 처리 시간 차이에만 묶지 않고 서버 성능 차이까지 넓힙니다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "CDN은 유닛 제목에 오른 세 축 중 하나이므로, 엣지 캐싱의 원리를 설명하는 목표와 캐시 키를 판단하는 목표를 더하고 Anycast·요청 병합·Origin Shield는 심화로 남깁니다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": false,
+          "reason": "수직·수평 확장 비교는 로드밸런서가 필요한 이유를 여는 도입 배경이어서, 목표 상한 10개 안에서는 이 유닛의 본론인 로드밸런싱·프록시·CDN 목표를 우선합니다."
+        }
+      ]
+    }
+  ]
 }

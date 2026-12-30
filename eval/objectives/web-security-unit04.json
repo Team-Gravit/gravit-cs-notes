@@ -156,7 +156,7 @@
     },
     {
       "id": "F4",
-      "text": "요청을 보낸 페이지가 어디인지는 쿠키 첨부와 상관없다."
+      "text": "SameSite 제한이 없는 쿠키는 요청을 보낸 페이지가 어디든 붙는다."
     },
     {
       "id": "F5",
@@ -276,11 +276,11 @@
     },
     {
       "id": "F34",
-      "text": "CORS는 다른 출처 스크립트가 응답을 읽을 수 있는지를 정하는 장치이고 요청이 서버에 도달하는 것을 막지 않는다."
+      "text": "CORS는 다른 출처 스크립트가 응답을 읽을 수 있는지를 정하는 장치이고, 단순 요청이 서버에 도달하는 것을 막지 않는다."
     },
     {
       "id": "F35",
-      "text": "폼 제출과 같은 단순 요청은 CORS 설정과 무관하게 서버에 도착해 쿠키가 붙으므로, CORS를 잘 설정해도 CSRF 토큰·SameSite 같은 방어가 따로 필요하다."
+      "text": "폼 제출과 같은 단순 요청은 CORS 설정과 무관하게 서버에 도착하고 SameSite로 제한하지 않은 쿠키도 붙으므로, CORS를 잘 설정해도 CSRF 토큰·SameSite 같은 방어가 따로 필요하다."
     },
     {
       "id": "F36",
@@ -342,23 +342,40 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O3"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
     "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F4",
+      "F34",
+      "F35"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O3",
-        "accept": true,
-        "reason": "노트 4절은 예측 불가능한 토큰을 세션 값과 대조하는 것이 방어의 본체이고 SOP는 공격자가 그 토큰을 알 수 없는 근거이므로, O3이 두 가지를 모두 포괄하도록 같은 ID로 문장을 넓힙니다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "29f67015da2155dd"
+  "note_sha": "546755220de4a106",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O3"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O3",
+          "accept": true,
+          "reason": "노트 4절은 예측 불가능한 토큰을 세션 값과 대조하는 것이 방어의 본체이고 SOP는 공격자가 그 토큰을 알 수 없는 근거이므로, O3이 두 가지를 모두 포괄하도록 같은 ID로 문장을 넓힙니다."
+        }
+      ]
+    }
+  ]
 }

@@ -383,7 +383,7 @@
     },
     {
       "id": "F58",
-      "text": "`max-age=31536000`인 해시 파일도 일반 새로고침 때는 재검증 요청이 나가며, `immutable`을 더하면 이 재검증을 생략한다."
+      "text": "`max-age=31536000`인 해시 파일도 일반 새로고침 때 재검증하는 브라우저가 있으며, `immutable`을 더하면 이 재검증을 생략한다."
     },
     {
       "id": "F59",
@@ -444,8 +444,28 @@
     {
       "id": "F73",
       "text": "실무의 대표 전략은 정적 자원(JS·CSS)은 파일명에 해시를 넣고 `max-age`를 길게, HTML은 `no-cache`로 매번 재검증하는 조합이다."
+    },
+    {
+      "id": "F74",
+      "text": "Chrome은 `immutable` 지시자와 관계없이 새로고침 때 HTML 같은 메인 자원만 재검증하고 JS·CSS 같은 하위 자원은 캐시에서 쓴다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "217ee00374abdad5"
+  "note_sha": "c890b63a61d2e220",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F58"
+    ],
+    "new_facts": [
+      "F74"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }
