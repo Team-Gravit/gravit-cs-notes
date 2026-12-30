@@ -89,7 +89,7 @@ class CounterViewModel(private val scope: CoroutineScope) {
 | **onBufferOverflow**    | `SUSPEND`  | 버퍼가 찼을 때: `SUSPEND`(emit 대기) / `DROP_OLDEST` / `DROP_LATEST`         |
 
 ```kotlin
-// 일회성 UI 이벤트(토스트, 화면 이동) 용도: 놓치지 않되 느린 수집자 때문에 emit이 막히지 않게
+// 일회성 UI 이벤트(토스트, 화면 이동) 용도: 느린 수집자 때문에 emit이 막히지 않게 (수집자가 없거나 버퍼가 넘치면 유실)
 private val _events = MutableSharedFlow<UiEvent>(
     replay = 0,
     extraBufferCapacity = 64,
@@ -120,7 +120,7 @@ fun notify(e: UiEvent) {
 ### 5. cold를 hot으로 — shareIn과 stateIn
 
 - `shareIn(scope, started, replay)` → `SharedFlow`, `stateIn(scope, started, initialValue)` → `StateFlow`
-- 업스트림 cold Flow를 **주어진 scope에서 한 번만 실행**하고 여러 수집자에게 공유함
+- 업스트림 cold Flow를 **주어진 scope에서 수집자 수와 관계없이 하나만 실행**하고 여러 수집자에게 공유함
 - `started` 파라미터가 업스트림을 **언제 시작하고 언제 멈출지** 결정함
 
 | **SharingStarted**           | **시작 → 중지**                                          | **적합한 상황**                            |

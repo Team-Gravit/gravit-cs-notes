@@ -177,7 +177,7 @@
     },
     {
       "id": "F7",
-      "text": "Kotlin에서도 !!, 플랫폼 타입, lateinit 미초기화, 자바 상호운용에서는 NPE가 여전히 발생할 수 있다."
+      "text": "Kotlin에서도 !!와 플랫폼 타입 같은 자바 상호운용에서는 NPE가 여전히 발생할 수 있으며, lateinit 미초기화 접근은 NPE가 아닌 별도 예외다."
     },
     {
       "id": "F8",
@@ -189,7 +189,7 @@
     },
     {
       "id": "F10",
-      "text": "?: throw나 ?: return으로 null을 걸러낸 뒤에는 그 변수가 널 불가 타입으로 스마트 캐스트된다."
+      "text": "?: throw나 ?: return으로 null인 경우를 걸러내면 그 결과를 받은 변수의 타입은 널 불가가 된다."
     },
     {
       "id": "F11",
@@ -437,48 +437,64 @@
     }
   ],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O4",
-      "O5"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F7",
+      "F10"
     ],
-    "added": [
-      "O9",
-      "O10",
-      "O11"
-    ],
-    "retired": [
-      "O6"
-    ],
-    "fact_updates": [],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "6장의 본론이자 9장 체크포인트인 선언 방식 선택은 이 유닛의 핵심이므로, by lazy 내부 동작(unit07)을 뺀 선택 목표를 더한다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "!!를 상황에 맞는 안전한 대안으로 바꾸는 것은 널 안전성을 실제로 적용하는 핵심 능력이므로 목표를 더한다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "물음표 위치에 따른 컬렉션 널 처리는 핵심이라 목표로 더하되, T : Any 상한은 API 설계의 심화 내용으로 보아 넣지 않는다."
-      },
-      {
-        "kind": "two_actions",
-        "objective": "O4",
-        "accept": true,
-        "reason": "두 행동이 묶인 것은 맞으며, 스마트 캐스트가 안 되는 이유는 O3의 적용 여부 판별과 함께 확인되므로 새 목표 없이 O4를 지역 val 복사로 고치는 행동 하나로 좁힌다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "0f169f42082c4e22"
+  "note_sha": "12c81c363f91e097",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O4",
+        "O5"
+      ],
+      "added": [
+        "O9",
+        "O10",
+        "O11"
+      ],
+      "retired": [
+        "O6"
+      ],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "6장의 본론이자 9장 체크포인트인 선언 방식 선택은 이 유닛의 핵심이므로, by lazy 내부 동작(unit07)을 뺀 선택 목표를 더한다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "!!를 상황에 맞는 안전한 대안으로 바꾸는 것은 널 안전성을 실제로 적용하는 핵심 능력이므로 목표를 더한다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "물음표 위치에 따른 컬렉션 널 처리는 핵심이라 목표로 더하되, T : Any 상한은 API 설계의 심화 내용으로 보아 넣지 않는다."
+        },
+        {
+          "kind": "two_actions",
+          "objective": "O4",
+          "accept": true,
+          "reason": "두 행동이 묶인 것은 맞으며, 스마트 캐스트가 안 되는 이유는 O3의 적용 여부 판별과 함께 확인되므로 새 목표 없이 O4를 지역 val 복사로 고치는 행동 하나로 좁힌다."
+        }
+      ]
+    }
+  ]
 }

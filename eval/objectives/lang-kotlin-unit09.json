@@ -217,7 +217,7 @@
     },
     {
       "id": "F13",
-      "text": "@JvmOverloads는 기본값이 있는 파라미터마다, 그 파라미터와 오른쪽 파라미터를 모두 뺀 오버로드를 만든다."
+      "text": "@JvmOverloads는 기본값이 있는 파라미터마다, 그 파라미터와 오른쪽의 기본값 있는 파라미터를 뺀 오버로드를 만든다."
     },
     {
       "id": "F14",
@@ -393,7 +393,7 @@
     },
     {
       "id": "F57",
-      "text": "Kotlin의 List<out T>는 자바에서 파라미터 위치에서 List<? extends T>로 변환되고, 반환 타입은 와일드카드 없이 내보낸다."
+      "text": "Kotlin의 List<out T>는 자바에서 파라미터 위치에서 List<? extends T>로 변환되고(T가 String처럼 final 타입이면 와일드카드 없음), 반환 타입은 와일드카드 없이 내보낸다."
     },
     {
       "id": "F58",
@@ -435,35 +435,51 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [],
-    "added": [
-      "O9"
-    ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F62",
-      "F63",
-      "F64",
-      "F65",
-      "F66"
+    "fact_updates": [
+      "F13",
+      "F57"
     ],
-    "decisions": [
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "노트 1절의 자바→Kotlin 호출 규칙은 '양방향 호출'이라는 유닛 본론의 한 축인데 Kotlin→자바 방향인 O1로는 다뤄지지 않으므로 별도 목표를 더합니다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O1",
-        "accept": false,
-        "reason": "7절의 와일드카드 변환은 유닛이 핵심으로 요약한 널 정보·호출 편의·람다 호환에 들지 않는 제네릭 세부 규칙이라 심화로 보며, O1의 선언 형태 예측 범위를 넓히지 않습니다."
-      }
-    ]
+    "new_facts": [],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "11f6ddbbb63147da"
+  "note_sha": "b3ee71ba5253b61c",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66"
+      ],
+      "decisions": [
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "노트 1절의 자바→Kotlin 호출 규칙은 '양방향 호출'이라는 유닛 본론의 한 축인데 Kotlin→자바 방향인 O1로는 다뤄지지 않으므로 별도 목표를 더합니다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O1",
+          "accept": false,
+          "reason": "7절의 와일드카드 변환은 유닛이 핵심으로 요약한 널 정보·호출 편의·람다 호환에 들지 않는 제네릭 세부 규칙이라 심화로 보며, O1의 선언 형태 예측 범위를 넓히지 않습니다."
+        }
+      ]
+    }
+  ]
 }

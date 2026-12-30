@@ -132,7 +132,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 - 컬렉션 fetch join은 1:N 조인 결과로 **부모 행이 자식 수만큼 중복**됨. Hibernate 5까지는 `select distinct o`로 중복을 제거해야 했지만, **Hibernate 6부터는 중복 엔티티를 Hibernate가 항상 걸러 주어** `distinct`가 필요 없음
 - fetch join 대상에는 별칭(alias)을 붙여 `where`에 쓰지 않는 것이 원칙 — 컬렉션 일부만 로딩된 엔티티가 영속 상태가 되어 데이터 정합성이 깨짐
 
-> ⚠️ `List` 타입(bag) 컬렉션 두 개 이상을 동시에 fetch join하면 `MultipleBagFetchException`이 발생한다. 두 컬렉션을 한 쿼리에서 조인하면 행이 곱으로 늘어나는 카테시안 곱이 생기기 때문이다. 컬렉션 fetch join은 **하나만** 하고 나머지는 별도 쿼리나 batch size로 로딩한다. 컬렉션 타입을 `Set`으로 바꾸면 예외는 사라지지만 SQL의 카테시안 곱은 그대로이므로, 컬렉션이 작을 때만 쓸 수 있는 방법이다.
+> ⚠️ `List` 타입(bag) 컬렉션 두 개 이상을 동시에 fetch join하면 `MultipleBagFetchException`이 발생한다. 두 컬렉션을 한 쿼리에서 조인하면 행이 곱으로 늘어나는데(카테시안 곱), bag은 순서도 중복 구분 정보도 없어 어느 행이 진짜 원소인지 가려낼 수 없기 때문이다. 컬렉션 fetch join은 **하나만** 하고 나머지는 별도 쿼리나 batch size로 로딩한다. 컬렉션 타입을 `Set`으로 바꾸면 예외는 사라지지만 SQL의 카테시안 곱은 그대로이므로, 컬렉션이 작을 때만 쓸 수 있는 방법이다.
 
 <br>
 
@@ -144,7 +144,7 @@ JPQL을 직접 쓰지 않고 **애노테이션으로 함께 로딩할 속성을 
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
     @EntityGraph(attributePaths = {"member", "delivery"})
-    List<Order> findByStatus(OrderStatus status);          // LEFT OUTER JOIN으로 member, delivery 함께 로딩
+    List<Order> findByStatus(OrderStatus status);          // 조인(보통 LEFT OUTER)으로 member, delivery 함께 로딩
 
     @EntityGraph(attributePaths = "member")
     @Query("select o from Order o where o.createdAt >= :since")
@@ -154,7 +154,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 | **항목**            | **fetch join (JPQL)**                 | **@EntityGraph**                              |
 | ------------------- | ------------------------------------- | --------------------------------------------- |
-| **조인 종류**       | 기본 **INNER JOIN** (`left join fetch` 가능) | **LEFT OUTER JOIN**                         |
+| **조인 종류**       | 기본 **INNER JOIN** (`left join fetch` 가능) | 보통 **LEFT OUTER JOIN** (Hibernate 6은 필수 연관이면 INNER JOIN 가능) |
 | **선언 위치**       | JPQL 문자열 안                        | 애노테이션 (메서드 이름 쿼리와 조합 가능)      |
 | **복잡한 조건**     | 자유로움                              | 단순 로딩 선언에 한정                          |
 | **컬렉션 다중 로딩**| `MultipleBagFetchException` 동일       | 동일하게 발생                                  |

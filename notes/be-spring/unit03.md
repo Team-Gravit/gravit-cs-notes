@@ -56,7 +56,7 @@ HandlerMapping은 요청(URL·HTTP 메서드·헤더 등)을 보고 **처리할 
 - `RequestMappingHandlerMapping`은 기동 시 모든 `@RequestMapping` 메서드를 스캔해 `RequestMappingInfo → HandlerMethod` 맵을 만든다. 요청마다 클래스를 훑는 대신 이 맵에서 찾기 위해서다
 - 컨트롤러와 정적 리소스는 같은 DispatcherServlet을 거치며 같은 HandlerMapping 목록에서 경쟁한다. 순서는 각 매핑의 `order`(작을수록 먼저)로 정해지고 **앞선 쪽이 이긴다.** 기본값은 `RequestMappingHandlerMapping`이 0, 정적 리소스 매핑이 `Integer.MAX_VALUE-1`이라 컨트롤러가 먼저 매칭되고 정적 리소스는 마지막 후보다. 그래서 `/**` 같은 넓은 컨트롤러 매핑을 두면 정적 파일 요청이 컨트롤러로 가 버린다
 - 같은 요청 조건(경로 + HTTP 메서드 + 조건)이 두 메서드에 중복 선언되면 **애플리케이션 시작 시점**에 `IllegalStateException: Ambiguous mapping`으로 실패한다. 기동 때 `RequestMappingInfo` 맵에 등록하면서 이미 다른 메서드가 등록돼 있는지 검사하기 때문이다. 컴파일러는 애노테이션 값의 의미를 모르므로 컴파일 시점에는 드러나지 않는다. 등록 시점에 같지는 않지만 한 요청에 두 패턴이 똑같이 잘 맞는 경우는 요청 시점에 `Ambiguous handler methods mapped for`로 실패할 수 있다
-- 경로 매칭은 Spring 5.3에서 도입된 `PathPatternParser`가 Boot 2.6부터 기본값이다. 이전의 `AntPathMatcher`와 달리 `**`는 패턴 **끝에만** 허용된다. 패턴끼리 구체성을 비교할 때 생기는 모호함을 없애기 위해서다. 예전 방식은 `spring.mvc.pathmatch.matching-strategy=ant-path-matcher`로 되돌린다
+- 경로 매칭은 Spring 5.3에서 도입된 `PathPatternParser`가 Boot 2.6부터 기본값이다. 이전의 `AntPathMatcher`와 달리 `**`를 패턴 **중간에 쓸 수 없다**(Spring 6까지는 끝에만, 7부터는 맨 앞에도 허용). 패턴끼리 구체성을 비교할 때 생기는 모호함을 없애기 위해서다. 예전 방식은 `spring.mvc.pathmatch.matching-strategy=ant-path-matcher`로 되돌린다
 
 ```java
 @RestController
@@ -73,7 +73,7 @@ public class OrderController {
 
 URL은 있는데 HTTP 메서드가 맞지 않으면 `HttpRequestMethodNotSupportedException`이 던져지고 `DefaultHandlerExceptionResolver`가 **405**로 바꾼다. 본문 `Content-Type`을 처리할 컨버터가 없으면 `HttpMediaTypeNotSupportedException`이 **415**가 된다.
 
-> ⚠️ 매칭되는 핸들러가 없으면 기본적으로 404 응답이 나간다. Spring 6.1부터는 `throwExceptionIfNoHandlerFound`가 기본 `true`(deprecated)라서 핸들러가 없으면 `NoHandlerFoundException`이, 정적 리소스가 없으면 `NoResourceFoundException`이 던져지고 둘 다 기본 404로 처리된다. 따라서 `@ExceptionHandler`로 직접 잡을 수 있다(6.1에서 `ResourceHttpRequestHandler`가 `sendError(404)` 대신 `NoResourceFoundException`을 던지도록 바뀌었다). 6.1 이전에는 `spring.mvc.throw-exception-if-no-handler-found=true`를 설정해야 `NoHandlerFoundException`을 받을 수 있었다.
+> ⚠️ 매칭되는 핸들러가 없으면 기본적으로 404 응답이 나간다. Spring 6.1부터는 `throwExceptionIfNoHandlerFound`가 기본 `true`(deprecated)라서 핸들러가 없으면 `NoHandlerFoundException`이, 정적 리소스가 없으면 `NoResourceFoundException`이 던져지고 둘 다 기본 404로 처리된다. 따라서 `@ExceptionHandler`로 직접 잡을 수 있다(6.1에서 `ResourceHttpRequestHandler`가 `sendError(404)` 대신 `NoResourceFoundException`을 던지도록 바뀌었다). 6.1 이전의 스프링 부트에서는 `spring.mvc.throw-exception-if-no-handler-found=true`를 설정하고, 모든 경로를 받는 정적 리소스 매핑(`/**`)도 꺼야(`spring.web.resources.add-mappings=false`) `NoHandlerFoundException`을 받을 수 있었다.
 
 <br>
 

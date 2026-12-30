@@ -54,7 +54,7 @@ public class FilterConfig {
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-spring/unit04/body-cache-timeline.png" width="100%">
 
-그림처럼 로그는 `chain.doFilter()`가 **반환된 뒤**(`finally`)에 남긴다. 필터가 감싼 요청이 인터셉터에도 그대로 전달되므로, 인터셉터의 `afterCompletion`에서 `ContentCachingRequestWrapper`로 캐스팅해 읽는 것도 가능하다.
+그림처럼 로그는 `chain.doFilter()`가 **반환된 뒤**(`finally`)에 남긴다. 필터가 감싼 요청이 인터셉터에도 그대로 전달되므로, 인터셉터의 `afterCompletion`에서 `WebUtils.getNativeRequest(request, ContentCachingRequestWrapper.class)`로 래퍼를 꺼내 읽는 것도 가능하다. 시큐리티처럼 뒤쪽 필터가 요청을 다시 감싸면 직접 캐스팅은 실패한다.
 
 ```java
 public class BodyLoggingFilter extends OncePerRequestFilter {
@@ -141,7 +141,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 - `afterCompletion`의 `ex`는 핸들러에서 던져진 예외인데, `@ControllerAdvice`처럼 예외 리졸버가 이미 처리한 예외는 담기지 않는다
 - 핸들러 객체를 받으므로 **"어느 컨트롤러 메서드인가"에 따라 분기**하는 처리에 적합하다
-- 인터셉터는 스프링 빈이므로 서비스·리포지토리 등 다른 빈을 주입받아 쓰기 쉽다. 필터는 서블릿 컨테이너가 호출하는 객체라, 빈으로 등록해야 주입을 받을 수 있다
+- 인터셉터도 필터도 **빈으로 등록해야** 서비스·리포지토리 등 다른 빈을 주입받을 수 있다. 위 예시처럼 `new`로 만들면 필요한 빈을 생성자로 직접 넘겨야 한다
 - 한 요청에서 호출 순서는 `preHandle` → 컨트롤러 → `postHandle` → 뷰 렌더링(뷰 기반일 때) → `afterCompletion`이다
 - `postHandle`은 핸들러 실행 뒤·뷰 렌더링 전에 호출되어 `ModelAndView`에 모델을 더하는 용도다. 뷰를 쓰지 않는 `@RestController` 응답의 본문을 바꾸는 데에는 맞지 않는다 (unit03 참고)
 

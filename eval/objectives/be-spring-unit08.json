@@ -79,6 +79,8 @@
         "F20",
         "F21",
         "F23",
+        "F69",
+        "F70",
         "F29",
         "F32",
         "F30",
@@ -233,7 +235,7 @@
     },
     {
       "id": "F23",
-      "text": "UUID 전략은 애플리케이션이 객체 생성 시점에 ID를 만들고, INSERT는 flush 시 나가며 배치가 가능하다."
+      "text": "UUID 전략은 애플리케이션이 UUID를 생성하고, INSERT는 flush 시 나가며 배치가 가능하다."
     },
     {
       "id": "F24",
@@ -289,11 +291,11 @@
     },
     {
       "id": "F37",
-      "text": "DB가 ID를 부여하는 전략(IDENTITY·SEQUENCE·TABLE)에서는 persist() 전까지 ID가 null이라, ID 기반 hashCode가 저장 전후로 바뀌고 null ID끼리 equals가 true가 된다."
+      "text": "@GeneratedValue로 ID를 받는 전략(IDENTITY·SEQUENCE·TABLE·UUID)에서는 persist() 전까지 ID가 null이라, ID 기반 hashCode가 저장 전후로 바뀌고 null ID끼리 equals가 true가 되는 문제가 생긴다."
     },
     {
       "id": "F38",
-      "text": "UUID처럼 생성 시점에 ID가 정해지면 ID 기반 equals/hashCode의 null ID 문제가 없다."
+      "text": "생성자에서 UUID를 직접 할당해 생성 시점에 ID가 정해지면 ID 기반 equals/hashCode의 null ID 문제가 없다."
     },
     {
       "id": "F39",
@@ -329,7 +331,7 @@
     },
     {
       "id": "F47",
-      "text": "CascadeType.REMOVE는 부모 삭제 시 전파되고, orphanRemoval은 참조가 끊길 때 동작한다."
+      "text": "CascadeType.REMOVE는 부모 삭제 시에만 자식을 삭제하고, orphanRemoval은 부모 삭제 시와 참조가 끊길 때 모두 자식을 삭제한다."
     },
     {
       "id": "F48",
@@ -385,7 +387,7 @@
     },
     {
       "id": "F61",
-      "text": "CascadeType.REMOVE·orphanRemoval은 자식을 하나씩 조회해 DELETE하므로 대량 삭제 시 성능에 주의해야 한다."
+      "text": "CascadeType.REMOVE·orphanRemoval은 자식을 조회한 뒤 한 건씩 DELETE하므로 대량 삭제 시 성능에 주의해야 한다."
     },
     {
       "id": "F62",
@@ -414,23 +416,55 @@
     {
       "id": "F68",
       "text": "merge()는 null 필드까지 덮어쓴다."
+    },
+    {
+      "id": "F69",
+      "text": "GenerationType.UUID를 쓰면 persist() 때 ID가 정해진다."
+    },
+    {
+      "id": "F70",
+      "text": "생성자에서 UUID를 직접 할당하면 객체 생성 시점에 ID가 정해진다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O5"
+    ],
     "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F66",
-      "F67",
-      "F68"
+    "fact_updates": [
+      "F23",
+      "F37",
+      "F38",
+      "F47",
+      "F61"
     ],
+    "new_facts": [
+      "F69",
+      "F70"
+    ],
+    "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "f8dbcb48dcf12672"
+  "note_sha": "b693a524edb9128e",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F66",
+        "F67",
+        "F68"
+      ],
+      "decisions": []
+    }
+  ]
 }

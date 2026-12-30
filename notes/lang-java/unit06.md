@@ -12,7 +12,7 @@ Java 5 이전에는 컬렉션이 `Object`를 담았기 때문에 꺼낼 때마�
 // 제네릭 이전 (raw type): 컴파일은 통과, 실행 중 실패
 List names = new ArrayList();
 names.add("kim");
-names.add(42);                              // 아무 경고 없이 들어감
+names.add(42);                              // 컴파일됨 (지금은 unchecked 경고만)
 String first = (String) names.get(1);       // ClassCastException — 런타임에 발견
 
 // 제네릭: 잘못된 타입은 컴파일 오류
@@ -118,7 +118,7 @@ class StringBox extends Box<String> {
 | ------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
 | **타입 매개변수로 인스턴스 생성 불가**         | `new T()`, `new T[10]`                       | 런타임에 `T`가 뭔지 모름 → `Class<T>` 또는 `Supplier<T>`를 받아 생성     |
 | **기본 타입을 타입 인자로 사용 불가**          | `List<int>`                                  | 소거 후 `Object`여야 하므로 → `List<Integer>` (박싱 비용 발생)          |
-| **매개변수화 타입에 `instanceof` 불가**        | `obj instanceof List<String>`                | 런타임에 구분 불가 → `obj instanceof List<?>`만 가능                    |
+| **매개변수화 타입에 `instanceof` 불가**        | `obj instanceof List<String>`                | 런타임에 구분 불가 → `obj instanceof List<?>`로 검사. Java 16부터는 `Collection<String>` 변수처럼 컴파일러가 타입 인자를 보장할 수 있으면 허용 |
 | **제네릭 배열 생성 불가**                      | `new List<String>[3]`                        | 배열은 원소 타입을 런타임에 검사하는 *reifiable* 타입만 가능 → 아래 설명 |
 | **static 문맥에서 타입 매개변수 사용 불가**     | `static T value;`                            | `T`는 인스턴스마다 다르지만 static은 클래스당 하나                       |
 | **소거 후 같은 시그니처로 오버로딩 불가**       | `void f(List<String>)`와 `void f(List<Integer>)` | 둘 다 `f(List)`로 소거되어 충돌 → 아래 설명                         |
@@ -170,7 +170,7 @@ List<Number> list = new ArrayList<Integer>();   // 컴파일 오류 — 제네�
 | **형태**                | **읽기(get)**           | **쓰기(add)**                  |
 | ----------------------- | ----------------------- | ------------------------------ |
 | **`List<?>`** — 타입 미상 | `Object`로만 받음        | `null` 외 불가                  |
-| **`List<? extends T>`** — T 또는 하위 | **`T`로 안전하게 읽음** | 불가 (실제 타입을 모르므로)       |
+| **`List<? extends T>`** — T 또는 하위 | **`T`로 안전하게 읽음** | `null` 외 불가 (실제 타입을 모르므로) |
 | **`List<? super T>`** — T 또는 상위   | `Object`로만 받음        | **`T`(및 하위)를 안전하게 넣음** |
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-java/unit06/wildcard-bounds.png" width="100%">
@@ -180,7 +180,8 @@ List<Number> list = new ArrayList<Integer>();   // 컴파일 오류 — 제네�
 ```java
 // 안티패턴: 불공변 때문에 List<Integer>를 넘길 수 없음
 static double sum(List<Number> nums) { ... }
-sum(List.of(1, 2, 3));                       // 컴파일 오류
+List<Integer> ints = List.of(1, 2, 3);
+sum(ints);                                   // 컴파일 오류
 
 // 개선: 생산자 → extends
 static double sum(List<? extends Number> nums) {
@@ -188,7 +189,7 @@ static double sum(List<? extends Number> nums) {
     for (Number n : nums) total += n.doubleValue();   // 읽기는 Number로 안전
     return total;
 }
-sum(List.of(1, 2, 3));                       // List<Integer> 가능
+sum(ints);                                   // List<Integer> 가능
 
 // 소비자 → super : Integer를 넣을 수 있는 어떤 리스트든 받음
 static void fill(List<? super Integer> dst) {

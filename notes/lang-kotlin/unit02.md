@@ -170,7 +170,7 @@ isActive / isCancelled   A     B     C     D
 
 ### 5-3. 정리 작업과 타임아웃
 
-취소는 예외로 구현되므로 `try/finally`와 `use { }`가 그대로 실행된다. **자원 정리는 이 둘로 쓰는 것이 원칙**이다. 단 취소된 코루틴에서 다시 suspend 함수를 부르면 즉시 `CancellationException`이 나므로, 정리에 suspend가 필요할 때만 `withContext(NonCancellable)`로 감싼다.
+취소는 예외로 구현되므로 `try/finally`와 `use { }`가 그대로 실행된다. **자원 정리는 이 둘로 쓰는 것이 원칙**이다. 단 취소된 코루틴에서 `delay`처럼 취소를 확인하는 suspend 함수를 부르면 즉시 `CancellationException`이 나므로, 정리에 suspend가 필요할 때만 `withContext(NonCancellable)`로 감싼다.
 
 ```kotlin
 scope.launch {
@@ -189,7 +189,7 @@ scope.launch {
 
 네트워크 호출에 시간 제한을 걸 때는 `Thread.sleep` 기반 타이머 대신 `withTimeout`을 쓰는 것이 구조화된 동시성에 맞다. 타임아웃이 코루틴 취소로 구현되어 자식 정리와 `finally`가 그대로 동작하기 때문이다. `withTimeout(ms) { }`가 던지는 `TimeoutCancellationException`은 `CancellationException`의 하위 타입이라 **실패가 아닌 취소로 취급**된다. 그래서 `launch`(자식) 안에서 만료되면 그 자식만 취소로 끝나고 부모는 실패하지 않는다. 타임아웃을 부모까지 실패시키는 방법은 unit03 참고.
 
-> 💡 취소 예외를 `catch (e: Exception)`으로 삼키면 취소가 멈춘다(unit03 참고).
+> 💡 취소 예외를 `catch (e: Exception)`으로 삼키면 코루틴이 바로 끝나지 않고 계속 실행된다(unit03 참고).
 
 <br>
 

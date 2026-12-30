@@ -12,7 +12,7 @@
 
 | **자원**             | **스프링 부트 기본값**                                 | **초과 시 동작**                                              |
 | -------------------- | ------------------------------------------------------ | ------------------------------------------------------------- |
-| **톰캣 워커 스레드** | `server.tomcat.threads.max=200`, `min-spare=10`        | `accept-count`(기본 100) 큐에서 대기 → 가득 차면 연결 거부    |
+| **톰캣 워커 스레드** | `server.tomcat.threads.max=200`, `min-spare=10`        | 연결은 `max-connections`(기본 8192)까지 받아 스레드를 기다림 → 그 뒤 `accept-count`(기본 100) 큐 → 가득 차면 연결 거부 |
 | **HikariCP 커넥션**  | `maximum-pool-size=10`, `connection-timeout=30000`(ms) | 30초 대기 후 `SQLTransientConnectionException`                |
 | **@Async 실행기**    | `applicationTaskExecutor`: core 8, 큐 무제한           | 8개가 차면 큐에 쌓임 → `max-size`로 늘지 않고 지연·메모리만 증가 |
 
@@ -55,18 +55,18 @@ public void order(OrderRequest req) {
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-spring/unit11/pool-deadlock.png" width="100%">
 
-풀 크기가 10이고 동시 요청이 10개면, 모두 바깥 트랜잭션으로 커넥션을 하나씩 쥔 채 안쪽 `REQUIRES_NEW`의 커넥션을 기다린다. 반납해 줄 쪽이 없으므로 `connection-timeout`(30초)이 지나서야 전부 실패한다.
+풀 크기가 10이고 동시 요청이 10개면, 모두 바깥 트랜잭션으로 커넥션을 하나씩 쥔 채 안쪽 `REQUIRES_NEW`의 커넥션을 기다린다. 반납해 줄 쪽이 없으므로 `connection-timeout`(30초)이 지나 누군가 실패하고 커넥션을 내놓을 때까지 모두 멈춘다.
 
 HikariCP 위키의 데드락 회피 기준은 **풀 크기 ≥ Tn × (Cm − 1) + 1**이다. Tn은 동시에 활성인 최대 스레드 수, Cm은 스레드 하나가 동시에 잡는 최대 커넥션 수다. 이는 데드락을 피하는 **최소** 크기일 뿐 최적값은 아니다. 근본 해결은 `REQUIRES_NEW`를 줄이거나 이벤트로 분리하는 것이다.
 
 **시나리오 ③ OSIV와 트래픽 폭주**
 
-`spring.jpa.open-in-view=true`(기본)에서는 트랜잭션이 끝난 뒤 컨트롤러·직렬화 단계에서 **지연 로딩이 발생하면 커넥션을 다시 획득**하고, 요청이 끝날 때까지 유지될 수 있다 (unit06 참고). 평소엔 티가 나지 않다가 트래픽이 몰리면 다음 순서로 번진다.
+`spring.jpa.open-in-view=true`(기본)에서는 트랜잭션이 끝나도 세션이 열려 있어, 한 번 얻은 커넥션을 **지연 로딩이 없어도 요청이 끝날 때까지 반환하지 않는다** (unit06 참고). 평소엔 티가 나지 않다가 트래픽이 몰리면 다음 순서로 번진다.
 
 1. 요청마다 커넥션 점유 시간이 "트랜잭션"에서 "응답 직렬화까지"로 늘어 풀 10개가 빨리 찬다
 2. 새 요청은 `connection-timeout`(30초) 동안 커넥션을 기다린다
 3. 기다리는 동안 톰캣 스레드도 묶이므로 200개가 소진된다
-4. `accept-count`(100) 큐까지 차면 연결 거부 — 조회와 무관한 API까지 전부 멈춘다
+4. 새 요청은 스레드를 얻지 못해 조회와 무관한 API까지 전부 멈추고, 연결이 `max-connections`(8192)와 `accept-count`(100)까지 차면 거부된다
 
 OSIV를 끄면 트랜잭션 밖의 지연 로딩이 `LazyInitializationException`이 되므로, 서비스 계층에서 fetch join(unit07)이나 DTO 변환으로 필요한 데이터를 트랜잭션 안에서 다 꺼내야 한다. 그만큼 쿼리 설계 부담이 늘어나는 것이 대가다.
 
@@ -80,7 +80,7 @@ OSIV를 끄면 트랜잭션 밖의 지연 로딩이 `LazyInitializationException
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-spring/unit11/threadlocal-boundary.png" width="100%">
 
-③의 스레드 B는 A의 ThreadLocal을 볼 수 없어 트랜잭션 없이 실행되고(자동 커밋 또는 예외), 그래서 ④에서 A가 롤백해도 B의 저장은 되돌려지지 않는다. 원자성이 깨지는 지점이다. 자식 스레드에서 지연 로딩을 하면 `EntityManager`가 없어 `LazyInitializationException`이 난다. `SecurityContextHolder`(unit10), MDC 로그 컨텍스트, `RequestContextHolder`도 새 스레드에서는 비어 있다.
+③의 스레드 B는 A의 ThreadLocal을 볼 수 없어 트랜잭션 없이 실행되고(자동 커밋 또는 예외), 그래서 ④에서 A가 롤백해도 B의 저장은 되돌려지지 않는다. 원자성이 깨지는 지점이다. 자식 스레드로 엔티티를 넘겨 지연 로딩하면, 부모의 세션이 이미 닫혔을 때는 `LazyInitializationException`이 나고 아직 열려 있으면 스레드 안전하지 않은 세션을 두 스레드가 함께 쓰게 된다. `SecurityContextHolder`(unit10), MDC 로그 컨텍스트, `RequestContextHolder`도 새 스레드에서는 비어 있다.
 
 ```java
 // 안티패턴: 트랜잭션 안에서 병렬 저장 → 자식 스레드는 트랜잭션 밖
@@ -149,7 +149,7 @@ public class MailService {
 | **큐가 무한히 쌓임**                    | 기본 실행기의 큐 용량이 무제한                      | 큐 상한 + 거부 정책, 전용 실행기 분리                           |
 | **커밋 전에 비동기 작업이 먼저 실행됨** | `@Async` 호출이 커밋보다 먼저 시작                  | `@TransactionalEventListener(AFTER_COMMIT)` + `@Async`          |
 
-`ThreadPoolTaskExecutor`는 **core → 큐 → max** 순서로 확장한다. 스프링 부트 문서도 "무제한 큐는 풀을 늘리지 않으므로 `max-size`를 무시한다"고 설명한다. 큐가 무제한이면 max 설정은 의미가 없다. 이름 없는 `@Async`는 기본 `applicationTaskExecutor`로 가므로, 용도별 실행기를 분리해야 한 작업의 지연이 다른 작업을 막지 않는다.
+`ThreadPoolTaskExecutor`는 **core → 큐 → max** 순서로 확장한다. 스프링 부트 문서도 "무제한 큐는 풀을 늘리지 않으므로 `max-size`를 무시한다"고 설명한다. 큐가 무제한이면 max 설정은 의미가 없다. 이름 없는 `@Async`는 직접 등록한 `Executor` 빈이 없으면 자동 구성된 `applicationTaskExecutor`로, 위처럼 `mailExecutor` 하나만 등록했으면 그 실행기로 간다. 용도별 실행기를 분리하고 이름을 지정해야 한 작업의 지연이 다른 작업을 막지 않는다.
 
 > 💡 "@Async와 @Transactional을 같이 쓰면?"의 답은 **"다른 스레드이므로 호출자 트랜잭션에 참여하지 않는다. 비동기 메서드 안에서 새 트랜잭션이 시작되며, 커밋 이후에 실행되게 하려면 `@TransactionalEventListener(AFTER_COMMIT)`를 조합한다"**이다.
 

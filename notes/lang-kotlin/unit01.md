@@ -29,7 +29,7 @@ b.length        // 컴파일 에러: Only safe (?.) or non-null asserted (!!.) c
 
 그림에서 볼 것: `String`은 `String?`이 담을 수 있는 값의 일부다. 그래서 `String`을 `String?`에 넣는 것은 항상 되고, 반대는 null이 아님을 확인해야 한다. `String`과 `String?`은 서로 다른 타입이다.
 
-> 💡 "Kotlin은 NPE가 없나요?"라는 질문에는 "타입 시스템이 대부분을 막지만 `!!`, 플랫폼 타입, `lateinit` 미초기화, 자바 상호운용에서는 여전히 발생할 수 있다"고 답해야 정확하다.
+> 💡 "Kotlin은 NPE가 없나요?"라는 질문에는 "타입 시스템이 대부분을 막지만 `!!`와 플랫폼 타입 같은 자바 상호운용에서는 여전히 발생할 수 있다"고 답해야 정확하다. `lateinit` 미초기화 접근은 NPE가 아닌 별도 예외다(6장).
 
 <br>
 
@@ -52,7 +52,7 @@ fun cityOf(user: User?): String =
 fun requireCity(user: User?): String {
     val city = user?.address?.city
         ?: throw IllegalArgumentException("도시 정보 없음")
-    return city.uppercase()   // 이 지점에서 city는 String으로 스마트 캐스트됨
+    return city.uppercase()   // null이면 위에서 throw되므로 city의 타입은 String
 }
 ```
 
@@ -183,7 +183,7 @@ fun sendMail(user: User?) {
 | **상황**                              | **대안**                              |
 | ------------------------------------- | ------------------------------------- |
 | null이면 기본값                       | `?:`                                  |
-| null이면 즉시 종료·예외               | `?: return` / `?: throw` (이후 스마트 캐스트) |
+| null이면 즉시 종료·예외               | `?: return` / `?: throw` (결과는 널 불가 타입) |
 | null이 아닐 때만 블록 실행            | `?.let { }`                           |
 | 계약상 null일 수 없음을 명시          | `requireNotNull()` / `checkNotNull()` (메시지를 붙일 수 있음) |
 | 나중에 초기화되는 프로퍼티            | `lateinit`, `by lazy` (6장)           |

@@ -166,7 +166,7 @@ public ProblemDetail handleBusiness(BusinessException e) {
 }
 ```
 
-- **HTTP 상태 코드는 의미대로**: 성공을 200으로 보내면서 본문에 `"success": false`를 담으면 캐시·모니터링·클라이언트 처리가 모두 어려워짐
+- **HTTP 상태 코드는 의미대로**: 실패를 200으로 보내면서 본문에 `"success": false`를 담으면 캐시·모니터링·클라이언트 처리가 모두 어려워짐
 - 성공·실패 응답의 **최상위 구조를 일관되게** 유지하고, 에러 코드 목록을 문서화해 클라이언트와 공유함
 
 <br>
@@ -255,7 +255,7 @@ public ResponseEntity<?> find(@PathVariable Long id) {
     try {
         return ResponseEntity.ok(orderService.find(id));
     } catch (Exception e) {
-        return ResponseEntity.status(500).body(e.toString());      // 스택 정보 노출
+        return ResponseEntity.status(500).body(e.toString());      // 내부 예외 정보 노출
     }
 }
 

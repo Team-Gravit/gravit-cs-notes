@@ -14,7 +14,7 @@
 
 | **비교 방식** | **연산** | **기준** |
 | --- | --- | --- |
-| **동일성** | `==` | **같은 객체(같은 참조)**인가 |
+| **동일성** | `==` | **같은 객체(같은 참조)**인가 (기본형은 값 비교) |
 | **동치성** | `equals()` | **논리적으로 같은 값**인가 |
 
 `Object`의 기본 `equals()`는 같은 참조일 때만 `true`이고(Javadoc: "가장 구별적인 동치 관계"), 기본 `hashCode()`는 **객체마다 따로 정해지는 값**이라 내용과 무관하다. 그래서 필드가 같은 두 객체도 재정의하지 않으면 `equals`가 `false`이고 해시도 다르다. 값 클래스는 둘 다 **내용 기준으로 재정의**한다.
@@ -33,7 +33,7 @@ System.out.println(a == b);        // false — 서로 다른 객체
 System.out.println(a.equals(b));   // true  — 내용이 같음
 ```
 
-> 💡 `Integer` 비교에서 `==`가 -128~127 범위에서는 `true`, 그 밖에서는 `false`가 나오는 현상은 **`Integer` 캐시** 때문이다. 래퍼 타입은 항상 `equals()`로 비교한다.
+> 💡 오토박싱한 같은 값의 `Integer`를 `==`로 비교하면 기본 설정에서 -128~127은 `true`, 그 밖은 `false`가 나오는 현상은 **`Integer` 캐시** 때문이다. 래퍼 타입은 항상 `equals()`로 비교한다.
 
 <br>
 
@@ -43,7 +43,7 @@ System.out.println(a.equals(b));   // true  — 내용이 같음
 
 | **규약** | **조건** | **위반 시 문제** |
 | --- | --- | --- |
-| **반사성** | `x.equals(x)`는 `true` | 컬렉션에 넣은 객체를 `contains`로 못 찾음 |
+| **반사성** | `x.equals(x)`는 `true` | `ArrayList`처럼 `equals`로만 비교하는 컬렉션에서 넣은 객체를 `contains`로 못 찾음 |
 | **대칭성** | `x.equals(y)`면 `y.equals(x)` | 비교 순서에 따라 결과가 달라짐 |
 | **추이성** | `x~y`, `y~z`면 `x~z` | 상속 계층에서 필드를 추가하면 깨짐 |
 | **일관성** | 비교 정보가 안 바뀌면 결과가 항상 같음 | 네트워크·시간 등 외부 상태에 의존하면 위반 |
@@ -67,7 +67,7 @@ public final class CaseInsensitiveString {
 // cis.equals("java") → true 이지만 "java".equals(cis) → false : 대칭성 위반
 ```
 
-❗️**추이성과 상속**: `Point`를 상속한 `ColorPoint`가 색 필드를 추가하고 `equals`를 재정의하면, 둘을 섞어 비교할 때 추이성이 깨진다. 구체 클래스를 상속해 값 필드를 추가하면서 규약을 완벽히 지킬 방법은 없으므로 **상속 대신 컴포지션**을 쓰거나 값 클래스를 `final`로 만든다.
+❗️**추이성과 상속**: `Point`를 상속한 `ColorPoint`가 색 필드를 추가하고 `equals`를 재정의하면, 둘을 섞어 비교할 때 추이성이 깨진다. 구체 클래스를 상속해 값 필드를 추가하면 규약과 대체 가능성을 함께 지킬 수 없으므로(`getClass()`로 비교하면 규약은 지키지만 `Point` 자리에 `ColorPoint`를 넣었을 때 같다고 보지 않는다) **상속 대신 컴포지션**을 쓰거나 값 클래스를 `final`로 만든다.
 
 <br>
 
@@ -79,13 +79,13 @@ public final class CaseInsensitiveString {
 | **equals가 같으면 hashCode도 같아야 함** | `x.equals(y)`가 `true`면 반드시 `x.hashCode() == y.hashCode()` |
 | **hashCode가 같아도 equals는 false일 수 있음** | 해시 충돌은 허용됨. 다른 객체가 다른 해시를 낼수록 해시 테이블 성능이 좋아짐 |
 
-핵심은 두 번째 조건이다. 논리적으로 같은 객체가 서로 다른 해시 코드를 내면, 해시 컬렉션은 이들을 **다른 버킷**에 넣어 버려 같은 객체로 인식할 수 없다.
+핵심은 두 번째 조건이다. 논리적으로 같은 객체가 서로 다른 해시 코드를 내면, 해시 컬렉션은 이들을 대개 **다른 버킷**에 넣고, 같은 버킷이어도 해시 값 비교에서 걸러 같은 객체로 인식할 수 없다.
 
 <br>
 
 ### 4. 해시 기반 컬렉션에서의 동작 원리
 
-`HashMap.get(key)`는 두 단계로 키를 찾는다. 그림에서 **①이 어긋나면 ③은 실행조차 되지 않는다**는 점을 보면 "왜 둘 다 재정의해야 하는가"가 자명해진다. (JDK 21 `HashMap.getNode` 기준으로 ③은 해시 값 비교, 그다음 `==`, 마지막에 `equals`다.)
+`HashMap.get(key)`는 두 단계로 키를 찾는다. 그림에서 **해시가 어긋나면 `equals`는 실행조차 되지 않는다**는 점을 보면 "왜 둘 다 재정의해야 하는가"가 자명해진다. (JDK 21 `HashMap.getNode` 기준으로 ③은 해시 값 비교, 그다음 `==`, 마지막에 `equals`다.)
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-java/unit03/hashmap-lookup.png" width="100%">
 
@@ -178,7 +178,7 @@ System.out.println(set.size());   // 1 — 자동 생성된 equals/hashCode가 �
 
 ### 6. 가변 객체와 해시 컬렉션의 함정
 
-`hashCode`에 쓰이는 필드가 **컬렉션에 넣은 뒤 변경**되면, 엔트리는 예전 해시의 버킷에 남아 있고 조회는 새 해시의 버킷으로 가서 영영 못 찾는다.
+`hashCode`에 쓰이는 필드가 **컬렉션에 넣은 뒤 변경**되면, 엔트리는 예전 해시로 저장돼 있고 조회는 새 해시로 하므로(대개 버킷부터 다르다) 못 찾는다.
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-java/unit03/mutable-key.png" width="100%">
 
@@ -194,7 +194,7 @@ set.remove(key);                         // 제거도 안 됨 → 엔트리가 �
 
 | **대응** | **내용** |
 | --- | --- |
-| **키를 불변으로** | `String`, 래퍼 타입, record가 안전한 이유 |
+| **키를 불변으로** | `String`, 래퍼 타입, 모든 컴포넌트가 불변인 record가 안전한 이유 |
 | **변하지 않는 필드만** | 가변 객체를 써야 하면 `hashCode`에 식별자 필드만 사용 |
 | **JPA 엔티티** | DB 식별자가 영속화 전에 `null`이므로 비즈니스 키를 쓰거나 `id`가 있을 때만 비교 |
 

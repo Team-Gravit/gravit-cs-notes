@@ -23,7 +23,7 @@
     },
     {
       "id": "O2",
-      "text": "self-invocation, private·final 메서드, new로 만든 객체, 새 스레드 같은 상황에서 @Transactional이 적용되지 않는 이유를 판단할 수 있다.",
+      "text": "self-invocation, 프록시가 가로챌 수 없는 private·final 메서드, new로 만든 객체, 새 스레드 같은 상황에서 @Transactional이 적용되는지 판단할 수 있다.",
       "concepts": [
         "프록시 기반 트랜잭션 한계",
         "self-invocation"
@@ -33,6 +33,7 @@
         "F13",
         "F14",
         "F64",
+        "F80",
         "F65",
         "F66",
         "F3",
@@ -425,7 +426,7 @@
     },
     {
       "id": "F64",
-      "text": "private·final 메서드에는 프록시가 오버라이드·위임할 수 없어 @Transactional이 적용되지 않는다."
+      "text": "CGLIB 프록시는 서브클래스라 private·final 메서드를 오버라이드할 수 없어 @Transactional이 적용되지 않는다."
     },
     {
       "id": "F65",
@@ -473,7 +474,7 @@
     },
     {
       "id": "F76",
-      "text": "@TransactionalEventListener 리스너 안의 DB 변경은 커밋되지 않는다."
+      "text": "@TransactionalEventListener 리스너 안의 DB 변경은 REQUIRES_NEW로 새 트랜잭션을 열지 않으면 커밋되지 않는다."
     },
     {
       "id": "F77",
@@ -486,30 +487,54 @@
     {
       "id": "F79",
       "text": "TransactionTemplate 예시의 placeOrder는 주문 생성을 트랜잭션 1, 주문 확정(confirm)을 트랜잭션 2로 나누고, 그 사이의 결제 외부 호출은 트랜잭션 밖에서 실행한다."
+    },
+    {
+      "id": "F80",
+      "text": "JDK 프록시는 인터페이스 메서드에만 @Transactional이 적용되며, 구현 메서드가 final이어도 적용된다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [],
-    "added": [
-      "O9"
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O2"
     ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [
-      "F79"
+    "fact_updates": [
+      "F64",
+      "F76"
     ],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O8",
-        "accept": true,
-        "reason": "트랜잭션을 나눴을 때 무엇이 커밋으로 남는지 예측하는 것은 경계 방식을 고르는 것과 문제 유형이 다른 핵심 적용이고 노트의 TransactionTemplate 예시에 근거가 있으므로, O8을 두 행동으로 넓히지 않고 O8은 유지한 채 새 목표를 더합니다."
-      }
-    ]
+    "new_facts": [
+      "F80"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "f3f06d0e90bb8cd9"
+  "note_sha": "77742cf139c63634",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [],
+      "added": [
+        "O9"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [
+        "F79"
+      ],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O8",
+          "accept": true,
+          "reason": "트랜잭션을 나눴을 때 무엇이 커밋으로 남는지 예측하는 것은 경계 방식을 고르는 것과 문제 유형이 다른 핵심 적용이고 노트의 TransactionTemplate 예시에 근거가 있으므로, O8을 두 행동으로 넓히지 않고 O8은 유지한 채 새 목표를 더합니다."
+        }
+      ]
+    }
+  ]
 }

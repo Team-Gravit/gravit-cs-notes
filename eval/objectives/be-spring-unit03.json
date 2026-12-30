@@ -126,7 +126,8 @@
         "F21",
         "F25",
         "F26",
-        "F27"
+        "F27",
+        "F63"
       ]
     },
     {
@@ -256,7 +257,7 @@
     },
     {
       "id": "F28",
-      "text": "경로 매칭은 Spring 5.3에서 도입된 `PathPatternParser`가 Boot 2.6부터 기본값이며, 이전의 `AntPathMatcher`와 달리 `**`는 패턴 끝에만 허용된다."
+      "text": "경로 매칭은 Spring 5.3에서 도입된 `PathPatternParser`가 Boot 2.6부터 기본값이며, 이전의 `AntPathMatcher`와 달리 `**`를 패턴 중간에 쓸 수 없다(Spring 6까지는 끝에만, 7부터는 맨 앞에도 허용)."
     },
     {
       "id": "F29",
@@ -280,7 +281,7 @@
     },
     {
       "id": "F34",
-      "text": "Spring 6.1 이전에는 `spring.mvc.throw-exception-if-no-handler-found=true`를 설정해야 `NoHandlerFoundException`을 받을 수 있었다."
+      "text": "Spring 6.1 이전의 스프링 부트에서는 `spring.mvc.throw-exception-if-no-handler-found=true`를 설정하고 `/**` 정적 리소스 매핑도 꺼야(`spring.web.resources.add-mappings=false`) `NoHandlerFoundException`을 받을 수 있었다."
     },
     {
       "id": "F35",
@@ -393,8 +394,31 @@
     {
       "id": "F62",
       "text": "HandlerMapping은 \"누가 처리할지\"(핸들러 + 인터셉터 체인)를 정하고, HandlerAdapter는 \"어떻게 호출할지\"를 정한다."
+    },
+    {
+      "id": "F63",
+      "text": "중복 매핑이 기동 시점에 실패하는 것은 기동 때 `RequestMappingInfo` 맵에 등록하면서 이미 다른 메서드가 등록돼 있는지 검사하기 때문이다."
     }
   ],
   "linked": "2026-12-21",
-  "note_sha": "751027511c3f032c"
+  "note_sha": "0643766991982a16",
+  "retired": [],
+  "revised": {
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [
+      "O7"
+    ],
+    "added": [],
+    "retired": [],
+    "fact_updates": [
+      "F28",
+      "F34"
+    ],
+    "new_facts": [
+      "F63"
+    ],
+    "gone_facts": [],
+    "decisions": []
+  }
 }

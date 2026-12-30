@@ -229,7 +229,7 @@
     },
     {
       "id": "F14",
-      "text": "WeakReference는 강한 참조가 없어진 뒤 다음 GC에서 회수된다."
+      "text": "WeakReference는 강한 참조가 없어진 뒤 그 객체가 있는 영역의 다음 GC에서 회수된다."
     },
     {
       "id": "F15",
@@ -389,7 +389,7 @@
     },
     {
       "id": "F54",
-      "text": "스레드는 JIT가 넣어 둔 세이프포인트에서 멈추며, 긴 반복문에 세이프포인트가 없으면 세이프포인트 지연이 생길 수 있다."
+      "text": "스레드는 세이프포인트(인터프리터는 바이트코드 사이, JIT 코드는 컴파일러가 확인 코드를 넣어 둔 곳)에서 멈추며, 긴 반복문 안에 세이프포인트가 없으면 세이프포인트 지연이 생길 수 있다."
     },
     {
       "id": "F55",
@@ -503,46 +503,62 @@
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
-    "changed": [
-      "O6",
-      "O7",
-      "O8"
-    ],
-    "added": [
-      "O9",
-      "O10"
-    ],
+    "date": "2026-12-30",
+    "from": "sync",
+    "changed": [],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
+    "fact_updates": [
+      "F14",
+      "F54"
+    ],
     "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O6",
-        "accept": true,
-        "reason": "수집 범위를 구분하는 문제와 조기 승격의 원인을 설명하는 문제는 유형이 다르므로, O6에는 구분을 남기고 설명은 새 목표로 나눴다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "객체가 언제 Old로 가는지는 세대별 수집의 본론이고 §4-1에 근거가 있어 승격 판단 목표를 더하되, 본문 글에 없는 Survivor 교대 과정은 목표에 넣지 않았다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O7",
-        "accept": true,
-        "reason": "실행 환경에 따른 기본 컬렉터도 컬렉터 선택의 일부라 O7의 조건을 넓혔고, 처리량 정의는 선택 기준의 근거로 두어 별도 계산 목표는 만들지 않았다."
-      },
-      {
-        "kind": "too_narrow",
-        "objective": "O8",
-        "accept": true,
-        "reason": "System.gc()에 의한 Full GC를 로그로 확인하는 것도 같은 GC 진단 능력이므로 O8의 상황을 넓혔다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "ac4f53b97bfb39a3"
+  "note_sha": "4ac2739443fa11d9",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O6",
+        "O7",
+        "O8"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O6",
+          "accept": true,
+          "reason": "수집 범위를 구분하는 문제와 조기 승격의 원인을 설명하는 문제는 유형이 다르므로, O6에는 구분을 남기고 설명은 새 목표로 나눴다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "객체가 언제 Old로 가는지는 세대별 수집의 본론이고 §4-1에 근거가 있어 승격 판단 목표를 더하되, 본문 글에 없는 Survivor 교대 과정은 목표에 넣지 않았다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O7",
+          "accept": true,
+          "reason": "실행 환경에 따른 기본 컬렉터도 컬렉터 선택의 일부라 O7의 조건을 넓혔고, 처리량 정의는 선택 기준의 근거로 두어 별도 계산 목표는 만들지 않았다."
+        },
+        {
+          "kind": "too_narrow",
+          "objective": "O8",
+          "accept": true,
+          "reason": "System.gc()에 의한 Full GC를 로그로 확인하는 것도 같은 GC 진단 능력이므로 O8의 상황을 넓혔다."
+        }
+      ]
+    }
+  ]
 }
