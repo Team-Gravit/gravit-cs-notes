@@ -40,7 +40,7 @@ async function load() {
 | --- | --- | --- |
 | **콜백** | 첫 인자(error-first 규약) | 콜백 안 `throw`는 잡을 곳이 없음 |
 | **Promise** | `.catch()` 또는 `await`+`try/catch` | 잡히지 않은 거부 → `unhandledRejection` |
-| **EventEmitter** | `'error'` 이벤트 | 리스너가 없으면 `emit('error')`를 호출한 자리에서 에러가 **동기로 throw**됨. 감싸는 `try/catch`가 없으면 `uncaughtException`이 되고, 그 리스너도 없으면 스택을 출력한 뒤 프로세스가 종료됨 (스트림·소켓 포함) |
+| **EventEmitter** | `'error'` 이벤트 | 리스너가 없으면 `emit('error')`를 호출한 자리에서 에러가 **동기로 throw**됨. 감싸는 `try/catch`가 없으면 `uncaughtException`이 되고, 그 리스너도 없으면 스택을 출력한 뒤 프로세스가 종료됨. 스트림·소켓 에러는 보통 호출이 끝난 뒤 발생해 `try/catch`로 못 잡으므로 `'error'` 리스너를 단다 |
 
 - 에러를 소비하지 않고 관찰만 하려면 `events.errorMonitor` 심볼로 리스너를 달 수 있지만, 일반 `'error'` 리스너가 없으면 (`uncaughtException` 리스너가 없는 한) 여전히 크래시한다
 - DB 커넥션 풀도 EventEmitter다. 예를 들어 node-postgres의 `Pool`은 유휴 연결에서 난 에러를 `'error'` 이벤트로 내보내므로, `pool.on('error', ...)` 핸들러가 없으면 DB 재시작 같은 일시 장애가 프로세스 크래시로 번질 수 있다

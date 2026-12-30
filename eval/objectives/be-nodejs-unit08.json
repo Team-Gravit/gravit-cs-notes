@@ -50,6 +50,7 @@
         "F10",
         "F11",
         "F12",
+        "F73",
         "F13",
         "F14",
         "F15",
@@ -195,7 +196,7 @@
     },
     {
       "id": "F12",
-      "text": "EventEmitter에서 'error' 리스너가 없으면 emit('error')를 호출한 자리에서 에러가 동기로 throw되며, 감싸는 try/catch가 없으면 uncaughtException이 되고 그 리스너도 없으면 스택을 출력한 뒤 프로세스가 종료된다(스트림·소켓 포함)."
+      "text": "EventEmitter에서 'error' 리스너가 없으면 emit('error')를 호출한 자리에서 에러가 동기로 throw되며, 감싸는 try/catch가 없으면 uncaughtException이 되고 그 리스너도 없으면 스택을 출력한 뒤 프로세스가 종료된다."
     },
     {
       "id": "F13",
@@ -403,7 +404,7 @@
     },
     {
       "id": "F64",
-      "text": "요청 A가 2초 더 필요하면 A 응답 완료 후 남은 연결이 없어 close 콜백이 실행되고 db.end() 성공 시 exit(0)으로 종료된다."
+      "text": "요청 A가 2초 더 필요하고 연결이 응답 후 닫히면, A 응답 완료 후 남은 연결이 없어 close 콜백이 실행되고 db.end() 성공 시 exit(0)으로 종료된다."
     },
     {
       "id": "F65",
@@ -411,7 +412,7 @@
     },
     {
       "id": "F66",
-      "text": "Node 19 이상에서는 server.close()가 호출 시점의 유휴 연결도 닫고, Node 18.2 이상 19 미만에서는 close() 뒤에 closeIdleConnections()를 호출해야 유휴 keep-alive 연결이 정리된다."
+      "text": "Node 19 이상에서는 server.close()가 호출 시점의 유휴 연결도 닫고, Node 18.2 이상 19 미만에서는 close() 뒤에 closeIdleConnections()를 호출해야 유휴 keep-alive 연결이 정리되며, 18.2 미만에는 이 메서드가 없다."
     },
     {
       "id": "F67",
@@ -436,33 +437,58 @@
     {
       "id": "F72",
       "text": "작업 큐 워커의 우아한 종료도 새 작업 가져오기 중단 → 처리 중인 작업 완료 → 종료 순서를 따른다."
+    },
+    {
+      "id": "F73",
+      "text": "스트림·소켓 에러는 보통 호출이 끝난 뒤 발생해 try/catch로 잡을 수 없으므로 'error' 리스너를 달아야 한다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2026-12-30",
+    "from": "sync",
     "changed": [
-      "O8"
+      "O3"
     ],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F12"
+      "F12",
+      "F64",
+      "F66"
     ],
     "new_facts": [
-      "F71",
-      "F72"
+      "F73"
     ],
-    "decisions": [
-      {
-        "kind": "too_narrow",
-        "objective": "O8",
-        "accept": true,
-        "reason": "process.exit()가 플러시되지 않은 로그·응답을 유실시킨다는 점은 노트가 우아한 종료 절에서 경고하는 핵심이고 종료 결과를 예측하는 같은 유형의 능력이므로, O8의 ID를 유지한 채 범위를 넓힌다."
-      }
-    ]
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "6d531603cf81a564"
+  "note_sha": "44ef4a2305762e85",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O8"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F12"
+      ],
+      "new_facts": [
+        "F71",
+        "F72"
+      ],
+      "decisions": [
+        {
+          "kind": "too_narrow",
+          "objective": "O8",
+          "accept": true,
+          "reason": "process.exit()가 플러시되지 않은 로그·응답을 유실시킨다는 점은 노트가 우아한 종료 절에서 경고하는 핵심이고 종료 결과를 예측하는 같은 유형의 능력이므로, O8의 ID를 유지한 채 범위를 넓힌다."
+        }
+      ]
+    }
+  ]
 }

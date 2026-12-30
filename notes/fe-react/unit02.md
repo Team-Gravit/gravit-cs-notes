@@ -42,6 +42,8 @@ function Profile({ user }: { user?: User }) {
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/fe-react/unit02/hook-order-mismatch.png" width="100%">
 
+그림처럼 셀이 어긋난 채 넘어가지는 않는다. 실제로는 훅 개수가 줄어든 것을 React가 감지해 오류를 던진다.
+
 ```tsx
 // 개선: 훅은 항상 호출하고, 조건은 훅 내부나 반환값에서 처리
 function Profile({ user }: { user?: User }) {
