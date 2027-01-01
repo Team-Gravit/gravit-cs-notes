@@ -1,0 +1,11 @@
+{
+  "type": "nest",
+  "label": "있는 변수",
+  "start": "shop 찾기 시작",
+  "levels": [
+    {"title": "가장 바깥", "text": "shop", "step": "shop 있음", "tone": "ok!"},
+    {"title": "함수 order", "text": "menu", "step": "shop 없음"},
+    {"title": "if 블록", "text": "size", "step": "shop 없음"}
+  ],
+  "caption": "안에서 밖으로 나가며 {ok|shop}을 찾음"
+}

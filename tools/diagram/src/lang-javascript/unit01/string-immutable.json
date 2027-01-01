@@ -1,0 +1,9 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "let name =", "label": "처음 만든 문자열", "value": "\"kim\"", "tone": "old"},
+    {"code": "name.toUpperCase()", "label": "새 문자열을 돌려줌", "value": "\"KIM\"", "tone": "new"},
+    {"code": "name", "label": "여전히 원래 문자열", "value": "\"kim\"", "tone": "old!"}
+  ],
+  "caption": "{old|\"kim\"}은 그대로, {new|\"KIM\"}은 새 문자열"
+}
