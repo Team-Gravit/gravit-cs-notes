@@ -41,7 +41,7 @@ DDL은 행이 아니라 테이블 정의 같은 객체 구조를 바꾸는 문�
 
 DDL 말고도 암묵적 커밋을 일으키는 문장이 있다. MySQL은 `GRANT`·`REVOKE`·`CREATE ROLE`도 목록에 넣고, Oracle은 아예 GRANT·REVOKE를 DDL로 분류한다. 그래서 이 두 DBMS에서는 DCL도 자동 커밋이다.
 
-❗️**DBMS마다 다르다**: MySQL·Oracle에서는 DDL을 롤백할 수 없다. 같은 TRUNCATE라도 PostgreSQL과 SQL Server는 트랜잭션 안에서 ROLLBACK할 수 있다.
+> ⚠️ **DBMS마다 다르다**: MySQL·Oracle에서는 DDL을 롤백할 수 없다. 같은 TRUNCATE라도 PostgreSQL과 SQL Server는 트랜잭션 안에서 ROLLBACK할 수 있다.
 
 | **DBMS** | **TRUNCATE와 트랜잭션** |
 | --- | --- |

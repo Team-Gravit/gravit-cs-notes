@@ -143,7 +143,7 @@ console.log(loading); // false
 
 `load`에는 `catch`가 없어요. 그래서 `finally`를 실행한 뒤에 오류가 호출한 쪽으로 전달돼요.
 
-❗️**정리 작업만 넣기**: `finally`의 `return`은 앞의 `return`이나 오류를 덮어써요. 아래 코드는 결제에 실패했는데도 성공으로 끝나요.
+> ⚠️ **정리 작업만 넣기**: `finally`의 `return`은 앞의 `return`이나 오류를 덮어써요. 아래 코드는 결제에 실패했는데도 성공으로 끝나요.
 
 ```javascript
 function pay() {

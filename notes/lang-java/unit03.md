@@ -67,7 +67,7 @@ public final class CaseInsensitiveString {
 // cis.equals("java") → true 이지만 "java".equals(cis) → false : 대칭성 위반
 ```
 
-❗️**추이성과 상속**: `Point`를 상속한 `ColorPoint`가 색 필드를 추가하고 `equals`를 재정의하면, 둘을 섞어 비교할 때 추이성이 깨진다. 구체 클래스를 상속해 값 필드를 추가하면 규약과 대체 가능성을 함께 지킬 수 없으므로(`getClass()`로 비교하면 규약은 지키지만 `Point` 자리에 `ColorPoint`를 넣었을 때 같다고 보지 않는다) **상속 대신 컴포지션**을 쓰거나 값 클래스를 `final`로 만든다.
+> ⚠️ **추이성과 상속**: `Point`를 상속한 `ColorPoint`가 색 필드를 추가하고 `equals`를 재정의하면, 둘을 섞어 비교할 때 추이성이 깨진다. 구체 클래스를 상속해 값 필드를 추가하면 규약과 대체 가능성을 함께 지킬 수 없으므로(`getClass()`로 비교하면 규약은 지키지만 `Point` 자리에 `ColorPoint`를 넣었을 때 같다고 보지 않는다) **상속 대신 컴포지션**을 쓰거나 값 클래스를 `final`로 만든다.
 
 <br>
 

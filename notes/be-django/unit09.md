@@ -31,7 +31,7 @@ Django는 3.0에서 ASGI를, 3.1에서 비동기 뷰를, 4.1부터 비동기 ORM
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/be-django/unit09/loop-block.png" width="100%">
 
-❗️**블로킹 호출은 루프 전체를 멈춘다**: 비동기 뷰 안의 `requests.get()`·`time.sleep()`·동기 파일 I/O는 그 워커가 처리하는 **모든 요청**을 멈춘다. 동기 뷰의 블로킹은 그 스레드 하나만 막는다는 점이 다르다.
+> ⚠️ **블로킹 호출은 루프 전체를 멈춘다**: 비동기 뷰 안의 `requests.get()`·`time.sleep()`·동기 파일 I/O는 그 워커가 처리하는 **모든 요청**을 멈춘다. 동기 뷰의 블로킹은 그 스레드 하나만 막는다는 점이 다르다.
 
 값으로 따라가 보자. 뷰 A가 `time.sleep(2)`를 t=0에 호출하고, 무관한 뷰 B 요청이 t=0.5에 도착한다고 하자.
 

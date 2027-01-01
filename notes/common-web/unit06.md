@@ -94,7 +94,7 @@ Set-Cookie: sid=abc123
 Set-Cookie: sid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
-❗️**API로 쿠키가 안 붙는 문제**: `app.example.com` → `api.example.com`은 같은 사이트라 `Lax`로도 쿠키 조건은 맞다. 다른 출처로 보내는 요청의 `credentials` 설정은 unit07을 참고한다. `app.com` → `api.io`처럼 **사이트가 다르면** `SameSite=None; Secure`가 필요하다. 서드파티 쿠키는 브라우저 정책에 따라 차단될 수 있다.
+> ⚠️ **API로 쿠키가 안 붙는 문제**: `app.example.com` → `api.example.com`은 같은 사이트라 `Lax`로도 쿠키 조건은 맞다. 다른 출처로 보내는 요청의 `credentials` 설정은 unit07을 참고한다. `app.com` → `api.io`처럼 **사이트가 다르면** `SameSite=None; Secure`가 필요하다. 서드파티 쿠키는 브라우저 정책에 따라 차단될 수 있다.
 
 <br>
 

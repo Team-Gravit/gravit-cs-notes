@@ -220,7 +220,7 @@ checkStock("홍차")
 
 `catch`도 `then`처럼 새 Promise를 돌려줘요. `recommend`가 오류 없이 값을 돌려줬기 때문에 새 Promise는 **이행**되고, 뒤에 있는 `show`가 실행돼요.
 
-❗️**로그만 남기는 `catch`**: `catch`에서 로그만 남기면 `undefined`로 이행되어 다음 `then`이 실행돼요. 실패로 남겨야 하면 `throw e`로 다시 던져야 해요.
+> ⚠️ **로그만 남기는 `catch`**: `catch`에서 로그만 남기면 `undefined`로 이행되어 다음 `then`이 실행돼요. 실패로 남겨야 하면 `throw e`로 다시 던져야 해요.
 
 `then`의 두 번째 인수로도 실패를 받을 수 있어요. 하지만 `then(pay, recommend)`로 쓰면 `pay`에서 난 오류는 같은 `then`의 `recommend`가 받지 못해요. 앞에서 난 실패를 모두 받으려면 `catch`를 뒤에 이어 써요.
 

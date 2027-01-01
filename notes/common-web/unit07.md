@@ -133,7 +133,7 @@ Vary: Origin
 | `app.example.com` → `api.example.com` | 다른 출처, **같은 사이트** | CORS credentials 설정 (`SameSite=Lax`로도 전송) |
 | `app.com` → `api.io` | 다른 출처, **다른 사이트** | CORS credentials + `SameSite=None; Secure` |
 
-❗️**설정이 맞아도 쿠키가 안 갈 수 있다**: 마지막 경우의 쿠키는 서드파티 쿠키라서, 이를 차단하는 브라우저에서는 전송되지 않는다.
+> ⚠️ **설정이 맞아도 쿠키가 안 갈 수 있다**: 마지막 경우의 쿠키는 서드파티 쿠키라서, 이를 차단하는 브라우저에서는 전송되지 않는다.
 
 <br>
 

@@ -65,7 +65,7 @@ preview.innerHTML = DOMPurify.sanitize(userHtml);
 
 이스케이프를 **저장할 때가 아니라 출력할 때** 하는 이유는, 같은 데이터라도 HTML 본문·속성·URL·JS 문자열 중 어디에 들어가느냐에 따라 위험한 문자가 다르기 때문이다. 저장 시점에는 어디에 쓰일지 알 수 없다. 대부분의 뷰 라이브러리는 텍스트 바인딩을 자동으로 이스케이프한다.
 
-❗️**URL 문맥은 별도 검증이 필요하다**: `<a href={userUrl}>`은 HTML 이스케이프를 해도 `javascript:alert(1)`이 바뀌지 않아 클릭하면 실행될 수 있다. 스킴이 `http`·`https`인지 허용 목록으로 검사한다.
+> ⚠️ **URL 문맥은 별도 검증이 필요하다**: `<a href={userUrl}>`은 HTML 이스케이프를 해도 `javascript:alert(1)`이 바뀌지 않아 클릭하면 실행될 수 있다. 스킴이 `http`·`https`인지 허용 목록으로 검사한다.
 
 <br>
 
@@ -210,7 +210,7 @@ LocalStorage가 특히 위험한 것은 `<script>`로 불러온 **서드파티 �
 
 어떤 방식이든 **액세스 토큰 수명은 짧게** 둔다. 탈취된 토큰은 만료될 때까지 쓸 수 있기 때문이다.
 
-❗️**JWT라고 LocalStorage에 둘 이유는 없다**: JWT는 토큰의 형식일 뿐 저장 위치와 무관하다. HttpOnly 쿠키에 담아 보내도 서버는 서명을 검증하면 되므로 무상태(stateless) 이점은 그대로다.
+> ⚠️ **JWT라고 LocalStorage에 둘 이유는 없다**: JWT는 토큰의 형식일 뿐 저장 위치와 무관하다. HttpOnly 쿠키에 담아 보내도 서버는 서명을 검증하면 되므로 무상태(stateless) 이점은 그대로다.
 
 <br>
 

@@ -105,7 +105,7 @@ console.log(useCoupon(9000)); // 8000
 
 named export는 `import`에 이름을 잘못 적었을 때 **코드를 실행하기 전에** `SyntaxError`가 나요. 어느 파일에서나 같은 이름으로 검색할 수도 있어요. default export는 가져오는 파일마다 다른 이름을 붙일 수 있어서, 팀에서 이름 규칙을 정해 두는 편이 안전해요.
 
-❗️**구조 분해가 아닌 `{ }`**: `import { a }`는 구조 분해와 모양이 같지만 다른 문법이에요. `export default { a: 1 }`로 내보낸 객체에서 `import { a }`로 `a`를 꺼낼 수 없어요. `import obj`로 객체를 가져온 뒤 `obj.a`로 읽어요.
+> ⚠️ **구조 분해가 아닌 `{ }`**: `import { a }`는 구조 분해와 모양이 같지만 다른 문법이에요. `export default { a: 1 }`로 내보낸 객체에서 `import { a }`로 `a`를 꺼낼 수 없어요. `import obj`로 객체를 가져온 뒤 `obj.a`로 읽어요.
 
 <br>
 

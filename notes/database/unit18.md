@@ -78,7 +78,7 @@ id  type   key                 rows  Extra
 | **rows**  | 읽을 것으로 **추정**되는 행 수 | 결과 건수 대비 지나치게 크면 인덱스 설계 재검토                      |
 | **Extra** | 추가 처리 정보                 | **Using filesort**, **Using temporary**는 정렬·임시 테이블 발생 신호 |
 
-❗️**rows는 추정치**: rows는 통계 기반의 예상값일 뿐 실제 읽은 행 수가 아니다. InnoDB에서는 정확하지 않을 수 있다고 공식 문서도 밝힌다. 실제 수치가 필요하면 MySQL 8.0의 `EXPLAIN ANALYZE`로 실측값을 확인한다.
+> ⚠️ **rows는 추정치**: rows는 통계 기반의 예상값일 뿐 실제 읽은 행 수가 아니다. InnoDB에서는 정확하지 않을 수 있다고 공식 문서도 밝힌다. 실제 수치가 필요하면 MySQL 8.0의 `EXPLAIN ANALYZE`로 실측값을 확인한다.
 
 <br>
 

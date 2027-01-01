@@ -169,7 +169,7 @@ try (Connection conn = dataSource.getConnection();
 
 새는 커넥션은 풀이 회수하지 못하므로 재시작 전까지 복구되지 않는다. 원인을 찾으려면 `leak-detection-threshold`를 켜 오래 반납되지 않는 커넥션의 호출 위치를 로그로 확인한다.
 
-❗️**close()는 종료가 아니라 반납**: 풀에서 받은 커넥션의 `close()`는 실제 연결을 끊지 않고 풀로 돌려놓는다. 그래서 사용 후 `close()`(또는 try-with-resources)가 반드시 필요하다.
+> ⚠️ **close()는 종료가 아니라 반납**: 풀에서 받은 커넥션의 `close()`는 실제 연결을 끊지 않고 풀로 돌려놓는다. 그래서 사용 후 `close()`(또는 try-with-resources)가 반드시 필요하다.
 
 <br>
 

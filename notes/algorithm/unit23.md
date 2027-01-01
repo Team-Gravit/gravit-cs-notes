@@ -102,7 +102,7 @@ def kmp_search(text, pattern):
 print(kmp_search("ABABABC", "ABABC"))    # [2]
 ```
 
-❗️**실패 함수 계산의 핵심**: `build_failure`는 패턴을 자기 자신에 맞춰 보는 KMP 탐색과 같은 구조다. 두 함수 모두 후퇴하는 `while`을 `if`로 바꾸면 한 번만 물러나서 틀린다. `build_failure`에서는 `"AAAB"`의 값이 `0 1 2 0`이 아니라 `0 1 2 1`이 된다. `kmp_search`에서는 텍스트 `"BBBABBABA"`에서 `"BBBB"`를 찾으면 `[2]`가 나오지만 정답은 `[]`다.
+> ⚠️ **실패 함수 계산의 핵심**: `build_failure`는 패턴을 자기 자신에 맞춰 보는 KMP 탐색과 같은 구조다. 두 함수 모두 후퇴하는 `while`을 `if`로 바꾸면 한 번만 물러나서 틀린다. `build_failure`에서는 `"AAAB"`의 값이 `0 1 2 0`이 아니라 `0 1 2 1`이 된다. `kmp_search`에서는 텍스트 `"BBBABBABA"`에서 `"BBBB"`를 찾으면 `[2]`가 나오지만 정답은 `[]`다.
 
 **일치 직후 `j`를 어떻게 하느냐**로 찾는 범위가 달라진다. 텍스트 `"AAAA"`, 패턴 `"AA"`(failure: 0 1)로 비교한다.
 

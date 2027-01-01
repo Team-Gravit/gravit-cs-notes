@@ -137,7 +137,7 @@ class CounterViewModel(private val handle: SavedStateHandle) : ViewModel() {
 - `ViewModel`은 **메모리에만** 있어 프로세스가 종료되면 사라진다. `SavedStateHandle`이 `savedInstanceState` 메커니즘을 ViewModel 안으로 끌어와 **두 경우를 모두** 커버한다
 - `onCleared()`는 액티비티가 **구성 변경이 아닌 이유로 파괴될 때**(`finish()` 등) 호출되고, 회전 재생성 때는 호출되지 않는다
 
-❗️**ViewModel에 Context·View를 넣지 말 것**: ViewModel은 액티비티보다 오래 살기 때문에 액티비티 Context나 뷰를 참조하면 파괴된 액티비티가 GC되지 못하는 **메모리 누수**가 된다 (unit05 참고). Context가 꼭 필요하면 `AndroidViewModel`의 Application Context를 쓴다.
+> ⚠️ **ViewModel에 Context·View를 넣지 말 것**: ViewModel은 액티비티보다 오래 살기 때문에 액티비티 Context나 뷰를 참조하면 파괴된 액티비티가 GC되지 못하는 **메모리 누수**가 된다 (unit05 참고). Context가 꼭 필요하면 `AndroidViewModel`의 Application Context를 쓴다.
 
 <br>
 
