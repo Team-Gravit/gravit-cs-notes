@@ -52,7 +52,7 @@ CS 기초 6과목:
 | `lang-typescript/`  | Language · TypeScript | unit07            | unit08              |
 | `lang-python/`      | Language · Python     | unit08            | unit09              |
 | `lang-swift/`       | Language · Swift      | unit08            | unit09              |
-| `lang-javascript/`  | Language · JavaScript | unit14            | unit15              |
+| `lang-javascript/`  | Language · JavaScript | unit16            | unit17              |
 
 > ⚠️ 기존 유닛의 번호 변경·통합·이동은 금지한다. 문제 플랫폼이 챕터-유닛-레슨 구조로
 > 유닛 번호에 매핑되어 있으므로, 새로운 개념은 항상 각 과목의 마지막 유닛 번호
@@ -652,7 +652,7 @@ Exclude topics outside CS fundamentals scope:
 
 ### lang-javascript (unit01–16) — Language · JavaScript
 
-2026-12-31 추가. 지금은 unit01–14만 있고 나머지는 작성 예정이다.
+2026-12-31 추가.
 
 | Unit   | Topic |
 | ------ | ----- |
