@@ -1,0 +1,10 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "var", "sub": "선언 전에도 읽힘", "code": false, "left": ["선언 전", "선언 뒤"],
+     "right": [{"text": "undefined", "tone": "warn"}, "\"안녕\""], "links": [[0, 0], [1, 1]]},
+    {"title": "let, const", "sub": "선언 전에는 못 읽음", "code": false, "left": ["선언 전", "선언 뒤"],
+     "right": [{"text": "오류", "tone": "warn!"}, "\"안녕\""], "links": [[0, 0], [1, 1]]}
+  ],
+  "caption": "선언 전에 읽으면 {warn|결과가 서로 다름}"
+}
