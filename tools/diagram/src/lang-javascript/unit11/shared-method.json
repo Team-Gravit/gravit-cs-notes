@@ -1,0 +1,8 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "name", "sub": "각자 가짐", "left": ["mori", "coco"], "right": ["\"모리\"", "\"코코\""], "links": [[0, 0], [1, 1]]},
+    {"title": "greet", "sub": "함께 사용함", "left": ["mori", "coco"], "right": [{"text": "greet()", "tone": "ok!"}], "links": [[0, 0], [1, 0]]}
+  ],
+  "caption": "메서드는 {ok|User.prototype}에 하나만 있음"
+}
