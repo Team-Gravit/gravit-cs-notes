@@ -24,6 +24,9 @@ docs/*
 !docs/architecture/
 !docs/writing-guide.md
 !docs/glossary/
+# 공식 문서 감사 기록: 문제와 노트의 근거라서 공개한다
+!docs/sources/
+!docs/improve-scope.md
 
 # 노트가 쓰는 그림 PNG는 images/에 둔다. tools/diagram/src에는 SVG 원본만 커밋한다
 tools/diagram/src/**/*.png
