@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "onClick(save)", "label": "함수를 넘김. 클릭하면 실행", "value": "함수", "tone": "ok!"},
+    {"code": "onClick(save())", "label": "지금 실행하고 결과를 넘김", "value": "결과", "tone": "warn"}
+  ],
+  "caption": "콜백에는 {ok|괄호 없이} 넘기기"
+}
