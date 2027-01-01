@@ -1,0 +1,10 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "makeCoffee()", "label": "본문은 아직 시작 안 함", "value": "대기", "tone": "wait"},
+    {"code": "next()", "label": "첫 번째 yield에서 멈춤", "value": "원두 준비", "tone": "plain"},
+    {"code": "next()", "label": "두 번째 yield에서 멈춤", "value": "커피 완성", "tone": "plain"},
+    {"code": "next()", "label": "본문이 끝남", "value": "done: true", "tone": "ok"}
+  ],
+  "caption": "호출할 때마다 멈춘 곳부터 이어서 실행"
+}
