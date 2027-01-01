@@ -1,0 +1,8 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "menu", "sub": "각자 가짐", "left": ["order", "copy"], "right": ["\"라떼\"", "\"모카\""], "links": [[0, 0], [1, 1]]},
+    {"title": "options", "sub": "함께 사용함", "left": ["order", "copy"], "right": [{"text": "shot: 2", "tone": "warn!"}], "links": [[0, 0], [1, 0]]}
+  ],
+  "caption": "안쪽 객체는 {warn|복사되지 않음}"
+}
