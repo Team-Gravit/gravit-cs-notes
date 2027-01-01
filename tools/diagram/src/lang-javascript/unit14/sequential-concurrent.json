@@ -1,0 +1,15 @@
+{
+  "type": "time",
+  "ticks": ["100ms", "200ms"],
+  "groups": [
+    {"title": "차례로", "sub": "await 두 번", "tracks": [
+      {"name": "프로필", "at": 0, "text": "도착"},
+      {"name": "주문", "from": 0, "at": 1, "text": "도착", "tone": "warn"}
+    ]},
+    {"title": "동시에", "sub": "Promise.all", "tracks": [
+      {"name": "프로필", "at": 0, "text": "도착"},
+      {"name": "주문", "at": 0, "text": "도착", "tone": "ok!"}
+    ]}
+  ],
+  "caption": "{ok|동시에} 시작하면 주문도 100ms에 도착"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "rows",
+  "down": "오류 전달",
+  "rows": [
+    {"code": "getPrice", "label": "오류가 난 함수", "value": "중단", "tone": "warn"},
+    {"code": "makeReceipt", "label": "getPrice를 호출한 함수", "value": "중단", "tone": "warn"},
+    {"code": "try...catch", "label": "makeReceipt를 호출한 곳", "value": "처리", "tone": "ok!"}
+  ],
+  "caption": "호출한 쪽으로 가며 {ok|catch}를 찾음"
+}

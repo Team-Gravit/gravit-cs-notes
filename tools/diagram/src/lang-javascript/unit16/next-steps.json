@@ -1,0 +1,9 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "next()", "label": "done: false", "value": "라떼", "tone": "plain"},
+    {"code": "next()", "label": "done: false", "value": "모카", "tone": "plain"},
+    {"code": "next()", "label": "done: true", "value": "반복 끝", "tone": "ok!"}
+  ],
+  "caption": "for...of는 {ok|done: true}를 받을 때까지 호출"
+}

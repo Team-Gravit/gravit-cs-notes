@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "function () {}", "label": "호출될 때 새로 정해짐", "value": "undefined", "tone": "warn"},
+    {"code": "() => {}", "label": "바깥 메서드의 this를 사용", "value": "cart", "tone": "ok!"}
+  ],
+  "caption": "메서드 안의 콜백은 {ok|화살표 함수}로"
+}

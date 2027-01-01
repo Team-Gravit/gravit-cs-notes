@@ -31,7 +31,7 @@ CS 기초 6과목:
 | `operating-system/` | unit14            | unit15              |
 | `web-security/`     | unit13            | unit14              |
 
-개편안 신규 챕터 17과목 (2026-09-08 추가, 챕터명 `카테고리 · 챕터` → 디렉터리 `<category>-<chapter>`):
+개편안 신규 챕터 18과목 (2026-09-08 추가, JavaScript는 2026-12-31 추가, 챕터명 `카테고리 · 챕터` → 디렉터리 `<category>-<chapter>`):
 
 | Subject             | Chapter               | Current Last Unit | Next Unit to Create |
 | ------------------- | --------------------- | ----------------- | ------------------- |
@@ -52,6 +52,7 @@ CS 기초 6과목:
 | `lang-typescript/`  | Language · TypeScript | unit07            | unit08              |
 | `lang-python/`      | Language · Python     | unit08            | unit09              |
 | `lang-swift/`       | Language · Swift      | unit08            | unit09              |
+| `lang-javascript/`  | Language · JavaScript | unit16            | unit17              |
 
 > ⚠️ 기존 유닛의 번호 변경·통합·이동은 금지한다. 문제 플랫폼이 챕터-유닛-레슨 구조로
 > 유닛 번호에 매핑되어 있으므로, 새로운 개념은 항상 각 과목의 마지막 유닛 번호
@@ -187,7 +188,7 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
   or a structure changes state step by step (deadlock, transaction anomalies, TCP
   retransmission, connection pool, hash collision, ...)
 - **Time order**: never explain it in prose alone. If a diagram would be too much, a short code
-  example with the time written in comments is enough
+  example with the time written in comments is enough (`lang-javascript/unit14.md` §6)
 - **New diagrams (2026-12-31)**: use the soft style (STYLE.md v1). Write a short JSON → `python3 tools/diagram/render.py <file>.json` → PNG.
   The SVG steps below are for editing existing v0 diagrams. Do not mix the two styles in one note
 - **How (v0)**: write SVG → `python3 tools/diagram/render.py <file>.svg` → PNG (1440px wide)
@@ -648,3 +649,26 @@ Exclude topics outside CS fundamentals scope:
 | unit06 | Swift Concurrency |
 | unit07 | actor와 데이터 격리 |
 | unit08 | 에러 처리 |
+
+### lang-javascript (unit01–16) — Language · JavaScript
+
+2026-12-31 추가.
+
+| Unit   | Topic |
+| ------ | ----- |
+| unit01 | 자료형과 원시 값 |
+| unit02 | 타입 변환과 비교 |
+| unit03 | 변수 선언과 호이스팅 |
+| unit04 | 함수와 콜백 |
+| unit05 | 참조와 복사 |
+| unit06 | 구조 분해와 전개 구문 |
+| unit07 | 배열 메서드와 고차 함수 |
+| unit08 | 객체·Map·Set 선택 |
+| unit09 | 스코프와 클로저 |
+| unit10 | this 바인딩 |
+| unit11 | 프로토타입과 클래스 |
+| unit12 | 오류 처리 |
+| unit13 | Promise |
+| unit14 | async/await |
+| unit15 | 모듈 |
+| unit16 | 이터러블과 제너레이터 |

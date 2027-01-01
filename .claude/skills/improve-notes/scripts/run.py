@@ -37,7 +37,7 @@ CHAPTERS = {
     "fe-react": "FE · React", "fe-vue": "FE · Vue.js", "fe-nextjs": "FE · Next.js",
     "mobile-android": "Mobile · Android", "mobile-ios": "Mobile · iOS",
     "lang-java": "Language · Java", "lang-kotlin": "Language · Kotlin", "lang-typescript": "Language · TypeScript",
-    "lang-python": "Language · Python", "lang-swift": "Language · Swift",
+    "lang-python": "Language · Python", "lang-swift": "Language · Swift", "lang-javascript": "Language · JavaScript",
 }
 
 # ---------------------------------------------------------------- 공통

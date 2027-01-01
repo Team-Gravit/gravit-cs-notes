@@ -1,0 +1,8 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "원시 값", "sub": "값을 따로 가짐", "left": ["a", "b"], "right": ["1", "2"], "links": [[0, 0], [1, 1]]},
+    {"title": "객체", "sub": "객체가 하나", "left": ["mine", "yours"], "right": [{"text": "menu: \"모카\"", "tone": "kind!"}], "links": [[0, 0], [1, 0]]}
+  ],
+  "caption": "두 변수가 {kind|같은 객체}를 가리킴"
+}

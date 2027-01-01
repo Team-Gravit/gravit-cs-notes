@@ -1,0 +1,10 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "두 번 호출한 결과", "sub": "각자 기억하는 변수",
+     "left": ["a", "b"],
+     "right": [{"text": "count: 2", "tone": "new"}, {"text": "count: 1", "tone": "new"}],
+     "links": [[0, 0], [1, 1]]}
+  ],
+  "caption": "호출할 때마다 {new|새로운 count}가 생김"
+}

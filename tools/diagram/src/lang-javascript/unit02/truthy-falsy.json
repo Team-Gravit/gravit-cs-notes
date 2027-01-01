@@ -1,0 +1,10 @@
+{
+  "type": "groups",
+  "groups": [
+    {"title": "거짓 같은 값", "sub": "이 여덟 개", "tone": "plain",
+     "chips": [["false", "null", "undefined"], ["0", "-0", "0n"], ["\"\"", "NaN"]]},
+    {"title": "참 같은 값", "sub": "나머지 모두", "tone": "kind",
+     "chips": [["\"0\"", "\" \"", "[]", "{}"]]}
+  ],
+  "caption": "빈 배열과 빈 객체는 {kind|참 같은 값}"
+}

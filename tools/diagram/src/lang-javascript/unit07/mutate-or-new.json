@@ -1,0 +1,10 @@
+{
+  "type": "groups",
+  "groups": [
+    {"title": "원본을 바꿈", "sub": "같은 배열을 고침", "tone": "warn",
+     "chips": [["push", "pop", "shift"], ["unshift", "splice"], ["sort", "reverse"]]},
+    {"title": "원본은 그대로", "sub": "새 배열을 만듦", "tone": "new",
+     "chips": [["map", "filter", "slice"], ["concat", "toSorted"], ["toReversed"]]}
+  ],
+  "caption": "sort는 {warn|원본}을, toSorted는 {new|새 배열}을 정렬"
+}

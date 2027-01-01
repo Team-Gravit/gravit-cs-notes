@@ -1,0 +1,9 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "...defaults", "label": "먼저 펼친 값", "value": "\"light\"", "tone": "old"},
+    {"code": "...saved", "label": "나중에 펼친 값", "value": "\"dark\"", "tone": "new"},
+    {"code": "settings.theme", "label": "나중 값이 남음", "value": "\"dark\"", "tone": "new!"}
+  ],
+  "caption": "이름이 겹치면 {new|뒤에 적은 값}이 남음"
+}

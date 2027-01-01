@@ -1,0 +1,9 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "mine", "label": "객체 자신", "value": "없음", "tone": "old"},
+    {"code": "defaults", "label": "mine의 프로토타입", "value": "없음", "tone": "old"},
+    {"code": "Object.prototype", "label": "defaults의 프로토타입", "value": "찾음", "tone": "ok!"}
+  ],
+  "caption": "toString을 {ok|위에서부터} 차례로 찾음"
+}

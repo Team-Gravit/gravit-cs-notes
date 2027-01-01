@@ -1,0 +1,12 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "가져온 stock", "sub": "같은 변수를 봄",
+     "left": ["main.js", "stock.js"], "right": [{"text": "stock: 2", "tone": "ok!"}],
+     "links": [[0, 0], [1, 0]]},
+    {"title": "복사한 before", "sub": "sell()을 해도 그대로", "tone": "plain",
+     "left": ["main.js"], "right": [{"text": "before: 3", "tone": "old"}],
+     "links": [[0, 0]]}
+  ],
+  "caption": "{ok|가져온 변수}만 바뀐 값을 보여 줌"
+}

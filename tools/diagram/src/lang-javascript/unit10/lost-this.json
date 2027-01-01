@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "mori.greet()", "label": "점 앞에 객체가 있음", "value": "mori", "tone": "ok"},
+    {"code": "greet()", "label": "꺼낸 함수만 호출함", "value": "undefined", "tone": "warn!"}
+  ],
+  "caption": "같은 함수도 {warn|호출 방식}에 따라 달라짐"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "rows": [
+    {"code": "Map", "label": "키 객체를 계속 참조함", "value": "유지", "tone": "warn"},
+    {"code": "WeakMap", "label": "회수를 막지 않음", "value": "회수", "tone": "ok!"}
+  ],
+  "caption": "키 객체를 {ok|다른 곳에서 쓰지 않을 때}"
+}
