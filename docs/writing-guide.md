@@ -168,6 +168,7 @@
 
 ```bash
 python3 tools/check_note.py notes/<과목>/unitNN.md
+python3 tools/check_note.py --render notes/<과목>/unitNN.md   # "~다" 말투인 기존 노트
 ```
 
-말투, 용어집에서 쓰지 않기로 한 말, 코드 폭, 굵은 글씨를 확인하고 JavaScript 예제를 실행해 주석의 결과와 비교한다. 문장이 자연스러운지와 사실이 맞는지는 사람이 확인한다.
+말투, 용어집에서 쓰지 않기로 한 말, 코드 폭, 굵은 글씨를 확인하고 JavaScript 예제를 실행해 주석의 결과와 비교한다. 앱에서 깨지는 표기(태그, 표, 수식, 그림 설명)도 찾는다. `--render`를 붙이면 이것만 확인한다. 문장이 자연스러운지와 사실이 맞는지는 사람이 확인한다.

@@ -143,6 +143,10 @@ Use tables for comparisons, classifications, and complexity summaries.
 - Header cells use `**bold**`
 - Key values in data cells use `**bold**`
 - Align separator dashes with at least 3 dashes per cell
+- Use 4 columns or fewer with short phrases in cells. 5 or more columns scroll sideways on a
+  360px phone: split the table or swap rows and columns first. If the concept really needs
+  more, follow §7-3
+- Write `|` inside a cell as `\|`, even inside backticks — otherwise the rest of the row is cut off
 
 ---
 
@@ -177,7 +181,7 @@ Commit images together with the note that uses them. Do not use the old `gravit-
 Always use absolute raw GitHub URLs. Relative paths are forbidden.
 
 ```markdown
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<subject>/unit{NN}/<filename>.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<subject>/unit{NN}/<filename>.png" alt="그림이 보여 주는 내용 한 문장" width="100%">
 ```
 
 - `width="100%"` is mandatory on every image tag
@@ -215,6 +219,41 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - **Body text**: do not re-explain the diagram; tell the reader what to look at in it
 - Reference: `operating-system/unit09.md`, `common-server/unit01.md` §2-1, `common-server/unit10.md` §2
 
+### 7-2. 앱 화면에서 깨지지 않게 쓰기 (2027-01-01)
+
+노트는 웹과 Android 앱이 각자 그린다. GitHub에서 잘 보여도 앱에서는 내용이 사라질 수 있다.
+
+**HTML 태그**는 아래 다섯 개를 기본으로 쓴다. 웹은 모르는 태그를 지운다.
+
+| **태그** | **쓰는 곳** |
+| --- | --- |
+| `<img>` | 그림 (§7) |
+| `<br>` | 섹션 사이(§3), 표 칸 안의 줄바꿈 |
+| `<sup>`, `<sub>` | 2<sup>12</sup>, log<sub>2</sub>n |
+| `<a id="이름"></a>` | 절의 이름 |
+
+- **꺾쇠가 들어간 코드**: `List<String>`, `<button>`은 꼭 백틱으로 감싼다. 감싸지 않으면 태그로 읽혀 사라진다
+- **수식**: LaTeX(`$\frac{a}{b}$`)를 쓰지 않고 `(a + b) / b`처럼 한 줄로 쓴다
+- **절 이름**: 새 노트는 `###` 제목 바로 위에 `<a id="pass-object"></a>`를 적고 한 줄 비운다. 영어 소문자와 `-`로 짓고, 문제와 링크가 이 이름을 가리키므로 **한번 정하면 제목이나 번호가 바뀌어도 그대로 둔다**
+- **설명 상자**: 짧은 글만 넣는다. 코드와 표는 상자 밖에 둔다
+- **색과 위치로 가리키지 않기**: "위의 빨간 부분" 대신 이름을 적는다. 앱마다 색과 배치가 다를 수 있다
+
+앱이 지원한 뒤부터 쓰는 것 (그 전에는 쓰지 않는다):
+
+- **다른 노트 링크**: `[동기화와 병행성](../operating-system/unit08.md#절-이름)`. 지금은 `(operating-system unit08 참고)`로 적는다
+- **그림의 실제 크기**: `width="1440" height="1284"`. 지금은 `width="100%"`로 적는다
+
+### 7-3. 표와 태그의 기본값을 벗어나야 할 때
+
+기본값을 지키려고 개념 설명을 망가뜨리지 않는다. 벗어나는 편이 낫다고 판단하면 AI든 사람이든 **먼저 개발자에게 알리고 확인을 받는다.** 어느 노트의 무엇을, 왜, 기본값 안에서는 왜 안 되는지를 함께 적는다.
+
+| **벗어나는 것** | **확인받은 뒤** |
+| --- | --- |
+| **5열 이상의 표** | `tools/note-exceptions.txt`에 이유와 함께 적고 쓴다 |
+| **목록에 없는 태그** | 웹과 Android가 **먼저 지원한 뒤** 위의 표와 `tools/check_note.py`의 `TAGS`에 더하고 쓴다 |
+
+표는 열이 많아도 옆으로 밀어서 볼 수 있지만, 태그는 앱이 지원하기 전에는 확인을 받아도 사라진다.
+
 ---
 
 ## 8. Quality Standards
@@ -237,7 +276,7 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - **Structure first**: show the frame (conditions, steps, categories) as a short table or
   numbered list before details and examples. Avoid long bullet lists of unrelated facts
 - **Real diagram images** for interaction, time order, or state change (§7-1). No ASCII art
-- At least one comparison table (3 columns or fewer — wider tables scroll on mobile)
+- At least one comparison table (4 columns or fewer, §5)
 - At least one code block showing implementation or usage, where the topic has code
 - 2–4 callout blocks distributed throughout
 - Complexity analysis table where applicable
@@ -248,6 +287,7 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - 새 노트는 **담백한 해요체**로 쓴다. 규칙은 `docs/writing-guide.md`, 과목별 용어는 `docs/glossary/README.md`에서 찾는다
 - 기존 노트는 "~다" 말투를 유지한다. 한 노트 안에서 두 말투를 섞지 않는다
 - 해요체 노트를 쓰거나 고치면 `python3 tools/check_note.py <노트>`를 돌린다
+- **모든 과목의 노트**를 쓰거나 고친 뒤에는 `python3 tools/check_note.py --render <노트>`로 앱에서 깨지는 곳이 없는지 확인한다 (§7-2)
 - **모든 과목의 노트**를 쓰거나 고친 뒤에는 말투와 관계없이 `docs/writing-guide.md`의 "다 쓴 뒤 다시 읽으며 묻는 질문"으로 확인한다
 
 ---
