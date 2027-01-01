@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """해요체 노트 검사 (docs/writing-guide.md, docs/glossary/). AI를 쓰지 않는다.
 
-    python3 tools/check_note.py notes/<과목>/unitNN.md [...]
+    python3 tools/check_note.py [--render] notes/<과목>/unitNN.md [...]
 
-말투·용어·코드 폭·굵은 글씨를 보고, JavaScript 예제를 실행해 console.log 결과를 주석과 비교한다.
+말투·용어·코드 폭·굵은 글씨와 앱에서 깨지는 표기(CLAUDE.md §7-2)를 보고, JavaScript 예제를 실행해 console.log 결과를 주석과 비교한다.
 예제를 실제로 실행하므로 내용을 확인한 노트에만 쓴다. 문제가 있으면 종료 코드 1.
+--render는 앱에서 깨지는 표기만 본다. 예제를 실행하지 않고, "~다" 말투인 노트에도 쓸 수 있다.
+"안내"는 문제로 세지 않는다.
 """
 import re, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 ROOT, MAX_W = Path(__file__).resolve().parents[1], 38
+TAGS, MAX_COLS = {"img", "br", "sup", "sub", "a"}, 4  # 웹과 Android가 지원한 뒤에만 늘린다
 
 
 def banned(path):
@@ -55,6 +58,68 @@ def leaked_bold(line):
     return False
 
 
+def approved_cols(path):
+    """개발자에게 확인받은 표의 열 수. 없으면 기본값."""
+    for line in (ROOT / "tools/note-exceptions.txt").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if not line.startswith("#") and len(cells) == 3 and cells[2] and (ROOT / cells[0]).resolve() == Path(path).resolve():
+            return int(cells[1])
+    return MAX_COLS
+
+
+def render_issues(path, text):
+    """앱에서 사라지거나 깨지는 표기를 찾는다. (문제, 안내)를 돌려준다."""
+    out, tips, ids, fence, header, max_cols = [], [], set(), None, 0, approved_cols(path)
+    sections = 0
+    for n, line in enumerate(text.split("\n"), 1):
+        body = re.sub(r"^\s*(?:>\s?)*", "", line)
+        mark = re.match(r"`{3,}|~{3,}", body)
+        if fence:
+            if mark and mark[0].startswith(fence) and not body[len(mark[0]):].strip():
+                fence = None
+            continue
+        if mark:
+            fence = mark[0]
+        quoted = line.lstrip().startswith(">")
+        if quoted and (mark or body.startswith("|")):
+            tips.append((n, "상자 안의 코드나 표는 밖에 두는 편이 좋다"))
+        if mark:
+            continue
+        plain = re.sub(r"(`+).+?\1", "", line)
+        for tag in re.findall(r"</?([a-zA-Z][\w-]*)[^<>]*>", plain):
+            if tag.lower() not in TAGS:
+                out.append((n, f"<{tag}>는 앱에서 사라진다. 코드라면 백틱으로 감싸고, 태그가 꼭 필요하면 개발자에게 확인 (CLAUDE.md §7-3)"))
+        if re.search(r"\$\$|\$[^$]*\\[a-zA-Z]+[^$]*\$", plain):
+            out.append((n, "LaTeX 수식은 그대로 보인다. 한 줄로 풀어 쓴다"))
+        for img in re.findall(r"<img\b[^>]*>", plain):
+            if not re.search(r'alt="[^"]+"', img):
+                out.append((n, "그림에 alt가 없다"))
+        for anchor in re.findall(r"<a\b[^>]*>", plain):
+            name = re.fullmatch(r'<a id="([a-z0-9]+(?:-[a-z0-9]+)*)">', anchor)
+            if not name:
+                out.append((n, '절 이름은 <a id="pass-object"></a>처럼 영어 소문자와 -로 적는다'))
+            elif name[1] in ids:
+                out.append((n, f"절 이름 '{name[1]}'이 겹친다"))
+            else:
+                ids.add(name[1])
+        if line.startswith("❗"):
+            tips.append((n, "❗️ 대신 > ⚠️ 상자를 쓴다"))
+        sections += line.startswith("### ")
+        if not body.startswith("|"):
+            header = 0
+            continue
+        cols = len(re.findall(r"(?<!\\)\|", body.rstrip())) - 1
+        if not header:
+            header = cols
+            if cols > max_cols:
+                out.append((n, f"표가 {cols}열이다 (기준 {max_cols}). 나누거나 행과 열을 바꾸고, 꼭 필요하면 개발자에게 확인 (CLAUDE.md §7-3)"))
+        elif cols != header:
+            out.append((n, f"표의 칸이 {cols}개다 (머리글 {header}개). 칸 안의 |는 \\|로 적는다"))
+    if sections > len(ids):
+        tips.append((1, f"이름이 없는 절이 {sections - len(ids)}개 있다"))
+    return out, tips
+
+
 def run_js(code):
     """(문제, 비교한 개수). 결과 주석은 같은 줄이나 바로 다음 줄에 있다.
 
@@ -83,8 +148,22 @@ def run_js(code):
     return None, len(want)
 
 
+def report(path, out, tips, detail=""):
+    print(f"{'✗' if out else '✓'} {path}: 문제 {len(out)}개{detail}")
+    for n, msg in sorted(out):
+        print(f"  {n}행: {msg}")
+    for n, msg in sorted(tips):
+        print(f"  안내 {n}행: {msg}")
+    return not out
+
+
+def check_render(path):
+    return report(path, *render_issues(path, Path(path).read_text(encoding="utf-8")))
+
+
 def check(path):
-    text, out, words, keep = Path(path).read_text(encoding="utf-8"), [], *banned(path)
+    text, words, keep = Path(path).read_text(encoding="utf-8"), *banned(path)
+    out, tips = render_issues(path, text)
     terms = {*words.values(), "프로퍼티", "객체", "클로저", "변수", "함수", "배열", "문자열"}
     lang, code, start, compared, skipped = None, [], 0, 0, 0
     for n, line in enumerate(text.split("\n"), 1):
@@ -122,14 +201,13 @@ def check(path):
     asks = [n for n, line in enumerate(text.split("\n"), 1) for _ in re.findall(r"세요(?=[.\s(]|$)", line)]
     if len(asks) > 2:
         out.append((asks[2], f"'~하세요'가 {len(asks)}번 (두 번까지, 설명은 '~해요')"))
-    print(f"{'✗' if out else '✓'} {path}: 문제 {len(out)}개, 비교한 코드 결과 {compared}개, 비교하지 않은 예제 {skipped}개")
-    for n, msg in sorted(out):
-        print(f"  {n}행: {msg}")
-    return not out
+    return report(path, out, tips, f", 비교한 코드 결과 {compared}개, 비교하지 않은 예제 {skipped}개")
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(sys.argv) < 2:
+    paths = [a for a in sys.argv[1:] if a != "--render"]
+    if not paths:
         sys.exit(__doc__)
-    sys.exit(0 if all([check(p) for p in sys.argv[1:]]) else 1)
+    run = check_render if "--render" in sys.argv[1:] else check
+    sys.exit(0 if all([run(p) for p in paths]) else 1)
