@@ -1,0 +1,10 @@
+{
+  "type": "groups",
+  "groups": [
+    {"title": "원시 값", "sub": "내용을 바꿀 수 없음", "tone": "plain",
+     "chips": [["string", "number", "boolean"], ["null", "undefined"], ["bigint", "symbol"]]},
+    {"title": "객체", "sub": "내용을 바꿀 수 있음", "tone": "kind", "code": false,
+     "chips": [["일반 객체", "배열", "함수"]]}
+  ],
+  "caption": "원시 값은 일곱 가지, 나머지는 모두 {kind|객체}"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "var", "sub": "i가 하나뿐",
+     "left": ["fns[0]", "fns[1]", "fns[2]"], "right": [{"text": "i: 3", "tone": "warn!"}],
+     "links": [[0, 0], [1, 0], [2, 0]]},
+    {"title": "let", "sub": "반복마다 새로운 i", "tone": "plain",
+     "left": ["fns[0]", "fns[1]", "fns[2]"],
+     "right": [{"text": "i: 0", "tone": "ok"}, {"text": "i: 1", "tone": "ok"}, {"text": "i: 2", "tone": "ok"}],
+     "links": [[0, 0], [1, 1], [2, 2]]}
+  ],
+  "caption": "{warn|var}는 하나를 함께 보고, {ok|let}은 각자 봄"
+}

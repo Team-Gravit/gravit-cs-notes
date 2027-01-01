@@ -14,7 +14,7 @@ Measurement and bulk-improvement tooling (the harness) also lives in this repo.
 Start from `.claude/skills/improve-notes/SKILL.md`: it is the single entry point
 (batch improvement, editing one note, writing a new note), shows the flow and holds the code;
 the four agents it runs (`.claude/agents/`) are the source of truth for their prompts, models and tools.
-`eval/` holds data only (hidden questions, golden labels, work logs, results); only `objectives/` and `ontology/` are committed, the rest is git-ignored — never commit it. Diagram tools are in `tools/diagram/`.
+`eval/` holds data only (hidden questions, golden labels, work logs, results); only `objectives/` and `ontology/` are committed, the rest is git-ignored — never commit it. Diagram tools are in `tools/diagram/`; to draw or fix only a diagram, use `.claude/skills/draw-diagram/SKILL.md`.
 Notes live under `notes/` (moved from the root on 2026-12-23). Note paths in this file such as
 `algorithm/unit18.md` are relative to `notes/`; images live in `images/<subject>/unit{NN}/` (§7).
 
@@ -186,13 +186,18 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - **When required**: any concept where several actors interact, order in time matters,
   or a structure changes state step by step (deadlock, transaction anomalies, TCP
   retransmission, connection pool, hash collision, ...)
-- **How**: write SVG → `python3 tools/diagram/render.py <file>.svg` → PNG (1440px wide)
+- **Time order**: never explain it in prose alone. If a diagram would be too much, a short code
+  example with the time written in comments is enough
+- **New diagrams (2026-12-31)**: use the soft style (STYLE.md v1). Write a short JSON → `python3 tools/diagram/render.py <file>.json` → PNG.
+  The SVG steps below are for editing existing v0 diagrams. Do not mix the two styles in one note
+- **How (v0)**: write SVG → `python3 tools/diagram/render.py <file>.svg` → PNG (1440px wide)
   - Two actors over time: use `tools/diagram/seq.py`
   - Canvas width 720, minimum font size 28 (readable on a 360px phone screen)
 - **Where**:
-  - SVG source: `tools/diagram/src/<subject>/unit{NN}/<name>.svg` (this repo)
+  - Source: `tools/diagram/src/<subject>/unit{NN}/<name>.json` (v1) or `.svg` (v0) (this repo)
   - PNG: `images/<subject>/unit{NN}/<name>.png` (this repo, written by `render.py`)
 - **Names**: descriptive (`deadlock-cycle.png`), not `image1.png`
+- **Alt text**: new images need `alt="..."` saying in one sentence what the diagram shows
 - **Body text**: do not re-explain the diagram; tell the reader what to look at in it
 - Reference: `operating-system/unit09.md`, `common-server/unit01.md` §2-1, `common-server/unit10.md` §2
 
@@ -223,6 +228,13 @@ diagrams were preferred in 5/5 pairs. Draw diagrams as real images following
 - 2–4 callout blocks distributed throughout
 - Complexity analysis table where applicable
 - Short paragraphs: one idea per paragraph
+
+### 8-1. 말투와 용어 (2026-12-31)
+
+- 새 노트는 **담백한 해요체**로 쓴다. 규칙은 `docs/writing-guide.md`, 과목별 용어는 `docs/glossary/README.md`에서 찾는다
+- 기존 노트는 "~다" 말투를 유지한다. 한 노트 안에서 두 말투를 섞지 않는다
+- 해요체 노트를 쓰거나 고치면 `python3 tools/check_note.py <노트>`를 돌린다
+- **모든 과목의 노트**를 쓰거나 고친 뒤에는 말투와 관계없이 `docs/writing-guide.md`의 "다 쓴 뒤 다시 읽으며 묻는 질문"으로 확인한다
 
 ---
 
