@@ -1,0 +1,11 @@
+{
+  "type": "rows",
+  "down": ["거부", "거부", "이행"],
+  "rows": [
+    {"code": "checkStock()", "label": "재고 확인", "value": "거부", "tone": "warn"},
+    {"code": ".then(pay)", "label": "이행됐을 때만 실행", "value": "건너뜀", "tone": "wait"},
+    {"code": ".catch(recommend)", "label": "추천 문구를 돌려줌", "value": "실행", "tone": "ok!"},
+    {"code": ".then(show)", "label": "추천 문구를 받음", "value": "실행", "tone": "ok"}
+  ],
+  "caption": "{ok|catch}가 값을 돌려주면 다시 이행"
+}
