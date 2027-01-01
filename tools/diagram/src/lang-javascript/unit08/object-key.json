@@ -1,0 +1,8 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "객체", "sub": "키가 하나로 겹침", "left": ["{ id: 1 }", "{ id: 2 }"], "right": [{"text": "[object …]", "tone": "warn!"}], "links": [[0, 0], [1, 0]]},
+    {"title": "Map", "sub": "키가 따로 있음", "left": ["{ id: 1 }", "{ id: 2 }"], "right": [{"text": "{ id: 1 }", "tone": "ok"}, {"text": "{ id: 2 }", "tone": "ok"}], "links": [[0, 0], [1, 1]]}
+  ],
+  "caption": "객체는 키를 {warn|문자열로 바꿈}"
+}
