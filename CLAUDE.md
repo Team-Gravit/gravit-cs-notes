@@ -101,19 +101,32 @@ Do NOT use H1 (`#`) or H4+ (`####`) anywhere in unit files.
 
 ## 4. Callout Formats
 
-Three callout types — use exactly these formats, no variations:
+Two callout types — use exactly these formats, no variations:
 
 ```markdown
 > 💡 팁이나 보충 설명 내용
 
 > ⚠️ 주의해야 할 내용
-
-❗️**인라인 경고 제목**: 본문 중 예외나 경고 사항
 ```
 
 - `> 💡` — tips, supplementary explanations, language-specific notes
-- `> ⚠️` — warnings, common pitfalls, performance limitations
-- `❗️**볼드**` — inline warnings within body text (not a block quote)
+- `> ⚠️` — warnings, exceptions, common pitfalls, performance limitations
+
+The apps choose the box from the first character of the block quote (웹·Android 적용 예정),
+so this format is a contract with the apps:
+
+| **노트에 쓰는 글** | **앱이 그리는 상자** |
+| --- | --- |
+| `> 💡 내용` | 「알아두기」 상자 |
+| `> ⚠️ 내용` | 「주의」 상자 |
+| `> 내용` | 표시 없는 기본 상자 |
+
+- Put exactly one marker, at the very start of the block quote, followed by a space
+- Do not write the box title (`알아두기`, `주의`) — the app adds it
+- One block quote is one box. Separate two boxes with a blank line
+- Do not use other emoji as markers. The app shows them in the default box
+- Do not use `❗️**제목**:` in new notes — write `> ⚠️` instead. When editing an existing
+  note, change its `❗️` lines to `> ⚠️` as well
 
 ---
 
