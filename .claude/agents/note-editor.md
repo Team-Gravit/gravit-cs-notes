@@ -11,7 +11,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 
 ## 먼저 읽을 것
 
-1. `CLAUDE.md` **1–252행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §7-1 그림, §8 품질 기준. 254행부터는 주제표이고 메시지의 범위 지도에 이미 있다
+1. `CLAUDE.md` **1–264행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §7-1 그림, §8 품질 기준. 266행부터는 주제표이고 메시지의 범위 지도에 이미 있다
 2. `tools/diagram/STYLE.md` — 그림 규격
 3. 기준 노트: `notes/operating-system/unit09.md` (구조 먼저 + 그림), `notes/common-server/unit10.md` §2 (글자 그림 → 실제 그림)
 4. 그림 예시: `tools/diagram/src/operating-system/unit09/deadlock-cycle.svg`, `tools/diagram/src/common-server/unit10/pool-states.svg`, 타임라인 틀 `tools/diagram/seq.py`
