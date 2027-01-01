@@ -1,7 +1,7 @@
 <svg width="720" height="902" viewBox="0 0 720 902" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
 <rect class="res" x="35" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">세션</text><line class="tick" x1="190" y1="94" x2="190" y2="822"/>
 <rect class="res" x="375" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">DB</text><line class="tick" x1="530" y1="94" x2="530" y2="822"/>
-<rect class="box" x="35" y="113" width="310" height="96" rx="14"/><text class="t" x="190" y="161">UPDATE 잔액 -10000</text>
+<rect class="box" x="35" y="113" width="310" height="96" rx="14"/><text class="t" x="190" y="147">UPDATE 잔액 -10000</text><text class="ts" x="190" y="183" style="font-weight:500;fill:#555">(트랜잭션 안)</text>
 <rect class="res" x="375" y="235" width="310" height="96" rx="14"/><text class="t" x="530" y="265">변경 보류</text><text class="ts" x="530" y="301" style="font-weight:500;fill:#555">(아직 미확정)</text>
 <rect class="box" x="35" y="357" width="310" height="96" rx="14"/><text class="t" x="190" y="405">DDL: CREATE INDEX</text>
 <rect class="bad" x="375" y="479" width="310" height="96" rx="14"/><text class="t" x="530" y="509">암묵적 COMMIT</text><text class="ts" x="530" y="545" style="font-weight:500;fill:#555">UPDATE까지 확정</text>

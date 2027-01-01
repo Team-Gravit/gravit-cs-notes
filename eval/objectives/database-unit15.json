@@ -132,7 +132,8 @@
         "F56",
         "F57",
         "F58",
-        "F49"
+        "F49",
+        "F65"
       ]
     }
   ],
@@ -155,7 +156,7 @@
     },
     {
       "id": "F5",
-      "text": "ANSI/ISO 표준 문법을 대부분의 RDBMS가 따르지만, 페이징처럼 DBMS마다 다른 문법이 있다(MySQL의 LIMIT, Oracle의 ROWNUM)."
+      "text": "ANSI/ISO 표준 문법을 대부분의 RDBMS가 따르지만, 페이징 문법은 DBMS마다 다르다(MySQL `LIMIT`, Oracle `FETCH FIRST n ROWS ONLY`, 옛 방식은 `ROWNUM`)."
     },
     {
       "id": "F6",
@@ -179,7 +180,7 @@
     },
     {
       "id": "F11",
-      "text": "SELECT만 따로 DQL(Data Query Language)로 분류하기도 하며, SQLD·정보처리기사에서는 SELECT를 DML에 포함하는 4분류가 기본이다."
+      "text": "SELECT만 따로 DQL(Data Query Language)로 분류하기도 하며, 이 노트와 Oracle 문서는 SELECT를 DML로 분류한다."
     },
     {
       "id": "F12",
@@ -199,7 +200,7 @@
     },
     {
       "id": "F16",
-      "text": "MySQL은 GRANT·REVOKE·CREATE ROLE도 암묵적 커밋을 일으키는 문장 목록에 넣는다."
+      "text": "MySQL은 GRANT·REVOKE·CREATE USER도 암묵적 커밋을 일으키는 문장 목록에 넣는다."
     },
     {
       "id": "F17",
@@ -271,11 +272,11 @@
     },
     {
       "id": "F34",
-      "text": "SQL Server는 다른 테이블이 외래키로 참조하는 테이블을 TRUNCATE할 수 없다."
+      "text": "SQL Server, MySQL InnoDB, Oracle, PostgreSQL은 모두 다른 테이블이 외래 키로 참조하는 테이블의 TRUNCATE를 기본적으로 막는다."
     },
     {
       "id": "F35",
-      "text": "DELETE는 행만 지워 확보한 공간을 그 테이블이 다시 쓰게 두고, TRUNCATE는 테이블의 저장 공간을 초기화한다."
+      "text": "DELETE는 행만 지워 확보한 공간을 그 테이블이 다시 쓰게 두고(바로 재사용되지 않을 수 있다), TRUNCATE는 테이블의 저장 공간을 초기화한다."
     },
     {
       "id": "F36",
@@ -315,7 +316,7 @@
     },
     {
       "id": "F45",
-      "text": "NULL은 \"값이 없음(알 수 없음)\"이라는 표시이며, 0이나 빈 문자열은 NULL이 아니라 값이다(MySQL에서 `0 IS NULL`과 `'' IS NULL`은 둘 다 거짓)."
+      "text": "NULL은 \"값이 없음(알 수 없음)\"이라는 표시이며, 0이나 빈 문자열은 NULL이 아니라 값이지만 Oracle은 예외로 빈 문자열을 NULL로 다룬다."
     },
     {
       "id": "F46",
@@ -343,7 +344,7 @@
     },
     {
       "id": "F52",
-      "text": "마이그레이션 계정에는 CREATE·ALTER·DROP·INDEX 권한을 주고, 배포 때만 사용한다."
+      "text": "마이그레이션 계정에는 CREATE·ALTER·DROP·INDEX·INSERT 권한을 주고, 배포 때만 사용한다."
     },
     {
       "id": "F53",
@@ -359,7 +360,7 @@
     },
     {
       "id": "F56",
-      "text": "SQL 인젝션 취약점이 있을 때 계정이 DML 권한만 가졌다면 피해는 그 테이블의 데이터 조회·변조로 제한된다."
+      "text": "SQL 인젝션 취약점이 있을 때 계정이 DML 권한만 가졌다면 피해는 권한을 받은 테이블들의 데이터 조회·변조·삭제로 제한된다(`app_db.*`에 줬다면 DB 전체다)."
     },
     {
       "id": "F57",
@@ -368,22 +369,69 @@
     {
       "id": "F58",
       "text": "권한은 취약점을 막지는 못하지만 피해 범위를 줄인다."
+    },
+    {
+      "id": "F59",
+      "text": "PostgreSQL의 TRUNCATE에 `CASCADE`를 붙이면 외래 키로 참조하는 테이블까지 함께 비운다."
+    },
+    {
+      "id": "F60",
+      "text": "PostgreSQL에서 DELETE로 확보한 공간은 VACUUM을 거쳐야 재사용된다."
+    },
+    {
+      "id": "F61",
+      "text": "TRUNCATE가 저장 공간을 실제로 돌려주는 방식은 DBMS마다 다르며, MySQL InnoDB는 file-per-table이면 테이블스페이스를 다시 만들어 OS에 돌려준다."
+    },
+    {
+      "id": "F62",
+      "text": "SELECT 별칭을 HAVING에서 참조하는 것은 MySQL은 허용하고 PostgreSQL은 허용하지 않는다."
+    },
+    {
+      "id": "F63",
+      "text": "MySQL에서 `app_db.*`처럼 DB 단위로 준 권한은 테이블 하나에서만 뺄 수 없으며, 그 테이블에 따로 준 권한이 없으면 회수할 때 오류가 난다."
+    },
+    {
+      "id": "F64",
+      "text": "MySQL에서 DB 단위 권한 중 일부를 특정 테이블에만 남기려면 같은 DB 수준에서 회수한 뒤 필요한 테이블에만 다시 준다."
+    },
+    {
+      "id": "F65",
+      "text": "마이그레이션 계정에 INSERT가 필요한 것은 MySQL의 `ALTER TABLE`이 INSERT 권한도 요구하기 때문이다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-30",
+    "date": "2027-01-02",
     "from": "sync",
-    "changed": [],
+    "changed": [
+      "O8"
+    ],
     "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
+    "fact_updates": [
+      "F5",
+      "F11",
+      "F16",
+      "F34",
+      "F35",
+      "F45",
+      "F52",
+      "F56"
+    ],
+    "new_facts": [
+      "F59",
+      "F60",
+      "F61",
+      "F62",
+      "F63",
+      "F64",
+      "F65"
+    ],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "52469dcfa4b5b31d",
+  "note_sha": "c4528d14cd694be9",
   "history": [
     {
       "date": "2026-12-22",
@@ -401,6 +449,17 @@
           "reason": "노트가 집계와 HAVING을 unit16(집계 함수와 GROUP BY·HAVING) 담당으로 넘기고 있어 WHERE/HAVING 조건 배치 판단은 그 유닛의 목표로 두며, 이 유닛에서는 F41을 실행 순서를 적용하는 O5 안에서 다루는 것으로 충분하다."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

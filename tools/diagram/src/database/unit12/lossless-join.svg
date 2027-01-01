@@ -20,5 +20,5 @@
 <text class="w" x="360" y="558" text-anchor="middle">JOIN ON 교수</text>
 <rect class="ok" x="30" y="592" width="660" height="80" rx="14"/>
 <text class="t" x="360" y="632">원본과 같은 4행</text>
-<text class="cap" x="360" y="740">공통 속성이 한쪽의 키여야 조인이 원본을 되살린다</text>
+<text class="cap" x="360" y="740">공통 속성이 한쪽의 키이면 조인이 원본을 되살린다</text>
 </svg>
