@@ -1,0 +1,8 @@
+{
+  "type": "links",
+  "groups": [
+    {"title": "나머지", "sub": "하나로 모음", "code": false, "left": ["커피", "빵"], "right": [{"text": "배열", "tone": "new!"}], "links": [[0, 0], [1, 0]]},
+    {"title": "전개 구문", "sub": "하나씩 펼침", "code": false, "left": ["배열"], "right": [{"text": "커피", "tone": "kind"}, {"text": "빵", "tone": "kind"}], "links": [[0, 0], [0, 1]]}
+  ],
+  "caption": "모양은 같아도 {new|모으기}와 {kind|펼치기}"
+}
