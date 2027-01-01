@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="callback-hell"></a>
+
 ### 1. 콜백 지옥
 
 서버에 사용자 정보를 요청하면 JavaScript는 응답을 기다리지 않고 다음 줄을 실행해요. 이렇게 끝나기를 기다리지 않고 진행하는 방식을 **비동기**(Asynchronous)라고 해요. 응답이 온 뒤에 할 일은 콜백으로 넘겨 둬요(unit04 참고).
@@ -31,6 +33,8 @@ loadUser(1, (err, user) => {
 
 <br>
 
+<a id="promise-chaining"></a>
+
 ### 2. Promise로 이어 쓰기
 
 `getUser`, `getOrder`, `getStatus`는 같은 일을 하지만 콜백을 받지 않고 Promise를 돌려주는 함수예요. 돌려받은 Promise의 `then`에는 **성공했을 때**, `catch`에는 **실패했을 때** 실행할 콜백을 넘겨요.
@@ -52,6 +56,8 @@ getUser(1)
 | **오류 처리** | 단계마다 | 마지막 `catch` 한 곳 |
 
 <br>
+
+<a id="promise-states"></a>
 
 ### 3. 세 가지 상태
 
@@ -87,6 +93,8 @@ makeLatte(false).catch((e) => {
 
 <br>
 
+<a id="promise-timing"></a>
+
 ### 4. 실행 함수와 `then` 콜백의 실행 시점
 
 아래 코드의 `make`가 실행 함수예요. 실행 함수는 `new Promise()`를 호출하는 **즉시** 실행돼요. 반면 `then`에 넘긴 콜백은 **지금 실행 중인 동기 코드가 모두 끝난 뒤** 실행돼요.
@@ -117,6 +125,8 @@ console.log("진동벨 받기");
 작업은 `then`을 붙이기 전에 이미 시작돼요. 필요할 때 시작하려면 `const startOrder = () => new Promise(make)`처럼 **함수로 감싸고** 그때 호출해요.
 
 <br>
+
+<a id="then-return-value"></a>
 
 ### 5. `then`이 돌려주는 값
 
@@ -158,6 +168,8 @@ price.then((won) => {
 
 <br>
 
+<a id="missing-return"></a>
+
 ### 6. `return`을 빠뜨린 버그
 
 콜백에서 Promise를 만들고 돌려주지 않으면 다음 `then`은 **그 Promise를 기다리지 않아요**. 화살표 함수에 `{ }`를 쓰면서 `return`을 빠뜨릴 때 자주 생겨요.
@@ -190,6 +202,8 @@ Promise.resolve("모리")
 > ⚠️ `return`을 빠뜨리면 **실패도 놓쳐요**. `getPoint`가 돌려준 Promise는 체이닝에 연결되지 않아서, 거부되어도 마지막 `catch`가 받지 못해요.
 
 <br>
+
+<a id="rejection-and-recovery"></a>
 
 ### 7. 실패의 전달과 복구
 
@@ -240,6 +254,8 @@ Promise.resolve("주문 목록")
 
 <br>
 
+<a id="unhandled-rejection"></a>
+
 ### 8. 처리되지 않은 거부
 
 Promise가 거부됐는데 이어 쓴 끝까지 `catch`가 없는 것을 **처리되지 않은 거부**(Unhandled Rejection)라고 해요. 이때 브라우저는 `unhandledrejection` 이벤트를 발생시키고 콘솔에 오류를 표시해요. Node.js는 기본적으로 프로세스를 종료해요(be-nodejs unit08 참고).
@@ -278,11 +294,15 @@ function getUserName() {
 
 <br>
 
+<a id="promise-combinators"></a>
+
 ### 9. 여러 작업의 결과 받기
 
 프로필과 주문 목록처럼 서로의 결과가 필요 없는 요청은 한꺼번에 보내는 편이 빨라요. 하나가 끝나기를 기다렸다가 다음 요청을 보내지 않아도 돼요. 이때 생기는 **Promise 여러 개의 결과**를 받는 메서드는 네 가지예요.
 
 <br>
+
+<a id="all-vs-allsettled"></a>
 
 ### 9-1. `all`과 `allSettled`
 
@@ -336,6 +356,8 @@ Promise.allSettled([
 
 <br>
 
+<a id="race-vs-any"></a>
+
 ### 9-2. `race`와 `any`
 
 둘 다 결과 하나만 받아요. `race`는 성공이든 실패든 가장 먼저 **정해진** 결과를, `any`는 가장 먼저 **성공한** 결과를 따라가요. 같은 데이터를 서버 세 곳에 요청하는 코드로 비교해 봐요.
@@ -372,6 +394,8 @@ Promise.any(requests).then((text) => {
 
 <br>
 
+<a id="combinator-comparison"></a>
+
 ### 9-3. 네 메서드 비교
 
 앞의 `requests`를 네 메서드에 각각 넘겼을 때 결과가 정해지는 시점이에요.
@@ -388,6 +412,8 @@ Promise.any(requests).then((text) => {
 네 메서드 모두 작업 수를 제한하지 않아요. 수백 개의 요청을 한꺼번에 보내야 하면 동시에 실행할 수를 직접 나눠야 해요(be-nodejs unit01 참고).
 
 <br>
+
+<a id="promisify"></a>
 
 ### 10. 콜백을 받는 함수를 Promise로 바꾸기
 
@@ -430,6 +456,8 @@ getUser(1).then((user) => {
 > 💡 `fetch`처럼 이미 Promise를 돌려주는 함수는 `new Promise()`로 다시 감싸지 않아요. `return fetch(url).then(…)`처럼 그대로 돌려주면 실패도 함께 전달돼요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 11. 정리
 

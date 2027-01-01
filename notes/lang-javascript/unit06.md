@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="destructuring"></a>
+
 ### 1. 배열과 객체의 구조 분해
 
 | **대상** | **꺼내는 기준** | **모양** |
@@ -26,6 +28,8 @@ console.log(name); // 모리
 없는 값을 꺼내면 오류 없이 `undefined`가 담겨요. 하지만 `const { name } = null`처럼 `=` 오른쪽 값이 `null`이나 `undefined`면 `TypeError`가 나요.
 
 <br>
+
+<a id="rename-and-default"></a>
 
 ### 2. 이름 바꾸기와 기본값
 
@@ -56,6 +60,8 @@ console.log(level); // 1
 
 <br>
 
+<a id="nested-destructuring"></a>
+
 ### 3. 중첩 구조 분해
 
 객체 안의 객체까지 한 번에 분해하는 것을 **중첩 구조 분해**(Nested Destructuring)라고 해요.
@@ -77,6 +83,8 @@ console.log(city); // 서울
 > ⚠️ `address`가 없는 주문이 오면 `undefined`를 분해하다가 `TypeError`가 나요. 없을 수도 있는 값은 `order.address?.city`로 읽는 편이 안전해요.
 
 <br>
+
+<a id="parameter-destructuring"></a>
 
 ### 4. 함수 매개변수에서 분해하기
 
@@ -107,6 +115,8 @@ console.log(createRoom());
 
 <br>
 
+<a id="spread-syntax"></a>
+
 ### 5. 전개 구문으로 펼치기
 
 `...`를 붙이면 배열이나 객체의 내용을 **그 자리에 하나씩 펼쳐요**.
@@ -127,6 +137,8 @@ console.log(Math.max(...prices));
 > ⚠️ **일반 객체는 배열에 펼칠 수 없어요**: `{ ...user }`는 되지만 `[...user]`나 `f(...user)`는 `TypeError`가 나요. `{ }` 안에는 이름과 값을 그대로 옮기면 되지만, 배열과 인수 목록에는 값을 차례로 놓아야 해요. 일반 객체에는 값을 차례로 꺼내는 방법이 정해져 있지 않아요. 배열이나 문자열처럼 그 방법이 정해진 값을 **이터러블**(Iterable)이라고 해요(unit16 참고).
 
 <br>
+
+<a id="merge-order"></a>
 
 ### 6. 합칠 때 남는 값
 
@@ -167,6 +179,8 @@ console.log(JSON.stringify(order));
 
 <br>
 
+<a id="rest-vs-spread"></a>
+
 ### 7. 나머지와 전개 구문의 차이
 
 구조 분해에서 쓰는 `...`는 반대로 **꺼내고 남은 것을 모아요**. 그래서 마지막에만 적을 수 있어요. 특정 프로퍼티를 뺀 객체를 만들 때 유용해요.
@@ -196,6 +210,8 @@ console.log(JSON.stringify(rest));
 > 💡 나머지로 모으거나 `[ ]`, `{ }` 안에 펼쳐 만든 것은 **얕은 복사**예요. 안에 담긴 객체는 원본과 함께 사용해요(unit05 참고).
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 

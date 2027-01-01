@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="then-chain-limits"></a>
+
 ### 1. `then`을 이어 쓸 때의 불편
 
 `then`을 이어 쓰면 다음 콜백은 **바로 앞 단계의 값만** 받아요. 아래에서 `showOrder`는 사용자와 주문이 모두 필요한데 주문만 받아요.
@@ -39,6 +41,8 @@ async function openOrder() {
 
 <br>
 
+<a id="async-return-value"></a>
+
 ### 2. `async` 함수가 돌려주는 값
 
 `async` 함수는 **항상 Promise**를 돌려줘요. 함수 안에서 한 일에 따라 Promise의 결과가 정해져요.
@@ -71,6 +75,8 @@ printPrice();
 `getPrice() + 500`은 Promise 객체에 500을 더한 코드예요. Promise 객체는 `+`로 더할 때 문자열 `"[object Promise]"`로 바뀌고 500도 문자열로 이어 붙어요(unit02 참고).
 
 <br>
+
+<a id="await-pause-scope"></a>
 
 ### 3. `await`가 멈추는 범위
 
@@ -105,6 +111,8 @@ console.log("자리 잡기");
 
 <br>
 
+<a id="async-error-handling"></a>
+
 ### 4. `try...catch`로 실패 잡기
 
 기다리던 Promise가 거부되면 `await`는 그 자리에서 **오류를 던져요**. 그래서 동기 코드처럼 `try...catch`로 받을 수 있어요.
@@ -137,6 +145,8 @@ getName().then((name) => {
 > 💡 `fetch`는 서버가 404나 500으로 응답해도 **이행돼요**. 네트워크가 끊겨 응답을 받지 못하면 `TypeError`로 거부돼요. 응답이 성공인지는 `response.ok`로 확인하고, 실패라면 오류를 직접 던져야 `catch`로 가요.
 
 <br>
+
+<a id="missing-await"></a>
 
 ### 5. `await`를 빠뜨려 놓친 오류
 
@@ -171,6 +181,8 @@ trySave().catch((e) => {
 > 💡 방문 기록 전송처럼 일부러 기다리지 않을 때는 `sendLog().catch(reportError)`처럼 `catch`를 붙여요. 기다리지는 않아도 실패는 받을 수 있어요.
 
 <br>
+
+<a id="sequential-vs-concurrent"></a>
 
 ### 6. 차례로 실행과 동시에 실행
 
@@ -221,6 +233,8 @@ async function loadRisky() {
 `await Promise.all([p, o])`로 바꾸면 처음부터 두 Promise를 함께 기다려서 100ms에 바로 실패를 받아요.
 
 <br>
+
+<a id="await-in-loop"></a>
 
 ### 7. 반복문과 `forEach`
 
@@ -275,6 +289,8 @@ async function sendTogether(names) {
 
 <br>
 
+<a id="abort-controller"></a>
+
 ### 8. `AbortController`로 취소하기
 
 Promise에는 취소하는 메서드가 없어요. `fetch` 요청을 취소하려면 `AbortController`의 **신호**(signal)를 함께 넘겨요. 취소하는 쪽이 `abort()`를 호출하면 `fetch`는 이 신호로 취소를 알게 돼요.
@@ -317,6 +333,8 @@ async function search(url) {
 > ⚠️ 취소하면 브라우저는 응답을 더 기다리지 않지만, **서버가 이미 시작한 일까지 되돌리지는 못해요**. 결제나 저장 요청을 취소했다면 실제로 처리됐는지 서버에서 다시 확인해야 해요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 9. 정리
 

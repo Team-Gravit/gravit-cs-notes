@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="shared-globals"></a>
+
 ### 1. 전역 변수를 함께 쓰는 불편
 
 `<script>`로 불러온 일반 스크립트는 파일을 나눠도 **전역 스코프를 함께 써요**. 함수 바깥에서 선언한 변수와 함수는 어느 파일에서나 보여요. 아래처럼 세 파일을 차례로 불러온다고 해 봐요.
@@ -37,6 +39,8 @@ showTotal(getTotal());
 - **출처**: `main.js`만 봐서는 `getTotal`이 어느 파일에 있는지 알 수 없어요
 
 <br>
+
+<a id="export-and-import"></a>
 
 ### 2. `export`와 `import`
 
@@ -72,6 +76,8 @@ Node.js가 파일을 찾는 규칙과 예전 방식인 CommonJS는 따로 다뤄
 > 💡 HTML 파일을 더블클릭해 `file://`로 열면 모듈을 불러오지 못해요. 개발 서버를 켜고 `http://localhost`로 열어야 해요.
 
 <br>
+
+<a id="named-vs-default-export"></a>
 
 ### 3. named export와 default export
 
@@ -109,6 +115,8 @@ named export는 `import`에 이름을 잘못 적었을 때 **코드를 실행하
 
 <br>
 
+<a id="module-evaluated-once"></a>
+
 ### 4. 한 번만 실행되는 모듈
 
 같은 모듈을 여러 파일에서 가져와도 코드는 **처음 한 번만** 실행돼요. 가져온 쪽은 모두 그때 만든 것을 함께 써요.
@@ -133,6 +141,8 @@ console.log(items); // [ '라떼' ]
 > ⚠️ 서버에서는 한 프로세스가 받는 **모든 요청이 모듈에 둔 값을 함께 써요**. 로그인한 사용자처럼 요청마다 다른 값을 모듈의 변수에 담으면 다른 사람에게 보일 수 있어요. 이런 값은 함수의 인수로 넘기는 편이 안전해요.
 
 <br>
+
+<a id="live-binding"></a>
 
 ### 5. 값이 아니라 변수에 연결
 
@@ -164,6 +174,8 @@ console.log(stock); // 2
 가져온 `stock`은 **읽기 전용**이에요. `main.js`에서 `stock = 10`을 실행하면 `TypeError`가 나요. 값을 바꾸려면 `sell`처럼 내보낸 쪽의 함수를 호출해야 해요. 가져온 것이 객체라면 `const`로 선언한 객체처럼 안의 내용은 바꿀 수 있어요(unit03 참고).
 
 <br>
+
+<a id="top-level-await"></a>
 
 ### 6. 실행 순서와 최상위 `await`
 
@@ -198,6 +210,8 @@ export const config =
 응답이 느리면 이 모듈을 가져온 모듈도 모두 늦게 시작해요. `loadConfig`가 실패하면 가져온 모듈은 실행되지 않아요. 앱을 시작하기 전에 꼭 필요한 값에만 쓰는 편이 안전해요.
 
 <br>
+
+<a id="circular-dependency"></a>
 
 ### 7. 순환 참조
 
@@ -243,6 +257,8 @@ console.log(order); // 모리의 라떼
 
 <br>
 
+<a id="dynamic-import"></a>
+
 ### 8. 동적 `import()`
 
 `import` 문은 `if`나 함수 안에서 쓸 수 없고, 경로도 정해진 문자열이어야 해요. 조건에 따라, 또는 필요한 순간에 가져오려면 `import()`를 써요. `import()`는 모듈의 내용을 담은 객체를 **Promise**로 돌려줘요.
@@ -273,6 +289,8 @@ named export는 `drawChart`처럼 내보낸 이름으로 꺼내요. default expo
 번들러는 `import()`를 만나면 그 모듈을 별도 파일로 나눌 수 있어요. 이것을 **코드 분할**(Code Splitting)이라고 해요(fe-nextjs unit09 참고).
 
 <br>
+
+<a id="tree-shaking"></a>
 
 ### 9. 트리 셰이킹
 
@@ -308,6 +326,8 @@ import {
 > ⚠️ 라이브러리는 `package.json`의 `"sideEffects": false`로 부수 효과가 없다고 알릴 수 있어요. 실제로는 있는데 이렇게 적으면 필요한 CSS나 초기화 코드가 번들에서 빠질 수 있어요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 10. 정리
 

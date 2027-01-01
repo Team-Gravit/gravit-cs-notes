@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="prototype-chain"></a>
+
 ### 1. 프로토타입 체인
 
 모든 객체는 프로토타입을 하나 가리키거나 `null`을 가리켜요. `Object.create(defaults)`는 `defaults`를 프로토타입으로 하는 빈 객체를 만들어요. 내 설정에 없는 것을 기본 설정에서 찾게 할 때 쓸 수 있어요.
@@ -37,6 +39,8 @@ console.log(mine.describe());
 
 <br>
 
+<a id="property-read-vs-write"></a>
+
 ### 2. 읽기와 쓰기의 차이
 
 프로퍼티를 읽을 때는 체인을 따라가지만, **값을 넣을 때는 점 앞의 객체에 저장해요**. 프로토타입의 값은 바뀌지 않아요. 단, 프로토타입에 같은 이름의 setter가 있으면 저장하지 않고 setter를 실행해요.
@@ -59,6 +63,8 @@ console.log(defaults.theme); // light
 > 💡 객체가 직접 가진 프로퍼티인지는 `Object.hasOwn(mine, "theme")`으로 확인해요. `in`은 프로토타입에 있는 것도 `true`예요.
 
 <br>
+
+<a id="constructor-and-new"></a>
 
 ### 3. 생성자 함수와 `new`
 
@@ -94,6 +100,8 @@ console.log(user.greet());
 `user`의 프로토타입은 `user.prototype`이 아니라 `Object.getPrototypeOf(user)`로 확인해요. 이 값이 `User.prototype`과 같은 객체예요. 개발자 도구에서는 `[[Prototype]]`으로 보여요.
 
 <br>
+
+<a id="class-structure"></a>
 
 ### 4. `class`가 만드는 구조
 
@@ -133,6 +141,8 @@ console.log(greet === coco.greet);
 
 <br>
 
+<a id="class-fields"></a>
+
 ### 5. 클래스 필드와 화살표 함수
 
 클래스 본문에 `이름 = 값`으로 쓰는 것을 **클래스 필드**라고 해요. 필드는 `prototype`이 아니라 **인스턴스마다** 만들어져요. 필드에 화살표 함수를 넣으면 메서드를 꺼내도 `this`가 사라지지 않아요.
@@ -164,6 +174,8 @@ console.log(greet === coco.greet);
 콜백으로 넘길 함수만 화살표 함수 필드로 만들고, 나머지는 메서드로 선언하면 함수를 불필요하게 만들지 않아요.
 
 <br>
+
+<a id="inheritance-and-super"></a>
 
 ### 6. 상속과 `super`
 
@@ -202,6 +214,8 @@ console.log(admin.greet());
 자식에 `constructor`를 쓰지 않으면 받은 인수를 그대로 `super()`에 넘기는 생성자가 자동으로 만들어져요.
 
 <br>
+
+<a id="static-and-private"></a>
 
 ### 7. 정적 메서드와 비공개 필드
 
@@ -247,6 +261,8 @@ console.log(wallet.add(500));
 
 <br>
 
+<a id="instanceof"></a>
+
 ### 8. `instanceof`
 
 `admin instanceof User`는 `admin`의 프로토타입 체인에 **`User.prototype`이 있는지** 확인해요. 상속받은 클래스의 인스턴스는 부모로 확인해도 `true`예요.
@@ -272,6 +288,8 @@ console.log(copy instanceof User);
 전개 구문은 객체가 직접 가진 프로퍼티만 복사하고 프로토타입은 옮기지 않아요. 그래서 `copy`에서는 `User`의 메서드도 호출할 수 없어요. `JSON.parse`로 만든 객체도 마찬가지예요.
 
 <br>
+
+<a id="inheritance-vs-composition"></a>
 
 ### 9. 상속과 조합 고르기
 
@@ -318,6 +336,8 @@ console.log(order2.checkout(4500));
 자식이 부모의 메서드를 **모두 그대로 쓸 수 있을 때만** 상속하고, 일부 기능만 필요하면 조합을 선택하는 편이 안전해요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 10. 정리
 
