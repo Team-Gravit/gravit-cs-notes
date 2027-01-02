@@ -13,7 +13,7 @@
 <circle cx="430" cy="100" r="9" fill="#D33"/>
 <text class="r" x="446" y="92">손실</text>
 <text class="w" x="446" y="168">절반</text>
-<text class="w" x="215" y="282">슬로우 스타트</text>
+<text class="w" x="215" y="282">느린 시작</text>
 <text class="w" x="255" y="92">혼잡 회피</text>
 <text class="w" x="486" y="128">혼잡 회피 재개</text>
 
@@ -30,8 +30,8 @@
 <polyline class="solid" points="430,660 475,650 520,630 565,590 610,570 655,560 700,550"/>
 <circle cx="430" cy="470" r="9" fill="#D33"/>
 <text class="r" x="446" y="462">타임아웃</text>
-<text class="w" x="215" y="652">슬로우 스타트</text>
+<text class="w" x="215" y="652">느린 시작</text>
 <text class="w" x="255" y="462">혼잡 회피</text>
-<text class="w" x="446" y="526">다시 슬로우 스타트</text>
+<text class="w" x="446" y="526">다시 느린 시작</text>
 <text class="cap" x="360" y="768">같은 손실이라도 신호에 따라 되돌아가는 지점이 다르다</text>
 </svg>

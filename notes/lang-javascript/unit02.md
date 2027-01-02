@@ -4,6 +4,8 @@ JavaScript는 타입이 다른 값을 함께 계산하거나 비교하면 **한�
 
 <br>
 
+<a id="explicit-conversion"></a>
+
 ### 1. 직접 바꾸기
 
 타입을 바꾸는 것을 **타입 변환**(Type Conversion)이라고 해요. `Number()`, `String()`, `Boolean()`을 쓰면 원하는 타입으로 직접 바꿀 수 있어요.
@@ -31,6 +33,8 @@ console.log(parseInt("12px", 10));
 
 <br>
 
+<a id="plus-vs-minus"></a>
+
 ### 2. 더하기와 빼기의 차이
 
 직접 바꾸지 않아도 연산자가 타입을 바꿀 때가 있어요. 이것을 **자동 형변환**(Type Coercion)이라고 해요. `+`와 `-`는 바꾸는 방향이 달라요.
@@ -55,6 +59,8 @@ console.log(Number(price) + fee);
 
 <br>
 
+<a id="truthy-falsy"></a>
+
 ### 3. 참 같은 값과 거짓 같은 값
 
 `if`의 조건에는 `true`와 `false`가 아닌 값도 넣을 수 있어요. 조건에서 거짓으로 취급되는 값을 **거짓 같은 값**(Falsy), 참으로 취급되는 값을 **참 같은 값**(Truthy)이라고 해요.
@@ -72,6 +78,8 @@ console.log(cart.length === 0);
 ```
 
 <br>
+
+<a id="loose-vs-strict-equality"></a>
 
 ### 4. `==`와 `===`
 
@@ -114,11 +122,13 @@ console.log(isEmpty(undefined));
 console.log(isEmpty(0)); // false
 ```
 
-❗️**크기 비교에도 변환이 있어요**: `"10" < 9`는 숫자로 바꿔 비교해 `false`예요. 하지만 `"10" < "9"`처럼 둘 다 문자열이면 앞 글자부터 비교해 `true`가 돼요.
+> ⚠️ **크기 비교에도 변환이 있어요**: `"10" < 9`는 숫자로 바꿔 비교해 `false`예요. 하지만 `"10" < "9"`처럼 둘 다 문자열이면 앞 글자부터 비교해 `true`가 돼요.
 
 `null`도 크기를 비교할 때는 `0`으로 바뀌어요. 그래서 `null == 0`은 `false`인데 `null >= 0`은 `true`예요. `undefined`는 `NaN`으로 바뀌어서 숫자와 크기를 비교하면 항상 `false`예요. 값이 없을 수도 있다면 크기를 비교하기 전에 먼저 확인해야 해요.
 
 <br>
+
+<a id="object-is"></a>
 
 ### 5. `Object.is`로 비교하기
 
@@ -134,6 +144,8 @@ console.log(isEmpty(0)); // false
 `Object.is`는 React가 상태가 바뀌었는지 확인할 때 써요(fe-react unit03 참고).
 
 <br>
+
+<a id="default-value-operators"></a>
 
 ### 6. 기본값을 넣는 `||`와 `??`
 
@@ -159,6 +171,8 @@ console.log(volume ?? 50); // 0
 
 <br>
 
+<a id="optional-chaining"></a>
+
 ### 7. `?.`로 안전하게 읽기
 
 `null`이나 `undefined`의 프로퍼티를 읽으면 `TypeError`가 나요. **옵셔널 체이닝**(Optional Chaining) `?.`은 왼쪽 값이 `null`이나 `undefined`면 더 읽지 않고 `undefined`를 돌려줘요.
@@ -180,6 +194,8 @@ console.log(city ?? "주소 없음");
 > ⚠️ 꼭 있어야 하는 값에도 `?.`을 붙이면 오류가 나야 할 곳에서 `undefined`가 조용히 넘어가요. **없을 수도 있는 값**에만 쓰는 편이 안전해요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 

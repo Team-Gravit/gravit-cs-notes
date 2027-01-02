@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="value-vs-reference"></a>
+
 ### 1. 변수에 담기는 것
 
 원시 값을 담은 변수에는 **값**이 들어 있고, 객체를 담은 변수에는 객체가 어디 있는지 가리키는 **참조**(Reference)가 들어 있어요. 배열과 함수도 객체라서 같은 규칙을 따라요.
@@ -26,6 +28,8 @@ console.log(mine.menu); // 모카
 
 <br>
 
+<a id="object-comparison"></a>
+
 ### 2. 객체 비교
 
 객체를 `===`로 비교하면 내용이 아니라 **같은 객체를 가리키는지** 확인해요. 내용이 똑같아도 따로 만든 객체라면 `false`예요.
@@ -45,6 +49,8 @@ console.log(first.id === second.id);
 같은 대상인지 알고 싶으면 `id`처럼 대상을 구분하는 프로퍼티를 비교해요. 내용까지 같은지 알고 싶으면 프로퍼티를 하나씩 비교하고, 안쪽에 객체가 있으면 그 안까지 비교해야 해요. 이것을 **깊은 비교**(Deep Equality)라고 해요.
 
 <br>
+
+<a id="pass-object"></a>
 
 ### 3. 함수에 객체 넘기기
 
@@ -69,6 +75,8 @@ console.log(me.name); // 코코
 > 💡 면접에서 "JavaScript는 객체를 참조에 의해 전달하나요?"라고 묻기도 해요. 참조에 의한 전달이라면 `user = { … }`로 `me`까지 바뀌어야 해요. JavaScript는 항상 값을 복사해서 넘기는 **값에 의한 전달**(Pass by Value)이고, 객체일 때는 복사되는 값이 참조예요.
 
 <br>
+
+<a id="shallow-copy"></a>
 
 ### 4. 얕은 복사
 
@@ -95,6 +103,8 @@ console.log(order.options.shot); // 2
 `Object.assign`과 배열의 `slice`도 얕은 복사예요.
 
 <br>
+
+<a id="deep-copy"></a>
 
 ### 5. 깊은 복사
 
@@ -123,6 +133,8 @@ console.log(order.options.shot); // 1
 
 <br>
 
+<a id="object-freeze"></a>
+
 ### 6. `Object.freeze`로 막기
 
 `const`는 변수에 다른 값을 담는 것만 막아요(unit03 참고). 객체의 내용을 바꾸지 못하게 하려면 `Object.freeze`를 써요.
@@ -146,9 +158,11 @@ console.log(config.theme.dark);
 
 `freeze`도 **가장 바깥 한 겹만** 막아요. 안쪽의 `theme`은 여전히 바꿀 수 있어요.
 
-❗️**오류 없이 무시될 수도 있어요**: 모듈과 클래스에서는 `TypeError`가 나지만, 엄격 모드가 아닌 오래된 스크립트에서는 아무 일도 일어나지 않은 것처럼 지나가요.
+> ⚠️ **오류 없이 무시될 수도 있어요**: 모듈과 클래스에서는 `TypeError`가 나지만, 엄격 모드가 아닌 오래된 스크립트에서는 아무 일도 일어나지 않은 것처럼 지나가요.
 
 <br>
+
+<a id="immutable-update"></a>
 
 ### 7. 원본을 바꾸지 않고 고치기
 
@@ -183,6 +197,8 @@ console.log(next.options.shot); // 2
 모두 깊은 복사하면 바뀌지 않은 부분까지 새로 만들어요. 필요한 곳만 새로 만들면 나머지는 그대로 함께 써도 되고, `===`만으로 **어디가 바뀌었는지** 알 수 있어요. React가 상태의 변경을 확인할 때 이 방법을 써요(fe-react unit03 참고).
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 

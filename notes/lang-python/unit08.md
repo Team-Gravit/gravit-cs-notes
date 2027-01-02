@@ -112,7 +112,7 @@ def retry_wrapper():
 | **`raise New()` (except 안)** | "During handling…, another exception occurred" (`__context__`)    | 암묵적 연쇄 — 실수로 생기는 경우가 많음             |
 | **`raise New() from None`** | 원본 숨김(`__context__`에는 남음)                                   | 내부 구현을 노출하고 싶지 않을 때 (원인 추적은 어려워짐) |
 
-❗️**`raise e` vs `raise`**: 인자 없는 `raise`는 "지금 처리 중인 예외를 다시 던진다"고 정의되어 의도가 분명하다. `raise e`도 원래 발생 지점은 트레이스백에 남지만, 새 `raise` 문이라 그 줄이 하나 더 찍힐 수 있다. 같은 예외를 다시 던질 때는 인자 없는 `raise`를 쓴다.
+> ⚠️ **`raise e` vs `raise`**: 인자 없는 `raise`는 "지금 처리 중인 예외를 다시 던진다"고 정의되어 의도가 분명하다. `raise e`도 원래 발생 지점은 트레이스백에 남지만, 새 `raise` 문이라 그 줄이 하나 더 찍힐 수 있다. 같은 예외를 다시 던질 때는 인자 없는 `raise`를 쓴다.
 
 **3.11 예외 그룹**: 동시에 여러 예외가 발생하는 `asyncio.TaskGroup`·병렬 작업을 위해 `ExceptionGroup`과 `except*` 문법이 추가되었다. 그룹 안의 예외를 타입별로 나누어 처리할 수 있으며, `e.add_note()`로 예외에 부가 정보를 덧붙일 수도 있다.
 
@@ -280,7 +280,7 @@ with suppress(FileNotFoundError):     # 특정 예외만 무시
     os.remove("tmp.lock")
 ```
 
-❗️**`@contextmanager` 안의 `yield`는 `try`로 감쌀 것**: 블록에서 난 예외는 제너레이터의 `yield` 지점에서 다시 발생한다. `try/finally`(또는 `except`) 없이 쓰면 예외가 그 자리에서 제너레이터를 끝내 `yield` 뒤의 정리 코드가 실행되지 않는다. 로깅·롤백처럼 예외를 없애려는 게 아니라면 `except` 끝에서 반드시 다시 `raise`해야 한다. 그렇지 않으면 `with` 문은 예외가 처리된 것으로 보고 다음 문장으로 넘어간다.
+> ⚠️ **`@contextmanager` 안의 `yield`는 `try`로 감쌀 것**: 블록에서 난 예외는 제너레이터의 `yield` 지점에서 다시 발생한다. `try/finally`(또는 `except`) 없이 쓰면 예외가 그 자리에서 제너레이터를 끝내 `yield` 뒤의 정리 코드가 실행되지 않는다. 로깅·롤백처럼 예외를 없애려는 게 아니라면 `except` 끝에서 반드시 다시 `raise`해야 한다. 그렇지 않으면 `with` 문은 예외가 처리된 것으로 보고 다음 문장으로 넘어간다.
 
 그 밖에 `closing(obj)`는 `close()`만 있는 객체를 `with`에서 쓰게 하고, `asynccontextmanager`는 `async with`용(`__aenter__`/`__aexit__`)이다.
 

@@ -1,10 +1,12 @@
 ## CPU 스케줄링
 
-CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 CPU를 줄 프로세스를 고르는** 일이다.
+CPU 스케줄링은 운영체제가 **준비 큐**(Ready Queue)의 프로세스 중 **다음에 CPU를 줄 프로세스를 고르는** 일이다.
 
 한정된 CPU를 여러 프로세스에 효율적이고 공평하게 나누는 것이 목적이다. 고르는 기준에 따라 대기 시간·응답 시간·처리량이 달라진다. 그래서 알고리즘마다 **어떤 지표를 우선하는지**가 핵심이다.
 
 <br>
+
+<a id="preemption"></a>
 
 ### 1. 선점형과 비선점형
 
@@ -15,6 +17,8 @@ CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 
 | **비선점형** | 프로세스가 끝날 때, I/O로 스스로 대기 상태가 될 때, `yield()`로 양보할 때 | FCFS, SJF, HRN, Priority(비선점) |
 | **선점형** | 위의 경우 + OS가 빼앗을 때 (time slice 만료, 더 급한 프로세스 도착) | RR, SRTF, Priority(선점), MLFQ |
 
+**time slice**는 프로세스가 한 번에 쓸 수 있는 CPU 시간이다.
+
 - 선점은 **프로세스를 종료하는 것이 아니다.** CPU만 빼앗아 Running → Ready로 돌려보내고, 나중에 이어서 실행한다 (상태 전이는 unit02 참고).
 - time slice 만료는 타이머 인터럽트로 감지한다 (unit04 참고). 선점할 때마다 문맥 교환이 생긴다 (unit02 참고).
 - 선점형: 급한 프로세스를 바로 실행할 수 있어 대화형·실시간에 맞지만, 문맥 교환 오버헤드가 크다.
@@ -24,9 +28,11 @@ CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 
 
 <br>
 
+<a id="scheduling-metrics"></a>
+
 ### 2. 스케줄링 성능 지표
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/sched-metrics-timeline.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/sched-metrics-timeline.png" alt="도착 0, 실행 4인 프로세스의 타임라인에서 응답 시간 3, 대기 시간 6, 반환 시간 10이 각각 어느 구간인지 보여 준다" width="100%">
 
 한 프로세스(도착 0, 실행 4)가 RR(time slice 2)로 돌 때의 모습이다. 세 시간이 **어디서 어디까지를 재는지** 비교해 보자.
 
@@ -35,20 +41,22 @@ CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 
 | **CPU 사용률** | 전체 시간 중 CPU가 실제 일한 비율 | 일한 시간 ÷ 전체 시간 × 100 |
 | **처리량** | 단위 시간당 완료한 프로세스 수 | 완료 수 ÷ 시간 |
 | **반환 시간** | 제출(도착)부터 완료까지 | 완료 − 도착 = 대기 + 실행 + I/O |
-| **대기 시간** | Ready Queue에서 기다린 시간의 **합** | 반환 − 실행 − I/O |
+| **대기 시간** | 준비 큐에서 기다린 시간의 **합** | 반환 − 실행 − I/O |
 | **응답 시간** | 도착부터 **처음** 실행(응답)될 때까지 | 첫 실행 − 도착 |
 
-- 응답 시간은 첫 회색 구간만(3), 대기 시간은 회색 구간 전체의 합(6), 반환 시간은 전체(10)다.
+- 응답 시간은 첫 대기 구간만(3), 대기 시간은 대기 구간 전체의 합(6), 반환 시간은 전체(10)다.
 - 이 노트의 계산 예시는 I/O가 없어서 `대기 = 반환 − 실행`이다.
 
 <br>
+
+<a id="metric-tradeoffs"></a>
 
 ### 3. 지표의 상충과 시스템별 우선순위
 
 지표는 한꺼번에 좋아지지 않는다.
 
 - **time slice를 줄이면** 응답 시간은 짧아지지만 문맥 교환이 늘어 CPU 사용률과 처리량이 떨어진다.
-- **SJF는** 평균 대기 시간을 줄이지만, 긴 작업은 계속 밀려 최악의 대기 시간이 무한히 늘어날 수 있다.
+- **SJF는** 평균 대기 시간을 줄이지만, 긴 작업은 계속 밀려 최악의 대기 시간이 무한히 늘어날 수 있다. 이렇게 CPU 같은 자원을 계속 못 받고 밀리는 상태를 **기아**(starvation)라 한다.
 
 | **시스템** | **우선 지표** | **스케줄링 방향** |
 | --- | --- | --- |
@@ -60,7 +68,11 @@ CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 
 
 <br>
 
+<a id="io-cpu-bound"></a>
+
 ### 4. I/O 바운드와 CPU 바운드
+
+프로세스 실행에서는 **CPU burst**(CPU 명령을 실행하는 구간)와 **I/O burst**(I/O 완료를 기다리는 구간)가 번갈아 나온다.
 
 | **유형** | **CPU burst** | **스케줄링** |
 | --- | --- | --- |
@@ -69,9 +81,11 @@ CPU 스케줄링은 운영체제가 Ready Queue의 프로세스 중 **다음에 
 
 I/O 바운드를 먼저 실행해야 하는 이유는 **장치를 놀리지 않기 위해서**다. I/O 바운드는 CPU를 잠깐 쓰고 I/O를 요청하므로, 먼저 실행해도 CPU를 거의 안 뺏는다. 반대로 CPU 바운드가 먼저 CPU를 길게 잡으면, I/O 바운드가 그 뒤에서 기다리는 동안 I/O 장치가 놀고 CPU 사용률도 떨어진다 (FCFS의 Convoy Effect와 같은 원리).
 
-**OS는 미리 알 수 없다.** 그래서 **지금까지의 행동**으로 추정한다. time slice를 끝까지 쓰면 CPU 바운드로 보고 우선순위를 낮추고, 다 쓰기 전에 I/O로 양보하면 그대로 둔다. 이 방식이 MLFQ다 (5-8 참고).
+**OS는 미리 알 수 없다.** 그래서 **지금까지의 행동**으로 추정하며, MLFQ가 그 방식이다 (5-8 참고).
 
 <br>
+
+<a id="scheduling-algorithms"></a>
 
 ### 5. 주요 스케줄링 알고리즘
 
@@ -81,20 +95,30 @@ I/O 바운드를 먼저 실행해야 하는 이유는 **장치를 놀리지 않�
 | **SJF** (비선점) | CPU 실행 시간이 가장 짧은 것 | 기아, 실행 시간 예측 필요 |
 | **HRN** (비선점) | 응답률이 가장 큰 것 | 실행 시간 예측 필요, 매번 계산 |
 | **SRTF** (선점) | 남은 시간이 가장 짧은 것 | 기아, 문맥 교환 |
-| **Priority** (둘 다 가능) | 우선순위 | 기아 → aging |
-| **RR** (선점) | 순서대로 time slice씩 | time slice 크기에 민감 |
+| **Priority** (둘 다 가능) | 우선순위 | 기아 (aging으로 해결, 5-5) |
+| **RR** (선점) | 순서대로 time slice씩 | time slice 크기에 민감, 긴 반환 시간 |
 | **MLQ** (큐 간 이동 없음) | 큐 우선순위 + 큐별 알고리즘 | 하위 큐 기아 |
 | **MLFQ** (선점) | 행동에 따라 큐 이동 | 설계·튜닝이 복잡 |
 
+아래 FCFS·SRTF·Priority 예시는 같은 작업을 쓴다. SJF 예시만 세 작업이 모두 0에 도착한다고 둔다.
+
+| **프로세스** | **도착** | **실행** | **우선순위** (작을수록 높음) |
+| --- | --- | --- | --- |
+| P1 | 0 | 6 | 3 |
+| P2 | 2 | 2 | 1 |
+| P3 | 4 | 4 | 2 |
+
 <br>
+
+<a id="fcfs"></a>
 
 ### 5-1. FCFS (First-Come, First-Served)
 
-먼저 도착한 프로세스가 먼저 실행된다. 비선점형이라 문맥 교환 오버헤드가 작다.
+먼저 도착한 프로세스가 먼저 실행되는 비선점형 알고리즘이다. 문맥 교환 오버헤드가 작다.
 
 > 💡 **Convoy Effect(호위 효과)**: 실행 시간이 긴 프로세스가 앞에 있으면, 짧은 프로세스들이 뒤에서 줄줄이 기다리는 현상이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/image1.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/fcfs-gantt.png" alt="FCFS 간트 차트에서 P1이 0부터 6, P2가 6부터 8, P3이 8부터 12까지 실행된다" width="100%">
 
 | **프로세스** | **대기 (시작 − 도착)** | **반환 (종료 − 도착)** |
 | --- | --- | --- |
@@ -106,15 +130,17 @@ I/O 바운드를 먼저 실행해야 하는 이유는 **장치를 놀리지 않�
 
 <br>
 
+<a id="sjf"></a>
+
 ### 5-2. SJF (Shortest Job First)
 
-CPU 실행 시간이 가장 짧은 프로세스를 먼저 실행한다. 비선점형이라 문맥 교환 오버헤드가 작다.
+CPU 실행 시간이 가장 짧은 프로세스를 먼저 실행하는 비선점형 알고리즘이다. 문맥 교환 오버헤드가 작다.
 
 - **모든 작업이 동시에 준비되어 있을 때** 평균 대기 시간이 최소다. 이유는 교환 논증으로 보인다. 긴 작업 A 뒤에 짧은 작업 B가 있을 때 둘을 바꾸면, B의 대기는 A의 길이만큼 줄고 A의 대기는 B의 길이만큼 늘어난다. B가 더 짧으니 합은 항상 줄어든다.
-- 도착 시점이 다르면 이 보장은 없다. 실행 시간이 긴 프로세스는 계속 밀려 **기아(starvation)** 가 생긴다.
+- 도착 시점이 다르면 이 보장은 없다. 실행 시간이 긴 프로세스는 계속 밀려 **기아**가 생길 수 있다.
 - 다음 CPU burst 길이를 미리 알 수 없어서 그대로 구현하기 어렵다. 실제로는 과거 burst의 지수 평균으로 **예측**해서 쓴다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/image2.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/sjf-gantt.png" alt="SJF 간트 차트에서 P2가 0부터 2, P3이 2부터 6, P1이 6부터 12까지 실행된다" width="100%">
 
 | **프로세스** | **대기 (시작 − 도착)** | **반환 (종료 − 도착)** |
 | --- | --- | --- |
@@ -125,6 +151,8 @@ CPU 실행 시간이 가장 짧은 프로세스를 먼저 실행한다. 비선�
 평균 대기 시간 = (0 + 2 + 6) / 3 = **2.67**
 
 <br>
+
+<a id="hrn"></a>
 
 ### 5-3. HRN (Highest Response Ratio Next)
 
@@ -138,13 +166,17 @@ SJF의 기아를 막으려고 **대기 시간을 함께 반영**하는 비선점
 
 <br>
 
+<a id="srtf"></a>
+
 ### 5-4. SRTF (Shortest Remaining Time First)
 
 SJF의 **선점형** 버전이다. 새 프로세스가 도착할 때마다 **남은 실행 시간**이 가장 짧은 프로세스가 CPU를 차지한다. 긴 작업이 밀리는 기아가 생길 수 있다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/image3.png" width="100%">
+실행 시간을 알고, I/O가 없고, 문맥 교환 비용을 무시하면, SRTF는 **도착 시점이 달라도** 평균 대기·반환 시간이 최소다.
 
-실행 순서: P1(0~2) → P2(2~4) → P1(4~8) → P3(8~12)
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/srtf-gantt.png" alt="SRTF 간트 차트에서 P1, P2, P1, P3 순으로 실행되며 P2가 2에 P1을 선점한다" width="100%">
+
+실행 순서: P1(0~2) → P2(2~4) → P1(4~8) → P3(8~12). t=4에는 P1의 남은 시간과 P3의 실행 시간이 4로 같아, 먼저 도착한 P1을 실행한다.
 
 | **프로세스** | **대기 (반환 − 실행)** | **반환 (종료 − 도착)** |
 | --- | --- | --- |
@@ -156,11 +188,13 @@ SJF의 **선점형** 버전이다. 새 프로세스가 도착할 때마다 **남
 
 <br>
 
+<a id="priority-scheduling"></a>
+
 ### 5-5. Priority
 
 프로세스마다 우선순위를 두고 **높은 것을 먼저** 실행한다. 새로 도착한 프로세스가 실행 중인 것보다 높을 때 CPU를 빼앗으면 선점형, 다음 선택 시점까지 기다리면 비선점형이다. 같은 우선순위 값이어도 두 방식의 결과가 달라진다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/image4.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/priority-gantt.png" alt="우선순위 P1=3, P2=1, P3=2일 때 선점형은 P1, P2, P3, P1 순이고 비선점형은 P1, P2, P3 순으로 실행된다" width="100%">
 
 **선점형** 실행 순서: P1(0~2) → P2(2~4) → P3(4~8) → P1(8~12)
 
@@ -172,36 +206,29 @@ SJF의 **선점형** 버전이다. 새 프로세스가 도착할 때마다 **남
 
 평균 대기 시간 = (6 + 0 + 0) / 3 = **2.00**
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/image5.png" width="100%">
-
-**비선점형** 실행 순서: P1(0~6) → P2(6~8) → P3(8~12)
-
-| **프로세스** | **대기 (시작 − 도착)** | **반환 (종료 − 도착)** |
-| --- | --- | --- |
-| P1 | 0 − 0 = 0 | 6 − 0 = 6 |
-| P2 | 6 − 2 = 4 | 8 − 2 = 6 |
-| P3 | 8 − 4 = 4 | 12 − 4 = 8 |
-
-평균 대기 시간 = (0 + 4 + 4) / 3 = **2.67**
+**비선점형** 실행 순서: P1(0~6) → P2(6~8) → P3(8~12). 각 프로세스의 시작·종료 시각이 FCFS 예시와 같아 평균 대기 시간도 **2.67**이다.
 
 - 낮은 우선순위는 계속 밀리는 **기아**가 생긴다. 해결책은 **aging**이다. 오래 기다릴수록 우선순위를 조금씩 올려 준다.
 - aging은 기아를 막는 방법이고, 락 때문에 생기는 우선순위 역전(6번 참고)의 근본 해결책은 아니다. 락을 쥔 작업도 오래 기다려야 우선순위가 올라, 지연을 짧게 묶어 두지 못한다.
 
 <br>
 
+<a id="round-robin"></a>
+
 ### 5-6. Round Robin (RR)
 
-모든 프로세스에 같은 **time slice(time quantum)** 를 주고, 다 쓰면 Ready Queue 맨 뒤로 보내는 **선점형** 알고리즘이다. Ready Queue를 순환 큐로 관리한다.
+모든 프로세스에 같은 **time slice(time quantum)** 를 주고, 다 쓰면 준비 큐 맨 뒤로 보내는 **선점형** 알고리즘이다. 준비 큐를 순환 큐로 관리한다.
 
 - n개 프로세스가 Ready이고 time slice가 q이면, 각 프로세스는 **다음 차례까지 최대 (n − 1) × q** 만 기다린다. 다른 프로세스가 q보다 일찍 끝나거나 I/O로 빠지면 더 짧다.
 - 그래서 응답 시간의 상한이 정해지고 대화형 시스템에 맞는다.
+- 대신 **반환 시간은 나쁘다.** 작업을 조금씩 번갈아 실행해, 특히 길이가 비슷한 작업들은 끝나는 시점이 함께 뒤로 밀린다.
 
 | **time slice** | **결과** |
 | --- | --- |
 | 너무 크다 | 한 프로세스가 끝까지 실행되어 FCFS와 비슷해진다 |
 | 너무 작다 | 문맥 교환이 잦아 오버헤드가 커진다 |
 
-time slice = 4ms, P1 = 12ms, P2 = 8ms, P3 = 3ms일 때:
+time slice = 4ms, P1 = 12ms, P2 = 8ms, P3 = 3ms가 모두 0에 도착하면:
 
 ```
 P1(4) → P2(4) → P3(3) → P1(4) → P2(4) → P1(4)
@@ -209,39 +236,53 @@ P1(4) → P2(4) → P3(3) → P1(4) → P2(4) → P1(4)
 
 <br>
 
+<a id="mlq"></a>
+
 ### 5-7. MLQ (Multi-Level Queue)
 
 프로세스를 **종류별로 여러 큐로 나누고**(예: 시스템, 대화형), **큐마다 독립적인 알고리즘**을 쓴다.
 
 - 큐 사이에도 우선순위가 있고, 프로세스는 **처음 배정된 큐를 벗어나지 못한다.**
-- 우선순위가 높은 큐는 응답이 빠르지만, 낮은 큐는 기아가 생긴다. 여러 큐를 관리하는 오버헤드도 있다.
+- 우선순위가 높은 큐는 응답이 빠르다. 하지만 큐를 고정 우선순위로 고르면 낮은 큐에 기아가 생길 수 있다. 큐마다 CPU 시간 비율(예: 80%/20%)을 나눠 주면 피할 수 있다.
+- 여러 큐를 관리하는 오버헤드가 있다.
 
 <br>
+
+<a id="mlfq"></a>
 
 ### 5-8. MLFQ (Multi-Level Feedback Queue)
 
 MLQ에 **큐 간 이동**을 허용해, 프로세스의 **행동에 따라 우선순위를 동적으로 조정**하는 선점형 알고리즘이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/mlfq-queues.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/mlfq-queues.png" alt="MLFQ의 세 큐에서 time slice를 다 쓰면 아래 큐로 강등되고 I/O로 먼저 양보하면 유지되며 오래 기다리면 상위 큐로 승격된다" width="100%">
 
 그림에서 봐야 할 것은 **내려가는 조건과 올라가는 조건이 다르다**는 점이다.
 
-- 프로세스는 항상 **가장 높은 큐에서 시작**한다. 짧은 작업일 수도 있으니 일단 빨리 돌려 보는 것이다.
+- 새 프로세스는 보통 **가장 높은 큐**에 넣는다 (시작 큐는 설계에서 정한다). 짧은 작업일 수도 있으니 일단 빨리 돌려 보는 것이다.
 - 할당된 time slice를 **다 쓰면 강등**된다. 길게 CPU를 쓰는 CPU 바운드 프로세스가 점점 아래로 가는 이유다.
-- slice를 다 쓰기 **전에 I/O로 양보**하면 같은 큐에 남는다. I/O 바운드가 위에 머무는 이유다.
+- 기본 규칙에서는 slice를 다 쓰기 **전에 I/O로 양보**하면 같은 큐에 남는다. I/O 바운드가 위에 머무는 이유다.
+- 개선된 MLFQ는 slice 직전에 일부러 양보해 CPU를 독점하는 악용을 막으려고, 그 큐에서 쓴 CPU 시간을 **누적**해 할당량을 다 쓰면 강등한다.
 - 아래 큐일수록 time slice가 길다. 위 큐는 대화형의 응답 시간을, 아래 큐는 문맥 교환 줄이기를 노린 것이다.
 - 가장 아래 큐는 FCFS 또는 RR을 쓴다 (구현마다 다르다).
 - 아래 큐에서 너무 오래 기다리면 **aging**으로 위 큐로 올려 기아를 막는다.
 
-> 💡 CPU Burst는 CPU 명령을 실행하는 구간이고, I/O Burst는 I/O 완료를 기다리는 구간이다.
+<br>
+
+<a id="fair-scheduling"></a>
+
+### 5-9. 실제 OS의 공정 스케줄링
+
+Linux의 일반 프로세스 스케줄러는 같은 우선순위의 작업들에 CPU 시간을 **공평하게 나누는 것**을 목표로 한다. 이전의 CFS(Completely Fair Scheduler)에서 6.6 버전부터 **EEVDF**(Earliest Eligible Virtual Deadline First)로 옮겨 가기 시작했다. EEVDF는 자기 몫을 덜 받았거나 넘겨 받지 않은 작업 중 가상 마감 시각이 가장 이른 것을 고른다.
 
 <br>
 
+<a id="priority-inversion"></a>
+
 ### 6. 우선순위 역전 (Priority Inversion)
 
-우선순위가 높은 작업이 **낮은 작업 때문에** 밀리는 현상이다. 원인은 **공유 자원(락)** 이다. 락 자체는 unit08을 참고한다.
+우선순위가 높은 작업이 **낮은 작업 때문에** 밀리는 현상이다. 대표적인 원인은 **공유 자원(락)** 이다. 락 자체는 unit08을 참고한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/priority-inversion.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit07/priority-inversion.png" alt="낮은 작업이 락을 쥔 채 중간 작업에 밀려나, 높은 작업이 락을 기다리는 타임라인" width="100%">
 
 1. ① 낮음이 락을 쥐고 실행 중인데, 높음이 도착해 같은 락을 요청하고 **대기**한다.
 2. ② 락과 무관한 중간이 도착해, 우선순위가 더 낮은 낮음을 **선점**한다.
@@ -250,6 +291,6 @@ MLQ에 **큐 간 이동**을 허용해, 프로세스의 **행동에 따라 우�
 
 중간 작업이 계속 들어오면 높음의 지연에는 **상한이 없다.**
 
-**해결: 우선순위 상속(priority inheritance)** 은 락을 쥔 낮음이 락을 기다리는 가장 높은 작업의 우선순위를 **임시로 물려받게** 한다. 그러면 중간이 낮음을 선점하지 못해, 낮음이 빨리 락을 놓고 원래 우선순위로 돌아간다. 이와 달리 priority ceiling은 락마다 상한 우선순위를 정해 두고, 락을 잡는 작업에 그 우선순위를 준다.
+**해결: 우선순위 상속**(priority inheritance)은 락을 쥔 낮음이 그 락을 기다리는 가장 높은 작업의 우선순위를 **임시로 물려받게** 한다. 그러면 중간이 낮음을 선점하지 못해, 낮음이 빨리 락을 놓고 원래 우선순위로 돌아간다. 이와 달리 priority ceiling은 락마다 상한 우선순위를 정해 두고, 락을 잡는 작업에 그 우선순위를 준다 (unit08 참고).
 
-> ⚠️ **실시간 시스템에서 특히 위험하다.** 마감 시간이 있는 높은 우선순위 작업이 예측 불가능하게 밀리기 때문이다. 1997년 Mars Pathfinder는 우선순위 역전 때문에 컴퓨터가 7월 5일, 10일, 11일, 14일에 네 번 리셋되었다. 7월 21일에 우선순위 상속을 켜는 패치로 해결했다.
+> ⚠️ **실시간 시스템에서 특히 위험하다.** 마감 시간이 있는 높은 우선순위 작업이 예측 불가능하게 밀리기 때문이다. 1997년 Mars Pathfinder는 우선순위 역전 때문에 착륙 후 여러 차례 리셋되었고, 우선순위 상속을 켜는 패치로 해결했다.

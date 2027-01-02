@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="method-call"></a>
+
 ### 1. 메서드 호출과 `this`
 
 객체의 프로퍼티에 담긴 함수를 **메서드**라고 해요. 메서드를 호출하면 괄호 안의 인수와 함께 `this`도 전달돼요. 이때 `this`는 **점 바로 앞의 객체**예요.
@@ -30,6 +32,8 @@ console.log(coco.greet());
 
 <br>
 
+<a id="plain-call"></a>
+
 ### 2. 일반 호출과 엄격 모드
 
 점 없이 `greet()`로 호출하면 `this`로 전달할 객체가 없어요. 결과는 **엄격 모드**(Strict Mode)인지에 따라 달라요.
@@ -42,6 +46,8 @@ console.log(coco.greet());
 모듈과 클래스 안의 코드는 항상 엄격 모드예요. 전역 객체는 브라우저에서는 `window`이고, 어디서나 `globalThis`로 읽을 수 있어요. 이 노트의 예제는 엄격 모드를 기준으로 해요.
 
 <br>
+
+<a id="lost-this"></a>
 
 ### 3. `this`가 사라지는 버그
 
@@ -97,6 +103,8 @@ console.log(result);
 
 <br>
 
+<a id="bind"></a>
+
 ### 4. `bind`로 `this` 고정하기
 
 `bind`는 `this`가 고정된 **새 함수**를 만들어요. `mori.greet.bind(mori)`는 "`this`를 `mori`로 고정한 `greet`"이에요.
@@ -117,6 +125,8 @@ console.log(greet());
 점 없이 호출했지만 `this`는 고정해 둔 `mori`예요. 그래서 `onClick(greet)`처럼 콜백으로 넘겨도 사라지지 않아요. 한 번 고정한 `this`는 다시 `bind`해도 바뀌지 않아요.
 
 <br>
+
+<a id="call-and-apply"></a>
 
 ### 5. `call`과 `apply`
 
@@ -145,6 +155,8 @@ console.log(pay.apply(mori, args));
 | **`apply`** | `this`를 정해서 바로 호출 | 배열로 |
 
 <br>
+
+<a id="arrow-this"></a>
 
 ### 6. 화살표 함수의 `this`
 
@@ -204,6 +216,8 @@ try {
 
 <br>
 
+<a id="this-rules"></a>
+
 ### 7. `this`를 판단하는 순서
 
 여러 조건에 해당하면 **위에 있는 것이 우선해요**.
@@ -241,6 +255,8 @@ console.log(coco.getName()); // 모리
 두 번 모두 `coco.getName()`으로 호출했어요. 두 번째는 점 앞에 `coco`가 있지만 `bind`로 고정한 `this`가 우선해서 `모리`가 나와요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 

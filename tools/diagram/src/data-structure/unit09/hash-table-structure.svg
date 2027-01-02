@@ -1,0 +1,25 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+
+<text class="t" x="80" y="36">키</text>
+<text class="t" x="271" y="36">해시 함수</text>
+<text class="t" x="565" y="36">버킷</text>
+<rect class="res" x="216" y="76" width="110" height="400" rx="12"/>
+
+<rect class="box" x="430" y="76" width="90" height="80"/><text class="t" x="475" y="116">00</text>
+<rect class="res" x="520" y="76" width="180" height="80"/><text class="ts" x="610" y="116">k1, value</text>
+<rect class="box" x="430" y="156" width="90" height="80"/><text class="t" x="475" y="196">01</text>
+<rect class="box" x="520" y="156" width="180" height="80"/>
+<rect class="box" x="430" y="236" width="90" height="80"/><text class="t" x="475" y="276">02</text>
+<rect class="res" x="520" y="236" width="180" height="80"/><text class="ts" x="610" y="276">k3, value</text>
+<rect class="box" x="430" y="316" width="90" height="80"/><text class="t" x="475" y="356">03</text>
+<rect class="res" x="520" y="316" width="180" height="80"/><text class="ts" x="610" y="356">k2, value</text>
+<rect class="box" x="430" y="396" width="90" height="80"/><text class="t" x="475" y="436">04</text>
+<rect class="box" x="520" y="396" width="180" height="80"/>
+
+<circle class="res" cx="80" cy="120" r="44"/><text class="t" x="80" y="120">k1</text>
+<circle class="res" cx="80" cy="276" r="44"/><text class="t" x="80" y="276">k2</text>
+<circle class="res" cx="80" cy="432" r="44"/><text class="t" x="80" y="432">k3</text>
+<line class="solid" x1="128" y1="120" x2="420" y2="116" marker-end="url(#k)"/>
+<line class="solid" x1="128" y1="276" x2="420" y2="356" marker-end="url(#k)"/>
+<line class="solid" x1="128" y1="432" x2="420" y2="276" marker-end="url(#k)"/>
+</svg>

@@ -12,5 +12,5 @@
 <line class="solid" x1="204" y1="330" x2="271" y2="330" marker-end="url(#k)"/>
 <line class="solid" x1="449" y1="330" x2="516" y2="330" marker-end="url(#k)"/>
 <text class="l" x="360" y="410" text-anchor="middle">끝에서 끝까지 TLS 암호화</text>
-<text class="cap" x="360" y="446">VPN은 게이트웨이까지만, TLS는 서버 끝까지 감싼다</text>
+<text class="cap" x="360" y="446">원격 접속 VPN은 게이트웨이까지, TLS는 서버까지</text>
 </svg>

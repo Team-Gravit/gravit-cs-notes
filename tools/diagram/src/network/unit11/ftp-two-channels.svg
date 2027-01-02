@@ -7,5 +7,5 @@
 <line class="flow" x1="194" y1="270" x2="522" y2="270" marker-end="url(#p)"/><text class="w" x="360" y="240" text-anchor="middle">② RETR a.zip</text>
 <line class="solid" x1="526" y1="370" x2="198" y2="370" marker-end="url(#k)"/><text class="l" x="360" y="340" text-anchor="middle">③ 파일 내용 전송</text>
 <rect class="ok" x="150" y="425" width="420" height="70" rx="14"/><text class="t" x="360" y="460">④ 데이터 연결 닫힘 = 끝</text>
-<text class="cap" x="360" y="545">제어는 유지, 데이터는 전송마다 닫힌다</text>
+<text class="cap" x="360" y="545">스트림 모드: 데이터 연결은 전송마다 닫힘</text>
 </svg>

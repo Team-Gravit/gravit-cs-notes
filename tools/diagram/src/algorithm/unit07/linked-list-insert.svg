@@ -15,6 +15,6 @@
 <line class="solid" x1="429" y1="295" x2="546" y2="295" marker-end="url(#k)"/>
 <text class="w" x="232" y="268" text-anchor="middle">링크①</text>
 <text class="w" x="488" y="268" text-anchor="middle">링크②</text>
-<rect class="bad" x="40" y="380" width="640" height="80" rx="14"/><text class="ts" x="360" y="420">탐색은 순차 비교 그대로 → 전체 O(n²)</text>
+<rect class="bad" x="40" y="380" width="640" height="80" rx="14"/><text class="ts" x="360" y="420">탐색은 선형 탐색 그대로 → 전체 O(n²)</text>
 <text class="cap" x="360" y="510">이동은 O(1)로 줄지만 위치 찾기는 줄지 않는다</text>
 </svg>

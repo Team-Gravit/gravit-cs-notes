@@ -76,7 +76,7 @@ List<String> top3 = orders.stream()
         .toList();      // Java 16+: 수정 불가 리스트 반환
 ```
 
-❗️**스트림은 일회용**: 최종 연산이 끝난 스트림을 다시 사용하면 `IllegalStateException: stream has already been operated upon or closed`가 발생한다. 여러 번 순회하려면 소스 컬렉션에서 스트림을 다시 만들어야 한다.
+> ⚠️ **스트림은 일회용**: 최종 연산이 끝난 스트림을 다시 사용하면 `IllegalStateException: stream has already been operated upon or closed`가 발생한다. 여러 번 순회하려면 소스 컬렉션에서 스트림을 다시 만들어야 한다.
 
 <br>
 

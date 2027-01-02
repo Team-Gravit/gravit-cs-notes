@@ -41,7 +41,7 @@
 3. `docs/writing-guide.md`의 "어색한 문장 찾기"를 한다
 4. `python3 tools/check_note.py <노트>`와 SKILL.md §6의 형식 검사를 돌리고, `CLAUDE.md` §8 최소 기준에 못 미치는 것을 고친다
 5. `CLAUDE.md` §1 표의 마지막·다음 번호와 §10·§11 주제표에 새 유닛을 넣는다
-6. 미리보기를 보여 주고 경로, 줄 수, 만든 그림, **본문을 읽은 자료와 읽지 못한 자료**, 일부러 뺀 것, 특히 봐 줄 곳을 보고한다. 노트·SVG·PNG·`CLAUDE.md`는 한 커밋에 담는다 (커밋은 사용자가 시킬 때만)
+6. 미리보기를 보여 주고 경로, 줄 수, 만든 그림, **본문을 읽은 자료와 읽지 못한 자료**, 일부러 뺀 것, 특히 봐 줄 곳을 보고한다. 커밋 전에 `sourced.py audit`(SKILL.md §5-0)으로 출처 기록을 만들고 지적을 반영한다. 노트·SVG·PNG·`CLAUDE.md`는 한 커밋에 담는다 (커밋은 사용자가 시킬 때만)
 7. 사용자 의견을 반영한다. 같은 지적이 다음 노트에서도 나올 만하면 `docs/writing-guide.md`에 규칙이나 질문으로 옮긴다
 8. 다른 노트를 가리킨 곳은 챕터 계획 문서의 "링크를 붙일 자리" 표에 적는다
 9. 커밋한 뒤 학습 목표·사실을 만든다 (AI 호출, 유료): `python3 .claude/skills/improve-notes/scripts/objectives.py <과목>/unitNN.md --base HEAD`

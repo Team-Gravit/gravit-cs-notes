@@ -4,16 +4,20 @@
 
 <br>
 
+<a id="features"></a>
+
 ### 1. 무선 네트워크의 특징
 
 | **특징** | **원인** | **결과** |
 | --- | --- | --- |
-| **신호 약화** | 자유 공간에서 신호 세기는 거리의 제곱에 반비례해 줄고, 주파수가 높을수록 더 빨리 준다. 실내에서는 벽·유리의 반사·흡수가 더해져 더 빨리 준다 | 멀수록 속도가 떨어지고, 끊기기도 한다 |
+| **신호 약화** | 자유 공간에서 신호 세기는 거리의 제곱에 반비례해 줄고, 같은 이득의 안테나라면 같은 거리에서도 주파수가 높을수록 손실이 더 크다. 실내에서는 벽·유리의 반사·흡수가 더해져 더 빨리 준다 | 멀수록 속도가 떨어지고, 끊기기도 한다 |
 | **간섭·잡음** | 같은 대역을 다른 AP·기기가 함께 쓴다 | 전송 품질이 수시로 변한다 |
-| **공유 매체** | 한 시점에 한 단말만 성공적으로 보낼 수 있다 | 충돌을 피하는 규칙(CSMA/CA)이 필요하다 |
+| **공유 매체** | 기본적으로 같은 채널에서는 한 번에 한 단말만 성공적으로 보낸다 (OFDMA 등은 예외, §7) | 보내기 전에 채널이 비었는지 듣고 기다리는 충돌 회피 규칙(CSMA/CA, §10)이 필요하다 |
 | **이동성** | 케이블이 없다 | 이동하며 연결을 유지해야 한다 (로밍·핸드오프) |
 
 <br>
+
+<a id="components"></a>
 
 ### 2. 무선 네트워크 구성 요소
 
@@ -23,23 +27,27 @@
 
 <br>
 
+<a id="modes"></a>
+
 ### 3. 무선 네트워크 구성 방식
 
 **인프라스트럭처 방식(Infrastructure Mode)**
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/image1.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/infrastructure-mode.png" alt="유선 스위치에 연결된 무선 공유기(AP)가 프린터, 컴퓨터와 전파로 통신하는 인프라스트럭처 방식 구성도" width="100%">
 
 - 모든 통신이 **AP(기지국)**를 거친다. 중앙 장치가 연결을 관리하므로 안정적이고 유선망과 연동하기 쉽다
 - 예시: Wi-Fi(공유기), LTE, 5G
 
 **애드혹 방식(Ad-hoc Mode)**
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/image2.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/adhoc-mode.png" alt="AP 없이 컴퓨터와 프린터, 컴퓨터와 스마트폰이 전파로 직접 통신하는 애드혹 방식" width="100%">
 
 - 기지국 없이 단말끼리 **직접(Peer-to-Peer)** 연결하고, 필요할 때 임시로 네트워크를 만든다
-- 예시: Bluetooth, Wi-Fi Direct
+- 예시: Bluetooth, Wi-Fi Direct. 외부 AP는 없지만 Wi-Fi Direct는 그룹 오너(Group Owner), 블루투스는 센트럴(마스터) 역할을 맡은 기기가 연결을 이끈다
 
 <br>
+
+<a id="ssid-bssid-ess"></a>
 
 ### 4. SSID·BSSID·ESS
 
@@ -53,6 +61,8 @@
 
 <br>
 
+<a id="network-types"></a>
+
 ### 5. 무선 네트워크 종류
 
 | **구분** | **통신 범위** | **특징 / 예시** |
@@ -63,6 +73,8 @@
 | **WWAN**(Wide) | 광역 | 셀룰러 이동통신, LTE, 5G |
 
 <br>
+
+<a id="ieee-80211"></a>
 
 ### 6. IEEE 802.11 표준
 
@@ -76,11 +88,14 @@
 | **802.11n**(Wi-Fi 4) | 2.4/5GHz | 600Mbps (공간 스트림 4개, 40MHz 폭) |
 | **802.11ac**(Wi-Fi 5) | 5GHz | 약 6.9Gbps (공간 스트림 8개, 160MHz 폭) |
 | **802.11ax**(Wi-Fi 6) | 2.4/5GHz (Wi-Fi 6E는 6GHz 추가) | 9.6Gbps |
+| **802.11be**(Wi-Fi 7) | 2.4/5/6GHz | Wi-Fi 6보다 높음 (320MHz 폭) |
 
 - **802.11n**은 MIMO(다중 안테나)를 도입했고, **802.11ax**는 OFDMA와 MU-MIMO로 단말이 많은 환경을 개선했다
-- 802.11b가 간섭에 약한 이유는 §7에서 다룬다
+- **802.11be**(2024년 승인, 2025년 발행)는 최대 채널 폭을 160MHz에서 320MHz로 넓히고, 여러 링크를 함께 쓰는 **MLO**(Multi-Link Operation)를 도입했다
 
 <br>
+
+<a id="frequency-channels"></a>
 
 ### 7. 주파수 대역과 채널 간섭
 
@@ -92,44 +107,49 @@
 | **겹치지 않는 채널** | 3개(1·6·11, 북미 기준) | 겹치지 않는 20MHz 채널이 훨씬 많다 |
 | **혼잡도** | 블루투스·전자레인지·다른 AP가 함께 쓴다 | 상대적으로 한산하다 |
 
-2.4GHz 채널 하나의 폭은 약 22MHz(802.11b)인데 채널 중심은 5MHz 간격이다. 그래서 이웃 채널끼리 겹치고, 5칸 떨어진 1·6·11만 서로 겹치지 않는다. 802.11b가 간섭에 취약한 이유가 이것이다. 2.4GHz가 여전히 쓰이는 이유는 벽 뒤까지 닿는 투과성과, 2.4GHz만 지원하는 구형 단말·IoT 기기 때문이다.
+2.4GHz 채널 하나의 폭은 약 22MHz(802.11b)인데 채널 중심은 5MHz 간격이다. 그래서 이웃 채널끼리 겹치고, 5칸 떨어진 1·6·11은 서로 겹치지 않는다. 802.11b가 간섭에 취약한 것도 이 겹침 때문인데, 802.11b만의 약점이 아니라 2.4GHz **대역 자체의 문제**라, 802.11g처럼 같은 대역을 쓰는 표준도 영향을 받는다. 2.4GHz가 여전히 쓰이는 이유는 벽 뒤까지 닿는 투과성과, 2.4GHz만 지원하는 구형 단말·IoT 기기 때문이다.
 
 **간섭의 두 종류**
 
 | **종류** | **상황** | **영향** |
 | --- | --- | --- |
-| **같은 채널** | 이웃 AP가 같은 채널 | CSMA/CA가 차례를 나눠 정상 동작하지만 **속도를 나눠 쓴다** |
+| **같은 채널** | 이웃 AP가 같은 채널 | 채널이 비었는지 듣고 차례를 나누는 CSMA/CA(§10)가 정상 동작하지만 **속도를 나눠 쓴다** |
 | **겹친 채널** | 이웃 AP가 인접 채널(예: 1과 3) | 상대 신호가 잡음으로 들려 해독이 안 된다. 대기 규칙이 제대로 작동하지 않아 충돌·재전송이 늘어난다 |
 
 그래서 2.4GHz에서는 겹친 채널을 같은 채널(1·6·11)로 정리하는 편이 낫다.
 
 **2.4GHz 간섭이 심할 때**
 
-| **증상** | **이유** | **해결** |
-| --- | --- | --- |
-| 속도 저하 | 채널이 비기를 기다리는 시간이 길어진다 | 덜 쓰는 채널(1·6·11 중)로 변경 |
-| 재전송 증가·끊김 | ACK가 오지 않아 재전송하고, 재전송마다 대기 시간이 길어진다 | 5GHz로 옮기고, AP 간 거리를 두거나 출력을 낮춘다 |
+| **증상과 이유** | **해결** |
+| --- | --- |
+| **속도 저하**: 채널이 비기를 기다리는 시간이 길어진다 | 덜 쓰는 채널(1·6·11 중)로 변경 |
+| **재전송 증가·끊김**: ACK(수신 확인)가 안 오면 재전송하고, 그때마다 대기 시간이 길어진다 | 5GHz로 옮기고, AP 간 거리를 두거나 출력을 낮춘다 |
 
 **Wi-Fi 6/6E**
 
 - **6GHz(Wi-Fi 6E)**: 미국 기준 1200MHz 폭의 새 대역이 열려, 160MHz 채널을 7개까지 쓸 수 있다. 기존 대역이 혼잡해 생긴 문제를 **넓은 빈 대역**으로 푼다
-- **OFDMA(Wi-Fi 6)**: 한 채널을 잘게 나눠 여러 단말에 동시에 할당한다. 작은 데이터를 많은 단말이 보내는 환경에서 대기가 줄어든다. 이웃 AP의 간섭 자체를 없애는 것이 아니라 한 AP 안의 **효율**을 높인다
+- **OFDMA(Wi-Fi 6)**: 한 채널을 잘게 나눠 여러 단말에 동시에 할당한다. 작은 데이터를 많은 단말이 보내는 환경에서 대기가 줄어든다. §1의 "한 번에 한 단말" 제한을 완화한다. 다만 이웃 AP의 간섭 자체를 없애는 것이 아니라 한 AP 안의 **효율**을 높인다
 
 <br>
+
+<a id="join-process"></a>
 
 ### 8. Wi-Fi 접속 과정
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/wifi-join-sequence.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/wifi-join-sequence.png" alt="단말이 스캔, 인증, 연결, 4-way 핸드셰이크를 거친 뒤 DHCP로 IP를 받는 순서" width="100%">
 
 - **스캔**: 단말이 Probe 요청을 보내 AP를 찾는다(능동). AP가 주기적으로 보내는 **Beacon**을 듣기만 할 수도 있다(수동)
 - **인증·연결**: 인증을 거쳐 Association이 끝나야 AP를 통해 통신할 수 있다
-- **IP 할당**: 연결 후에 DHCP로 IP를 받는다 (ARP·DHCP는 unit15 참고)
+- **키 생성**: 암호화된 Wi-Fi(WPA2/WPA3)에서는 Association 뒤에 **4-way 핸드셰이크**로 단말과 AP가 이번 연결의 암호화 키를 만든다. 이 과정이 끝나야 DHCP를 포함한 데이터를 주고받을 수 있다
+- **IP 할당**: 연결(암호화된 Wi-Fi는 키 생성까지) 후에 DHCP로 IP를 받는다 (ARP·DHCP는 unit15 참고)
 
 <br>
 
+<a id="roaming"></a>
+
 ### 9. 로밍과 sticky client
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/wifi-roaming-states.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/wifi-roaming-states.png" alt="단말이 AP 1의 신호가 약해지자 새 AP를 찾는 동안 통신이 멈췄다가 AP 2에 다시 붙는 세 단계" width="100%">
 
 **Wi-Fi 로밍**은 같은 ESS 안에서 단말이 AP 1을 떠나 AP 2에 다시 붙는 과정이다. 위 그림 ②에서 단말은 채널을 옮겨 다니며 새 AP를 찾느라 기존 통신이 멈춘다.
 
@@ -137,7 +157,7 @@
 
 - 여러 채널을 돌며 새 AP를 **스캔**하는 시간
 - 새 AP에서 **인증·보안 키를 다시 맞추는** 시간
-- 두 AP가 서로 다른 서브넷이면 IP가 바뀌어 연결이 끊긴다 (unit07 참고)
+- 두 AP가 서로 다른 서브넷이고 컨트롤러가 L3 로밍을 지원하지 않으면, IP를 새로 받아야 해서 기존 연결이 끊길 수 있다. 지원하는 기업용 무선랜에서는 단말이 원래 IP를 유지한다 (unit07 참고)
 - 파일 다운로드는 재전송으로 메워지지만, **영상통화·음성통화**는 늦게 도착한 패킷이 소용없어 화면 정지·음성 끊김으로 드러난다
 
 **sticky client**: 신호가 약한데도 기존 AP를 놓지 않는 현상이다. 로밍은 **단말이 결정**하고, 언제 떠날지는 단말 구현마다 달라 약한 신호를 오래 붙잡는 단말이 있다.
@@ -148,15 +168,17 @@
 | **802.11v** | AP가 단말에게 더 나은 AP로 옮기라고 권유한다(BSS Transition) | sticky 현상 |
 | **802.11r** | 새 AP로 옮기기 전에 보안 설정을 미리 맞춘다(Fast BSS Transition) | 재인증 시간 |
 
-세 기능 모두 AP 쪽 지원이 필요하다.
+세 기능 모두 AP와 단말이 함께 지원해야 효과가 있다.
 
 > 💡 **용어 구분**: Wi-Fi **로밍**은 AP 사이 이동(단말 주도), 이동통신 **핸드오프**는 기지국 사이 전환(망 주도), 이동통신 **로밍**은 다른 사업자 망 사용이다. 이름은 같아도 별개다.
 
 <br>
 
+<a id="csma-ca"></a>
+
 ### 10. CSMA/CA
 
-**CSMA/CA**는 여러 단말이 하나의 매체를 공유할 때 충돌을 **미리 피하는** 방식이다.
+**CSMA/CA**는 여러 단말이 하나의 매체를 공유할 때 충돌을 **미리 피하는** 방식이다. 유선 이더넷의 CSMA/CD(unit06 참고)와는 다음이 다르다.
 
 | **구분** | **CSMA/CD**(유선 이더넷) | **CSMA/CA**(무선 LAN) |
 | --- | --- | --- |
@@ -168,9 +190,14 @@
 
 **백오프 동작 예**
 
-1. 채널이 **DIFS** 동안 비어 있으면, 각 단말이 0~CW 사이에서 백오프 값을 뽑는다
-2. 채널이 비어 있는 슬롯마다 값을 1씩 줄이고, **채널이 바쁘면 멈춘다(freeze)**
-3. 값이 0이 되면 전송한다. 수신 측은 **SIFS** 후 ACK로 답한다
+대기 간격은 두 가지다. **DIFS**는 새 전송 전에 기다리는 긴 간격이고, **SIFS**는 ACK·CTS처럼 바로 이어지는 응답용 짧은 간격이다. 응답은 더 짧게 기다리므로 다른 단말의 새 전송보다 먼저 나간다.
+
+1. 보낼 때 채널이 처음부터 **DIFS** 동안 비어 있으면 바로 보낸다
+2. 채널이 바빴거나 재전송이면, 빈 채널을 DIFS만큼 확인한 뒤 0~CW 사이에서 백오프 값을 뽑는다
+3. 채널이 비어 있는 슬롯마다 값을 1씩 줄이고, **채널이 바쁘면 멈춘다(freeze)**
+4. 값이 0이 되면 전송한다. 수신 측은 **SIFS** 후 ACK로 답한다
+
+아래는 A와 B가 2번의 경우로 백오프 값 5와 3을 뽑은 예다.
 
 ```
         슬롯1 슬롯2 슬롯3 | B 전송 중 | DIFS 후
@@ -182,22 +209,24 @@ A는 B가 끝날 때까지 2에서 멈췄다가, 이어서 줄여 간다. 처음
 
 **Hidden Node 문제**
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/image3.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/hidden-node.png" alt="B는 A와 C의 전파 범위 안에 있지만 A와 C는 서로의 범위 밖에 있는 Hidden Node 배치" width="100%">
 
-A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면, A와 C는 서로를 못 듣고 동시에 보내 B에서 충돌한다. 반대로 **Exposed Node**는 B가 A에게 보내는 소리를 C가 듣고, 사실 C가 보내도 문제가 없는 상황에서 쓸데없이 기다리는 경우다.
+A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면, A와 C는 서로를 못 듣고 동시에 보내 B에서 충돌한다. 그림의 원은 각 송신기의 전파가 닿는 범위다. 반대로 **Exposed Node**는 B가 A에게 보내는 소리를 C가 듣고, 사실 C가 보내도 문제가 없는 상황에서 쓸데없이 기다리는 경우다.
 
 **RTS/CTS로 보완**
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/image4.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/rts-cts-timing.png" alt="RTS, CTS, 프레임, ACK가 SIFS 간격으로 이어지고 다른 노드들은 NAV 동안 전송을 미루는 타이밍" width="100%">
 
-1. **RTS**: 송신 노드가 DIFS 대기 후 채널 사용 기간을 담아 보낸다
-2. **CTS**: 수신 노드가 응답한다. 이 CTS를 들은 숨은 단말 C도 해당 시간만큼 **NAV**(전송 금지 타이머)를 설정해 입을 다문다
-3. **데이터**: SIFS 후 전송한다
-4. **ACK**: 수신 확인 후 NAV가 끝나면 다시 백오프 경쟁을 시작한다
+1. **RTS**: 송신 노드가 DIFS 대기 후 채널 사용 기간을 담아 보낸다. 이 RTS를 들은 단말도 NAV를 설정한다
+2. **CTS**: 수신 노드가 SIFS 후 응답한다. 이 CTS를 들은 숨은 단말 C도 해당 시간만큼 **NAV**(전송 금지 타이머)를 설정해 전송하지 않는다
+3. **데이터**: CTS를 받고 SIFS 후 전송한다
+4. **ACK**: 수신 측이 SIFS 후 확인한다. NAV가 끝나면 DIFS를 기다려 다시 백오프 경쟁을 시작한다
 
 > ⚠️ RTS/CTS가 충돌을 **완전히 없애지는** 못한다. RTS끼리는 여전히 부딪힐 수 있다. 다만 RTS는 짧아서 충돌 비용이 작다. 오버헤드가 있어 프레임이 일정 크기(RTS threshold)보다 클 때만 쓰도록 설정하기도 한다.
 
 <br>
+
+<a id="wlan-security"></a>
 
 ### 11. 무선랜 보안 기술
 
@@ -212,10 +241,10 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 
 | **표준** | **암호화** | **특징** |
 | --- | --- | --- |
-| **WEP** | 초기 암호화 | 취약점이 많다 |
+| **WEP** | 초기 암호화 | 취약점이 많다. 패킷을 충분히 모으면 키를 알아낼 수 있다 |
 | **WPA** | TKIP | WEP을 보완한 임시 방식 |
-| **WPA2** | CCMP(AES 블록 암호) | |
-| **WPA3** | Personal: SAE 인증 + CCMP-128 이상, Enterprise 192비트 모드: GCMP-256 | |
+| **WPA2** | CCMP(AES 블록 암호) | 임시 방식인 TKIP 대신 AES를 쓴다 |
+| **WPA3** | Personal: CCMP-128 이상, Enterprise 192비트 모드: GCMP-256 | Personal은 **SAE 인증**으로, 도청 기록만으로 비밀번호를 대입해 보는 공격을 막는다 |
 
 <br>
 
@@ -224,6 +253,8 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 **이동 통신**은 사용자가 이동하는 중에도 통화나 데이터 연결이 끊기지 않게 하는 무선 통신이다.
 
 <br>
+
+<a id="cell-structure"></a>
 
 ### 1. 셀 구조와 주파수 재사용
 
@@ -237,6 +268,8 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 
 <br>
 
+<a id="mobility-functions"></a>
+
 ### 2. 이동 통신 핵심 기능
 
 - **위치 등록**: 새 셀에 들어가면 위치를 등록해, 네트워크가 단말을 찾을 수 있게 한다
@@ -245,7 +278,7 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 
 **핸드오프(Handoff/Handover)**: 셀 경계를 넘을 때 연결을 인접 셀로 전환한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/handoff-hard-soft.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit13/handoff-hard-soft.png" alt="Hard 핸드오프는 셀 전환 때 끊김 구간이 있고 Soft 핸드오프는 두 셀에 동시에 연결되는 구간이 있다" width="100%">
 
 | **방식** | **순서** | **조건** |
 | --- | --- | --- |
@@ -254,6 +287,8 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 
 <br>
 
+<a id="generations"></a>
+
 ### 3. 이동 통신 세대별 발전
 
 | **세대** | **주요 기술** | **특징** |
@@ -261,7 +296,7 @@ A와 C가 서로의 탐지 범위 밖이고 둘 다 B와 통신할 수 있으면
 | **1G** | 아날로그 음성 | 음성 전용, 보안 취약 |
 | **2G** | GSM, CDMA | 디지털 음성, SMS |
 | **3G** | WCDMA, HSPA | 음성+데이터 통합, 인터넷 접속 |
-| **4G(LTE)** | 하향 OFDMA, 상향 SC-FDMA | All-IP 기반, 고속 데이터 |
-| **5G** | NR: FR1(410MHz~7.125GHz, sub-7GHz), FR2(mmWave, 24.25GHz~), Massive MIMO | 초고속·초저지연·초연결, IoT 대응 |
+| **4G(LTE)** | 하향 OFDMA(Wi-Fi 6처럼 주파수를 나눠 할당), 상향 SC-FDMA(단말의 송신 전력 부담을 줄인 방식) | All-IP 기반, 고속 데이터 |
+| **5G** | NR: FR1(410MHz~7.125GHz, sub-7GHz), FR2(mmWave, 24.25GHz~), Massive MIMO(기지국에 아주 많은 안테나) | 초고속·초저지연·초연결, IoT 대응 |
 
 > 💡 5G는 mmWave만 쓰지 않는다. mmWave(FR2)는 속도가 빠르지만 감쇠가 크고 벽 투과가 약해 도달거리가 짧다. 감쇠가 더 작은 FR1(sub-7GHz)이 넓은 커버리지에 더 알맞다.

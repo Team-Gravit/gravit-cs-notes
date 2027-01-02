@@ -4,7 +4,7 @@
 <line class="solid" x1="360" y1="156" x2="360" y2="196" marker-end="url(#k)"/>
 <rect class="bad" x="40" y="200" width="640" height="96" rx="14"/><text class="t" x="360" y="230">OR '1'='1'</text><text class="ts" x="360" y="268" style="fill:#555;font-weight:500">OR 뒤가 항상 참 → 전체가 참</text>
 <line class="solid" x1="360" y1="300" x2="360" y2="340" marker-end="url(#k)"/>
-<rect class="bad" x="40" y="344" width="640" height="80" rx="14"/><text class="t" x="360" y="384">비밀번호 없이 admin 로그인</text>
+<rect class="bad" x="40" y="344" width="640" height="96" rx="14"/><text class="t" x="360" y="374">비밀번호 없이 로그인 통과</text><text class="ts" x="360" y="412" style="fill:#555;font-weight:500">보통 첫 행의 계정</text>
 <text class="l" x="40" y="486">② 파라미터 바인딩: 구조가 먼저 고정</text>
 <rect class="res" x="40" y="506" width="640" height="96" rx="14"/><text class="t" x="360" y="536">id = ? AND pw = ?</text><text class="ts" x="360" y="574" style="fill:#555;font-weight:500">구조를 먼저 확정</text>
 <line class="solid" x1="360" y1="606" x2="360" y2="646" marker-end="url(#k)"/>

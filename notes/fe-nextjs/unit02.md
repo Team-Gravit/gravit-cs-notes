@@ -207,7 +207,7 @@ Context가 없으니 서버 컴포넌트는 **필요한 곳에서 직접 데이�
 
 서버 전용 모듈에는 `import "server-only"`를 선언해 잘못된 import를 **빌드 시점에 차단**한다.
 
-❗️**환경 변수**: `NEXT_PUBLIC_` 접두사가 없는 환경 변수는 클라이언트 번들에서 `undefined`가 되는 것이 아니라 **빈 문자열**로 치환된다(공식 문서: "Next.js replaces them with an empty string"). 접두사가 붙은 변수는 `next build` 때 값이 JS 번들에 **하드코딩(인라인)**되므로 비밀 키에 절대 붙이면 안 되고, 빌드 뒤에 바꿔도 반영되지 않는다. `process.env[name]` 같은 동적 접근은 인라인되지 않는다.
+> ⚠️ **환경 변수**: `NEXT_PUBLIC_` 접두사가 없는 환경 변수는 클라이언트 번들에서 `undefined`가 되는 것이 아니라 **빈 문자열**로 치환된다(공식 문서: "Next.js replaces them with an empty string"). 접두사가 붙은 변수는 `next build` 때 값이 JS 번들에 **하드코딩(인라인)**되므로 비밀 키에 절대 붙이면 안 되고, 빌드 뒤에 바꿔도 반영되지 않는다. `process.env[name]` 같은 동적 접근은 인라인되지 않는다.
 
 <br>
 

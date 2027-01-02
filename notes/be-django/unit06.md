@@ -207,7 +207,7 @@ class PostViewSet(viewsets.ModelViewSet):
 - `|`는 객체 검사에서도 각 쪽의 `has_permission`과 `has_object_permission`을 **묶어서** 판단한다. 한쪽의 `has_permission`만 통과하고 다른 쪽의 객체 검사만 통과하는 조합은 허용되지 않음
 - `has_object_permission`은 **`has_permission`이 통과한 뒤에만** 호출됨. 객체 검사만 구현하고 `has_permission`을 생략하면 기본값이 `True`라 뷰에는 진입함
 
-❗️**직접 조회하면 객체 권한이 검사되지 않는다**: `get_object()` 대신 `Post.objects.get(pk=pk)`로 꺼내 쓰면 `has_object_permission`이 호출되지 않는다.
+> ⚠️ **직접 조회하면 객체 권한이 검사되지 않는다**: `get_object()` 대신 `Post.objects.get(pk=pk)`로 꺼내 쓰면 `has_object_permission`이 호출되지 않는다.
 
 ```python
 @action(detail=True, methods=["post"])

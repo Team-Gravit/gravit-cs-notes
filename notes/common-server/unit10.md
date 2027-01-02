@@ -46,7 +46,7 @@ DB 커넥션을 새로 만들 때마다 TCP 연결·인증·세션 초기화 비
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/common-server/unit10/pool-states.png" width="100%">
 
-❗️**풀 크기는 클수록 좋은 값이 아니다**: DB가 동시에 실행할 수 있는 작업은 CPU 코어와 디스크에 묶여 있어, 커넥션이 지나치게 많으면 전환 비용 때문에 오히려 느려진다. HikariCP 문서가 소개하는 출발점은 **`DB 코어 수 × 2 + 유효 디스크(spindle) 수`**이고, 실제 값은 부하 테스트로 정한다.
+> ⚠️ **풀 크기는 클수록 좋은 값이 아니다**: DB가 동시에 실행할 수 있는 작업은 CPU 코어와 디스크에 묶여 있어, 커넥션이 지나치게 많으면 전환 비용 때문에 오히려 느려진다. HikariCP 문서가 소개하는 출발점은 **`DB 코어 수 × 2 + 유효 디스크(spindle) 수`**이고, 실제 값은 부하 테스트로 정한다.
 
 > 💡 서버가 N대면 DB가 받는 커넥션은 최대 **풀 크기 × N**이다. 스케일 아웃할 때 DB의 `max_connections`를 넘지 않는지 확인한다.
 

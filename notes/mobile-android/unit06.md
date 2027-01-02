@@ -98,7 +98,7 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
 `collect`는 끝나지 않는 suspend 함수라 Flow가 여러 개면 각각 `launch`로 감싸야 한다. 순차로 쓰면 두 번째는 시작되지 않는다. Flow가 하나면 `flow.flowWithLifecycle(lifecycle, STARTED)`로 줄여 쓸 수 있고, 내부는 `repeatOnLifecycle`이다.
 
-❗️**`launchWhenStarted`는 쓰지 않는다**: STARTED 미만에서 코루틴을 **취소가 아니라 일시 중단**만 한다. 공식 문서도 `launchWhenX` 안에서 Flow를 수집하지 말고 `repeatOnLifecycle`을 쓰라고 경고한다. 일시 중단은 상위 Flow를 계속 살려 두어 백그라운드에서 새 값을 만들고 자원을 낭비할 수 있다.
+> ⚠️ **`launchWhenStarted`는 쓰지 않는다**: STARTED 미만에서 코루틴을 **취소가 아니라 일시 중단**만 한다. 공식 문서도 `launchWhenX` 안에서 Flow를 수집하지 말고 `repeatOnLifecycle`을 쓰라고 경고한다. 일시 중단은 상위 Flow를 계속 살려 두어 백그라운드에서 새 값을 만들고 자원을 낭비할 수 있다.
 
 <br>
 

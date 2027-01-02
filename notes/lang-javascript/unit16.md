@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="for-of-vs-for-in"></a>
+
 ### 1. `for...of`와 `for...in`
 
 이름은 비슷하지만 꺼내는 것이 달라요. `for...of`는 **값**을, `for...in`은 **프로퍼티 이름**을 꺼내요.
@@ -49,6 +51,8 @@ for (const [menu, count] of entries) {
 
 <br>
 
+<a id="iterable-and-iterator"></a>
+
 ### 2. 이터러블과 이터레이터
 
 값을 처음부터 하나씩 꺼내는 것을 **순회**라고 해요. 배열 `menus`를 순회할 때는 두 객체가 일을 나눠 맡아요.
@@ -89,6 +93,8 @@ console.log(iterator.next());
 
 <br>
 
+<a id="iterable-consumers"></a>
+
 ### 3. 이터러블을 받는 문법
 
 `for...of` 말고도 값을 하나씩 꺼내 쓰는 문법과 함수가 있어요. 배열을 넣는 자리처럼 보이지만 문자열, `Map`, `Set`도 이터러블이라 똑같이 넣을 수 있어요. 아래의 `tags`는 `Set`이에요.
@@ -117,6 +123,8 @@ console.log(labels);
 > 💡 `Array.from`은 이터러블이 아니어도 `length`와 번호로 된 프로퍼티가 있는 **유사 배열**(Array-like)을 받아요. `Array.from({ length: 3 }, (_, i) => i + 1)`은 `[1, 2, 3]`이에요. 전개 구문은 이터러블만 받아서 `[...{ length: 3 }]`은 `TypeError`가 나요.
 
 <br>
+
+<a id="custom-iterable"></a>
 
 ### 4. 직접 이터러블 만들기
 
@@ -153,6 +161,8 @@ console.log([...pages]);
 동작은 하지만 번호 세 개를 꺼내려고 쓴 코드가 길어요. **어디까지 꺼냈는지** 저장하고, 끝났는지 확인하고, `{ value, done }`을 만드는 일을 모두 직접 해야 하기 때문이에요.
 
 <br>
+
+<a id="generator-function"></a>
 
 ### 5. 제너레이터 함수
 
@@ -204,11 +214,13 @@ true
 
 멈춰 있는 동안에도 본문의 변수는 남아 있어요. 그래서 `makePages`는 어디까지 꺼냈는지를 지역 변수 `page`만으로 기억해요.
 
-❗️**반복에 나오지 않는 `return` 값**: 제너레이터에서 `return 3`을 실행하면 `next()`의 결과는 `{ value: 3, done: true }`예요. `for...of`와 전개 구문은 `done`이 `true`일 때의 값을 사용하지 않으니 꺼내 줄 값은 모두 `yield`로 적어야 해요.
+> ⚠️ **반복에 나오지 않는 `return` 값**: 제너레이터에서 `return 3`을 실행하면 `next()`의 결과는 `{ value: 3, done: true }`예요. `for...of`와 전개 구문은 `done`이 `true`일 때의 값을 사용하지 않으니 꺼내 줄 값은 모두 `yield`로 적어야 해요.
 
 > 💡 객체의 메서드도 이름 앞에 `*`를 붙이면 제너레이터가 돼요. `*[Symbol.iterator]() { }` 안에서 `yield`를 쓰면 4절의 `pages`도 짧아져요. 화살표 함수로는 제너레이터를 만들 수 없어요.
 
 <br>
+
+<a id="lazy-evaluation"></a>
 
 ### 6. 필요한 만큼만 만들기
 
@@ -245,6 +257,8 @@ for (const nick of nicks) {
 
 <br>
 
+<a id="single-use-generator"></a>
+
 ### 7. 한 번만 쓸 수 있는 제너레이터
 
 배열은 몇 번이든 처음부터 순회할 수 있지만, 제너레이터 객체는 **한 번 끝나면 다시 시작하지 않아요**.
@@ -272,6 +286,8 @@ console.log([...pages]); // []
 `for...of`를 `break`나 `return`, 오류로 중간에 빠져나가도 제너레이터는 끝나요. 남은 값을 이어서 꺼낼 수 없어요. 이때 멈춰 있던 `yield`를 감싼 `finally`가 있으면 실행되므로, 파일이나 연결을 닫는 코드는 `finally`에 두면 돼요(unit12 참고).
 
 <br>
+
+<a id="async-iteration"></a>
 
 ### 8. 비동기 반복
 
@@ -331,6 +347,8 @@ showOrders();
 > ⚠️ `for await...of`는 앞의 값을 처리한 뒤에 다음 값을 꺼내요. 서로 기다릴 필요가 없는 요청이라면 `Promise.all`로 함께 시작하는 편이 빨라요(unit14 참고).
 
 <br>
+
+<a id="summary"></a>
 
 ### 9. 정리
 

@@ -5,9 +5,11 @@
 
 <br>
 
+<a id="why-graph"></a>
+
 ### 1. 왜 그래프인가
 
-배열·연결리스트는 한 줄로 늘어선 관계만, 트리는 "부모는 하나, 사이클 없음"인 계층만 담는다. 현실의 관계는 이 틀에 안 맞는 경우가 많다.
+배열·연결 리스트는 한 줄로 늘어선 관계만, 트리는 "부모는 하나, 사이클(출발한 곳으로 되돌아오는 길) 없음"인 계층만 담는다. 현실의 관계는 이 틀에 안 맞는 경우가 많다.
 
 | **구조** | **표현하는 관계** | **담지 못하는 예** |
 | --- | --- | --- |
@@ -19,45 +21,58 @@ SNS 친구 관계, 지도의 교차로와 도로, 한 과목이 여러 과목의
 
 <br>
 
+<a id="graph-kinds"></a>
+
 ### 2. 그래프의 종류
+
+먼저 이 노트에서 계속 쓰는 말이다. **V**는 정점 수, **E**는 간선 수다.
+
+| **용어** | **뜻** |
+| --- | --- |
+| **인접** | 두 정점이 간선으로 직접 이어져 있다 |
+| **차수** deg(u) | u에 이어진 간선 수. 방향 그래프는 **진입 차수**(들어옴)와 **진출 차수**(나감)로 나눈다 |
+| **경로** | 간선을 따라 정점에서 정점으로 이어 가는 길 |
+| **사이클** | 정점과 간선을 반복하지 않고 출발한 정점으로 되돌아오는 길 |
+
+무방향 그래프에서는 간선 하나가 양 끝 정점의 차수를 1씩 올리므로, 모든 차수의 합은 **2E**다.
 
 | **종류** | **정의** | **예** |
 | --- | --- | --- |
 | **무방향** | 간선에 방향이 없다. (A,B)와 (B,A)는 같다 | 친구 관계 |
 | **방향** | 간선에 방향이 있다. ⟨A,B⟩와 ⟨B,A⟩는 다르다 | 팔로우, 선수과목 |
 | **가중치** | 간선에 비용·거리·시간 같은 값이 있다 | 도로 거리 |
-| **연결 / 비연결** | 연결: 어느 두 정점 사이에도 경로가 있다. 비연결: 경로가 없는 쌍이 있다 | 섬처럼 떨어진 고립 정점 |
+| **연결 / 비연결** | (무방향 기준) 연결: 어느 두 정점 사이에도 경로가 있다. 비연결: 경로가 없는 쌍이 있다 | 섬처럼 떨어진 고립 정점 |
 | **비순환 / DAG** | 비순환: 사이클이 없다. **DAG**: 방향이 있으면서 사이클이 없다 | 작업 의존 관계 |
 | **완전** | 서로 다른 모든 정점 쌍에 간선이 있다 (무방향이면 V(V-1)/2개) | — |
 | **이분** | 정점을 두 그룹으로 나눠 **모든 간선이 그룹 사이에만** 있다 | 사용자-상품 |
 
-**무방향 그래프**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image1.png" width="100%">
+간선에 방향이나 가중치가 붙으면 그림이 이렇게 달라진다.
 
-**방향 그래프**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image2.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/graph-direction-weight.png" alt="무방향 그래프, 화살표가 있는 방향 그래프, 간선마다 숫자가 붙은 가중치 그래프를 차례로 비교한 그림" width="100%">
 
-**가중치 그래프**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image3.png" width="100%">
+방향 그래프의 연결은 둘로 나눈다. 모든 정점에서 다른 모든 정점으로 방향을 따라 갈 수 있으면 **강한 연결**, 방향을 무시하면 모든 정점이 이어지는 것은 **약한 연결**이다. A→B 간선 하나뿐인 그래프는 B에서 A로 갈 수 없으므로 약한 연결일 뿐이다.
 
-**연결 그래프와 비연결 그래프**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image4.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/graph-connectivity.png" alt="모든 정점이 이어진 연결 그래프와, 두 덩어리로 나뉘고 사이클이 없는 비연결 그래프" width="100%">
 
-**비순환 그래프와 유향 비순환 그래프(DAG)**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image5.png" width="100%">
+DAG는 간선의 방향까지 따져 사이클이 없는지 본다.
 
-**완전 그래프와 이분 그래프**
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/image6.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/directed-acyclic-graph.png" alt="정점 다섯 개를 화살표 다섯 개로 이었지만 사이클이 없는 DAG" width="100%">
+
+완전 그래프와 이분 그래프는 어느 쌍에 간선이 있어야 하는지가 다르다.
+
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/complete-and-bipartite.png" alt="모든 쌍을 이은 정점 4개의 완전 그래프와, 두 그룹 사이에만 간선이 일부 있는 이분 그래프" width="100%">
 
 > ⚠️ 이분 그래프를 완전 그래프와 헷갈리기 쉽다. 이분 그래프는 "같은 그룹 안에는 간선이 없다"만 요구하고, 그룹 사이 간선은 일부만 있어도 된다. 그룹 사이의 모든 쌍을 잇는 것은 **완전 이분 그래프**다. 트리도 이분 그래프다.
 
 <br>
 
+<a id="graph-representation"></a>
+
 ### 3. 표현 방법 — 인접 리스트와 인접 행렬
 
 같은 그래프를 두 방식으로 저장한 모습이다. 리스트에는 간선이 있는 이웃만, 행렬에는 모든 (i, j) 쌍이 들어간다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/graph-representations.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/graph-representations.png" alt="정점 5개 그래프를 칸이 10개인 인접 리스트와 대칭인 5×5 인접 행렬로 저장한 모습" width="100%">
 
 | **항목** | **인접 리스트** | **인접 행렬** |
 | --- | --- | --- |
@@ -66,7 +81,7 @@ SNS 친구 관계, 지도의 교차로와 도로, 한 과목이 여러 과목의
 | **u의 이웃 모두 순회** | **O(deg(u))** | O(V) |
 | **모든 간선 순회** | **O(V+E)** | O(V²) |
 
-- **공간 O(V+E)**: 정점마다 리스트 하나(V)에 간선 정보를 담는다. 무방향 간선은 양 끝 리스트에 한 번씩 들어가 합이 2E다. 그림에서 칸이 총 10개(E=5)다.
+- **공간 O(V+E)**: 정점마다 리스트 하나(V)에 간선 정보를 담는다. 무방향 간선은 양 끝 리스트에 한 번씩 들어가 합이 2E(차수의 합)다. 그림에서 칸이 총 10개(E=5)다.
 - **공간 O(V²)**: 간선이 하나도 없어도 V×V칸을 잡는다. 정점이 10만 개면 10¹⁰칸이다.
 - 가중치 그래프는 리스트에는 (이웃, 가중치) 쌍을, 행렬에는 1 대신 가중치를 저장한다. 간선 없음은 가중치로 쓰이지 않는 값(무한대 등)으로 표시한다.
 
@@ -83,17 +98,19 @@ for u, v in edges:
 # adj_list = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3]]
 ```
 
-**선택 기준**: 간선이 적은(sparse, E ≪ V²) 그래프는 리스트, 간선이 많은(dense, E ≈ V²) 그래프나 "두 정점이 이어졌나"를 자주 묻는 경우는 행렬이 맞다. 도로망·SNS는 정점 수에 비해 간선이 적어 대부분 리스트를 쓴다.
-
-> ⚠️ 인접 행렬이 항상 낫다는 것은 오해다. 조회는 O(1)이지만, 이웃을 찾으려면 한 행 전체(V칸)를 훑어야 하고 공간도 간선 수와 무관하게 V²이다. 탐색 알고리즘이 이웃 순회 위주라서 리스트가 기본이다.
+**선택 기준**: 간선이 적은(sparse, E ≪ V²) 그래프는 리스트, 간선이 많은(dense, E ≈ V²) 그래프나 "두 정점이 이어졌나"를 자주 묻는 경우는 행렬이 맞다. 도로망·SNS는 정점 수에 비해 간선이 적어 대부분 리스트를 쓴다. 탐색 알고리즘도 이웃 순회 위주라서 리스트가 기본이다.
 
 <br>
+
+<a id="graph-traversal"></a>
 
 ### 4. 탐색 — DFS와 BFS
 
 그래프를 훑는 대표 방법이 깊이 우선 탐색(DFS, 스택·재귀 사용)과 너비 우선 탐색(BFS, 큐 사용)이다. 정점을 한 번씩 방문하며 각 정점의 이웃 목록을 한 번씩 훑으므로, 저장 방식에 따라 비용이 달라진다. 인접 리스트면 **O(V+E)**, 인접 행렬이면 정점마다 한 행(V칸)을 훑어 **O(V²)** 이다. 두 탐색의 방문 순서 비교와 구현은 algorithm unit13을 참고한다.
 
 <br>
+
+<a id="cycle-detection"></a>
 
 ### 5. 사이클 판별
 
@@ -104,21 +121,22 @@ DFS로 판별하는 기준이 무방향과 방향에서 다르다.
 | **무방향** | **부모가 아닌**, 이미 방문한 정점을 만남 | 무방향 DFS의 간선은 트리 간선 아니면 되돌아가는 간선뿐이다 |
 | **방향** | **방문 중**인 정점을 만남 | 이미 **완료**된 정점으로 가는 간선은 사이클이 아닐 수 있다 |
 
-**무방향**은 부모 말고 이미 방문한 정점을 만나면, 그 정점과 현재 정점이 다른 경로로도 이어져 있다는 뜻이라 사이클이다. 3절의 그래프에서는 2번이 0번(부모는 3)을 만나 0-1-3-2 사이클이 잡힌다. 부모를 제외하는 이유는 방금 건너온 간선을 거꾸로 보고 사이클로 착각하지 않기 위해서다.
+**무방향**은 부모 말고 이미 방문한 정점을 만나면, 그 정점과 현재 정점이 다른 경로로도 이어져 있다는 뜻이라 사이클이다. 3절의 그래프에서는 2번이 0번(2번의 부모는 3번)을 만나 0-1-3-2 사이클이 잡힌다. 부모를 제외하는 이유는 방금 건너온 간선을 거꾸로 보고 사이클로 착각하지 않기 위해서다.
 
 **방향**은 방문한 정점을 만나도 사이클이 아닐 수 있어 더 까다롭다. 방향 그래프의 DFS에는 되돌아가는 간선 외에 다른 가지의 정점으로 가는 간선도 있기 때문이다. 그래서 정점 상태를 셋으로 구분한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/directed-cycle-states.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit10/directed-cycle-states.png" alt="완료된 정점으로 가는 간선은 사이클이 아니고 방문 중인 정점으로 가는 간선은 사이클인 두 경우" width="100%">
 
 ①에서 D는 B를 통해 이미 끝난 정점이라 C→D는 무해하다. ②에서 C→A는 아직 끝나지 않은 A로 돌아가므로 사이클이다. 방향 그래프에 사이클이 있는 것과 DFS에서 조상으로 되돌아가는 간선(back edge)이 생기는 것은 같은 조건이다.
 
 ```python
+# 평행 간선(같은 두 정점을 잇는 여러 간선)이 없는 단순 그래프를 가정한다
 def has_cycle_undirected(adj):
     visited = set()
     def dfs(u, parent):
         visited.add(u)
         for v in adj[u]:
-            if v == parent:
+            if v == parent:      # 부모 번호로 건너뛰므로 평행 간선의 사이클은 놓친다
                 continue
             if v in visited or dfs(v, u):
                 return True
@@ -150,9 +168,11 @@ def has_cycle_directed(adj):
 
 <br>
 
+<a id="euler-path"></a>
+
 ### 6. 오일러 경로와 회로
 
-- **오일러 경로**: **모든 간선을 정확히 한 번씩** 지나는 경로
+- **오일러 경로**: **모든 간선을 정확히 한 번씩** 지나는 경로 (정점은 여러 번 지나도 된다)
 - **오일러 회로**: 시작점으로 돌아오는 오일러 경로
 
 | **종류** | **무방향 그래프의 조건** | **이유** |
@@ -160,10 +180,14 @@ def has_cycle_directed(adj):
 | **회로** | 간선이 있는 정점들이 연결되어 있고, **모든 정점의 차수가 짝수** | 정점을 지날 때마다 들어오는 간선 1개와 나가는 간선 1개를 쓰므로 간선이 쌍으로 소모된다. 회로는 시작점에서 나간 만큼 돌아오므로 시작점도 짝수다 |
 | **경로** | 연결되어 있고, **차수가 홀수인 정점이 정확히 2개** (0개면 회로이기도 하다) | 시작점은 나가는 간선이, 끝점은 들어오는 간선이 하나 더 쓰여 이 둘만 홀수다 |
 
+방향 그래프의 오일러 회로는 간선이 있는 정점들이 (방향을 무시하면) 연결되어 있고, **모든 정점의 진입 차수와 진출 차수가 같아야** 한다. 들어온 만큼 나가야 하기 때문이다.
+
 > ⚠️ 오일러(간선 기준)와 해밀턴(정점 기준)을 혼동하기 쉽다. **해밀턴 경로**는 모든 **정점**을 한 번씩 지나는 경로로, 오일러처럼 차수만 세어 판별하는 간단한 조건이 없고 NP-완전 문제다. 오일러는 차수와 연결 여부만 확인하면 되므로 O(V+E)로 판별된다.
 
 <br>
 
+<a id="graph-and-tree"></a>
+
 ### 7. 그래프와 트리
 
-**트리**는 **연결**되어 있고 **사이클이 없는** 무방향 그래프(정점 V개, 간선 V-1개)라는 특수한 경우다 (unit04 참고). 그래프는 방향·가중치·사이클이 자유롭고 루트 개념이 없다. 가중치 그래프에서 모든 정점을 잇는 트리를 가중치 합이 최소가 되게 고르는 문제가 최소 신장 트리(MST)다 (algorithm unit16 참고).
+**트리**는 **연결**되어 있고 **사이클이 없는** 무방향 그래프라는 특수한 경우다 (unit04 참고). 그래프는 방향·가중치·사이클이 자유롭고 루트 개념이 없다. 가중치 그래프에서 모든 정점을 잇는 트리를 가중치 합이 최소가 되게 고르는 문제가 최소 신장 트리(MST)다 (algorithm unit16 참고).

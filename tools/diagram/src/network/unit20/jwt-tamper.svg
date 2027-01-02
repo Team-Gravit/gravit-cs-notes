@@ -9,5 +9,5 @@
 <text class="t" x="360" y="365" style="font-size:44px;fill:#D33">≠</text>
 <rect class="box" x="390" y="320" width="290" height="90" rx="14"/><text class="t" x="535" y="352">재계산한 서명</text><text class="ts" x="535" y="386">9aQ2p…</text>
 <rect class="bad" x="40" y="430" width="640" height="70" rx="14"/><text class="ts" x="360" y="465">불일치 → 401 거부</text>
-<text class="cap" x="360" y="545">비밀키 없이는 맞는 서명을 만들 수 없다</text>
+<text class="cap" x="360" y="545">비밀 키 없이는 맞는 서명을 만들 수 없다</text>
 </svg>

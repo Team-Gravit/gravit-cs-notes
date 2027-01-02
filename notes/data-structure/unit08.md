@@ -4,11 +4,13 @@
 
 <br>
 
+<a id="why-balance"></a>
+
 ### 1. 왜 균형이 필요한가
 
-BST의 탐색 비용은 높이에 비례한다 (unit05 참고). 1, 2, 3, …처럼 정렬된 값을 차례로 넣으면 BST는 한 줄로 늘어서고 높이가 N이 된다.
+BST의 탐색 비용은 높이에 비례한다 (unit05 참고). 1, 2, 3, …처럼 정렬된 값을 차례로 넣으면 BST는 한 줄로 늘어서고 높이가 N이 된다. 이 노트는 높이를 노드 수로 세고, 빈 트리의 높이는 0으로 둔다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/skewed-vs-balanced.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/skewed-vs-balanced.png" alt="1부터 5까지 차례로 넣은 높이 5의 편향 트리와 같은 값을 담은 높이 3의 균형 트리 비교" width="100%">
 
 N이 100만이면 편향 트리는 최대 100만 단계, 완벽하게 균형 잡힌 트리는 약 20단계(log₂1,000,000 ≈ 20)면 찾는다(AVL·Red-Black의 최악 높이는 6절). 균형을 맞추는 방법은 크게 둘이다.
 
@@ -21,13 +23,15 @@ N이 100만이면 편향 트리는 최대 100만 단계, 완벽하게 균형 잡
 
 <br>
 
+<a id="rotation"></a>
+
 ### 2. 회전(Rotation)
 
 회전은 BST 규칙을 지킨 채 부모와 자식 노드의 위치를 맞바꿔 **높이를 한쪽에서 다른 쪽으로 옮기는** 연산이다. 아래는 y에서의 오른쪽 회전이고, 왼쪽 회전은 좌우 대칭이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/rotation-right.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/rotation-right.png" alt="y에서 오른쪽 회전하면 x가 위로 올라가고 y는 x의 오른쪽 자식이 되며 서브트리 B는 y의 왼쪽으로 옮겨 간다" width="100%">
 
-그림에서 초록색 B를 보자. 서브트리 A, B, C는 통째로 움직일 뿐 안쪽은 그대로다.
+그림에서 서브트리 B를 보자. 서브트리 A, B, C는 통째로 움직일 뿐 안쪽은 그대로다.
 
 | **구분** | **내용** |
 | --- | --- |
@@ -37,9 +41,11 @@ N이 100만이면 편향 트리는 최대 100만 단계, 완벽하게 균형 잡
 
 **중위 순회 결과가 그대로인 이유**: B의 키는 x보다 크고 y보다 작다. 회전 뒤에도 B는 x의 오른쪽(x보다 큼)에서 y의 왼쪽(y보다 작음)으로 옮겨 갈 뿐, 이 범위를 벗어나지 않는다. 그래서 BST 규칙이 유지되고 정렬 순서도 변하지 않는다.
 
-> 💡 이 성질 덕분에 재균형은 안전하다. 회전을 몇 번 하든 탐색 결과는 달라지지 않고 높이만 바뀐다. 높이를 다시 계산할 노드도 x와 y 둘뿐이다 (A, B, C의 높이는 그대로).
+> 💡 이 성질 덕분에 재균형은 안전하다. 회전을 몇 번 하든 탐색 결과는 달라지지 않고 높이만 바뀐다. 회전 한 번에서 높이를 다시 계산할 노드는 x와 y 둘뿐이다. 다만 회전한 서브트리의 높이가 달라지면 조상의 높이도 위로 올라가며 갱신한다 (5절).
 
 <br>
+
+<a id="avl-tree"></a>
 
 ### 3. AVL 트리
 
@@ -52,7 +58,7 @@ N이 100만이면 편향 트리는 최대 100만 단계, 완벽하게 균형 잡
 | **-1** | 오른쪽이 1 높음 |
 | **±2** | 규칙 위반, 회전 필요 |
 
-BF가 ±2가 된 노드에서, 어느 쪽 자식의 어느 쪽 아래에 새 노드가 붙었는지에 따라 네 케이스로 나뉜다.
+케이스는 BF가 ±2인 불균형 노드와 높은 쪽 자식의 BF로 네 가지로 나눈다. 삽입에서는 새 노드가 붙은 방향이 케이스 이름이다(왼쪽 자식의 왼쪽이면 LL). 자식의 BF가 0인 경우는 삭제 때만 나온다.
 
 | **케이스** | **불균형 노드 / 자식의 BF** | **해결** |
 | --- | --- | --- |
@@ -63,11 +69,13 @@ BF가 ±2가 된 노드에서, 어느 쪽 자식의 어느 쪽 아래에 새 노
 
 LL·RR은 일직선이라 회전 한 번이면 된다. LR·RL은 꺾여 있어서 먼저 일직선으로 편 다음 돌린다. 30, 10, 20 순서로 넣는 LR 예시다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/avl-lr-rotation.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/avl-lr-rotation.png" alt="30, 10, 20을 넣어 생긴 LR 불균형을 10에서 왼쪽 회전해 일직선으로 만든 뒤 30에서 오른쪽 회전해 20을 루트로 만든다" width="100%">
 
 **높이가 낮게 유지되는 이유**: 높이 h인 AVL 트리의 최소 노드 수는 `N(h) = N(h-1) + N(h-2) + 1`로 피보나치 수열처럼 지수적으로 늘어난다. 그래서 노드가 n개일 때 높이는 최대 약 1.44·log₂n이다 (정확히는 1.44·log₂(n+2) − 0.328 미만).
 
 <br>
+
+<a id="red-black-tree"></a>
 
 ### 4. Red-Black 트리
 
@@ -78,11 +86,11 @@ LL·RR은 일직선이라 회전 한 번이면 된다. LR·RL은 꺾여 있어�
 3. Red 노드의 자식은 모두 Black이다 (Red가 연속될 수 없다)
 4. 한 노드에서 아래쪽 NIL까지 가는 모든 경로의 Black 노드 수가 같다
 
-> ⚠️ 규칙 2는 교재마다 조금 다르다. Cormen 등의 교재는 "루트는 Black"을 규칙에 넣고, 위키백과는 이를 빼고 NIL을 Black으로 본다는 규칙만 둔다. 루트가 Red여도 언제든 Black으로 칠할 수 있어서 결론은 같다.
+> ⚠️ Cormen 등의 교재는 "루트는 Black"을 규칙에 넣지만 이를 빼는 정의도 있다. 루트가 Red여도 언제든 Black으로 칠할 수 있어서 결론은 같다.
 
 **높이가 2·log₂(n+1) 이하인 이유**: 규칙 4 때문에 모든 경로의 Black 수가 같고(이를 b라 하자), 규칙 3 때문에 한 경로에서 Red는 Black보다 많을 수 없다. 그래서 가장 긴 경로는 가장 짧은 경로(전부 Black, 길이 b)의 2배를 넘지 못한다. 또 b개 층이 꽉 찬 트리만큼은 노드가 있어야 하므로 n ≥ 2ᵇ − 1, 즉 b ≤ log₂(n+1)이고 높이는 2b 이하다.
 
-**삽입**: 새 노드는 **Red**로 넣는다. Red는 규칙 4를 깨지 않아서, 부모가 Red일 때 생기는 "Red 연속"(규칙 3)만 고치면 된다. 삼촌(부모의 형제) 색으로 갈린다.
+**삽입**: 새 노드는 **Red**로 넣는다. Red는 규칙 4를 깨지 않는다. 부모가 Red면 "Red 연속"(규칙 3)이 생기고, 삼촌(부모의 형제) 색에 따라 처리한다.
 
 | **삼촌** | **모양** | **처리** |
 | --- | --- | --- |
@@ -90,17 +98,21 @@ LL·RR은 일직선이라 회전 한 번이면 된다. LR·RL은 꺾여 있어�
 | **Black** | 꺾임(LR/RL) | 부모를 회전해 일직선으로 만든 뒤 아래 처리 |
 | **Black** | 일직선(LL/RR) | 할아버지 회전 + 부모·할아버지 색 교환, 끝 |
 
+빈 트리에 넣은 첫 노드나 재색칠이 올라간 루트는 Red가 되어 규칙 2가 깨진다. 그래서 삽입의 마지막에는 **루트를 항상 Black으로 칠한다**.
+
 재색칠은 위로 이어질 수 있어도 회전은 맨 끝에서만 일어나므로, 삽입 때 회전은 최대 2번이다. 10, 20, 30 순서의 예시는 삼촌이 NIL(Black)인 일직선 케이스다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/rb-insert-rotation.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/data-structure/unit08/rb-insert-rotation.png" alt="10, 20, 30을 넣어 생긴 Red 연속을 10에서 왼쪽 회전하고 10과 20의 색을 바꿔 해결한다" width="100%">
 
 **삭제**: 지워지는 노드가 Black이면 그 경로의 Black 수가 줄어 규칙 4가 깨진다. 재색칠과 회전으로 복구하며 회전은 최대 3번이다.
 
 <br>
 
+<a id="delete-rebalance"></a>
+
 ### 5. 삭제 후 재균형
 
-삭제 자체(자식이 0·1·2개일 때의 처리, 후계자 대체)는 BST와 같다 (unit05 참고). 자식이 2개면 후계자 값을 옮기고 후계자 노드를 지우므로, 실제로 사라지는 노드는 자식이 0~1개다. 균형 트리에서 달라지는 점은 그 뒤의 재균형이다.
+삭제 자체(자식이 0·1·2개일 때의 처리, 후계자 대체)는 BST와 같다 (unit05 참고). 자식이 2개면 후계자 값을 옮기고 후계자 노드를 지우므로, 실제로 사라지는 노드는 자식이 0~1개다. 균형 트리에서 달라지는 점은 그 뒤의 재균형이다. AVL 트리는 다음 순서로 한다.
 
 | **단계** | **하는 일** |
 | --- | --- |
@@ -112,16 +124,20 @@ LL·RR은 일직선이라 회전 한 번이면 된다. LR·RL은 꺾여 있어�
 
 **부모 포인터가 없을 때**: 노드가 부모를 모르면 경로를 따로 기억해야 한다. 재귀로 구현하면 호출 스택이 곧 경로다. 호출이 반환되면서 한 칸씩 위로 올라가고, 각 호출이 회전 뒤의 새 서브루트를 반환해 부모가 자식 링크를 갱신한다. 반복문으로 구현한다면 내려가며 경로를 스택에 쌓아 두었다가 꺼내며 올라간다.
 
+아래는 삽입 코드다. 삭제도 재귀가 반환될 때 같은 높이 갱신과 `rebalance`를 호출한다.
+
 ```java
-Node insert(Node n, int key) {          // 높이: h(null) = 0
+// h(n): 노드 수로 센 높이, h(null) = 0
+// update(n): 두 자식의 높이로 n.height를 다시 계산
+Node insert(Node n, int key) {
     if (n == null) return new Node(key);
     if (key < n.key) n.left = insert(n.left, key);
     else n.right = insert(n.right, key);
-    n.height = 1 + Math.max(h(n.left), h(n.right));
+    update(n);
     return rebalance(n);                // 새 서브루트 반환
 }
 
-Node rotateRight(Node y) {
+Node rotateRight(Node y) {              // rotateLeft는 좌우 대칭
     Node x = y.left;
     y.left = x.right;                   // B를 y의 왼쪽으로
     x.right = y;
@@ -147,6 +163,8 @@ Node rebalance(Node n) {
 
 <br>
 
+<a id="avl-vs-red-black"></a>
+
 ### 6. AVL 트리 vs Red-Black 트리
 
 | **항목** | **AVL 트리** | **Red-Black 트리** |
@@ -158,13 +176,17 @@ Node rebalance(Node n) {
 | **삽입 시 회전** | 최대 2번 (단일 1번, 이중 2번) | 최대 2번 |
 | **삭제 시 회전** | 최대 O(log N)번 | 최대 3번 |
 
-AVL은 균형 조건이 엄격해 높이가 더 낮고, Red-Black은 조건이 느슨한 만큼 삭제 후 재균형 때 회전이 적다. 그래서 최악 높이가 낮은 AVL은 **탐색이 많은 곳**에, 삭제 때 회전이 적은 Red-Black은 **삽입·삭제가 섞인 곳**에 맞다. Java의 `TreeMap`은 Red-Black 트리로 구현되어 있고 `containsKey`·`get`·`put`·`remove`가 O(log N)으로 보장된다.
+AVL은 균형 조건이 엄격해 높이가 더 낮으므로 **탐색이 많은 곳**에 맞다. Red-Black은 조건이 느슨해 재균형 작업이 적으므로 무작위에 가까운 순서로 **삽입·삭제가 섞인 곳**에 맞고, 정렬된 순서의 삽입이 많으면 AVL이 더 빠를 수 있다. 다만 실제 속도는 입력 순서와 작업 비율에 따라 뒤집힐 수 있다.
 
-> ⚠️ "Red-Black이 항상 더 빠르다"는 오해다. 둘 다 O(log N)이고 차이는 상수 배수다. 탐색은 높이가 더 낮은 AVL이 유리하고, 쓰기는 회전이 적은 Red-Black이 유리하다.
+Java의 `TreeMap`은 Red-Black 트리로 구현되어 있고 `containsKey`·`get`·`put`·`remove`가 O(log N)으로 보장된다.
+
+> ⚠️ "Red-Black이 항상 더 빠르다"는 오해다. 둘 다 O(log N)이고 차이는 상수 배수다.
 
 > ⚠️ "균형 트리 = 완전 이진 트리"도 오해다. AVL은 높이 차 1, Red-Black은 가장 긴 경로가 가장 짧은 경로의 2배까지 허용한다. 1절 그림의 균형 트리도 노드 1의 아래가 비어 있는데 노드 4 아래는 차 있어서 완전 이진 트리가 아니다.
 
 <br>
+
+<a id="tree-vs-hash"></a>
 
 ### 7. 균형 트리 vs 해시 테이블
 
@@ -185,4 +207,8 @@ map.ceilingKey(15);                // 20: 15 이상 중 최소 키
 map.subMap(10, true, 25, true);    // {10=a, 20=b}: 10~25 범위
 ```
 
-**최악 시간 보장**: 해시는 평균이 O(1)이어도 충돌이 한 버킷에 몰리면 O(N)이 된다. 응답 시간 상한이 중요하면 균형 트리가 안전하다. 해시 쪽도 이 약점을 트리로 막는다. Java `HashMap`은 한 버킷에 노드가 너무 많이 몰리면 그 버킷을 트리로 바꿔 최악을 O(log N)으로 줄인다 (unit09 참고). 리눅스 CFS 스케줄러도 실행 대기 프로세스를 Red-Black 트리로 관리한다 (operating-system unit07 참고).
+**최악 시간 보장**: 해시는 평균이 O(1)이어도 충돌이 한 버킷에 몰리면 O(N)이 된다. 응답 시간 상한이 중요하면 균형 트리가 안전하다.
+
+해시 쪽도 이 약점을 트리로 막는다. Java `HashMap`은 한 버킷에 노드가 너무 많이 몰리면 트리로 바꿔 최악의 탐색을 줄이며, 키를 비교할 수 있으면(`Comparable`) O(log N)이 된다 (unit09 참고).
+
+리눅스의 CFS 스케줄러(커널 6.6부터 EEVDF로 전환)는 실행 대기 프로세스를 Red-Black 트리로 관리한다 (operating-system unit07 참고).

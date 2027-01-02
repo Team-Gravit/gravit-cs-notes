@@ -4,6 +4,8 @@ JavaScript의 값은 **원시 값**(Primitive Value)과 **객체**(Object) 두 �
 
 <br>
 
+<a id="value-kinds"></a>
+
 ### 1. 값의 두 종류
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/lang-javascript/unit01/type-map.png" alt="원시 값은 string, number, boolean, null, undefined, bigint, symbol 일곱 가지이고 배열과 함수는 객체에 속한다" width="100%">
@@ -17,6 +19,8 @@ JavaScript의 값은 **원시 값**(Primitive Value)과 **객체**(Object) 두 �
 | **`===` 비교** | 값이 같으면 `true` (`NaN` 제외) | 같은 객체일 때만 `true` (unit05 참고) |
 
 <br>
+
+<a id="primitive-types"></a>
 
 ### 2. 원시 값 일곱 가지
 
@@ -48,6 +52,8 @@ console.log(typeof answer); // string
 ```
 
 <br>
+
+<a id="undefined-vs-null"></a>
 
 ### 3. `undefined`와 `null`
 
@@ -87,6 +93,8 @@ console.log(JSON.stringify(profile));
 
 <br>
 
+<a id="typeof"></a>
+
 ### 4. `typeof`로 확인하기
 
 `typeof`는 값의 종류를 문자열로 알려 줘요. 대부분 이름 그대로 나오지만 **`null`, 배열, 함수**는 주의해야 해요.
@@ -117,7 +125,11 @@ console.log(isObject); // false
 
 <br>
 
+<a id="number-pitfalls"></a>
+
 ### 5. `number`에서 자주 틀리는 것
+
+<a id="nan"></a>
 
 ### 5-1. 자기 자신과도 다른 `NaN`
 
@@ -137,6 +149,8 @@ console.log(price + 500); // NaN
 마지막 줄처럼 `NaN`이 섞인 계산은 대부분 다시 `NaN`이 돼요. 화면에 `NaN`이 보이면 계산식보다 **처음 숫자로 바꾼 곳**부터 확인하세요.
 
 > 💡 `isNaN("3000원")`은 `true`지만 `Number.isNaN("3000원")`은 `false`예요. 앞의 것은 값을 숫자로 바꾼 뒤 검사하고, 뒤의 것은 지금 값이 `NaN`인지만 봐요. 변환 규칙은 unit02에서 다뤄요.
+
+<a id="decimal-error"></a>
 
 ### 5-2. 소수 계산의 오차
 
@@ -167,6 +181,8 @@ JavaScript만의 문제는 아니에요. 같은 저장 방식(IEEE 754 배정밀
 | **두 소수 비교** | 차이가 허용 범위보다 작은지 확인 |
 | **화면 표시** | `toFixed(2)`로 자릿수 맞추기. 결과는 **문자열** |
 
+<a id="big-integer"></a>
+
 ### 5-3. 너무 큰 정수
 
 `number`가 안전하게 다루는 가장 큰 정수는 `Number.MAX_SAFE_INTEGER`, 약 9,007조예요. 이 범위를 넘으면 서로 다른 정수가 같은 값이 될 수 있어요.
@@ -187,6 +203,8 @@ console.log(c === d); // false
 
 <br>
 
+<a id="immutable-string"></a>
+
 ### 6. 바꿀 수 없는 문자열
 
 원시 값은 만든 뒤에 내용을 바꿀 수 없어요. 이런 성질을 **불변성**(Immutability)이라고 해요. 문자열 메서드도 원래 값을 고치지 않고 **새 문자열을 돌려줘요**.
@@ -204,11 +222,13 @@ name = name.toUpperCase();
 console.log(name); // KIM
 ```
 
-❗️**값이 바뀐 것과 변수가 바뀐 것은 달라요**: 마지막 코드도 `"kim"`을 고친 게 아니에요. 변수 `name`에 새 문자열 `"KIM"`을 담았을 뿐이에요.
+> ⚠️ **값이 바뀐 것과 변수가 바뀐 것은 달라요**: 마지막 코드도 `"kim"`을 고친 게 아니에요. 변수 `name`에 새 문자열 `"KIM"`을 담았을 뿐이에요.
 
 > 💡 원시 값은 객체가 아닌데도 `"kim".length`를 쓸 수 있어요. 프로퍼티를 읽는 순간 JavaScript가 값을 잠깐 객체로 감싸 주기 때문이에요. `null`과 `undefined`는 감쌀 객체가 없어 `TypeError`가 나요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 7. 정리
 

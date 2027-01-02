@@ -1,0 +1,31 @@
+<svg width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">1단계</text>
+<text class="ts" x="360" y="40">디렉터리</text>
+<rect class="res" x="90" y="64" width="180" height="60"/><text class="ts" x="180" y="94">a</text>
+<rect class="res" x="270" y="64" width="180" height="60"/><text class="ts" x="360" y="94">cd</text>
+<rect class="res" x="450" y="64" width="180" height="60"/><text class="ts" x="540" y="94">fe</text>
+<line class="solid" x1="180" y1="124" x2="180" y2="168" marker-end="url(#k)"/>
+<line class="solid" x1="360" y1="124" x2="360" y2="168" marker-end="url(#k)"/>
+<line class="solid" x1="540" y1="124" x2="540" y2="168" marker-end="url(#k)"/>
+<circle class="box" cx="180" cy="204" r="32"/><text class="ts" x="180" y="204">F1</text>
+<circle class="box" cx="360" cy="204" r="32"/><text class="ts" x="360" y="204">F2</text>
+<circle class="box" cx="540" cy="204" r="32"/><text class="ts" x="540" y="204">F3</text>
+<line class="tick" x1="30" y1="264" x2="690" y2="264"/>
+<text class="l" x="30" y="310" style="font-weight:700">2단계</text>
+<text class="ts" x="360" y="310">MFD</text>
+<rect class="res" x="150" y="334" width="210" height="60"/><text class="ts" x="255" y="364">user 1</text>
+<rect class="res" x="360" y="334" width="210" height="60"/><text class="ts" x="465" y="364">user 2</text>
+<line class="solid" x1="255" y1="394" x2="190" y2="472" marker-end="url(#k)"/>
+<line class="solid" x1="465" y1="394" x2="530" y2="472" marker-end="url(#k)"/>
+<text class="m" x="190" y="440" text-anchor="end">UFD</text><text class="m" x="530" y="440">UFD</text>
+<rect class="res" x="60" y="480" width="130" height="60"/><text class="ts" x="125" y="510">a</text>
+<rect class="res" x="190" y="480" width="130" height="60"/><text class="ts" x="255" y="510">cd</text>
+<rect class="res" x="400" y="480" width="130" height="60"/><text class="ts" x="465" y="510">a</text>
+<rect class="res" x="530" y="480" width="130" height="60"/><text class="ts" x="595" y="510">cd</text>
+<line class="solid" x1="125" y1="540" x2="125" y2="584" marker-end="url(#k)"/>
+<line class="solid" x1="255" y1="540" x2="255" y2="584" marker-end="url(#k)"/>
+<line class="solid" x1="465" y1="540" x2="465" y2="584" marker-end="url(#k)"/>
+<line class="solid" x1="595" y1="540" x2="595" y2="584" marker-end="url(#k)"/>
+<circle class="box" cx="125" cy="620" r="32"/><circle class="box" cx="255" cy="620" r="32"/><circle class="box" cx="465" cy="620" r="32"/><circle class="box" cx="595" cy="620" r="32"/>
+<text class="cap" x="360" y="694">UFD가 다르면 같은 이름 a를 쓸 수 있다 (원은 파일)</text>
+</svg>

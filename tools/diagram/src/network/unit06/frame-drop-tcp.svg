@@ -17,5 +17,5 @@
 <text class="l" x="330" y="353" dominant-baseline="central">응답 없음</text>
 <line class="flow" x1="300" y1="504" x2="300" y2="582" marker-end="url(#p)"/>
 <text class="w" x="330" y="543" dominant-baseline="central">TCP 재전송</text>
-<text class="cap" x="360" y="740">복구는 링크가 아닌 TCP가 한다</text>
+<text class="cap" x="360" y="740">이더넷이 버린 프레임은 TCP가 복구한다</text>
 </svg>

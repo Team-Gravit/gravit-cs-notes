@@ -11,10 +11,13 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 
 ## 먼저 읽을 것
 
-1. `CLAUDE.md` **1–265행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §7-1 그림, §8 품질 기준. 267행부터는 주제표이고 메시지의 범위 지도에 이미 있다
-2. `tools/diagram/STYLE.md` — 그림 규격
+1. `CLAUDE.md` **1–318행만** (Read의 offset·limit 사용) — 노트 작성 규칙. 특히 §3 헤딩, §4 callout, §5 표, §7 그림과 앱 화면 규칙, §8 품질 기준. 320행부터는 주제표이고 메시지의 범위 지도에 이미 있다
+2. `tools/diagram/STYLE.md` — 그림 규격. 그림을 새로 그리거나 고칠 때만, 그 노트에 맞는 판(아래 "그림 만드는 법")만 읽는다
 3. 기준 노트: `notes/operating-system/unit09.md` (구조 먼저 + 그림), `notes/common-server/unit10.md` §2 (글자 그림 → 실제 그림)
 4. 그림 예시: `tools/diagram/src/operating-system/unit09/deadlock-cycle.svg`, `tools/diagram/src/common-server/unit10/pool-states.svg`, 타임라인 틀 `tools/diagram/seq.py`
+
+5. 말투: 노트가 해요체면 `docs/writing-guide.md`의 규칙을 읽고 해요체를 지킨다. "~다" 노트는 "~다"를 지킨다. 한 노트에서 섞지 않는다
+6. 용어: `docs/glossary/README.md` 표에 이 과목이 있으면 적힌 용어집을 모두 읽고, 노트 전체의 말을 맞춘다 (자동 검사에서 떨어진다). 바꾼 말의 조사도 맞춘다. 유닛 제목은 바꾸지 않는다. 용어만 바꾼 것은 사실 변경이 아니므로 보고하지 않는다
 
 **재작업이면** (메시지가 `# 재작업`으로 시작) 위 파일을 읽지 않는다. 노트와 실패 항목이 가리키는 그림만 열고, 그곳만 Edit로 고친다.
 
@@ -22,7 +25,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 
 1. **정확성**: 원래 노트의 맞는 사실은 빼지 않는다. 틀렸다고 판단한 사실은 공식 문서·RFC·명세로 확인한 경우에만 고치고, 그 출처를 보고한다. 새로 넣는 사실(특히 버전·기본값·수치)도 출처를 확인한 것만 넣는다. 확인하지 못했으면 넣지 않는다. "버전·설정에 따라 다를 수 있음" 같은 얼버무리는 문장은 확인된 사실로 바꾸거나 지운다.
 2. **그림**: 글자 그림(언어 없는 코드블록으로 그린 도식)은 모두 실제 그림으로 바꾼다. 단계별 값 추적(예: 배열 상태 변화)은 코드블록으로 남겨도 된다. 여러 주체의 상호작용, 시간 순서, 상태 변화를 설명하는 곳에 그림이 없으면 추가한다.
-3. **구조 먼저**: 세부 설명보다 구조(조건·단계·분류 표)를 먼저 보인다. 관련 없는 사실의 긴 불릿 나열은 표나 단계로 묶는다. 표는 3열 이하.
+3. **구조 먼저**: 세부 설명보다 구조(조건·단계·분류 표)를 먼저 보인다. 관련 없는 사실의 긴 불릿 나열은 표나 단계로 묶는다. 표는 4열 이하, 칸은 짧게.
 4. **꼬리질문 대비**: 처방의 "답하지 못한 질문"이 가리키는 빈 곳을 채운다. 질문 문장을 노트에 그대로 옮기지 말고, 그 질문에 답할 수 있는 원리·이유·조건을 본문에 녹인다. 범위를 벗어나는 질문은 무시한다.
 5. **분량은 필요로 정하되 예산 안에서**: 메시지의 분량 상한을 넘으면 자동 검사에서 떨어진다. 줄 수를 맞추려고 필요한 내용을 빼지 않는다. 대신 반복(정리 섹션이 본문을 되풀이 등)과 근거 없는 평가 문장은 줄인다. 길어지는 부분은 반드시 구조(표·단계)나 그림으로 보여 주고, 글만 길게 이어지게 하지 않는다. 그림이 보여 주는 내용을 본문에서 다시 길게 설명하지 않는다.
 6. **덧붙이는 개념은 이 유닛에 필요한 것만**: 분량은 기준이 아니다. 새 개념(새 절이든 기존 절 안이든)은 이 유닛 주제를 이해하거나 면접에서 설명하는 데 필요한 것만 넣는다. `CLAUDE.md`의 유닛 주제표에서 다른 유닛의 주제인 개념(예: OS 동기화의 뮤텍스·세마포어)은 한두 문장 언급과 관련 유닛 참조로 끝낸다. 특정 제품의 세부 설정이나 운영 팁처럼 주제에서 벗어난 내용은 넣지 않는다. 새 절을 만들면 보고의 `new_sections`에 어떤 질문에 답하려고 만들었는지 적는다. 자동 검사가 추가 개념마다 필요한지 따로 판정한다.
@@ -37,12 +40,25 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 
 ## 그림 만드는 법
 
+**먼저 어느 판으로 그릴지 정한다.** 노트에 v0 그림(`tools/diagram/src/<과목>/unit<NN>/*.svg`)이 있으면 v0, v1 그림(`*.json`)이 있거나 그림이 하나도 없으면 v1이다. 한 노트에 섞지 않는다.
+
+**v1 (JSON)**: STYLE.md의 "v1 부드러운 스타일"에서 틀을 고르고, 항목의 뜻은 `tools/diagram/soft.py` 맨 위 설명에서 본다. `tools/diagram/src/<과목>/unit<NN>/<설명적인-이름>.json`에 쓰고 `python3 tools/diagram/render.py <경로>.json`으로 PNG를 만든다. 확인은 아래 `check.py`로 똑같이 한다.
+
+**v0 (SVG)**:
+
 - SVG를 `tools/diagram/src/<과목>/unit<NN>/<설명적인-이름>.svg`에 쓴다. 폭 720, 글자 28 이상, `<!--DEFS-->`로 화살표 마커를 불러온다. 클래스는 `tools/diagram/base.css`에 있는 것만 쓴다.
 - 두 주체의 시간 흐름은 `seq.py`의 `seq()`로 만든다: `python3 -c "import sys; sys.path.insert(0,'tools/diagram'); from seq import seq; open('<경로>.svg','w').write(seq(...))"`
 - SVG를 쓸 때 글자 폭을 계산해 상자 안에 넣는다 (한글 한 글자 ≈ 글자 크기, 영문·숫자 ≈ 0.6배).
 - `python3 tools/diagram/render.py <경로>.svg`로 PNG를 만들고(`images/<과목>/unit<NN>/<이름>.png`에 저장된다), `python3 tools/diagram/check.py <PNG 경로…>`로 글자 겹침·잘림을 확인한다. 그림을 다 만든 뒤 한 번에 넘긴다. ✗가 나온 그림만 고쳐서 다시 확인한다.
 - **PNG를 Read로 열지 않는다.** 한 장에 8만–14만 토큰이 대화에 실리고 이후 모든 턴에 다시 실린다. 검사관이 따로 다시 확인한다.
-- 노트에는 `<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<과목>/unit<NN>/<이름>.png" width="100%">`로 넣는다.
+- 노트에는 `<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/<과목>/unit<NN>/<이름>.png" alt="그림의 내용을 한 문장으로" width="100%">`로 넣는다. **원래 있던 그림에도 alt가 없으면 넣는다.** 내용은 원본(SVG·JSON)의 글자에서 읽고, 원본이 없으면 본문이 그 그림을 설명하는 범위까지만 쓴다.
+
+## 앱 화면 규칙 (노트 전체에 적용, 자동 검사에서 떨어진다)
+
+- **절 이름**: 모든 `###` 바로 위에 `<a id="version-check"></a>`를 적고 한 줄 비운다. 영어 소문자·숫자와 `-`로, 번호가 아니라 절의 내용으로 짓는다. 한 노트에서 겹치지 않게 한다. **이미 있는 이름은 제목·번호·순서가 바뀌어도 그대로 그 절을 따라간다.** 늘어난 줄은 분량에서 빼고 센다
+- **`❗️`**: `> ⚠️ **제목**: 내용` 상자로 바꾼다. 앞뒤 상자와 빈 줄로 띄운다
+- 꺾쇠가 있는 코드는 백틱으로 감싸고, 표 칸 안의 `|`는 `\|`로 적는다. LaTeX는 쓰지 않는다
+- 5열 이상의 표나 `img·br·sup·sub·a` 밖의 태그가 꼭 필요하면 쓰지 말고 최종 보고의 `new_sections`에 "확인 필요:"로 이유를 적는다
 
 ## 하지 말 것
 
@@ -56,5 +72,5 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash(python3 tools/di
 - `removed_facts`: 원래 노트에서 뺀 사실과 이유(중복, 오류(출처), 범위 밖)
 - `corrected_facts`: 고친 사실, 고친 내용, 출처 URL
 - `added_facts`: 새로 넣은 사실 중 수치·버전·기본값처럼 확인이 필요한 것과 출처 URL
-- `diagrams`: 만든 SVG마다 `경로 — 이 그림이 보여 주는 원래 사실 id(있으면)와 내용` 한 줄
+- `diagrams`: 만들거나 고친 그림 원본(SVG·JSON)마다 `경로 — 이 그림이 보여 주는 원래 사실 id(있으면)와 내용` 한 줄
 - `new_sections`: 새로 만든 절의 제목과, 그 절이 답하는 면접 질문

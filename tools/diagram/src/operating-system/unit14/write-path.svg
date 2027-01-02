@@ -16,9 +16,9 @@
 <rect class="ok" x="35.0" y="601.0" width="310" height="96" rx="14"/>
 <text class="t" x="190" y="631.0">⑤ fsync() 반환</text>
 <text class="ts" x="190" y="667.0" style="font-weight:500;fill:#555">전원이 꺼져도 유지</text>
-<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,527.0 369.0,527.0" marker-end="url(#p)"/>
+<path class="flow" d="M349.0,405.0 C359.0,405.0 359.0,503.0 369.0,503.0" marker-end="url(#p)"/>
 <text class="w" x="388" y="440" text-anchor="start" style="paint-order:stroke;stroke:#fff;stroke-width:8px">기록 요청</text>
-<path class="solid" d="M371.0,527.0 C361.0,527.0 361.0,649.0 351.0,649.0" marker-end="url(#k)"/>
-<text class="l" x="328" y="548" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">완료</text>
-<text class="cap" x="360.0" y="752">write()는 캐시까지, 디스크 반영은 fsync()가 보장</text>
+<path class="solid" d="M371.0,555.0 C361.0,555.0 361.0,649.0 351.0,649.0" marker-end="url(#k)"/>
+<text class="l" x="340" y="590" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:8px">완료</text>
+<text class="cap" x="360.0" y="752">Linux: write()는 캐시까지, fsync()는 디스크까지</text>
 </svg>

@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="higher-order-function"></a>
+
 ### 1. 고차 함수와 메서드 고르기
 
 함수를 인수로 받거나 함수를 돌려주는 함수를 **고차 함수**(Higher-Order Function)라고 해요. `map`과 `filter`처럼 콜백을 받는 배열 메서드도 고차 함수예요.
@@ -28,6 +30,8 @@ list.map((item, index, array) => {
 > 💡 `["1", "2", "3"].map(parseInt)`의 결과는 `[1, NaN, NaN]`이에요. `parseInt`의 두 번째 매개변수는 몇 진법으로 읽을지 정하는데, 여기에 인덱스가 들어가기 때문이에요. `map(Number)`나 `map((s) => parseInt(s, 10))`으로 써요.
 
 <br>
+
+<a id="map-vs-foreach"></a>
 
 ### 2. `map`과 `forEach`
 
@@ -55,6 +59,8 @@ console.log(wrong);
 
 <br>
 
+<a id="filter-vs-find"></a>
+
 ### 3. `filter`와 `find`
 
 `filter`는 조건에 맞는 요소를 **모두** 모으고, `find`는 **첫 번째 하나**를 찾으면 멈춰요. 찾지 못했을 때의 결과도 달라요.
@@ -81,6 +87,8 @@ console.log(users.filter(isNew));
 
 <br>
 
+<a id="some-vs-every"></a>
+
 ### 4. `some`과 `every`
 
 `some`은 **하나라도** 맞으면 `true`, `every`는 **모두** 맞아야 `true`예요. 둘 다 결과가 정해지면 나머지 요소는 확인하지 않아요.
@@ -102,6 +110,8 @@ console.log(cart.every(isOut));
 > ⚠️ 빈 배열에서 `some`은 `false`, `every`는 `true`예요. 약관에 모두 동의했는지 `every`로 확인한다면, 약관 목록을 아직 불러오지 못했을 때도 통과돼요. 배열이 비어 있는지 함께 확인해야 해요.
 
 <br>
+
+<a id="reduce"></a>
 
 ### 5. `reduce`로 합치기
 
@@ -140,6 +150,8 @@ console.log(total); // 9500
 
 <br>
 
+<a id="mutating-methods"></a>
+
 ### 6. 원본을 바꾸는 메서드
 
 요소를 바꾸거나 골라내는 메서드는 **원본을 고치는 것**과 **새 배열을 만드는 것**으로 나뉘어요.
@@ -148,9 +160,11 @@ console.log(total); // 9500
 
 이름이 비슷한 `splice`와 `slice`를 헷갈리기 쉬워요. `splice`는 원본에서 요소를 빼거나 넣고, `slice`는 원하는 구간을 복사해요.
 
-❗️**새 배열이어도 안쪽 객체는 같아요**: `map`이나 `filter`로 만든 배열에는 원본과 같은 객체가 담길 수 있어요. 콜백에서 `item.price = 0`처럼 객체를 고치면 원본에서도 바뀌니, `({ ...item, price: 0 })`으로 새 객체를 돌려줘야 해요(unit05 참고).
+> ⚠️ **새 배열이어도 안쪽 객체는 같아요**: `map`이나 `filter`로 만든 배열에는 원본과 같은 객체가 담길 수 있어요. 콜백에서 `item.price = 0`처럼 객체를 고치면 원본에서도 바뀌니, `({ ...item, price: 0 })`으로 새 객체를 돌려줘야 해요(unit05 참고).
 
 <br>
+
+<a id="sort-default-order"></a>
 
 ### 7. 정렬의 기본 동작
 
@@ -181,6 +195,8 @@ console.log(scores.toSorted(byValue));
 
 <br>
 
+<a id="method-chaining"></a>
+
 ### 8. 메서드 이어 쓰기
 
 `map`과 `filter`는 배열을 돌려주니 바로 다음 메서드를 이어 쓸 수 있어요. 위에서 아래로 읽으면 어떤 순서로 처리하는지 보여요.
@@ -203,6 +219,8 @@ console.log(total); // 6500
 먼저 `filter`로 줄이면 뒤의 메서드가 처리할 요소도 줄어요. `forEach`는 `undefined`를 돌려주니 뒤에 이어 쓸 수 없어요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 9. 정리
 
