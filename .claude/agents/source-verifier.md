@@ -2,7 +2,7 @@
 name: source-verifier
 description: 그래빗 개념노트 개선 파이프라인 전용 출처 검증자. 편집자가 "출처로 확인했다"고 보고한 사실을 출처 문서를 직접 열어 대조한다. 노트를 고치지 않는다. 대화 중에 직접 위임하지 않는다.
 model: opus
-tools: WebFetch, WebSearch
+tools: WebFetch, WebSearch, Bash(python3 .claude/skills/improve-notes/scripts/pdftext.py:*)
 ---
 
 <!-- 파이프라인 ④ 출처 확인. 검사(③)를 통과한 노트만 온다. 입력: 편집자 보고의 고친 사실·추가한 사실과 출처 URL, 그리고 노트 본문. 출력: 주장마다 판정·인용·수정안 → 마무리 편집자(finisher)가 반영한다.
@@ -23,6 +23,7 @@ tools: WebFetch, WebSearch
 - unverifiable: 출처가 열리지 않고 공식 대체 출처도 찾지 못했다.
 
 규칙:
+- **PDF**는 WebFetch로 읽히지 않는다. `python3 .claude/skills/improve-notes/scripts/pdftext.py <URL>`로 쪽 목록을 보고, 뒤에 단어나 `p12`를 붙여 필요한 쪽만 읽는다. 이 명령 말고 다른 명령은 쓰지 않는다.
 - 너의 배경지식으로 판정하지 않는다. 출처에서 찾은 문장만 근거로 쓴다. 배경지식으로는 맞다고 생각해도 출처에서 못 찾았으면 supported가 아니다.
 - not_supported와 contradicted를 섞지 않는다. 마무리 편집자는 contradicted만 지우고, not_supported는 범위를 좁히거나 그대로 둔다.
 - 블로그·위키는 공식 문서보다 약한 근거다. 블로그만 근거면 note에 그렇게 적는다.

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """해요체 노트 검사 (docs/writing-guide.md, docs/glossary/). AI를 쓰지 않는다.
 
-    python3 tools/check_note.py [--render] notes/<과목>/unitNN.md [...]
+    python3 tools/check_note.py [--render | --no-run] notes/<과목>/unitNN.md [...]
 
 말투·용어·코드 폭·굵은 글씨와 앱에서 깨지는 표기(CLAUDE.md §7-2)를 보고, JavaScript 예제를 실행해 console.log 결과를 주석과 비교한다.
 예제를 실제로 실행하므로 내용을 확인한 노트에만 쓴다. 문제가 있으면 종료 코드 1.
 --render는 앱에서 깨지는 표기만 본다. 예제를 실행하지 않고, "~다" 말투인 노트에도 쓸 수 있다.
+--no-run은 전체 검사를 하되 예제만 실행하지 않는다.
 "안내"는 문제로 세지 않는다.
 """
 import re, subprocess, sys, tempfile, unicodedata
@@ -29,6 +30,15 @@ def banned(path):
         skip = re.search(r"^검사에서 빼는 말: (.+)$", table, re.M)
         keep += skip[1].split(", ") if skip else []
     return words, keep
+
+
+def wrong_terms(line, words, keep):
+    """용어집에서 쓰지 않기로 한 말. 유닛 제목과 '**교착 상태**(Deadlock, 데드락)'처럼 쓰는 말 바로 뒤의 괄호 안은 보지 않는다."""
+    if line.startswith("## ") or not words:
+        return []
+    rest = re.sub("|".join(map(re.escape, keep)), "", line) if keep else line
+    rest = re.sub(rf"({'|'.join(map(re.escape, set(words.values())))})(\*\*)?\s?\([^)]*\)", r"\1", rest)
+    return [f"'{bad}' 대신 '{good}'" for bad, good in words.items() if bad in rest]
 
 
 def wrong_josa(line, terms):
@@ -161,7 +171,7 @@ def check_render(path):
     return report(path, *render_issues(path, Path(path).read_text(encoding="utf-8")))
 
 
-def check(path):
+def check(path, run=True):
     text, words, keep = Path(path).read_text(encoding="utf-8"), *banned(path)
     out, tips = render_issues(path, text)
     terms = {*words.values(), "프로퍼티", "객체", "클로저", "변수", "함수", "배열", "문자열"}
@@ -171,17 +181,14 @@ def check(path):
             if lang is None:
                 lang, code, start = line[3:].strip() or "text", [], n
             else:
-                if lang in ("javascript", "js"):
+                if run and lang in ("javascript", "js"):
                     problem, count = run_js("\n".join(code))
                     compared, skipped = compared + count, skipped + (not count)
                     if problem:
                         out.append((start, problem))
                 lang = None
             continue
-        rest = re.sub("|".join(map(re.escape, keep)), "", line) if keep else line
-        for bad, good in words.items():
-            if bad in rest:
-                out.append((n, f"'{bad}' 대신 '{good}'"))
+        out += [(n, msg) for msg in wrong_terms(line, words, keep)]
         if wrong_josa(line, terms):
             out.append((n, f"조사가 틀렸다: {wrong_josa(line, terms)}"))
         if lang is not None:
@@ -201,13 +208,14 @@ def check(path):
     asks = [n for n, line in enumerate(text.split("\n"), 1) for _ in re.findall(r"세요(?=[.\s(]|$)", line)]
     if len(asks) > 2:
         out.append((asks[2], f"'~하세요'가 {len(asks)}번 (두 번까지, 설명은 '~해요')"))
-    return report(path, out, tips, f", 비교한 코드 결과 {compared}개, 비교하지 않은 예제 {skipped}개")
+    return report(path, out, tips, f", 비교한 코드 결과 {compared}개, 비교하지 않은 예제 {skipped}개" if run else ", 예제 실행 안 함")
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    paths = [a for a in sys.argv[1:] if a != "--render"]
+    paths = [a for a in sys.argv[1:] if a not in ("--render", "--no-run")]
     if not paths:
         sys.exit(__doc__)
-    run = check_render if "--render" in sys.argv[1:] else check
-    sys.exit(0 if all([run(p) for p in paths]) else 1)
+    if "--render" in sys.argv[1:]:
+        sys.exit(0 if all([check_render(p) for p in paths]) else 1)
+    sys.exit(0 if all([check(p, "--no-run" not in sys.argv[1:]) for p in paths]) else 1)

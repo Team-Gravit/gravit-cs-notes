@@ -27,6 +27,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run  # noqa: E402
+sys.path.insert(0, str(run.ROOT / "tools"))
+import check_note  # noqa: E402
 from run import ROOT, NOTES, EVAL, PROMPTS, claude, dump, note_id, note_title, CHAPTERS  # noqa: E402
 
 PIPE = EVAL / "pipeline"
@@ -145,6 +147,39 @@ def strip_code(text):
         if not inside:
             out.append(line)
     return "\n".join(out)
+
+def is_haeyo(text):
+    """해요체로 쓴 노트인가 (docs/writing-guide.md). 본문 문장의 끝이 '~요.'인 쪽이 더 많으면 그렇다."""
+    t = strip_code(text)
+    return len(re.findall(r"요[.?](?=\s|$)", t)) > len(re.findall(r"다\.(?=\s|$)", t))
+
+ANCHOR = re.compile(r'^<a id="([^"]*)"></a>\s*$', re.M)
+
+def app_issues(f, text):
+    """앱 화면 규칙 (CLAUDE.md §4·§7-2). 태그·표·수식·alt는 tools/check_note.py가, ❗️와 절 이름은 여기서 본다.
+    해요체 노트는 말투·용어·코드 폭도 함께 본다. 로봇이 쓴 코드를 확인 없이 실행하지 않도록 --no-run."""
+    r = subprocess.run([sys.executable, str(ROOT / "tools/check_note.py"), "--no-run" if is_haeyo(text) else "--render", str(f)],
+                       capture_output=True, text=True)
+    out = []
+    if r.returncode:
+        found = [x.strip() for x in r.stdout.splitlines()[1:] if not x.strip().startswith("안내")]
+        out.append("노트 검사(check_note.py): " + " / ".join((found or [r.stderr[-300:]])[:12]))
+    if not is_haeyo(text):  # "~다" 노트도 용어집(docs/glossary/)을 따른다. 해요체 노트는 위에서 이미 봤다
+        words, keep = check_note.banned(f)
+        terms = [f"{n}행 {m}" for n, l in enumerate(text.splitlines(), 1) for m in check_note.wrong_terms(l, words, keep)]
+        if terms:
+            out.append(f"용어집과 다른 말 {len(terms)}곳: " + " / ".join(terms[:30]))
+    lines = [l for l in strip_code(text).splitlines() if l.strip()]
+    bang = sum(l.startswith("❗") for l in lines)
+    if bang:
+        out.append(f"❗️ 경고 {bang}개 남음: `> ⚠️` 상자로 바꾼다")
+    bare = [l[4:] for prev, l in zip([""] + lines, lines) if l.startswith("### ") and not ANCHOR.match(prev)]
+    if bare:
+        out.append('절 이름 없음 (### 바로 위에 <a id="영어-이름"></a>): ' + " / ".join(bare[:12]))
+    gone = set(ANCHOR.findall(head_text(f))) - set(ANCHOR.findall(text))
+    if gone:
+        out.append("원래 있던 절 이름이 사라지거나 바뀜: " + ", ".join(sorted(gone)))
+    return out
 
 def ascii_art_blocks(text):
     """언어 없는 코드블록 중 상자·선 문자로 그린 도식. 단계별 값 추적(→ 한 개짜리)은 허용한다."""
@@ -382,6 +417,12 @@ IMG_SCHEMA = {"type": "object", "required": ["images"], "properties": {"images":
     "type": "object", "required": ["path", "ok", "problems"], "properties": {
         "path": {"type": "string"}, "ok": {"type": "boolean"}, "problems": {"type": "string"}}}}}}
 
+REDRAW = False  # 원본 없는 옛 그림을 실패로 볼지 (sourced.py가 켠다)
+
+def diagram_source(rel):
+    """그림의 원본 파일(v0 SVG·v1 JSON)이 있는가. rel은 images/ 아래 경로."""
+    return any((ROOT / "tools/diagram/src" / rel).with_suffix(x).exists() for x in (".svg", ".json"))
+
 def check_images(paths):
     """검사관이 그림을 본다. PNG는 Read 도구 대신 메시지에 직접 붙인다 (Read는 한 장에 8만–14만 토큰, 직접은 약 3천)."""
     if not paths:
@@ -424,9 +465,9 @@ def gate(f, attempt, report=None, upto=None, prev=None, only=None):
     d = wd(f)
     text = f.read_text()
     fails, warns, cost = [], [], 0.0
-    n = len(text.splitlines())
+    n = len(text.splitlines()) - 2 * len(ANCHOR.findall(text))  # 절 이름과 그 아래 빈 줄은 화면에 보이지 않으므로 세지 않는다
     dm = run.delivery_metrics(text)
-    n0 = len(head_text(f).splitlines())
+    n0 = len(head_text(f).splitlines()) - 2 * len(ANCHOR.findall(head_text(f)))
     # 형식 (코드로 판정). 분량은 기준이 아니다: 필요한 개념인지는 변경 검토가 본다
     cap = line_cap(f)
     if n < 60:
@@ -441,14 +482,11 @@ def gate(f, attempt, report=None, upto=None, prev=None, only=None):
     rest = [b for b in plain_blocks(text) if b not in art]
     if rest:
         warns.append(f"언어 없는 코드블록 {len(rest)}개 (도식인지 사람 확인): " + " / ".join(b.splitlines()[0][:40] for b in rest))
-    if dm["max_table_cols"] > 4:
-        fails.append(f"표 {dm['max_table_cols']}열 (4열 초과)")
-    elif dm["max_table_cols"] == 4:
-        warns.append("4열 표 있음 (목표 3열 이하)")
     if dm["hedges"]:  # 정규식이 정상 문장("값이 다를 수 있다")에도 걸려 잘못된 탈락을 냈다 → 경고로 (2026-12-20)
         warns.append(f"회피성 표현 후보 {dm['hedges']}개 (사람 확인)")
     if re.search(r"^#{4,}\s|^#\s", strip_code(text), re.M):
         fails.append("H1 또는 H4 이하 헤딩 사용")
+    fails += app_issues(f, text)
     # 그림: 원본 SVG와 PNG가 있고, 검사관이 봐도 문제가 없는가 (바뀌지 않은 그림은 다시 보지 않는다)
     pngs = []
     for url in re.findall(r'<img src="([^"]+)"', text):
@@ -461,8 +499,10 @@ def gate(f, attempt, report=None, upto=None, prev=None, only=None):
         p = ROOT / "images" / rel
         if not p.exists():
             fails.append(f"PNG 없음: images/{rel}")
-        elif (ROOT / "tools/diagram/src" / rel).with_suffix(".svg").exists():  # SVG가 없는 옛 이미지는 판정하지 않는다
+        elif diagram_source(rel):
             pngs.append(p)
+        elif REDRAW:  # 꺼져 있으면 원본 없는 옛 이미지는 판정하지 않는다
+            fails.append(f"원본 없는 옛 그림이 남음: {rel}. 처방의 내용으로 새로 그려 바꾼다")
     # 코드로 이미 실패가 정해졌으면 AI 검사(그림·커버리지·사실 대조)를 하지 않고 바로 돌려보낸다 (2026-12-20)
     if fails:
         res = {"attempt": attempt, "pass": False, "fails": fails, "warns": warns, "lines": n, "delivery": dm, "lost_facts": [],
@@ -691,6 +731,10 @@ def complete(f, g, attempt, total, verify=True, **extra):
         if fn["cost_usd"]:
             cov, lines = fn["coverage_after"], fn["lines"][1]
             g["warns"].append(f"마무리: 범위 {len(fn['scope'])}개, 출처 {len(fn['sources'])}개 처리 (finish.json)")
+            broken = app_issues(f, f.read_text())  # 마무리에서 다시 깨졌을 수 있다
+            if broken:
+                g["pass"] = False
+                g["fails"] += ["마무리 뒤 " + x for x in broken]
     rep = latest_improve(f, attempt) or {}
     set_progress(f, status="검사 통과 · 사람 확인 대기" if g["pass"] else "검사 실패 · 사람 확인 필요",
                  new_sections=rep.get("new_sections", []), attempts=attempt, fails=g["fails"], warns=g["warns"],

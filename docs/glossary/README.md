@@ -15,6 +15,12 @@
 | **fe-vue** | [javascript](javascript.md) |
 | **be-nodejs** | [javascript](javascript.md) |
 | **common-web** | [javascript](javascript.md) |
+| **algorithm** | [cs](cs.md), [algorithm](algorithm.md) |
+| **data-structure** | [cs](cs.md), [algorithm](algorithm.md) |
+| **database** | [cs](cs.md), [database](database.md) |
+| **network** | [cs](cs.md), [network](network.md) |
+| **operating-system** | [cs](cs.md), [operating-system](operating-system.md) |
+| **web-security** | [cs](cs.md), [web-security](web-security.md) |
 
 `tools/check_note.py`가 이 표를 읽어 과목에 맞는 용어를 검사한다.
 
@@ -32,6 +38,8 @@
 
 - 필요한 말이 생길 때마다 추가한다
 - 노트에서는 처음 나올 때만 영어를 함께 적는다. 예: **클로저**(Closure)
+- 유닛 제목(`##`)은 앱과 문제에 연결되어 있어 용어집과 달라도 바꾸지 않는다. 그때는 처음 나올 때 두 말을 함께 적는다
+- 널리 쓰는 다른 이름은 처음 한 번 괄호 안에 함께 적을 수 있다. 예: **교착 상태**(Deadlock, 데드락). 검사 도구는 쓰는 말 바로 뒤의 괄호 안을 보지 않는다
 - 다른 뜻으로도 쓰는 말은 "쓰지 않는 말"에 넣지 않는다. 검사 도구가 뜻을 구분하지 못하기 때문이다
 
 ## 파일을 추가할 때
