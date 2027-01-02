@@ -2,9 +2,11 @@
 
 세션 기반 인증에서 **세션 ID는 곧 인증 상태 그 자체**다. 세션 ID만 손에 넣으면 비밀번호 없이도 해당 사용자로 행세할 수 있으므로, 세션 ID를 노리는 **세션 하이재킹**과 **세션 고정** 공격의 원리와 방어를 정리한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-id-identity.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-id-identity.png" alt="정상 사용자와 공격자가 같은 세션 ID를 보내면 서버는 둘을 구분하지 못하고 같은 사용자로 처리한다" width="100%">
 
 <br>
+
+<a id="session-id-delivery"></a>
 
 ### 1. 전제 — 세션 ID가 곧 신분증이다
 
@@ -15,30 +17,36 @@
 | **전달 방식** | **예시** | **특징** |
 | --- | --- | --- |
 | **쿠키** | `Cookie: SESSIONID=abc123` | 브라우저가 자동으로 붙인다. 쿠키 속성(HttpOnly·Secure 등)으로 보호할 수 있다 |
-| **URL 파라미터** | `/cart;jsessionid=abc123` | 주소 자체에 ID가 들어 있다. 주소가 가는 곳마다 ID도 간다 |
+| **URL 파라미터** | `/cart;jsessionid=abc123` | 주소 자체에 ID가 들어 있다. 복사해 공유하는 등 주소가 가는 곳마다 ID도 간다 |
 
 <br>
+
+<a id="session-hijacking"></a>
 
 ### 2. 세션 하이재킹(Session Hijacking)
 
 이미 로그인된 사용자의 **유효한 세션 ID를 탈취**해 그 세션을 가로채는 공격이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-hijack-flow.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-hijack-flow.png" alt="공격자가 로그인한 피해자의 세션 ID를 탈취해 같은 ID를 보내고 피해자 계정에 접근하는 순서" width="100%">
 
 피해자는 정상적으로 서비스를 이용 중이므로 **탈취 사실을 인지하기 어렵다**.
 
 <br>
 
+<a id="theft-paths"></a>
+
 ### 2-1. 주요 탈취 경로
 
 | **경로** | **원리** | **선행 조건** |
 | --- | --- | --- |
-| **XSS** | 주입한 스크립트가 `document.cookie`로 쿠키를 읽어 유출 | XSS 취약점 존재 |
+| **크로스 사이트 스크립팅(XSS)** | 주입한 스크립트가 `document.cookie`로 쿠키를 읽어 유출 | XSS 취약점 존재 |
 | **네트워크 스니핑** | 암호화되지 않은 HTTP 트래픽에서 쿠키를 도청 | 평문 통신(공용 와이파이 등) |
 | **URL 노출** | 주소에 든 세션 ID가 로그·Referer 등으로 샌다 (2-2) | URL로 세션 ID 전달 |
 | **세션 ID 예측·무차별 대입** | 발급 규칙으로 ID를 계산하거나, 무작위로 대입해 맞힌다 (2-3) | 난수 품질이 낮거나 길이가 짧은 세션 ID |
 
 <br>
+
+<a id="url-leak-paths"></a>
 
 ### 2-2. URL에 세션 ID가 있을 때 새는 경로
 
@@ -49,15 +57,16 @@ OWASP는 세션 ID를 URL에 노출하면 링크, 로그, 브라우저 히스토
 | **Referer 헤더** | 외부 링크를 누르거나 외부 리소스를 불러올 때 현재 주소가 Referer로 전달된다. 브라우저의 Referrer-Policy가 전체 URL을 허용할 때 해당한다 |
 | **히스토리·북마크** | 공용 PC에서 방문 기록에 ID가 그대로 남는다 |
 | **서버·프록시 로그** | 접근 로그에는 요청 URL이 기록된다. 로그를 볼 수 있는 사람은 세션을 쓸 수 있다 |
-| **링크 공유** | 주소를 복사해 메신저로 보내면 ID도 함께 간다 |
 
-쿠키는 주소에 실리지 않으므로 위 경로를 지나지 않는다. 그래서 OWASP는 세션 ID를 쿠키로만 받고 URL 등 다른 경로로 온 값은 무시하라고 권한다.
+쿠키는 주소에 실리지 않으므로 위 경로나 링크 공유로 새지 않는다. 그래서 OWASP는 세션 ID를 쿠키로만 받고 URL 등 다른 경로로 온 값은 무시하라고 권한다.
 
 <br>
 
+<a id="prediction-bruteforce"></a>
+
 ### 2-3. 세션 ID 예측 vs 무차별 대입
 
-| **구분** | **세션 예측** | **무차별 대입(브루트포스)** |
+| **구분** | **세션 예측** | **무차별 대입** |
 | --- | --- | --- |
 | **방식** | 발급 규칙을 알아내 **다음 ID를 계산**한다 | 규칙을 모른 채 **ID 공간을 무작위로 시도**한다 |
 | **필요한 것** | 자기 세션 몇 개를 받아 보는 것 | 많은 시도 횟수 |
@@ -68,11 +77,13 @@ OWASP는 세션 ID를 URL에 노출하면 링크, 로그, 브라우저 히스토
 
 <br>
 
+<a id="session-fixation"></a>
+
 ### 3. 세션 고정(Session Fixation)
 
 하이재킹이 "피해자의 세션 ID를 훔치는" 공격이라면, 세션 고정은 반대로 **공격자가 미리 알고 있는 세션 ID를 피해자에게 심어 두는** 공격이다. 로그인 전후에 세션 ID가 바뀌지 않는 서버가 대상이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-fixation-flow.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-fixation-flow.png" alt="공격자가 발급받은 세션 ID를 피해자에게 심고, 피해자가 로그인한 뒤 그 ID로 계정에 접근하는 순서" width="100%">
 
 공격자는 세션 ID를 훔칠 필요가 없다. **자기가 발급받은 세션 ID가 피해자의 로그인으로 "인증된 세션"으로 승격되기를 기다리면 된다.**
 
@@ -81,11 +92,20 @@ OWASP는 세션 ID를 URL에 노출하면 링크, 로그, 브라우저 히스토
 | **방식** | **주입 방법** | **필요한 것** |
 | --- | --- | --- |
 | **URL 파라미터** | `https://site/;jsessionid=evil99` 링크를 보내 클릭하게 한다 | 서버가 URL의 세션 ID를 받아들임 |
-| **쿠키 주입** | 같은 도메인 아래 다른 서브도메인의 취약점이나 평문 HTTP 중간자로 `Set-Cookie`를 심는다 | 쿠키를 심을 수 있는 위치 |
+| **쿠키 주입** | 대상 사이트에 주입한 스크립트(`document.cookie`), 다른 서브도메인의 취약점, 평문 HTTP 중간자(`Set-Cookie`)로 심는다 | 쿠키를 심을 수 있는 위치 |
 
 URL 방식은 링크 한 번이면 되므로 가장 쉽다. 쿠키 방식은 공격 조건이 까다롭지만 가능하며, 이 경우에도 **로그인 시 ID 재발급**이 막아 준다.
 
+공격자가 지어낸 ID도 통하는지는 서버의 세션 관리 방식에 달렸다.
+
+- **permissive 방식**: 사용자가 보낸 임의의 ID를 유효한 세션으로 받아들인다
+- **strict 방식**: 서버가 발급한 ID만 받는다. OWASP는 발급한 적 없는 ID를 받지 말라고 한다
+
+strict 방식이어도 공격자가 정식으로 발급받은 ID는 통하므로 로그인 시 재발급은 여전히 필요하다.
+
 <br>
+
+<a id="hijack-vs-fixation"></a>
 
 ### 4. 두 공격 비교
 
@@ -98,17 +118,20 @@ URL 방식은 링크 한 번이면 되므로 가장 쉽다. 쿠키 방식은 공
 
 <br>
 
+<a id="regenerate-on-login"></a>
+
 ### 5. 방어 대책
 
 > ⚠️ **핵심 원칙**: **로그인 성공 시점에 반드시 세션 ID를 재발급한다.** 인증 전 세션과 인증 후 세션을 단절시키면, 공격자가 심어 둔 세션 ID는 로그인 순간 휴지 조각이 되므로 세션 고정이 원천 차단된다. OWASP는 로그인뿐 아니라 비밀번호 변경·권한 변경 등 권한 수준이 바뀔 때마다 ID를 새로 만들라고 한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-fixation-fixed.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/web-security/unit07/session-fixation-fixed.png" alt="로그인할 때 서버가 새 세션 ID를 발급해 공격자가 심어 둔 ID가 거부되는 순서" width="100%">
 
 ```java
 // 서블릿 API — 세션 속성은 유지한 채 ID만 교체 (Servlet 3.1+)
+request.getSession();   // 연결된 세션이 없으면 changeSessionId()가 IllegalStateException
 request.changeSessionId();
 
-// 세션을 새로 만드는 방식 — 기존 속성은 사라진다
+// 대안: 세션을 새로 만드는 방식 — 기존 속성은 사라진다
 request.getSession().invalidate();   // 주입되었을 수 있는 세션 파기
 HttpSession s = request.getSession(true);   // 새 세션 ID 발급
 s.setAttribute("user", loginUser);
@@ -117,6 +140,8 @@ s.setAttribute("user", loginUser);
 > 💡 Spring Security는 Servlet 3.1 이상 컨테이너에서 세션 고정 보호의 기본 전략이 `changeSessionId`(컨테이너의 `HttpServletRequest#changeSessionId()` 이용)다. Servlet 3.0 이하에서는 `migrateSession`이 기본이다. 직접 로그인 처리를 구현할 때만 위 코드를 쓴다.
 
 <br>
+
+<a id="session-id-generation"></a>
 
 ### 5-1. 세션 ID 생성 — 직접 만들지 않는다
 
@@ -132,20 +157,20 @@ OWASP는 직접 만든 세션 관리 대신 **프레임워크의 내장 세션 �
 
 <br>
 
+<a id="cookie-attributes"></a>
+
 ### 5-2. 쿠키 방식 강제와 속성 설정
 
-세션 ID는 쿠키로만 주고받도록 서버를 설정해, URL로 오지 않게 막는다 (2-2의 URL 노출 경로 차단).
-
-쿠키만 쓴다고 끝이 아니다. 남는 위험은 쿠키 속성으로 줄인다.
+서버가 세션 ID를 쿠키로만 주고받게 설정해 URL 노출(2-2)을 막고, 남는 위험은 쿠키 속성으로 줄인다.
 
 | **속성** | **막는 것** | **한계** |
 | --- | --- | --- |
-| **HttpOnly** | 스크립트의 `document.cookie` 읽기 → XSS로 인한 쿠키 **유출** | XSS 자체는 못 막는다 |
+| **HttpOnly** | 스크립트의 `document.cookie` 읽기 → XSS로 인한 쿠키 **유출** | 유출만 막는다 |
 | **Secure** | HTTP 평문 구간으로의 쿠키 전송 → 스니핑 | 전 구간 HTTPS가 전제 |
-| **SameSite** | 다른 사이트에서 시작된 요청에 쿠키 첨부 | 세션 탈취는 못 막는다 (unit04 참고) |
+| **SameSite** | 다른 사이트에서 시작된 요청에 쿠키 첨부 | 세션 하이재킹은 못 막는다 (unit04 참고) |
 | **`__Host-` 접두사** | 서브도메인이 같은 이름의 쿠키를 덮어쓰는 주입 | `Secure`·`Path=/` 필수, `Domain` 지정 불가 |
 
-SameSite 값(Strict·Lax·None)별 동작은 unit04에서 다룬다. OWASP는 세션 쿠키에 `Strict`(권장) 또는 `Lax`를 명시하고, SameSite는 CSRF 토큰을 대체하지 못하는 보조 방어로 취급하라고 한다.
+SameSite 값(Strict·Lax·None)별 동작은 unit04에서 다룬다. OWASP는 세션 쿠키에 `Strict`(권장) 또는 `Lax`를 명시하고, SameSite는 교차 사이트 요청 위조(CSRF) 토큰을 대체하지 못하는 보조 방어로 취급하라고 한다.
 
 ```http
 Set-Cookie: __Host-SESSIONID=xk29fj; Path=/; HttpOnly; Secure; SameSite=Lax
@@ -155,12 +180,17 @@ Set-Cookie: __Host-SESSIONID=xk29fj; Path=/; HttpOnly; Secure; SameSite=Lax
 
 <br>
 
+<a id="limit-damage"></a>
+
 ### 5-3. 탈취 이후 피해를 줄이는 보조 수단
 
 | **수단** | **내용** | **한계** |
 | --- | --- | --- |
+| **로그아웃 시 무효화** | 서버의 세션을 무효화한다(`session.invalidate()`) | 로그아웃해야 동작한다 |
 | **세션 타임아웃** | 유휴(idle) 만료: 고위험 서비스 2–5분, 저위험 15–30분(OWASP). 절대(absolute) 만료: 종일 쓰는 앱은 4–8시간 | 서버에서 강제해야 한다 |
 | **IP·User-Agent 바인딩** | 세션 생성 시 값과 요청 시 값을 비교해 이상 접근 탐지 | 아래 참고 |
+
+로그아웃 때 브라우저의 쿠키만 지우고 서버 세션을 남기면, 이미 탈취된 ID는 로그아웃 뒤에도 유효하다.
 
 유휴 만료는 요청이 올 때마다 시간이 갱신되므로, 공격자가 주기적으로 요청하면 탈취한 세션을 계속 살릴 수 있다. 절대 만료가 있어야 그 한계가 끊긴다.
 
@@ -173,6 +203,8 @@ Set-Cookie: __Host-SESSIONID=xk29fj; Path=/; HttpOnly; Secure; SameSite=Lax
 
 <br>
 
+<a id="sensitive-actions"></a>
+
 ### 5-4. 민감한 작업의 추가 방어
 
 세션 ID를 얻은 공격자도 비밀번호는 모른다. 이 차이를 이용한다.
@@ -180,7 +212,9 @@ Set-Cookie: __Host-SESSIONID=xk29fj; Path=/; HttpOnly; Secure; SameSite=Lax
 | **방어** | **적용 시점** | **효과** |
 | --- | --- | --- |
 | **재인증** | 비밀번호·이메일 변경, 결제, 계정 복구, 새 기기·IP 로그인 | 비밀번호나 MFA를 다시 요구해 세션만으로는 못 하게 한다 |
-| **로그인 알림** | 새 기기·IP에서 로그인했을 때 | 피해자가 탈취 사실을 알아챌 수 있다 |
+| **로그인 알림** | 새 기기·IP에서 로그인했을 때 | 낯선 로그인이면 피해자가 탈취를 알아챌 수 있다 |
 | **동시 세션 관리** | 활성 세션 목록·원격 종료 제공, 동시 로그인 제한 | 같은 계정의 낯선 세션을 발견하고 끊는다 |
+
+새 로그인만 감지하는 알림이라면, 훔친 세션 ID를 그대로 쓰는 공격에는 울리지 않을 수 있다.
 
 동시 로그인을 허용하지 않는 정책은 새 로그인이 오면 기존 세션을 끝내거나 사용자에게 고르게 한다. Spring Security에서는 `maximumSessions(1)`로 두 번째 로그인이 첫 세션을 무효화하게 하거나, `maxSessionsPreventsLogin(true)`로 두 번째 로그인을 거부한다.
