@@ -1,0 +1,50 @@
+<svg width="720" height="1350" viewBox="0 0 720 1350" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 마지막 위치에 95 삽입</text>
+<g>
+<path class="solid" style="stroke-width:3" d="M380,90 L220,160 L140,230 L100,300 M380,90 L540,160 L460,230 M540,160 L620,230 M220,160 L300,230"/>
+<circle class="box" cx="380" cy="90" r="30"/><text class="ts" x="380" y="90">100</text>
+<circle class="box" cx="220" cy="160" r="30"/><text class="ts" x="220" y="160">87</text>
+<circle class="box" cx="540" cy="160" r="30"/><text class="ts" x="540" y="160">70</text>
+<circle class="box" cx="140" cy="230" r="30"/><text class="ts" x="140" y="230">53</text>
+<circle class="box" cx="300" cy="230" r="30"/><text class="ts" x="300" y="230">36</text>
+<circle class="box" cx="460" cy="230" r="30"/><text class="ts" x="460" y="230">21</text>
+<circle class="box" cx="620" cy="230" r="30"/><text class="ts" x="620" y="230">7</text>
+<circle class="res" cx="100" cy="300" r="30"/><text class="ts" x="100" y="300">95</text>
+</g>
+<text class="l" x="30" y="370" style="font-weight:700">② 95 &gt; 53 → 교환</text>
+<g transform="translate(0,330)">
+<path class="solid" style="stroke-width:3" d="M380,90 L220,160 L140,230 L100,300 M380,90 L540,160 L460,230 M540,160 L620,230 M220,160 L300,230"/>
+<circle class="box" cx="380" cy="90" r="30"/><text class="ts" x="380" y="90">100</text>
+<circle class="box" cx="220" cy="160" r="30"/><text class="ts" x="220" y="160">87</text>
+<circle class="box" cx="540" cy="160" r="30"/><text class="ts" x="540" y="160">70</text>
+<circle class="res" cx="140" cy="230" r="30"/><text class="ts" x="140" y="230">95</text>
+<circle class="box" cx="300" cy="230" r="30"/><text class="ts" x="300" y="230">36</text>
+<circle class="box" cx="460" cy="230" r="30"/><text class="ts" x="460" y="230">21</text>
+<circle class="box" cx="620" cy="230" r="30"/><text class="ts" x="620" y="230">7</text>
+<circle class="res" cx="100" cy="300" r="30"/><text class="ts" x="100" y="300">53</text>
+</g>
+<text class="l" x="30" y="700" style="font-weight:700">③ 95 &gt; 87 → 교환</text>
+<g transform="translate(0,660)">
+<path class="solid" style="stroke-width:3" d="M380,90 L220,160 L140,230 L100,300 M380,90 L540,160 L460,230 M540,160 L620,230 M220,160 L300,230"/>
+<circle class="box" cx="380" cy="90" r="30"/><text class="ts" x="380" y="90">100</text>
+<circle class="res" cx="220" cy="160" r="30"/><text class="ts" x="220" y="160">95</text>
+<circle class="box" cx="540" cy="160" r="30"/><text class="ts" x="540" y="160">70</text>
+<circle class="res" cx="140" cy="230" r="30"/><text class="ts" x="140" y="230">87</text>
+<circle class="box" cx="300" cy="230" r="30"/><text class="ts" x="300" y="230">36</text>
+<circle class="box" cx="460" cy="230" r="30"/><text class="ts" x="460" y="230">21</text>
+<circle class="box" cx="620" cy="230" r="30"/><text class="ts" x="620" y="230">7</text>
+<circle class="box" cx="100" cy="300" r="30"/><text class="ts" x="100" y="300">53</text>
+</g>
+<text class="l" x="30" y="1030" style="font-weight:700">④ 95 &gt; 100 거짓 → 종료</text>
+<g transform="translate(0,990)">
+<path class="solid" style="stroke-width:3" d="M380,90 L220,160 L140,230 L100,300 M380,90 L540,160 L460,230 M540,160 L620,230 M220,160 L300,230"/>
+<circle class="ok" cx="380" cy="90" r="30"/><text class="ts" x="380" y="90">100</text>
+<circle class="ok" cx="220" cy="160" r="30"/><text class="ts" x="220" y="160">95</text>
+<circle class="box" cx="540" cy="160" r="30"/><text class="ts" x="540" y="160">70</text>
+<circle class="box" cx="140" cy="230" r="30"/><text class="ts" x="140" y="230">87</text>
+<circle class="box" cx="300" cy="230" r="30"/><text class="ts" x="300" y="230">36</text>
+<circle class="box" cx="460" cy="230" r="30"/><text class="ts" x="460" y="230">21</text>
+<circle class="box" cx="620" cy="230" r="30"/><text class="ts" x="620" y="230">7</text>
+<circle class="box" cx="100" cy="300" r="30"/><text class="ts" x="100" y="300">53</text>
+</g>
+</svg>

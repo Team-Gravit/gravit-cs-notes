@@ -1,0 +1,21 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="40" y="40" style="font-weight:700">① cat 삭제</text>
+<line class="solid" x1="125" y1="120" x2="180" y2="120"/><line class="solid" x1="240" y1="120" x2="300" y2="120"/>
+<line class="flowr" x1="359" y1="112" x2="451" y2="90"/><line class="solid" x1="359" y1="128" x2="451" y2="180"/>
+<rect class="res" x="35" y="92" width="90" height="56" rx="14"/><text class="ts" x="80" y="120">루트</text>
+<circle class="box" cx="210" cy="120" r="30"/><text class="t" x="210" y="120">c</text>
+<circle class="box" cx="330" cy="120" r="30"/><text class="t" x="330" y="120">a</text>
+<circle class="bad" cx="480" cy="84" r="30"/><text class="t" x="480" y="84">t</text>
+<circle class="ok" cx="480" cy="196" r="30"/><text class="t" x="480" y="196">r</text>
+<text class="r" x="530" y="93">노드 제거</text>
+<text class="m" x="530" y="205">car 유지</text>
+<text class="l" x="40" y="290" style="font-weight:700">② do 삭제</text>
+<line class="solid" x1="125" y1="350" x2="180" y2="350"/><line class="solid" x1="240" y1="350" x2="300" y2="350"/><line class="solid" x1="360" y1="350" x2="450" y2="350"/>
+<rect class="res" x="35" y="322" width="90" height="56" rx="14"/><text class="ts" x="80" y="350">루트</text>
+<circle class="box" cx="210" cy="350" r="30"/><text class="t" x="210" y="350">d</text>
+<circle class="box" cx="330" cy="350" r="30"/><text class="t" x="330" y="350">o</text>
+<circle class="ok" cx="480" cy="350" r="30"/><text class="t" x="480" y="350">g</text>
+<text class="m" x="330" y="416" text-anchor="middle">플래그만 끔</text>
+<text class="m" x="530" y="359">dog 유지</text>
+<text class="cap" x="360" y="470">자식이 남은 노드는 지우지 않는다</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg width="720" height="1080" viewBox="0 0 720 1080" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40" style="font-weight:700">① 루트 100 삭제</text>
+<g>
+<path class="solid" style="stroke-width:3" d="M360,95 L210,165 L135,235 M210,165 L285,235 M360,95 L510,165 L435,235 M510,165 L585,235"/>
+<circle class="ghost" cx="360" cy="95" r="30"/><text class="ts" x="360" y="95">100</text>
+<circle class="box" cx="210" cy="165" r="30"/><text class="ts" x="210" y="165">87</text>
+<circle class="box" cx="510" cy="165" r="30"/><text class="ts" x="510" y="165">70</text>
+<circle class="box" cx="135" cy="235" r="30"/><text class="ts" x="135" y="235">53</text>
+<circle class="box" cx="285" cy="235" r="30"/><text class="ts" x="285" y="235">36</text>
+<circle class="box" cx="435" cy="235" r="30"/><text class="ts" x="435" y="235">21</text>
+<circle class="box" cx="585" cy="235" r="30"/><text class="ts" x="585" y="235">7</text>
+</g>
+<text class="l" x="30" y="310" style="font-weight:700">② 마지막 노드 7을 루트로 이동</text>
+<g transform="translate(0,270)">
+<path class="solid" style="stroke-width:3" d="M360,95 L210,165 L135,235 M210,165 L285,235 M360,95 L510,165 L435,235 M510,165 L585,235"/>
+<circle class="res" cx="360" cy="95" r="30"/><text class="ts" x="360" y="95">7</text>
+<circle class="box" cx="210" cy="165" r="30"/><text class="ts" x="210" y="165">87</text>
+<circle class="box" cx="510" cy="165" r="30"/><text class="ts" x="510" y="165">70</text>
+<circle class="box" cx="135" cy="235" r="30"/><text class="ts" x="135" y="235">53</text>
+<circle class="box" cx="285" cy="235" r="30"/><text class="ts" x="285" y="235">36</text>
+<circle class="box" cx="435" cy="235" r="30"/><text class="ts" x="435" y="235">21</text>
+<circle class="ghost" cx="585" cy="235" r="30"/>
+<path class="flow" d="M615,235 C700,190 560,80 396,93" marker-end="url(#p)"/>
+</g>
+<text class="l" x="30" y="580" style="font-weight:700">③ 7 &lt; 87 → 더 큰 자식과 교환</text>
+<g transform="translate(0,540)">
+<path class="solid" style="stroke-width:3" d="M360,95 L210,165 L135,235 M210,165 L285,235 M360,95 L510,165 L435,235"/>
+<circle class="res" cx="360" cy="95" r="30"/><text class="ts" x="360" y="95">87</text>
+<circle class="res" cx="210" cy="165" r="30"/><text class="ts" x="210" y="165">7</text>
+<circle class="box" cx="510" cy="165" r="30"/><text class="ts" x="510" y="165">70</text>
+<circle class="box" cx="135" cy="235" r="30"/><text class="ts" x="135" y="235">53</text>
+<circle class="box" cx="285" cy="235" r="30"/><text class="ts" x="285" y="235">36</text>
+<circle class="box" cx="435" cy="235" r="30"/><text class="ts" x="435" y="235">21</text>
+</g>
+<text class="l" x="30" y="850" style="font-weight:700">④ 7 &lt; 53 → 교환 후 종료</text>
+<g transform="translate(0,810)">
+<path class="solid" style="stroke-width:3" d="M360,95 L210,165 L135,235 M210,165 L285,235 M360,95 L510,165 L435,235"/>
+<circle class="box" cx="360" cy="95" r="30"/><text class="ts" x="360" y="95">87</text>
+<circle class="res" cx="210" cy="165" r="30"/><text class="ts" x="210" y="165">53</text>
+<circle class="box" cx="510" cy="165" r="30"/><text class="ts" x="510" y="165">70</text>
+<circle class="res" cx="135" cy="235" r="30"/><text class="ts" x="135" y="235">7</text>
+<circle class="box" cx="285" cy="235" r="30"/><text class="ts" x="285" y="235">36</text>
+<circle class="box" cx="435" cy="235" r="30"/><text class="ts" x="435" y="235">21</text>
+</g>
+</svg>

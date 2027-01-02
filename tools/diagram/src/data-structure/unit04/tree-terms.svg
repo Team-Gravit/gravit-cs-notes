@@ -13,8 +13,8 @@
 <text class="m" x="30" y="70">깊이 0</text>
 <text class="m" x="30" y="200">깊이 1</text>
 <text class="m" x="30" y="330">깊이 2</text>
-<line class="flow" x1="680" y1="40" x2="680" y2="320" marker-end="url(#p)"/>
+<line class="flow" x1="680" y1="330" x2="680" y2="50" marker-end="url(#p)"/>
 <text class="w" x="660" y="190" text-anchor="end">높이 2</text>
 <text class="m" x="360" y="395" text-anchor="middle">연보라 = 루트, 초록 = 리프(자식 없음)</text>
-<text class="cap" x="360" y="430">깊이는 루트에서 내려오고, 높이는 리프까지 내려간다</text>
+<text class="cap" x="360" y="430">깊이는 루트부터 아래로, 높이는 리프부터 위로 센다</text>
 </svg>
