@@ -1,0 +1,11 @@
+<svg width="720" height="340" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="360" y="42">AP 없이 각 단말이 서로 직접 통신</text>
+<rect class="box" x="40" y="100" width="200" height="80" rx="14"/><text class="t" x="140" y="140">컴퓨터</text>
+<path class="solid" d="M262,122 Q280,140 262,158 M286,108 Q318,140 286,172"/>
+<path class="solid" d="M458,122 Q440,140 458,158 M434,108 Q402,140 434,172"/>
+<rect class="box" x="480" y="100" width="200" height="80" rx="14"/><text class="t" x="580" y="140">프린터</text>
+<rect class="box" x="40" y="220" width="200" height="80" rx="14"/><text class="t" x="140" y="260">컴퓨터</text>
+<path class="solid" d="M262,242 Q280,260 262,278 M286,228 Q318,260 286,292"/>
+<path class="solid" d="M458,242 Q440,260 458,278 M434,228 Q402,260 434,292"/>
+<rect class="box" x="480" y="220" width="200" height="80" rx="14"/><text class="t" x="580" y="260">스마트폰</text>
+</svg>

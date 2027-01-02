@@ -1,0 +1,18 @@
+<svg width="720" height="650" viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="50" y="36" style="font-weight:700">head</text>
+<line class="solid" x1="90" y1="48" x2="90" y2="78" marker-end="url(#k)"/>
+<rect class="box" x="40" y="84" width="240" height="72" rx="14"/><line class="solid" x1="190" y1="84" x2="190" y2="156"/>
+<text class="t" x="115" y="120">보쌈</text><circle cx="235" cy="120" r="9" fill="#111"/>
+<rect class="box" x="420" y="204" width="240" height="72" rx="14"/><line class="solid" x1="570" y1="204" x2="570" y2="276"/>
+<text class="t" x="495" y="240">쌀국수</text><circle cx="615" cy="240" r="9" fill="#111"/>
+<rect class="box" x="40" y="324" width="240" height="72" rx="14"/><line class="solid" x1="190" y1="324" x2="190" y2="396"/>
+<text class="t" x="115" y="360">마라탕</text><circle cx="235" cy="360" r="9" fill="#111"/>
+<rect class="box" x="420" y="444" width="240" height="72" rx="14"/><line class="solid" x1="570" y1="444" x2="570" y2="516"/>
+<text class="t" x="495" y="480">김치전</text><circle cx="615" cy="480" r="9" fill="#111"/>
+<path class="solid" d="M235,120 L454,200" marker-end="url(#k)"/>
+<path class="solid" d="M615,240 L241,321" marker-end="url(#k)"/>
+<path class="solid" d="M235,360 L454,440" marker-end="url(#k)"/>
+<path class="solid" d="M615,480 L615,542" marker-end="url(#k)"/>
+<text class="t" x="615" y="570">NULL</text>
+<text class="cap" x="360" y="626">흩어진 노드를 포인터가 순서대로 잇는다</text>
+</svg>

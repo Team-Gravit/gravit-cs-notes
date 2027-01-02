@@ -1,24 +1,29 @@
-<svg width="720" height="780" viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
-<rect class="res" x="35.0" y="30" width="310" height="64" rx="32"/><text class="t" x="190" y="62">프로세스(CPU)</text><line class="tick" x1="190" y1="94" x2="190" y2="700"/>
-<rect class="res" x="375.0" y="30" width="310" height="64" rx="32"/><text class="t" x="530" y="62">운영체제</text><line class="tick" x1="530" y1="94" x2="530" y2="700"/>
-<rect class="bad" x="35.0" y="113.0" width="310" height="96" rx="14"/>
-<text class="t" x="190" y="143.0">① 없는 페이지 접근</text>
-<text class="ts" x="190" y="179.0" style="font-weight:500;fill:#555">(유효 비트 0)</text>
-<rect class="box" x="375.0" y="235.0" width="310" height="96" rx="14"/>
-<text class="t" x="530" y="265.0">② 주소가 합법인지</text>
-<text class="ts" x="530" y="301.0" style="font-weight:500;fill:#555">확인</text>
-<rect class="box" x="375.0" y="357.0" width="310" height="96" rx="14"/>
-<text class="t" x="530" y="387.0">③ 디스크에서 읽어</text>
-<text class="ts" x="530" y="423.0" style="font-weight:500;fill:#555">빈 프레임에 적재</text>
-<rect class="box" x="375.0" y="479.0" width="310" height="96" rx="14"/>
-<text class="t" x="530" y="509.0">④ 테이블 갱신</text>
-<text class="ts" x="530" y="545.0" style="font-weight:500;fill:#555">(유효 비트 1)</text>
-<rect class="ok" x="35.0" y="601.0" width="310" height="96" rx="14"/>
-<text class="t" x="190" y="631.0">⑤ 같은 명령 재실행</text>
-<text class="ts" x="190" y="667.0" style="font-weight:500;fill:#555">→ 성공</text>
-<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
-<text class="w" x="212" y="262" text-anchor="start">trap ↘</text>
-<path class="flow" d="M371.0,527.0 C361.0,527.0 361.0,649.0 351.0,649.0" marker-end="url(#p)"/>
-<text class="w" x="212" y="570" text-anchor="start">↖ 복귀</text>
-<text class="cap" x="360.0" y="752">느린 구간은 ③ 디스크 읽기 하나다</text>
+<svg width="720" height="820" viewBox="0 0 720 820" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<rect class="res" x="35" y="30" width="300" height="64" rx="32"/><text class="t" x="185" y="62">프로세스(CPU)</text><line class="tick" x1="185" y1="94" x2="185" y2="740"/>
+<rect class="res" x="365" y="30" width="330" height="64" rx="32"/><text class="t" x="530" y="62">운영체제</text><line class="tick" x1="530" y1="94" x2="530" y2="740"/>
+<rect class="bad" x="35" y="113" width="300" height="96" rx="14"/>
+<text class="t" x="185" y="143">① 없는 페이지 접근</text>
+<text class="ts" x="185" y="179" style="font-weight:500;fill:#555">(유효 비트 0)</text>
+<rect class="box" x="365" y="225" width="330" height="96" rx="14"/>
+<text class="t" x="530" y="255">② 주소가 합법인지</text>
+<text class="ts" x="530" y="291" style="font-weight:500;fill:#555">확인</text>
+<rect class="bad" x="35" y="313" width="300" height="96" rx="14"/>
+<text class="t" x="185" y="343">잘못된 접근이면</text>
+<text class="ts" x="185" y="379">SIGSEGV 종료</text>
+<rect class="box" x="365" y="357" width="330" height="132" rx="14"/>
+<text class="t" x="530" y="387">③ 빈 프레임에 적재</text>
+<text class="ts" x="530" y="423" style="font-weight:500;fill:#555">디스크에 있으면 읽고</text>
+<text class="ts" x="530" y="459" style="font-weight:500;fill:#555">처음이면 0으로 채움</text>
+<rect class="box" x="365" y="525" width="330" height="96" rx="14"/>
+<text class="t" x="530" y="555">④ 테이블 갱신</text>
+<text class="ts" x="530" y="591" style="font-weight:500;fill:#555">(유효 비트 1)</text>
+<rect class="ok" x="35" y="643" width="300" height="96" rx="14"/>
+<text class="t" x="185" y="673">⑤ 같은 명령 재실행</text>
+<text class="ts" x="185" y="709" style="font-weight:500;fill:#555">→ 성공</text>
+<path class="flow" d="M339,161 C420,161 450,180 450,219" marker-end="url(#p)"/>
+<text class="w" x="440" y="145">OS로</text>
+<path class="flowr" d="M361,300 C345,300 363,361 341,361" marker-end="url(#r)"/>
+<path class="flow" d="M450,625 C450,665 420,691 341,691" marker-end="url(#p)"/>
+<text class="w" x="440" y="715">복귀</text>
+<text class="cap" x="360" y="792">③에서 디스크를 읽을 때가 느리다</text>
 </svg>

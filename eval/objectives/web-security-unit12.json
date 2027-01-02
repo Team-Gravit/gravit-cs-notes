@@ -181,7 +181,7 @@
     },
     {
       "id": "F6",
-      "text": "2019년 Capital One 침해사고는 SSRF에서 시작되었고, 공격자가 클라우드 메타데이터 서버에서 임시 자격 증명을 탈취해 대량의 고객 정보가 유출되었다."
+      "text": "2019년 Capital One 침해사고에서 공격자는 잘못 설정된 웹 방화벽을 통해 클라우드의 자격 증명을 탈취해 대량의 고객 정보가 유출되었고, 이 사고는 메타데이터 서버에서 임시 자격 증명을 빼낸 SSRF 사례로 널리 거론된다."
     },
     {
       "id": "F7",
@@ -297,7 +297,7 @@
     },
     {
       "id": "F35",
-      "text": "DNS 조회만 오고 HTTP 접속이 없다면, 아웃바운드 필터가 DNS만 허용하고 HTTP는 막고 있다는 신호다."
+      "text": "Blind SSRF 확인에서 DNS 조회만 오고 HTTP 접속이 없다면, 아웃바운드 필터가 DNS만 허용하고 HTTP는 막고 있을 가능성이 있다."
     },
     {
       "id": "F36",
@@ -389,7 +389,7 @@
     },
     {
       "id": "F58",
-      "text": "클릭재킹의 클릭은 사용자가 정상 사이트에 로그인한 상태이므로 그 계정의 권한으로 실행된다."
+      "text": "클릭재킹에서 iframe 요청에 로그인 쿠키가 실리면 클릭이 그대로 그 계정의 권한으로 실행된다."
     },
     {
       "id": "F59",
@@ -430,27 +430,47 @@
     {
       "id": "F68",
       "text": "Amazon Linux 2023 AMI는 IMDSv2가 필수다."
+    },
+    {
+      "id": "F69",
+      "text": "해석된 IP로만 연결할 때는 원래 호스트 이름을 Host 헤더, TLS SNI, 인증서 확인에 그대로 쓰면서 접속 주소만 검증한 IP로 고정한다."
+    },
+    {
+      "id": "F70",
+      "text": "::ffff:127.0.0.1 같은 IPv4-mapped 주소는 IPv4로 바꾼 뒤 금지 대역과 비교해야 하며, 그대로 비교하면 IPv4 금지 대역에 걸리지 않는다."
+    },
+    {
+      "id": "F71",
+      "text": "SameSite=Lax·Strict 쿠키는 다른 사이트의 iframe에 실리지 않아 클릭재킹을 줄이지만 프레임 삽입 자체는 막지 못한다."
+    },
+    {
+      "id": "F72",
+      "text": "X-Frame-Options와 frame-ancestors의 값이 다르면 CSP 명세상 적용 중인 frame-ancestors가 X-Frame-Options보다 우선한다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-30",
+    "date": "2027-01-02",
     "from": "sync",
     "changed": [],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F25",
-      "F26"
+      "F6",
+      "F35",
+      "F58"
     ],
     "new_facts": [
-      "F68"
+      "F69",
+      "F70",
+      "F71",
+      "F72"
     ],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "30f0f7c65c80529f",
+  "note_sha": "16ee2cdc93237c14",
   "history": [
     {
       "date": "2026-12-22",
@@ -491,6 +511,22 @@
           "reason": "각 방식이 안전한 이유와 한계는 방어 선택의 근거이므로 같은 ID를 유지한 채 O7의 문장을 넓힌다."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F25",
+        "F26"
+      ],
+      "new_facts": [
+        "F68"
+      ],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

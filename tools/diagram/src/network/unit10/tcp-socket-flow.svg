@@ -1,0 +1,31 @@
+<svg width="720" height="744" viewBox="0 0 720 744" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="120" y="34">클라이언트</text><text class="t" x="430" y="34">서버</text>
+<rect class="box" x="30" y="70" width="180" height="60" rx="30"/><text class="t" x="120" y="100">socket</text>
+<rect class="box" x="30" y="340" width="180" height="60" rx="30"/><text class="t" x="120" y="370">connect</text>
+<rect class="box" x="30" y="430" width="180" height="60" rx="30"/><text class="t" x="120" y="460">write</text>
+<rect class="box" x="30" y="520" width="180" height="60" rx="30"/><text class="t" x="120" y="550">read</text>
+<rect class="box" x="30" y="610" width="180" height="60" rx="30"/><text class="t" x="120" y="640">close</text>
+<rect class="box" x="340" y="70" width="180" height="60" rx="30"/><text class="t" x="430" y="100">socket</text>
+<rect class="box" x="340" y="160" width="180" height="60" rx="30"/><text class="t" x="430" y="190">bind</text>
+<rect class="box" x="340" y="250" width="180" height="60" rx="30"/><text class="t" x="430" y="280">listen</text>
+<rect class="box" x="340" y="340" width="180" height="60" rx="30"/><text class="t" x="430" y="370">accept</text>
+<rect class="box" x="340" y="430" width="180" height="60" rx="30"/><text class="t" x="430" y="460">read</text>
+<rect class="box" x="340" y="520" width="180" height="60" rx="30"/><text class="t" x="430" y="550">write</text>
+<rect class="box" x="340" y="610" width="180" height="60" rx="30"/><text class="t" x="430" y="640">close</text>
+<line class="solid" x1="120" y1="132" x2="120" y2="334" marker-end="url(#k)"/>
+<line class="solid" x1="120" y1="402" x2="120" y2="424" marker-end="url(#k)"/>
+<line class="solid" x1="120" y1="492" x2="120" y2="514" marker-end="url(#k)"/>
+<line class="solid" x1="120" y1="582" x2="120" y2="604" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="132" x2="430" y2="154" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="222" x2="430" y2="244" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="312" x2="430" y2="334" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="402" x2="430" y2="424" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="492" x2="430" y2="514" marker-end="url(#k)"/>
+<line class="solid" x1="430" y1="582" x2="430" y2="604" marker-end="url(#k)" style="stroke-dasharray:10 8"/>
+<line class="flow" x1="214" y1="370" x2="334" y2="370" marker-end="url(#p)"/><text class="w" x="275" y="348" text-anchor="middle">연결 요청</text>
+<line class="flow" x1="214" y1="460" x2="334" y2="460" marker-end="url(#p)"/>
+<line class="flow" x1="336" y1="550" x2="216" y2="550" marker-end="url(#p)"/>
+<path class="solid" d="M522,640 H555 V370 H526" marker-end="url(#k)"/>
+<text class="l" x="570" y="450">다음 연결</text><text class="l" x="570" y="486">기다림</text>
+<text class="cap" x="360" y="712">서버는 close 뒤 다시 accept로 돌아간다</text>
+</svg>

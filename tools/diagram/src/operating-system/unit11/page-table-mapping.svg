@@ -1,0 +1,24 @@
+<svg width="720" height="620" viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="115" y="36">논리 메모리</text>
+<text class="t" x="360" y="36">페이지 테이블</text>
+<text class="t" x="605" y="36">물리 메모리</text>
+<rect class="box" x="30" y="140" width="170" height="80"/><text class="ts" x="115" y="180">페이지 0</text>
+<rect class="box" x="30" y="220" width="170" height="80"/><text class="ts" x="115" y="260">페이지 1</text>
+<rect class="box" x="30" y="300" width="170" height="80"/><text class="ts" x="115" y="340">페이지 2</text>
+<rect class="res" x="300" y="150" width="120" height="60"/><text class="ts" x="360" y="180">1</text>
+<rect class="res" x="300" y="210" width="120" height="60"/><text class="ts" x="360" y="240">3</text>
+<rect class="res" x="300" y="270" width="120" height="60"/><text class="ts" x="360" y="300">4</text>
+<text class="m" x="490" y="108">0</text><rect class="ghost" x="520" y="60" width="170" height="80"/>
+<text class="m" x="490" y="188">1</text><rect class="box" x="520" y="140" width="170" height="80"/><text class="ts" x="605" y="180">페이지 0</text>
+<text class="m" x="490" y="268">2</text><rect class="ghost" x="520" y="220" width="170" height="80"/>
+<text class="m" x="490" y="348">3</text><rect class="box" x="520" y="300" width="170" height="80"/><text class="ts" x="605" y="340">페이지 1</text>
+<text class="m" x="490" y="428">4</text><rect class="box" x="520" y="380" width="170" height="80"/><text class="ts" x="605" y="420">페이지 2</text>
+<line class="solid" x1="208" y1="180" x2="292" y2="180" marker-end="url(#k)"/>
+<line class="solid" x1="208" y1="256" x2="292" y2="241" marker-end="url(#k)"/>
+<line class="solid" x1="208" y1="332" x2="292" y2="303" marker-end="url(#k)"/>
+<line class="solid" x1="428" y1="180" x2="482" y2="180" marker-end="url(#k)"/>
+<line class="solid" x1="428" y1="244" x2="482" y2="330" marker-end="url(#k)"/>
+<line class="solid" x1="428" y1="308" x2="482" y2="410" marker-end="url(#k)"/>
+<text class="cap" x="360" y="520">표의 값은 프레임 번호다</text>
+<text class="cap" x="360" y="570">이어진 페이지가 흩어진 프레임에 놓인다</text>
+</svg>

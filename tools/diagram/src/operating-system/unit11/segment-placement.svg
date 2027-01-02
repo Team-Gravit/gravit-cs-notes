@@ -1,0 +1,20 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="145" y="36">논리 주소 공간</text>
+<text class="t" x="575" y="36">물리 메모리</text>
+<rect class="box" x="40" y="130" width="210" height="70"/><text class="ts" x="145" y="165">코드</text>
+<rect class="ghost" x="40" y="200" width="210" height="110"/>
+<rect class="box" x="40" y="310" width="210" height="70"/><text class="ts" x="145" y="345">힙</text>
+<rect class="ghost" x="40" y="380" width="210" height="160"/>
+<rect class="box" x="40" y="540" width="210" height="70"/><text class="ts" x="145" y="575">스택</text>
+<rect class="res" x="470" y="70" width="210" height="60"/><text class="ts" x="575" y="100">OS</text>
+<rect class="ghost" x="470" y="130" width="210" height="80"/>
+<rect class="box" x="470" y="210" width="210" height="70"/><text class="ts" x="575" y="245">스택</text>
+<rect class="box" x="470" y="280" width="210" height="70"/><text class="ts" x="575" y="315">코드</text>
+<rect class="ghost" x="470" y="350" width="210" height="80"/>
+<rect class="box" x="470" y="430" width="210" height="70"/><text class="ts" x="575" y="465">힙</text>
+<rect class="ghost" x="470" y="500" width="210" height="180"/>
+<line class="solid" x1="264" y1="165" x2="456" y2="312" marker-end="url(#k)"/>
+<line class="solid" x1="264" y1="345" x2="456" y2="462" marker-end="url(#k)"/>
+<line class="solid" x1="264" y1="575" x2="456" y2="250" marker-end="url(#k)"/>
+<text class="cap" x="360" y="735">세그먼트마다 따로 자리를 잡는다</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg width="720" height="1255" viewBox="0 0 720 1255" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40">무방향 그래프</text>
+<line class="solid" x1="557" y1="60" x2="363" y2="152"/>
+<line class="solid" x1="557" y1="60" x2="543" y2="279"/>
+<line class="solid" x1="363" y1="152" x2="170" y2="244"/>
+<line class="solid" x1="363" y1="152" x2="348" y2="373"/>
+<line class="solid" x1="170" y1="244" x2="348" y2="373"/>
+<line class="solid" x1="348" y1="373" x2="543" y2="279"/>
+<circle class="box" cx="557" cy="60" r="32"/><text class="t" x="557" y="60">1</text>
+<circle class="box" cx="363" cy="152" r="32"/><text class="t" x="363" y="152">3</text>
+<circle class="box" cx="170" cy="244" r="32"/><text class="t" x="170" y="244">5</text>
+<circle class="box" cx="543" cy="279" r="32"/><text class="t" x="543" y="279">2</text>
+<circle class="box" cx="348" cy="373" r="32"/><text class="t" x="348" y="373">7</text>
+<line class="tick" x1="30" y1="425" x2="690" y2="425"/>
+<text class="l" x="30" y="470">방향 그래프</text>
+<line class="solid" x1="413" y1="490" x2="231.7" y2="542.5" marker-end="url(#k)"/>
+<line class="solid" x1="155" y1="773" x2="192.4" y2="585.4" marker-end="url(#k)"/>
+<line class="solid" x1="362" y1="712" x2="223.3" y2="575.8" marker-end="url(#k)"/>
+<line class="solid" x1="362" y1="712" x2="405.4" y2="523.1" marker-end="url(#k)"/>
+<line class="solid" x1="394.4" y1="701.8" x2="539.6" y2="656.2" marker-start="url(#k)" marker-end="url(#k)"/>
+<circle class="box" cx="413" cy="490" r="32"/><text class="t" x="413" y="490">3</text>
+<circle class="box" cx="199" cy="552" r="32"/><text class="t" x="199" y="552">7</text>
+<circle class="box" cx="572" cy="646" r="32"/><text class="t" x="572" y="646">4</text>
+<circle class="box" cx="362" cy="712" r="32"/><text class="t" x="362" y="712">9</text>
+<circle class="box" cx="155" cy="773" r="32"/><text class="t" x="155" y="773">1</text>
+<line class="tick" x1="30" y1="830" x2="690" y2="830"/>
+<text class="l" x="30" y="875">가중치 그래프</text>
+<line class="solid" x1="356" y1="925" x2="174" y2="1055"/>
+<line class="solid" x1="356" y1="925" x2="556" y2="1025"/>
+<line class="solid" x1="356" y1="925" x2="374" y2="1156"/>
+<line class="solid" x1="174" y1="1055" x2="374" y2="1156"/>
+<line class="solid" x1="556" y1="1025" x2="374" y2="1156"/>
+<text class="ts" x="249" y="967">5</text>
+<text class="ts" x="472" y="952">1</text>
+<text class="ts" x="387" y="1038">2</text>
+<text class="ts" x="290" y="1081">3</text>
+<text class="ts" x="450" y="1066">7</text>
+<circle class="box" cx="356" cy="925" r="32"/><text class="t" x="356" y="925">1</text>
+<circle class="box" cx="556" cy="1025" r="32"/><text class="t" x="556" y="1025">2</text>
+<circle class="box" cx="174" cy="1055" r="32"/><text class="t" x="174" y="1055">3</text>
+<circle class="box" cx="374" cy="1156" r="32"/><text class="t" x="374" y="1156">4</text>
+<text class="cap" x="360" y="1225">화살촉은 방향, 간선 옆 숫자는 가중치</text>
+</svg>

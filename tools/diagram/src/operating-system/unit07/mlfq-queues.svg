@@ -1,5 +1,5 @@
 <svg width="720" height="660" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
-<text class="l" x="30" y="40">새 프로세스는 항상 Q1에서 시작</text>
+<text class="l" x="30" y="40">새 프로세스는 보통 Q1에서 시작</text>
 <line class="flow" x1="190" y1="54" x2="190" y2="96" marker-end="url(#p)"/>
 <rect class="box" x="30" y="100" width="320" height="100" rx="14"/><text class="t" x="190" y="135">Q1 (높음)</text><text class="ts" x="190" y="170">슬라이스 짧음</text>
 <rect class="box" x="30" y="290" width="320" height="100" rx="14"/><text class="t" x="190" y="325">Q2 (중간)</text><text class="ts" x="190" y="360">슬라이스 중간</text>

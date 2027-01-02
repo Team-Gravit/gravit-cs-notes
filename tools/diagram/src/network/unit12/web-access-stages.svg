@@ -9,8 +9,8 @@
 <path class="flow" d="M360,462 L360,486" marker-end="url(#p)"/>
 <rect class="res" x="40" y="492" width="640" height="84" rx="14"/><text class="t" x="360" y="520">⑤ HTTP 요청 → 응답</text><text class="ts" x="360" y="553">요청 1번에 응답 1번</text>
 <path class="flow" d="M360,580 L360,604" marker-end="url(#p)"/>
-<rect class="box" x="40" y="610" width="640" height="84" rx="14"/><text class="t" x="360" y="638">⑥ 렌더링</text><text class="ts" x="360" y="671">DOM·CSSOM → 렌더 트리 → 화면</text>
+<rect class="box" x="40" y="610" width="640" height="84" rx="14"/><text class="t" x="360" y="638">⑥ 렌더링</text><text class="ts" x="360" y="671">렌더 트리 → 레이아웃 → 페인트</text>
 <path class="flow" d="M360,698 L360,722" marker-end="url(#p)"/>
-<rect class="res" x="40" y="728" width="640" height="84" rx="14"/><text class="t" x="360" y="756">⑦ 연결 재사용 또는 종료</text><text class="ts" x="360" y="789">다음 요청은 ③④ 없이 보낼 수 있다</text>
-<text class="cap" x="360" y="862">보라 상자는 네트워크 왕복이 드는 단계</text>
+<rect class="box" x="40" y="728" width="640" height="84" rx="14"/><text class="t" x="360" y="756">⑦ 연결 재사용 또는 종료</text><text class="ts" x="360" y="789">재사용은 ③④ 생략, 종료 때 패킷 교환</text>
+<text class="cap" x="360" y="862">보라 상자는 왕복 필요 · ⑤와 ⑥은 겹쳐 진행</text>
 </svg>

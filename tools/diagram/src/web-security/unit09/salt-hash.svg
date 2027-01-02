@@ -7,5 +7,5 @@
 <rect class="box" x="30" y="222" width="270" height="90" rx="14"/><text class="ts" x="165" y="267">1234 + k7q8</text>
 <path class="flow" d="M312,267 L428,267" marker-end="url(#p)"/><text class="w" x="370" y="248" text-anchor="middle">해시</text>
 <rect class="res" x="440" y="222" width="250" height="90" rx="14"/><text class="ts" x="565" y="267">5e2d90…</text>
-<text class="cap" x="360" y="352">같은 비밀번호도 Salt가 다르면 저장 값이 다르다</text>
+<text class="cap" x="360" y="352">같은 비밀번호도 솔트가 다르면 저장 값이 다르다</text>
 </svg>

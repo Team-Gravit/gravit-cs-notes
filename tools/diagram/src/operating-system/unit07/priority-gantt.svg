@@ -1,0 +1,15 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="cap" x="360" y="30">우선순위: P1=3, P2=1, P3=2 (작을수록 높음)</text>
+<text class="l" x="30" y="86">선점형</text>
+<rect class="box" x="30" y="104" width="110" height="70"/><text class="ts" x="85" y="139">P1</text>
+<rect class="res" x="140" y="104" width="110" height="70"/><text class="ts" x="195" y="139">P2</text>
+<rect class="box" x="250" y="104" width="220" height="70"/><text class="ts" x="360" y="139">P3</text>
+<rect class="box" x="470" y="104" width="220" height="70"/><text class="ts" x="580" y="139">P1</text>
+<text class="m" x="30" y="204" text-anchor="middle">0</text><text class="m" x="140" y="204" text-anchor="middle">2</text><text class="m" x="250" y="204" text-anchor="middle">4</text><text class="m" x="470" y="204" text-anchor="middle">8</text><text class="m" x="690" y="204" text-anchor="middle">12</text>
+<text class="l" x="30" y="264">비선점형</text>
+<rect class="box" x="30" y="282" width="330" height="70"/><text class="ts" x="195" y="317">P1</text>
+<rect class="res" x="360" y="282" width="110" height="70"/><text class="ts" x="415" y="317">P2</text>
+<rect class="box" x="470" y="282" width="220" height="70"/><text class="ts" x="580" y="317">P3</text>
+<text class="m" x="30" y="382" text-anchor="middle">0</text><text class="m" x="360" y="382" text-anchor="middle">6</text><text class="m" x="470" y="382" text-anchor="middle">8</text><text class="m" x="690" y="382" text-anchor="middle">12</text>
+<text class="cap" x="360" y="416">P2가 도착한 t=2에 빼앗는지가 다르다</text>
+</svg>

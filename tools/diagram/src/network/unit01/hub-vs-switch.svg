@@ -9,7 +9,7 @@
 <rect class="bad" x="40" y="192" width="200" height="96" rx="14"/><text class="t" x="140" y="224">PC B</text><text class="ts" x="140" y="260" style="font-weight:500;fill:#555">받고 버림</text>
 <rect class="ok" x="260" y="192" width="200" height="96" rx="14"/><text class="t" x="360" y="224">PC C</text><text class="ts" x="360" y="260" style="font-weight:500;fill:#555">목적지</text>
 <rect class="bad" x="480" y="192" width="200" height="96" rx="14"/><text class="t" x="580" y="224">PC D</text><text class="ts" x="580" y="260" style="font-weight:500;fill:#555">받고 버림</text>
-<text class="l" x="40" y="354" style="font-weight:700">② 스위치: 목적지 포트로만 전달</text>
+<text class="l" x="40" y="354" style="font-weight:700">② 스위치: 배운 목적지 포트로만 전달</text>
 <rect class="box" x="40" y="372" width="200" height="70" rx="14"/><text class="t" x="140" y="407">PC A</text>
 <rect class="res" x="460" y="372" width="220" height="70" rx="14"/><text class="t" x="570" y="407">스위치</text>
 <line class="flow" x1="244" y1="407" x2="452" y2="407" marker-end="url(#p)"/><text class="w" x="348" y="390" text-anchor="middle">A→C</text>
@@ -17,5 +17,5 @@
 <rect class="ghost" x="40" y="502" width="200" height="96" rx="14"/><text class="t" x="140" y="534">PC B</text><text class="ts" x="140" y="570" style="font-weight:500;fill:#555">전달 안 됨</text>
 <rect class="ok" x="260" y="502" width="200" height="96" rx="14"/><text class="t" x="360" y="534">PC C</text><text class="ts" x="360" y="570" style="font-weight:500;fill:#555">목적지</text>
 <rect class="ghost" x="480" y="502" width="200" height="96" rx="14"/><text class="t" x="580" y="534">PC D</text><text class="ts" x="580" y="570" style="font-weight:500;fill:#555">전달 안 됨</text>
-<text class="cap" x="360" y="646">허브는 모두에게 보내고, 스위치는 목적지에만 보낸다</text>
+<text class="cap" x="360" y="646">허브는 모두에게, 스위치는 배운 목적지에만 보낸다</text>
 </svg>

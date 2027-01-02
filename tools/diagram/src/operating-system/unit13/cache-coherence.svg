@@ -1,0 +1,14 @@
+<svg width="720" height="590" viewBox="0 0 720 590" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="m" x="190" y="36" text-anchor="middle">코어 1 캐시</text><text class="m" x="530" y="36" text-anchor="middle">코어 2 캐시</text>
+<text class="l" x="40" y="96" style="font-weight:700">① 두 코어가 x를 읽음</text>
+<rect class="res" x="40" y="114" width="300" height="66" rx="12"/><text class="ts" x="190" y="147">x = 1</text>
+<rect class="res" x="380" y="114" width="300" height="66" rx="12"/><text class="ts" x="530" y="147">x = 1</text>
+<text class="l" x="40" y="236" style="font-weight:700">② 코어 1이 x를 2로 고침</text>
+<rect class="res" x="40" y="254" width="300" height="66" rx="12"/><text class="ts" x="190" y="287">x = 2</text>
+<rect class="bad" x="380" y="254" width="300" height="66" rx="12"/><text class="ts" x="530" y="287">x 무효화</text>
+<text class="l" x="40" y="376" style="font-weight:700">③ 코어 2가 x를 다시 읽음</text>
+<rect class="res" x="40" y="394" width="300" height="66" rx="12"/><text class="ts" x="190" y="427">x = 2</text>
+<rect class="ok" x="380" y="394" width="300" height="66" rx="12"/><text class="ts" x="530" y="427">미스 → x = 2</text>
+<text class="cap" x="360" y="520">옛 사본을 지워 코어 2가</text>
+<text class="cap" x="360" y="560">옛 값 1을 읽지 않게 한다</text>
+</svg>

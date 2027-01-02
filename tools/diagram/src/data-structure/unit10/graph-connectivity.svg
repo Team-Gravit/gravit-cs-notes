@@ -1,0 +1,27 @@
+<svg width="720" height="810" viewBox="0 0 720 810" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="30" y="40">연결 그래프</text>
+<line class="solid" x1="213" y1="105" x2="126" y2="278"/>
+<line class="solid" x1="377" y1="97" x2="126" y2="278"/>
+<line class="solid" x1="377" y1="97" x2="423" y2="267"/>
+<line class="solid" x1="377" y1="97" x2="594" y2="271"/>
+<line class="solid" x1="532" y1="93" x2="296" y2="268"/>
+<line class="solid" x1="532" y1="93" x2="594" y2="271"/>
+<circle class="box" cx="213" cy="105" r="32"/><text class="t" x="213" y="105">1</text>
+<circle class="box" cx="377" cy="97" r="32"/><text class="t" x="377" y="97">3</text>
+<circle class="box" cx="532" cy="93" r="32"/><text class="t" x="532" y="93">6</text>
+<circle class="box" cx="126" cy="278" r="32"/><text class="t" x="126" y="278">2</text>
+<circle class="box" cx="296" cy="268" r="32"/><text class="t" x="296" y="268">7</text>
+<circle class="box" cx="423" cy="267" r="32"/><text class="t" x="423" y="267">4</text>
+<circle class="box" cx="594" cy="271" r="32"/><text class="t" x="594" y="271">5</text>
+<line class="tick" x1="30" y1="330" x2="690" y2="330"/>
+<text class="l" x="30" y="375">비연결 그래프 (사이클 없음)</text>
+<line class="solid" x1="193" y1="495" x2="149" y2="716"/>
+<line class="solid" x1="403" y1="432" x2="565" y2="588"/>
+<line class="solid" x1="565" y1="588" x2="355" y2="654"/>
+<circle class="box" cx="403" cy="432" r="32"/><text class="t" x="403" y="432">1</text>
+<circle class="box" cx="193" cy="495" r="32"/><text class="t" x="193" y="495">5</text>
+<circle class="box" cx="565" cy="588" r="32"/><text class="t" x="565" y="588">2</text>
+<circle class="box" cx="355" cy="654" r="32"/><text class="t" x="355" y="654">3</text>
+<circle class="box" cx="149" cy="716" r="32"/><text class="t" x="149" y="716">4</text>
+<text class="cap" x="360" y="780">5·4와 1·2·3 사이에는 경로가 없다</text>
+</svg>

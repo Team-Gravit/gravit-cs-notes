@@ -1,0 +1,18 @@
+<svg width="720" height="760" viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="20" y1="72" x2="262" y2="72"/>
+<line class="solid" x1="300" y1="104" x2="160" y2="180"/>
+<line class="solid" x1="360" y1="104" x2="360" y2="180"/>
+<path class="solid" d="M440,104 L600,150 L600,300 L360,470"/>
+<rect class="res" x="262" y="40" width="196" height="64" rx="14"/><text class="t" x="360" y="72">스위치</text>
+<rect class="box" x="40" y="180" width="180" height="70" rx="14"/><text class="t" x="130" y="215">컴퓨터</text>
+<rect class="box" x="270" y="180" width="180" height="70" rx="14"/><text class="t" x="360" y="215">서버</text>
+<rect x="20" y="330" width="680" height="400" rx="24" style="fill:none;stroke:#BBB;stroke-width:3;stroke-dasharray:8 6"/>
+<text class="m" x="44" y="374">무선 영역</text>
+<rect class="res" x="170" y="470" width="380" height="104" rx="14"/>
+<text class="t" x="360" y="504">무선 공유기(AP)</text>
+<text class="ts" x="360" y="542">무선 액세스 포인트</text>
+<rect class="box" x="60" y="630" width="200" height="70" rx="14"/><text class="t" x="160" y="665">프린터</text>
+<rect class="box" x="460" y="630" width="200" height="70" rx="14"/><text class="t" x="560" y="665">컴퓨터</text>
+<path class="solid" d="M236,582 Q256,586 260,606 M222,592 Q248,594 248,620 M208,601 Q236,600 236,634" style="stroke-width:3" transform="translate(0,-4)"/>
+<path class="solid" d="M484,582 Q464,586 460,606 M498,592 Q472,594 472,620 M512,601 Q484,600 484,634" style="stroke-width:3" transform="translate(0,-4)"/>
+</svg>
