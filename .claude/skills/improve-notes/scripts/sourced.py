@@ -57,6 +57,9 @@ def setup(name):
     P.head_text = lambda f: (P.wd(f) / "before.md").read_text()
     P.line_cap = lambda f: max(220, len(P.head_text(f).splitlines()) + 25)
     P.REDRAW = True  # 원본 없는 옛 그림이 남으면 검사에서 떨어진다
+    P.improve = resumable(P.improve, lambda a: f"improve-{a[0]}.json")
+    P.gate = resumable(P.gate, lambda a: f"gate-{a[0]}.json")
+    P.verify_sources = resumable(P.verify_sources, lambda a: "sources.json")
     P.diagnose = lambda f: {"cost_usd": 0.0}  # 처방은 audit이 만들었다
 
 SEE_SCHEMA = {"type": "object", "required": ["images"], "properties": {"images": arr({"path": S, "content": S})}}
@@ -255,8 +258,11 @@ def improve(f, retry):
     a = P.load(d / "audit.json")
     if not a:
         raise RuntimeError("audit을 먼저 돌린다")
-    if (d / "before.md").read_text() != f.read_text():
-        raise RuntimeError("audit 뒤에 노트가 바뀌었다. audit을 다시 돌린다")
+    st = (P.load(P.PROGRESS) or {}).get(P.rel(f), {}).get("status", "")
+    if st.startswith(("검사", "근거 미확인")):
+        raise RuntimeError("이미 개선이 끝났다")
+    if not (d / "improve-1.json").exists() and (d / "before.md").read_text() != f.read_text():
+        raise RuntimeError("audit 뒤에 노트가 바뀌었다. 고치다 멈춘 것이면 before.md로 되돌리고, 사람이 고친 것이면 audit을 다시 돌린다")
     P.process(f, retry)
     rerecord(f)
     sv = P.load(d / "sources.json")
@@ -278,6 +284,13 @@ def status():
             print(f"  ✗ {x[:300]}")
         if v["status"] == "오류":
             print(f"  ✗ {v.get('error')}")
+
+def resumable(fn, name):
+    """사용 한도로 멈춘 노트를 이어서 돌릴 때, 끝난 단계는 저장된 결과를 쓴다."""
+    def run_once(f, *args, **kw):
+        path = P.wd(f) / name(args)
+        return P.load(path) if path.exists() else fn(f, *args, **kw)
+    return run_once
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
