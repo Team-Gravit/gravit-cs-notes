@@ -27,10 +27,16 @@
 
 - **120행 조건 빠짐**: UUID 128비트(16바이트), ULID 문자 26자
   - ULID도 값 자체는 UUID와 같은 128비트(16바이트)이고 26자는 문자열로 표기했을 때의 길이라고 적는다.
+  - 원문: "128-bit compatibility with UUID"
+  - 출처: [ULID Specification](https://github.com/ulid/spec)
 - **139행 과장**: 랜덤 키의 장점(분산 생성, 추측 어려움)을 대부분 유지하면서
   - 6절 표의 '추측하기 어렵다'와 이 문장을 '일련번호보다 추측하기 어렵지만 추측이 어렵다는 점을 보안 근거로 삼으면 안 된다'로 낮춘다.
+  - 원문: "Implementations SHOULD NOT assume that UUIDs are hard to guess."
+  - 출처: [RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html)
 - **131행 과장**: 사전순 = 시간순
   - 밀리초 단위로만 사전순이 시간순과 맞고, 같은 밀리초 안의 순서는 단조 증가 생성 방식을 쓰지 않으면 보장되지 않는다고 적는다.
+  - 원문: "Within the same millisecond, sort order is not guaranteed"
+  - 출처: [ULID Specification](https://github.com/ulid/spec)
 
 ## 빠진 개념
 
@@ -48,9 +54,16 @@
 고치거나 넣은 주장을 다른 로봇이 출처를 다시 열어 대조한 결과다.
 
 - [overstated] 일련번호보다 추측하기 어렵다. RFC 9562는 UUID가 추측하기 어렵다고 가정하지 말라고 하므로 보안 근거로 삼으면 안 된다 (https://www.rfc-editor.org/rfc/rfc9562.html)
+  - 원문: "Implementations SHOULD NOT assume that UUIDs are hard to guess. For example, they MUST NOT be used as security capabilities"
 - [supported] 밀리초 단위로 사전순이 시간순이며, 같은 밀리초 안의 순서는 단조 증가 생성 방식을 쓰지 않으면 보장되지 않는다 (https://github.com/ulid/spec)
+  - 원문: "Within the same millisecond, sort order is not guaranteed"
 - [supported] 둘 다 128비트(16바이트)이고 26자는 ULID를 문자열로 표기한 길이다 (https://github.com/ulid/spec)
+  - 원문: "Canonically encoded as a 26 character string, as opposed to the 36 character UUID"
 - [supported] 하나 이상 (여러 개 가능). 본문 표와 그림을 함께 고쳤다 (처방의 흐름 지적 (후보 키 정의에 따른 표현 정정, 외부 출처 확인 없음))
+  - 원문: "Every relation without NULL values will have at least one candidate key / a relation can have multiple candidate keys" (문서에서 글자로 확인하지 못함)
 - [supported] InnoDB의 페이지는 행을 모아 저장하는 고정 크기 단위다 (기본 16KB이며 노트에는 수치를 넣지 않음) (https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)
+  - 원문: "Every tablespace in a MySQL instance has the same page size. By default, all tablespaces have a page size of 16KB"
 - [not_supported] 가득 찬 페이지 중간에 끼워 넣으려면 행 일부를 새 페이지로 나눠 옮겨야 한다 (처방의 설명을 따름. 위 MySQL 문서에서는 순차·랜덤 삽입의 페이지 채움률 차이만 확인했고 분할 과정 설명은 찾지 못함)
+  - 원문: "If records are inserted in a random order, the pages are from 1/2 to 15/16 full." (문서에서 글자로 확인하지 못함)
 - [overstated] UUID는 가능하면 128비트 바이너리로 저장한다 (기존 문장을 확인) (https://www.rfc-editor.org/rfc/rfc9562.html)
+  - 원문: "Thus, where feasible, UUIDs SHOULD be stored within database applications as the underlying 128-bit binary value."
