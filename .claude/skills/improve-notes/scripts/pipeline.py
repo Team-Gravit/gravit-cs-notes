@@ -417,6 +417,12 @@ IMG_SCHEMA = {"type": "object", "required": ["images"], "properties": {"images":
     "type": "object", "required": ["path", "ok", "problems"], "properties": {
         "path": {"type": "string"}, "ok": {"type": "boolean"}, "problems": {"type": "string"}}}}}}
 
+REDRAW = False  # 원본 없는 옛 그림을 실패로 볼지 (sourced.py가 켠다)
+
+def diagram_source(rel):
+    """그림의 원본 파일(v0 SVG·v1 JSON)이 있는가. rel은 images/ 아래 경로."""
+    return any((ROOT / "tools/diagram/src" / rel).with_suffix(x).exists() for x in (".svg", ".json"))
+
 def check_images(paths):
     """검사관이 그림을 본다. PNG는 Read 도구 대신 메시지에 직접 붙인다 (Read는 한 장에 8만–14만 토큰, 직접은 약 3천)."""
     if not paths:
@@ -493,8 +499,10 @@ def gate(f, attempt, report=None, upto=None, prev=None, only=None):
         p = ROOT / "images" / rel
         if not p.exists():
             fails.append(f"PNG 없음: images/{rel}")
-        elif any((ROOT / "tools/diagram/src" / rel).with_suffix(x).exists() for x in (".svg", ".json")):  # 원본(v0 SVG·v1 JSON)이 없는 옛 이미지는 판정하지 않는다
+        elif diagram_source(rel):
             pngs.append(p)
+        elif REDRAW:  # 꺼져 있으면 원본 없는 옛 이미지는 판정하지 않는다
+            fails.append(f"원본 없는 옛 그림이 남음: {rel}. 처방의 내용으로 새로 그려 바꾼다")
     # 코드로 이미 실패가 정해졌으면 AI 검사(그림·커버리지·사실 대조)를 하지 않고 바로 돌려보낸다 (2026-12-20)
     if fails:
         res = {"attempt": attempt, "pass": False, "fails": fails, "warns": warns, "lines": n, "delivery": dm, "lost_facts": [],

@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pipeline as P  # noqa: E402
+import pdftext  # noqa: E402
 import run  # noqa: E402
 from run import ROOT, EVAL, dump, note_id  # noqa: E402
 
@@ -54,11 +55,34 @@ def setup(name):
     P.RISKY = re.compile("")  # 새로 넣은 사실도 전부 출처를 다시 연다
     P.head_text = lambda f: (P.wd(f) / "before.md").read_text()
     P.line_cap = lambda f: max(220, len(P.head_text(f).splitlines()) + 25)
+    P.REDRAW = True  # 원본 없는 옛 그림이 남으면 검사에서 떨어진다
     P.diagnose = lambda f: {"cost_usd": 0.0}  # 처방은 audit이 만들었다
 
-def diagram_text(f, text):
+SEE_SCHEMA = {"type": "object", "required": ["images"], "properties": {"images": arr({"path": S, "content": S})}}
+
+def old_images(f, text):
+    """원본(SVG·JSON)이 없는 옛 PNG를 글로 옮긴다. 감사관이 내용을 대조하고 편집자가 이 글을 보고 다시 그린다."""
+    dest = P.wd(f) / "old-images.json"
+    if dest.exists():
+        return P.load(dest), 0.0
+    olds = [r for r in re.findall(r'<img src="' + re.escape(P.IMG_URL) + r'([^"]+)"', text) if not P.diagram_source(r)]
+    out, cost = [], 0.0
+    if olds:
+        parts = ["각 그림을 보지 못하는 사람이 똑같이 다시 그릴 수 있게 글로 옮긴다. 모든 글자와 값, 상자·표·노드의 배치, "
+                 "화살표가 어디에서 어디로 가는지, 단계의 순서, 색이 뜻하는 것을 빠짐없이 적는다. 틀려 보여도 고치지 말고 보이는 대로 적는다. "
+                 "path에는 그림 앞에 적힌 이름을 그대로 쓴다."]
+        for r in olds:
+            parts += [f"그림: {r}", ROOT / "images" / r]
+        res, cost = run.see("너는 그림을 정확하게 글로 옮기는 사람이다.", parts, SEE_SCHEMA, P.load_agent("source-auditor")[0]["model"])
+        out = res["images"]
+        if {x["path"] for x in out} != set(olds):
+            raise RuntimeError(f"옛 그림을 글로 옮기지 못함: {olds}")
+    dump(dest, out)
+    return out, cost
+
+def diagram_text(f, text, olds=()):
     """그림 원본(SVG·JSON)의 글자. PNG를 보내지 않고도 그림 속 사실을 대조할 수 있다."""
-    out = []
+    out = [f"[{x['path']}] (원본 파일이 없어 그림을 글로 옮긴 것)\n{x['content']}" for x in olds]
     for r in re.findall(r'<img src="' + re.escape(P.IMG_URL) + r'([^"]+)"', text):
         src = ROOT / "tools/diagram/src" / r
         svg, js = src.with_suffix(".svg"), src.with_suffix(".json")
@@ -73,7 +97,7 @@ NORM = lambda s: re.sub(r"[\W_]+", "", html.unescape(s)).lower()
 PAGES = {}
 
 def quote_in(url, quote):
-    """인용문이 문서에 실제로 있는지 글자로 확인한다. True/False, 문서를 받을 수 없거나 PDF면 None."""
+    """인용문이 문서에 실제로 있는지 글자로 확인한다. True/False, 문서를 받을 수 없으면 None."""
     if not quote or not re.match(r"https?://", url):
         return None
     if url not in PAGES:
@@ -84,6 +108,8 @@ def quote_in(url, quote):
         # 표준 RFC 글의 쪽 머리글이 문장 중간에 끼면 못 찾으므로 없앤다
         body = re.sub(r"\n[^\n]*\[Page \d+\]\n\f?\n?[^\n]*\n", "\n", body)
         PAGES[url] = NORM(re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", body, flags=re.S)) if ok else None
+        if r.stdout.startswith(b"%PDF"):
+            PAGES[url] = NORM(" ".join(pdftext.pages(url) or [])) or None
     page = PAGES[url]
     if page is None:
         return None
@@ -99,9 +125,11 @@ def audit(f):
     P.ctx(f, "audit")
     d, text = P.wd(f), f.read_text()
     (d / "before.md").write_text(text)
+    olds, ocost = old_images(f, text)
     out, cost, _ = P.agent("source-auditor",
         f"오늘 날짜: {time.strftime('%Y-%m-%d')}\n\n<unit>{run.repo_path(f)}</unit>\n\n<note>\n{text}\n</note>\n\n"
-        f"<diagrams>\n{diagram_text(f, text)}\n</diagrams>\n\n<unit_map>\n{P.scope_map(f)}\n</unit_map>", AUDIT_SCHEMA, timeout=2400)
+        f"<diagrams>\n{diagram_text(f, text, olds)}\n</diagrams>\n\n<unit_map>\n{P.scope_map(f)}\n</unit_map>", AUDIT_SCHEMA, timeout=2400)
+    cost += ocost
     src = {s["id"]: s for s in out["sources"]}
     for c in out["claims"] + out["missing"]:
         s = src.get(c["source_id"])
@@ -110,7 +138,7 @@ def audit(f):
             c["no_source"] = True  # 열지 않은 문서는 근거가 아니다
     for c in out["claims"]:
         c["line"] = locate(text, c["excerpt"])
-    res = {"note": P.rel(f), "date": time.strftime("%Y-%m-%d"), "sha": run.sha(text), "model": P.load_agent("source-auditor")[0]["model"],
+    res = {"note": P.rel(f), "date": time.strftime("%Y-%m-%d"), "sha": run.sha(text), "model": P.load_agent("source-auditor")[0]["model"], "old_images": olds,
            **out, "cost_usd": round(cost, 4)}
     dump(d / "audit.json", res)
     (d / "prescription.md").write_text(prescription(res))
@@ -140,6 +168,9 @@ def prescription(a):
          "아래 문장의 사실은 지키지 않고 고친다. 고친 것은 모두 corrected_facts에 출처 URL과 함께 적는다. 같은 내용이 표·그림·정리에 또 있으면 함께 고친다.", ""]
     L += [f"- [{VERDICT_KO[c['verdict']]} · {c['severity']}] \"{c['excerpt']}\"\n  - 원문: {c['quote'] or '(없음)'}\n  - 출처: {url(c)}\n  - 고칠 방향: {c['fix']}{mark(c)}" for c in bad] or ["(없음)"]
     L += [f"- [그림] {x['path']}: {x['problem']} 그림 원본을 고치고 PNG를 다시 만든다. 보고는 corrected_facts가 아니라 diagrams에만 적는다 (그림은 검사관이 따로 본다)" for x in a["diagrams"] if not x["ok"]]
+    L += [f"- [옛 그림] {x['path']}: 원본이 없다. 아래 내용을 이 노트의 다른 그림과 같은 판으로 새로 그려 바꾼다 (표나 코드로 더 잘 보이면 그렇게 한다). "
+          f"새 파일 이름은 내용을 뜻하는 영어로 짓고, 글자는 용어집에 맞춘다. 위에 이 그림의 지적이 있으면 함께 고친다. 옛 PNG는 지우지 않는다. diagrams에 적는다\n  - 내용: {x['content']}"
+          for x in a.get("old_images", [])]
     nf = [c for c in a["claims"] if c["verdict"] == "not_found"]
     L += ["", "## 2. 근거를 찾지 못한 문장", "", "틀렸다는 뜻이 아니다. 널리 알려진 기본 사실은 둔다. 수치·용어·권장은 공식 문서에서 찾으면 그에 맞추고, 못 찾으면 관행이나 경험칙임을 밝히거나 뺀다.", ""]
     L += [f"- \"{c['excerpt']}\" {c['fix']}" for c in nf] or ["(없음)"]

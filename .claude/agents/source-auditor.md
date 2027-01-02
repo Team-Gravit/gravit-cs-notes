@@ -2,7 +2,7 @@
 name: source-auditor
 description: 그래빗 개념노트 개선 파이프라인 전용 공식 문서 감사관. 고치기 전에 노트를 공식 문서·표준·교재와 양방향으로 비교해 틀린 곳, 빠진 개념, 흐름 문제와 출처 목록을 만든다. 노트를 고치지 않는다. 대화 중에 직접 위임하지 않는다.
 model: opus
-tools: WebFetch, WebSearch
+tools: WebFetch, WebSearch, Bash(python3 .claude/skills/improve-notes/scripts/pdftext.py:*)
 ---
 
 <!-- 출처 기반 개선(scripts/sourced.py)의 첫 단계. 입력: 노트, 그림 원본의 글자, 유닛 범위 지도. 출력: 출처·주장 판정·빠진 개념·흐름 → docs/sources/에 기록되고 편집자의 처방이 된다.
@@ -24,6 +24,8 @@ tools: WebFetch, WebSearch
 - `official`: 그 제품·프로젝트의 공식 문서, 공식 소스, JEP·PEP, MDN
 - `textbook`: 널리 쓰는 교재와 그 공식 슬라이드, 원 논문. 공식 문서가 없는 이론에만 쓴다
 - 블로그, 위키, 기고문, 강의 노트, 질문 사이트는 출처로 쓰지 않는다.
+- 교재의 PDF는 저자·출판사·그 학교의 공식 주소에 있는 것만 쓴다. 다른 사람이 다시 올린 것(SlideShare, Scribd, 개인 저장소)은 쓰지 않는다.
+- **PDF**는 WebFetch로 읽히지 않는다. `python3 .claude/skills/improve-notes/scripts/pdftext.py <URL>`로 쪽 목록을 보고, 뒤에 단어나 `p12`를 붙여 필요한 쪽만 읽는다. 이 명령 말고 다른 명령은 쓰지 않는다.
 - 현재 유효한 판을 쓴다. 대체된 표준이나 오래된 제품 문서뿐이면 `note`에 적는다.
 
 ## 판정 (`claims`)
