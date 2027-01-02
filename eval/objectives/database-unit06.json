@@ -45,7 +45,8 @@
         "F14",
         "F15",
         "F21",
-        "F22"
+        "F22",
+        "F56"
       ]
     },
     {
@@ -210,7 +211,7 @@
     },
     {
       "id": "F23",
-      "text": "MODIFY와 RENAME COLUMN은 오라클 호환을 위한 MySQL 확장 문법이라 다른 DBMS에서는 문법이 다르다."
+      "text": "MODIFY와 RENAME COLUMN은 오라클 호환을 위한 MySQL 확장 문법이며, 다른 DBMS에서는 문법이 다를 수 있다."
     },
     {
       "id": "F24",
@@ -339,31 +340,42 @@
     {
       "id": "F55",
       "text": "PostgreSQL·SQL Server는 트랜잭션 안에서 실행한 DDL을 대부분 롤백할 수 있다."
+    },
+    {
+      "id": "F56",
+      "text": "DEFAULT 없이 NOT NULL 컬럼을 추가하면 기존 행에 타입의 암묵적 기본값(예: INT는 0, VARCHAR는 빈 문자열)이 들어갈 수 있다."
+    },
+    {
+      "id": "F57",
+      "text": "PostgreSQL은 RENAME COLUMN은 MySQL과 같은 형태지만, 컬럼 타입은 MODIFY 대신 ALTER COLUMN ... TYPE으로 바꾼다."
+    },
+    {
+      "id": "F58",
+      "text": "MySQL 8.0의 원자적 DDL은 InnoDB 테이블의 DDL 한 문장을 도중에 서버가 멈춰도 전부 반영하거나 전부 취소하며, 사용자가 ROLLBACK할 수 있는 트랜잭션 DDL과는 다르다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-30",
+    "date": "2027-01-02",
     "from": "sync",
     "changed": [
-      "O2"
+      "O3"
     ],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F5",
-      "F30",
-      "F43",
-      "F52"
+      "F23"
     ],
     "new_facts": [
-      "F55"
+      "F56",
+      "F57",
+      "F58"
     ],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "8c9246c056d4e271",
+  "note_sha": "1976dd4603af0d2e",
   "history": [
     {
       "date": "2026-12-22",
@@ -386,6 +398,26 @@
           "reason": "컬럼 추가 시 기존 행에 들어가는 값은 노트에 근거(F14)가 있는 ALTER의 기본 동작이며, 문법 고르기가 아닌 실행 결과 예측 유형이므로 O4 대신 결과 예측 목표인 O3을 넓혀 담는다."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [
+        "O2"
+      ],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F5",
+        "F30",
+        "F43",
+        "F52"
+      ],
+      "new_facts": [
+        "F55"
+      ],
+      "gone_facts": [],
+      "decisions": []
     }
   ]
 }

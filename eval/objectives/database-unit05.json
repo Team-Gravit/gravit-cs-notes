@@ -96,13 +96,14 @@
     },
     {
       "id": "O6",
-      "text": "자기 참조 테이블에서 루트 행의 FK가 NULL이어야 하는 이유와 삽입·삭제 순서를 설명할 수 있다.",
+      "text": "자기 참조 테이블에서 루트 행의 FK를 NULL로 두는 이유와 삽입·삭제 순서를 설명할 수 있다.",
       "concepts": [
         "자기 참조"
       ],
       "facts": [
         "F47",
         "F48",
+        "F72",
         "F49",
         "F10",
         "F50"
@@ -203,7 +204,7 @@
     },
     {
       "id": "F15",
-      "text": "UNIQUE가 NULL을 다루는 방식은 DBMS마다 다를 수 있어 DBMS를 옮길 때는 직접 확인해야 한다."
+      "text": "UNIQUE의 NULL 처리는 DBMS마다 다르다."
     },
     {
       "id": "F16",
@@ -219,7 +220,7 @@
     },
     {
       "id": "F19",
-      "text": "부모 쪽 DELETE와 키 UPDATE는 그 행을 가리키는 자식이 없어야 한다."
+      "text": "부모 쪽 DELETE와 키 UPDATE는 기본 동작(NO ACTION·RESTRICT)에서는 그 행을 가리키는 자식이 없어야 한다."
     },
     {
       "id": "F20",
@@ -247,7 +248,7 @@
     },
     {
       "id": "F26",
-      "text": "MySQL에서 CASCADE의 연쇄 동작은 트리거를 실행하지 않는다."
+      "text": "MySQL은 기본 설정에서 CASCADE 같은 연쇄 동작이 트리거를 실행하지 않는다."
     },
     {
       "id": "F27",
@@ -271,7 +272,7 @@
     },
     {
       "id": "F32",
-      "text": "PostgreSQL에서 NO ACTION은 제약이 DEFERRABLE이면 트랜잭션 끝에 검사하므로, 그 전에 자식을 정리하면 통과한다."
+      "text": "PostgreSQL의 NO ACTION은 제약을 DEFERRABLE로 선언하고 INITIALLY DEFERRED로 두거나 SET CONSTRAINTS ... DEFERRED로 미뤘을 때 트랜잭션 끝에 검사하므로, 그 전에 자식을 정리하면 통과한다."
     },
     {
       "id": "F33",
@@ -303,11 +304,11 @@
     },
     {
       "id": "F40",
-      "text": "MySQL에서는 연쇄 삭제가 트리거를 실행하지 않아 삭제 트리거로 남기던 감사 로그도 비게 된다."
+      "text": "MySQL은 기본 설정에서 연쇄 삭제가 트리거를 실행하지 않아 삭제 트리거로 남기던 감사 로그도 비게 된다."
     },
     {
       "id": "F41",
-      "text": "CASCADE 삭제는 실수 한 번에 대량 삭제가 일어나고 복구는 백업뿐이라는 비용이 있다."
+      "text": "CASCADE 삭제는 DB가 자식까지 지우므로 실수 한 번에 대량 삭제가 일어난다."
     },
     {
       "id": "F42",
@@ -319,7 +320,7 @@
     },
     {
       "id": "F44",
-      "text": "로그 같은 종속 데이터(주문 항목 → 주문)처럼 부모 없이 의미가 없는 경우에는 CASCADE가 맞다."
+      "text": "주문 항목처럼 부모(주문) 없이는 의미가 없는 종속 데이터에는 CASCADE가 맞다."
     },
     {
       "id": "F45",
@@ -327,7 +328,7 @@
     },
     {
       "id": "F46",
-      "text": "soft delete는 행이 남아 있으므로 FK가 삭제된 부모를 계속 허용하고, UNIQUE 값도 삭제 후 재사용할 수 없다."
+      "text": "soft delete는 행이 남아 있으므로 FK가 삭제된 부모를 계속 허용하고, 일반 UNIQUE 제약이면 삭제된 행의 값도 재사용할 수 없다."
     },
     {
       "id": "F47",
@@ -335,7 +336,7 @@
     },
     {
       "id": "F48",
-      "text": "자기 참조에서 루트 행의 parent_id는 NULL이어야 하며, NOT NULL이면 첫 행을 넣을 수 없다."
+      "text": "자기 참조에서 루트 행의 parent_id를 NULL로 두면 부모 없이 넣을 수 있다."
     },
     {
       "id": "F49",
@@ -347,7 +348,7 @@
     },
     {
       "id": "F51",
-      "text": "순환 참조는 teams.leader_id → users, users.team_id → teams처럼 서로를 가리키는 것이며, 어느 쪽을 먼저 넣어도 상대 행이 없어서 검사에 걸린다."
+      "text": "순환 참조는 teams.leader_id → users, users.team_id → teams처럼 서로를 가리키는 것이며, 즉시 검사에서는 어느 쪽을 먼저 넣어도 상대 행이 없어서 검사에 걸린다."
     },
     {
       "id": "F52",
@@ -408,24 +409,81 @@
     {
       "id": "F66",
       "text": "UNIQUE 제약은 같은 값이 둘 이상인 행을 막는다."
+    },
+    {
+      "id": "F67",
+      "text": "SQL Server의 UNIQUE 제약은 NULL을 하나만 허용한다."
+    },
+    {
+      "id": "F68",
+      "text": "PostgreSQL 15부터는 NULLS NOT DISTINCT를 붙여 UNIQUE에서 NULL끼리도 중복으로 보게 할 수 있다."
+    },
+    {
+      "id": "F69",
+      "text": "CASCADE나 SET NULL을 지정하면 자식이 있어도 부모 쪽 연산이 진행된다."
+    },
+    {
+      "id": "F70",
+      "text": "잘못 지운 것을 커밋 전에 알았다면 ROLLBACK으로 되돌릴 수 있지만, 커밋한 뒤에는 백업 복원 같은 별도의 복구 작업이 필요할 수 있다."
+    },
+    {
+      "id": "F71",
+      "text": "PostgreSQL은 WHERE deleted_at IS NULL 조건의 부분 유니크 인덱스로 soft delete에서 살아 있는 행끼리만 중복을 검사할 수 있다."
+    },
+    {
+      "id": "F72",
+      "text": "자기 참조에서 루트 행이 자기 자신을 가리키게 하면 InnoDB의 기본 동작에서는 그 행을 지울 수 없다."
+    },
+    {
+      "id": "F73",
+      "text": "MySQL은 CASCADE 연쇄가 15단계를 넘으면 삭제가 실패한다."
+    },
+    {
+      "id": "F74",
+      "text": "MySQL 8.4까지는 컬럼 옆에 바로 쓴 REFERENCES를 무시하므로 FOREIGN KEY 절로 적는다."
+    },
+    {
+      "id": "F75",
+      "text": "InnoDB는 FK를 검사하며 확인해야 하는 부모·자식 행에 공유 락을 걸기 때문에, 자식 INSERT도 부모 행을 잠가 락 경합에 끼어들 수 있다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-30",
+    "date": "2027-01-02",
     "from": "sync",
-    "changed": [],
+    "changed": [
+      "O6"
+    ],
     "added": [],
     "retired": [],
     "fact_updates": [
-      "F52"
+      "F15",
+      "F19",
+      "F26",
+      "F32",
+      "F40",
+      "F41",
+      "F44",
+      "F46",
+      "F48",
+      "F51"
     ],
-    "new_facts": [],
+    "new_facts": [
+      "F67",
+      "F68",
+      "F69",
+      "F70",
+      "F71",
+      "F72",
+      "F73",
+      "F74",
+      "F75"
+    ],
     "gone_facts": [],
     "decisions": []
   },
-  "note_sha": "a32868330970bc24",
+  "note_sha": "f109dfd666c98227",
   "history": [
     {
       "date": "2026-12-22",
@@ -437,6 +495,19 @@
       "new_facts": [
         "F66"
       ],
+      "decisions": []
+    },
+    {
+      "date": "2026-12-30",
+      "from": "sync",
+      "changed": [],
+      "added": [],
+      "retired": [],
+      "fact_updates": [
+        "F52"
+      ],
+      "new_facts": [],
+      "gone_facts": [],
       "decisions": []
     }
   ]

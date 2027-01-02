@@ -9,5 +9,5 @@
 <rect class="box" x="40" y="410" width="290" height="100" rx="14"/><text class="t" x="185" y="445">자식 INSERT</text><text class="ts" x="185" y="479">dept_id = NULL</text>
 <line class="solid" x1="334" y1="460" x2="372" y2="460" marker-end="url(#k)"/>
 <rect class="ok" x="380" y="410" width="300" height="100" rx="14"/><text class="t" x="530" y="445">통과</text><text class="ts" x="530" y="479">부모 검사를 건너뜀</text>
-<text class="cap" x="360" y="560">존재하지 않는 부모만 막고, NULL은 검사 대상이 아니다</text>
+<text class="cap" x="360" y="560">기본 동작 기준 · NULL은 검사 대상이 아니다</text>
 </svg>

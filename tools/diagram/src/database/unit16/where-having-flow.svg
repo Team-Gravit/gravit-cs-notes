@@ -6,5 +6,5 @@
 <rect class="box" x="40" y="322" width="640" height="76" rx="14"/><text class="t" x="360" y="360">12개 그룹 + 그룹별 집계값</text>
 <line class="flow" x1="360" y1="402" x2="360" y2="460" marker-end="url(#p)"/><text class="w" x="380" y="439">HAVING으로 그룹 걸러냄</text>
 <rect class="ok" x="40" y="468" width="640" height="76" rx="14"/><text class="t" x="360" y="506">5개 그룹</text>
-<text class="cap" x="360" y="592">집계값은 GROUP BY 뒤에야 생겨서</text><text class="cap" x="360" y="630">HAVING에서만 쓴다 (행 수는 예시)</text>
+<text class="cap" x="360" y="584">집계값은 GROUP BY 뒤에야 생겨서</text><text class="cap" x="360" y="618">WHERE에서는 못 쓰고 HAVING에서 쓴다</text><text class="cap" x="360" y="652">(행 수는 예시)</text>
 </svg>

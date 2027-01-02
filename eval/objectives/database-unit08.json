@@ -142,7 +142,8 @@
         "서브쿼리 컬럼 참조 범위"
       ],
       "facts": [
-        "F7"
+        "F7",
+        "F55"
       ]
     }
   ],
@@ -173,7 +174,7 @@
     },
     {
       "id": "F7",
-      "text": "서브쿼리 안쪽은 바깥 쿼리의 컬럼을 쓸 수 있지만, 바깥은 안쪽 컬럼을 쓸 수 없다."
+      "text": "서브쿼리 안쪽은 바깥 쿼리의 컬럼을 쓸 수 있고 바깥은 안쪽 컬럼을 쓸 수 없지만, FROM 절 서브쿼리는 안쪽의 참조 규칙에 예외가 있다."
     },
     {
       "id": "F8",
@@ -245,7 +246,7 @@
     },
     {
       "id": "F25",
-      "text": "NULL과의 비교는 항상 UNKNOWN이고, WHERE는 TRUE인 행만 남긴다."
+      "text": "=, <>, <, > 같은 일반 비교는 NULL이 끼면 UNKNOWN이고(IS NULL과 MySQL의 <=>는 예외), WHERE는 TRUE인 행만 남긴다."
     },
     {
       "id": "F26",
@@ -257,7 +258,7 @@
     },
     {
       "id": "F28",
-      "text": "NOT EXISTS는 NULL과의 비교가 끼지 않아 같은 상황에서 인사 부서를 정상적으로 찾는다."
+      "text": "NOT EXISTS에서도 dept_id가 NULL인 행의 비교는 UNKNOWN이지만, 그 행은 안쪽 WHERE에서 걸러지고 NOT EXISTS는 남은 행이 0개인지만 보므로 직원 없는 인사 부서가 나온다."
     },
     {
       "id": "F29",
@@ -313,7 +314,7 @@
     },
     {
       "id": "F42",
-      "text": "한부장은 dept_id가 NULL이라 = 비교가 UNKNOWN이 되어 세 방식 모두에서 제외된다."
+      "text": "자기 부서 평균 예시의 상관 서브쿼리 방식과 인라인 뷰 JOIN 방식에서는 dept_id가 NULL인 한부장이 = 비교가 UNKNOWN이 되어 제외된다."
     },
     {
       "id": "F43",
@@ -333,7 +334,7 @@
     },
     {
       "id": "F47",
-      "text": "상관 스칼라 서브쿼리는 개념상 결과 행마다 안쪽을 계산하므로 행이 많을수록 비용이 커지고, GROUP BY + JOIN으로 바꾸면 집계를 한 번만 하게 할 수 있다."
+      "text": "상관 스칼라 서브쿼리는 개념상 결과 행마다 안쪽을 계산하므로 행이 많을수록 비용이 커지고, GROUP BY 인라인 뷰와의 LEFT JOIN으로 바꾸면 집계를 한 번만 하게 할 수 있다."
     },
     {
       "id": "F48",
@@ -346,37 +347,99 @@
     {
       "id": "F50",
       "text": "UPDATE·DELETE에서 같은 테이블을 서브쿼리로 읽으면 MySQL은 일반적으로 오류 1093으로 막는다."
+    },
+    {
+      "id": "F51",
+      "text": "SQL Server에서 TOP과 함께 쓴 서브쿼리의 ORDER BY는 TOP이 고를 행을 정할 뿐 결과 순서를 보장하지 않는다."
+    },
+    {
+      "id": "F52",
+      "text": "MySQL에서 ANY·ALL 뒤에는 값 목록이 아니라 서브쿼리를 써야 한다."
+    },
+    {
+      "id": "F53",
+      "text": "자기 부서 평균 예시의 윈도우 함수 방식에서 PARTITION BY는 NULL끼리 한 그룹으로 묶으므로, 한부장은 평균이 자기 급여 700이 되어 700 > 700이 거짓이라 제외된다."
+    },
+    {
+      "id": "F54",
+      "text": "자기 부서 평균 예시에서 부서 없는 직원이 둘 이상이고 급여가 다르면 윈도우 함수 방식만 결과가 달라진다."
+    },
+    {
+      "id": "F55",
+      "text": "인라인 뷰는 같은 FROM에 나란히 있는 다른 테이블의 컬럼을 참조할 수 없고, 참조하려면 LATERAL을 붙여야 한다."
+    },
+    {
+      "id": "F56",
+      "text": "MySQL은 바깥 쿼리가 집계·DISTINCT·HAVING·ORDER BY를 쓰거나 인라인 뷰가 FROM의 유일한 소스가 아니면 인라인 뷰 안의 ORDER BY를 무시한다."
+    },
+    {
+      "id": "F57",
+      "text": "SELECT 절의 스칼라 서브쿼리를 JOIN으로 바꿀 때, 스칼라 서브쿼리는 짝이 없어도 NULL로 행을 남기지만 내부 조인은 그 행을 없애므로 LEFT JOIN을 써야 한다."
+    },
+    {
+      "id": "F58",
+      "text": "MySQL에서 UPDATE·DELETE가 같은 테이블을 읽는 서브쿼리는 파생 테이블로 한 번 더 감싸 임시 테이블로 구체화되게 하면 오류 1093을 피할 수 있다."
     }
   ],
   "linked": "2026-12-21",
   "retired": [],
   "revised": {
-    "date": "2026-12-22",
-    "from": "full-v1",
+    "date": "2027-01-02",
+    "from": "sync",
     "changed": [
-      "O7"
-    ],
-    "added": [
-      "O9",
       "O10"
     ],
+    "added": [],
     "retired": [],
-    "fact_updates": [],
-    "new_facts": [],
-    "decisions": [
-      {
-        "kind": "two_actions",
-        "objective": "O7",
-        "accept": true,
-        "reason": "상관·비상관을 쿼리에서 가려내는 문제와 실행 순서를 설명하는 문제는 유형이 달라, O7은 구분에 두고 실행 순서는 새 목표로 나눈다."
-      },
-      {
-        "kind": "missing_objective",
-        "objective": "-",
-        "accept": true,
-        "reason": "안쪽만 바깥 컬럼을 쓸 수 있다는 규칙은 서브쿼리를 작성할 때 바로 적용하는 기본 규칙이고, 컬럼 참조가 유효한지 판단하는 능력은 기존 목표가 확인하지 않는다."
-      }
-    ]
+    "fact_updates": [
+      "F7",
+      "F25",
+      "F28",
+      "F42",
+      "F47"
+    ],
+    "new_facts": [
+      "F51",
+      "F52",
+      "F53",
+      "F54",
+      "F55",
+      "F56",
+      "F57",
+      "F58"
+    ],
+    "gone_facts": [],
+    "decisions": []
   },
-  "note_sha": "b222c8aaf5debb8b"
+  "note_sha": "e0b230aa913f9f96",
+  "history": [
+    {
+      "date": "2026-12-22",
+      "from": "full-v1",
+      "changed": [
+        "O7"
+      ],
+      "added": [
+        "O9",
+        "O10"
+      ],
+      "retired": [],
+      "fact_updates": [],
+      "new_facts": [],
+      "decisions": [
+        {
+          "kind": "two_actions",
+          "objective": "O7",
+          "accept": true,
+          "reason": "상관·비상관을 쿼리에서 가려내는 문제와 실행 순서를 설명하는 문제는 유형이 달라, O7은 구분에 두고 실행 순서는 새 목표로 나눈다."
+        },
+        {
+          "kind": "missing_objective",
+          "objective": "-",
+          "accept": true,
+          "reason": "안쪽만 바깥 컬럼을 쓸 수 있다는 규칙은 서브쿼리를 작성할 때 바로 적용하는 기본 규칙이고, 컬럼 참조가 유효한지 판단하는 능력은 기존 목표가 확인하지 않는다."
+        }
+      ]
+    }
+  ]
 }

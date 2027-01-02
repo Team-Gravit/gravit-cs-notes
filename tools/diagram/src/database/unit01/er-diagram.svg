@@ -1,0 +1,37 @@
+<svg width="720" height="860" viewBox="0 0 720 860" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line x1="200" y1="140" x2="200" y2="640" stroke="#111" stroke-width="3"/>
+<line x1="200" y1="140" x2="560" y2="54.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="54.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="54.0">아이디</text>
+<line x1="520" y1="73.0" x2="600" y2="73.0" stroke="#111" stroke-width="3"/>
+<line x1="200" y1="140" x2="560" y2="140.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="140.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="140.0">이름</text>
+<line x1="200" y1="140" x2="560" y2="226.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="226.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="226.0">주소</text>
+<line x1="200" y1="390" x2="560" y2="347.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="347.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="347.0">주문 일자</text>
+<line x1="200" y1="390" x2="560" y2="433.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="433.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="433.0">주문 상태</text>
+<line x1="200" y1="640" x2="560" y2="554.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="554.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="554.0">아이디</text>
+<line x1="520" y1="573.0" x2="600" y2="573.0" stroke="#111" stroke-width="3"/>
+<line x1="200" y1="640" x2="560" y2="640.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="640.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="640.0">가격</text>
+<line x1="200" y1="640" x2="560" y2="726.0" stroke="#111" stroke-width="3"/>
+<ellipse class="box" cx="560" cy="726.0" rx="120" ry="34"/>
+<text class="ts" x="560" y="726.0">제조사</text>
+<rect class="res" x="110" y="98" width="180" height="84" rx="14"/>
+<text class="t" x="200" y="140">고객</text>
+<rect class="res" x="110" y="598" width="180" height="84" rx="14"/>
+<text class="t" x="200" y="640">상품</text>
+<path class="ok" d="M200 325 L320 390 L200 455 L80 390 Z"/>
+<text class="t" x="200" y="390">주문</text>
+<text class="cap" x="360" y="790">네모는 엔터티, 마름모는 관계, 타원은 속성</text>
+<text class="cap" x="360" y="830">밑줄은 하나를 구분하는 식별자</text>
+</svg>

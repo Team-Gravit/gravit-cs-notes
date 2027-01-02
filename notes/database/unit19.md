@@ -4,11 +4,13 @@
 
 <br>
 
+<a id="connect-cost"></a>
+
 ### 1. DB 커넥션 생성 비용
 
 커넥션 하나를 새로 맺으려면 애플리케이션과 DB 서버가 여러 단계를 주고받아야 한다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/connect-steps.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/connect-steps.png" alt="애플리케이션과 DB 서버가 TCP 연결 요청과 수락, 계정 인증, 세션 자원 할당을 거친 뒤에야 쿼리를 보낼 수 있는 흐름" width="100%">
 
 | **단계** | **비용** | **내용** |
 | --- | --- | --- |
@@ -16,36 +18,38 @@
 | **③ 인증** | 추가 왕복 | 계정·비밀번호 검증 |
 | **④ 세션** | DB 자원 | DB 서버가 세션용 메모리와 프로세스(또는 스레드)를 할당 |
 
+④가 늘 ③ 뒤에 오는 것은 아니다. 예를 들어 MySQL은 연결에 전용 스레드를 먼저 배정하고 그 스레드가 인증을 처리한다.
+
 > 💡 쿼리 한 번을 보내기 전에 왕복이 여러 번 필요하다. 짧은 SELECT 하나를 위해 이 과정을 매번 반복하면 실제 쿼리보다 연결 수립·종료에 더 많은 시간을 쓰게 될 수 있다.
 
 <br>
 
+<a id="per-request-connect"></a>
+
 ### 2. 매 요청마다 커넥션을 생성하면 생기는 문제
 
-풀이 없으면 요청마다 `생성 → 쿼리 → 종료`를 반복한다.
-
-| **문제** | **원인** |
-| --- | --- |
-| **응답 지연** | 요청마다 연결 수립·종료 시간이 더해진다 |
-| **DB 자원 낭비** | DB 서버가 세션 생성과 해제를 끊임없이 반복한다 |
-| **순간 폭주에 취약** | 트래픽이 몰리면 커넥션 생성 요청이 한꺼번에 쏟아져 DB가 과부하된다 |
+풀이 없으면 요청마다 `생성 → 쿼리 → 종료`를 반복한다. 요청마다 연결 수립·종료 시간이 더해져 응답이 지연되고, DB 서버는 세션 생성과 해제를 반복하느라 자원을 낭비한다. 트래픽이 폭주하면 커넥션 생성 요청이 한꺼번에 몰려 DB가 과부하될 수 있다.
 
 <br>
 
+<a id="pool-principle"></a>
+
 ### 3. 커넥션 풀의 원리
 
-**커넥션을 미리 여러 개 만들어 풀(Pool)에 보관해두고, 필요할 때 빌려 쓰고(대여) 다 쓰면 돌려놓는(반납) 방식**이다. 애플리케이션 시작 시점에 커넥션을 생성해 두므로 요청 대부분은 연결 수립을 기다리지 않는다. 풀을 늘리거나 수명이 다한 커넥션을 바꿀 때만 새로 맺는다.
+**커넥션을 미리 여러 개 만들어 풀(Pool)에 보관해두고, 필요할 때 빌려 쓰고(대여) 다 쓰면 돌려놓는(반납) 방식**이다. 애플리케이션 시작 시점에 커넥션을 생성해 두면 요청 대부분은 연결 수립을 기다리지 않는다. 풀을 늘리거나 수명이 다한 커넥션을 바꿀 때만 새로 맺는다.
 
-1. **초기화**: 시작 시 커넥션을 미리 만들어 풀에 채운다
+1. **초기화**: 커넥션을 미리 만들어 풀에 채운다
 2. **대여**: 요청을 처리하는 스레드가 풀에서 빈 커넥션을 가져온다
 3. **사용**: 쿼리를 실행한다
 4. **반납**: 커넥션을 닫지 않고 풀에 되돌려 다음 요청이 재사용한다
 
+미리 만드는 시점과 개수는 풀마다 다르다.
+
 풀이 가득 찼을 때 어떻게 되는지는 그림에서 요청 D를 보면 된다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/pool-borrow-return.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/pool-borrow-return.png" alt="크기 3인 풀이 모두 사용 중이면 요청 D가 대기하다가, 요청 B가 반납한 커넥션을 받는 과정" width="100%">
 
-빈 커넥션이 없으면 대여 요청은 **대기**하고, `connection-timeout`을 넘기면 예외가 된다. 풀이 **동시 커넥션 수의 상한**을 정하므로, 트래픽이 폭주해도 초과분은 풀 앞에서 기다리고 DB는 보호된다.
+빈 커넥션이 없으면 대여 요청은 **대기**하고, 대여를 기다리는 한계 시간(`connection-timeout`, §6)을 넘기면 예외가 된다. 풀이 **동시 커넥션 수의 상한**을 정하므로, 트래픽이 폭주해도 초과분은 풀 앞에서 기다리고 DB는 보호된다.
 
 | **구분** | **풀 미사용** | **풀 사용** |
 | --- | --- | --- |
@@ -56,6 +60,8 @@
 | **트래픽 폭주 시** | DB 과부하로 장애 위험 | 초과 요청은 대기, DB 보호 |
 
 <br>
+
+<a id="pool-size"></a>
 
 ### 4. 풀 크기의 트레이드오프
 
@@ -70,15 +76,25 @@
 connections = (core_count * 2) + effective_spindle_count
 ```
 
+`effective_spindle_count`는 디스크 수에 해당하는 값이다. 활성 데이터가 모두 캐시에 있으면 0으로 보고, 캐시 히트율이 낮아질수록 실제 디스크 수에 가까워진다.
+
 > ⚠️ 이 공식은 PostgreSQL 프로젝트가 제시한 출발점이고, HikariCP 문서는 다른 DB에도 대체로 적용될 것이라고 보지만 SSD에서 얼마나 잘 맞는지는 분석된 바 없다고 밝힌다. 블록킹이 적은 SSD라면 오히려 더 적은 스레드가 맞다고 설명한다. 정답이 아니라 부하 테스트의 출발점으로 쓴다.
 
-**풀을 키우면 부담이 DB 서버로 넘어간다.** 애플리케이션은 여유로워 보여도 DB는 그만큼 세션을 더 떠안는다. 풀이 부족할 때는 키우면 처리량이 늘지만, DB의 `max_connections`와 서버 자원이 감당할 수준을 넘기면 오히려 떨어진다.
+풀이 부족할 때는 키우면 처리량이 늘지만, 그만큼 세션 부담이 DB 서버로 넘어가 `max_connections`와 서버 자원 한계를 넘기면 오히려 떨어진다.
+
+**얼마까지 줄여도 되나.** 한 스레드가 커넥션을 둘 이상 잡는 코드에서는, 여러 스레드가 하나씩 쥔 채 다음 커넥션을 기다리다 아무도 반납하지 못하는 **교착 상태**(pool-locking)가 생길 수 있다. 이를 피하는 최소 크기는 스레드 최대 수 `Tn`, 한 스레드가 동시에 잡는 커넥션 최대 수 `Cm`으로 구한다. 성능상 최적값이 아니라 교착을 막는 하한이다.
+
+```
+pool size = Tn × (Cm - 1) + 1
+```
 
 **풀 크기와 처리량의 관계.** 커넥션 하나가 요청 하나에 묶여 있는 시간을 *점유 시간*이라 하면, 풀이 낼 수 있는 처리량은 대략 `풀 크기 ÷ 점유 시간`을 넘지 못한다. 풀 10개에서 점유 시간이 0.1초면 약 초당 100건, 3초면 약 초당 3건이다. 풀을 키우는 것보다 점유 시간을 줄이는 쪽이 먼저인 이유다.
 
 > ⚠️ 서버 인스턴스가 여러 대면 `풀 크기 × 인스턴스 수`가 DB가 받는 커넥션 총합이다. 이 값이 DB의 `max_connections`를 넘지 않는지 함께 확인해야 한다.
 
 <br>
+
+<a id="dbcp-hikaricp"></a>
 
 ### 5. DBCP와 HikariCP
 
@@ -92,6 +108,8 @@ Spring Boot 문서에 따르면 HikariCP가 있으면 항상 이를 선택하고
 
 <br>
 
+<a id="hikaricp-settings"></a>
+
 ### 6. HikariCP 설정
 
 Spring Boot의 `application.properties`에서 설정한다. 기본값은 HikariCP README 기준이다.
@@ -103,7 +121,7 @@ Spring Boot의 `application.properties`에서 설정한다. 기본값은 HikariC
 | **connection-timeout** | 30000ms | 대여 대기 한계. 초과하면 예외 (최솟값 250ms) |
 | **idle-timeout** | 600000ms | 유휴 커넥션 폐기 시간. `minimum-idle`이 최대 크기보다 작을 때만 적용 |
 | **max-lifetime** | 1800000ms | 커넥션 최대 수명. 사용 중이면 반납된 뒤에 제거 |
-| **keepalive-time** | 120000ms | 유휴 커넥션에 주기적으로 살아있는지 확인. `max-lifetime`보다 작아야 함 |
+| **keepalive-time** | 120000ms (6.2.1부터) | 유휴 커넥션에 주기적으로 살아있는지 확인. `max-lifetime`보다 작아야 함 |
 | **leak-detection-threshold** | 0 (끔) | 이 시간 넘게 반납 안 된 커넥션을 로그로 알림 (켜려면 2000ms 이상) |
 
 ```properties
@@ -112,15 +130,17 @@ spring.datasource.hikari.connection-timeout=30000
 spring.datasource.hikari.max-lifetime=1800000
 ```
 
-> 💡 `max-lifetime`은 DB나 중간 장비가 강제로 끊는 시간(MySQL `wait_timeout`, 방화벽 유휴 제한 등)보다 **몇 초 짧게** 잡는다. 문서의 권고다. 기본 풀이 고정 크기이면 `idle-timeout`은 적용되지 않는다는 점도 기억한다.
+> 💡 `max-lifetime`은 DB나 중간 장비가 강제로 끊는 시간(MySQL `wait_timeout`, 방화벽 유휴 제한 등)보다 **몇 초 짧게** 잡는다. 문서의 권고다.
 
 <br>
+
+<a id="tx-hold-time"></a>
 
 ### 7. 트랜잭션과 커넥션: 점유 시간
 
 트랜잭션은 DB 세션 단위로 열린다. 그래서 **트랜잭션이 시작되어 커밋·롤백으로 끝날 때까지 한 커넥션을 계속 쥐고 있다** (트랜잭션 자체는 unit13, Spring의 `@Transactional` 경계는 be-spring unit05 참고). 트랜잭션을 길게 잡으면 커넥션 점유 시간이 늘어 풀 고갈을 유발하므로 트랜잭션 범위는 최소화한다(unit13 참고). 트랜잭션 안에서 DB와 상관없는 시간이 길어지면 그만큼 커넥션이 놀면서 묶인다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/tx-holds-connection.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit19/tx-holds-connection.png" alt="외부 API를 트랜잭션 안에서 부르면 호출 3초 동안에도 커넥션을 점유하고, 밖으로 분리하면 DB 작업 구간에만 점유하는 비교" width="100%">
 
 외부 API를 트랜잭션 안에서 부르면 위 그림의 위쪽처럼 호출 시간(3초) 전체가 커넥션 점유 시간에 더해진다. 풀이 10개면 이런 요청 10개만 동시에 와도 풀이 바닥나고, 나머지 요청은 DB가 한가한데도 커넥션을 기다린다. 외부 API가 느려지거나 멈추면 점유 시간이 늘어나 풀 고갈로 번진다.
 
@@ -137,6 +157,8 @@ spring.datasource.hikari.max-lifetime=1800000
 > 💡 Spring의 OSIV(`open-in-view`)는 영속성 컨텍스트를 요청 전체로 넓혀 커넥션 점유가 트랜잭션 밖으로 늘어날 수 있다. Spring Boot가 기본으로 등록하는 기능이다. 자세한 영향과 끄는 기준은 be-spring unit06·unit11을 참고한다.
 
 <br>
+
+<a id="connection-leak"></a>
 
 ### 8. 커넥션 누수(Connection Leak)와 풀 고갈
 
@@ -167,11 +189,13 @@ try (Connection conn = dataSource.getConnection();
 | **10번째 누수** | 빈 커넥션 0, 사용 중도 반납 안 됨 | 이후 요청은 모두 대기 |
 | **다음 요청** | 대기 30초(기본) 경과 | `SQLTransientConnectionException`으로 타임아웃 |
 
-새는 커넥션은 풀이 회수하지 못하므로 재시작 전까지 복구되지 않는다. 원인을 찾으려면 `leak-detection-threshold`를 켜 오래 반납되지 않는 커넥션의 호출 위치를 로그로 확인한다.
+HikariCP는 누수를 로그로 알릴 뿐 회수하지 않으므로, 새는 커넥션은 재시작 전까지 복구되지 않는다. Commons DBCP처럼 오래 반납되지 않은 커넥션을 회수하는 설정(`removeAbandonedOnBorrow` 등, 기본 꺼짐)을 둔 풀도 있다. 원인을 찾으려면 `leak-detection-threshold`를 켜 커넥션을 빌려 간 위치의 스택 트레이스를 로그로 확인한다.
 
 > ⚠️ **close()는 종료가 아니라 반납**: 풀에서 받은 커넥션의 `close()`는 실제 연결을 끊지 않고 풀로 돌려놓는다. 그래서 사용 후 `close()`(또는 try-with-resources)가 반드시 필요하다.
 
 <br>
+
+<a id="return-reset"></a>
 
 ### 9. 반납된 커넥션의 상태 초기화
 
@@ -187,6 +211,8 @@ try (Connection conn = dataSource.getConnection();
 HikariCP는 반납 시점(`close()`)에 이를 정리한다. 소스(`ProxyConnection`)를 보면 autocommit이 꺼져 있고 커밋 상태가 더러우면 **rollback**을 호출하고, autocommit·격리 수준·readOnly·catalog·네트워크 타임아웃은 요청 중 바꾼 것만 기록해 두었다가 원래 값으로 되돌린다. 그래도 커밋하지 않은 변경이 사라진다는 뜻이므로, 정상 경로에서는 **반드시 커밋하고 반납**해야 한다.
 
 <br>
+
+<a id="dead-connection"></a>
 
 ### 10. 풀 속의 죽은 커넥션
 
@@ -204,9 +230,11 @@ DB나 방화벽·로드밸런서는 오래 쓰지 않은 연결을 애플리케�
 
 <br>
 
-### 11. DB 장애·failover와 재연결 폭주
+<a id="failover-reconnect"></a>
 
-DB가 죽었다 복구되거나 failover로 주소가 바뀌면 풀의 커넥션이 한꺼번에 무효가 된다. 이때의 흐름은 다음과 같다.
+### 11. DB 장애 조치(failover)와 재연결 폭주
+
+DB가 죽었다 복구되거나 장애 조치(failover)로 주소가 바뀌면 풀의 커넥션이 한꺼번에 무효가 된다. 이때의 흐름은 다음과 같다.
 
 1. **사용 중인 커넥션**: 쿼리가 에러를 내거나, 응답을 못 받은 채 멈춘다. OS의 TCP 타임아웃이 몇 시간까지 갈 수 있어서, HikariCP 문서는 드라이버의 **소켓 타임아웃**을 설정하라고 권한다.
 2. **유휴 커넥션**: 대여할 때 검사에서 걸러져 폐기된다.
@@ -217,12 +245,16 @@ DB가 죽었다 복구되거나 failover로 주소가 바뀌면 풀의 커넥션
 
 | **대비** | **효과** |
 | --- | --- |
-| **풀 크기 상한** | 인스턴스당 `maximum-pool-size`가 곧 동시 재연결 상한이다 |
+| **풀 크기 상한** | 인스턴스가 다시 맺는 커넥션 총수를 `maximum-pool-size`로 제한한다 |
 | **재시도 간격** | 실패 시 간격을 늘리며 재시도(HikariCP 기본 동작)해 DB를 숨 돌리게 한다 |
 | **소켓·연결 타임아웃** | 멈춘 연결에 스레드가 묶이지 않고 빨리 에러를 받는다 |
 | **DNS 캐시 점검** | JVM·OS의 DNS 캐시가 옛 주소를 돌려주지 않게 한다 (HikariCP 문서) |
 
+HikariCP는 기본적으로 풀마다 스레드 하나가 커넥션을 차례로 추가한다. 그래서 동시에 몰리는 정도는 풀 크기보다 주로 인스턴스(풀) 수에 달렸다.
+
 <br>
+
+<a id="pool-split"></a>
 
 ### 12. 풀을 나누는 기준
 
