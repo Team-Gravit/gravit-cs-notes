@@ -62,7 +62,7 @@ Money.Companion.one();    // ② 인스턴스 메서드도 남아 있어 호출 
 
 자바에서 쓰일 공개 API라면 `@JvmStatic`, `@JvmOverloads`, `@file:JvmName`을 기본으로 고려한다.
 
-❗️**흔한 오해**: "companion object 멤버는 자바의 static과 같다"고 생각하기 쉽다. 실제로는 `Money.Companion` 객체의 **인스턴스 메서드**이고, `@JvmStatic`이 바깥 클래스에 진짜 static 메서드를 추가로 만든다.
+> ⚠️ **흔한 오해**: "companion object 멤버는 자바의 static과 같다"고 생각하기 쉽다. 실제로는 `Money.Companion` 객체의 **인스턴스 메서드**이고, `@JvmStatic`이 바깥 클래스에 진짜 static 메서드를 추가로 만든다.
 
 <br>
 

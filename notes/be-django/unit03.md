@@ -51,7 +51,7 @@ LEFT OUTER JOIN category ON post.category_id = category.id
 - `null=True`인 FK는 `LEFT OUTER JOIN`, 아니면 `INNER JOIN`으로 생성된다
 - 이중 언더스코어로 깊이 탐색할 수 있다: `select_related("author__profile")`
 
-❗️**다대다·역참조 FK에는 쓸 수 없다**: `select_related("comments")`는 `FieldError`("Invalid field name(s) given in select_related …")를 발생시킨다. Django 문서도 `select_related`를 FK·OneToOne으로 제한하는 이유를 "many 관계를 JOIN하면 결과 집합이 훨씬 커지기 때문"이라고 설명한다.
+> ⚠️ **다대다·역참조 FK에는 쓸 수 없다**: `select_related("comments")`는 `FieldError`("Invalid field name(s) given in select_related …")를 발생시킨다. Django 문서도 `select_related`를 FK·OneToOne으로 제한하는 이유를 "many 관계를 JOIN하면 결과 집합이 훨씬 커지기 때문"이라고 설명한다.
 
 <br>
 

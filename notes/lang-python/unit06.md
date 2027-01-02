@@ -26,7 +26,7 @@ print(type(Dog))                    # <class 'type'> — 클래스는 type의 �
 
 그림에서 **③에서 멈춘다**는 점을 보자. `bark`는 인스턴스 `__dict__`에 없고 클래스에서 발견되며, 이때 파이썬이 함수의 `__get__`을 호출해 `self`가 묶인 **바운드 메서드**가 된다. `d.bark()`가 `Dog.bark(d)`와 같은 이유다. 우선순위(①이 ②보다 앞)는 [공식 Descriptor HowTo](https://docs.python.org/3/howto/descriptor.html)가 "데이터 디스크립터 → 인스턴스 변수 → 비데이터 디스크립터 → 클래스 변수 → `__getattr__`"로 정의한다.
 
-❗️**가변 클래스 속성 공유 함정**: `class A: items = []`처럼 클래스 속성에 리스트를 두고 `self.items.append()`하면 모든 인스턴스가 하나의 리스트를 공유한다. 인스턴스별 상태는 반드시 `__init__`에서 `self.items = []`로 만든다(unit03 참고).
+> ⚠️ **가변 클래스 속성 공유 함정**: `class A: items = []`처럼 클래스 속성에 리스트를 두고 `self.items.append()`하면 모든 인스턴스가 하나의 리스트를 공유한다. 인스턴스별 상태는 반드시 `__init__`에서 `self.items = []`로 만든다(unit03 참고).
 
 <br>
 

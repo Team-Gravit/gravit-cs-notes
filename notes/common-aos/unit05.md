@@ -179,7 +179,7 @@ class SplashActivity : AppCompatActivity() {
 
 코루틴은 스코프의 수명이 열쇠다. `lifecycleScope`는 해당 Lifecycle이 끝날 때, `viewModelScope`는 ViewModel이 clear될 때 취소된다. 화면 회전은 ViewModel을 지우지 않으므로 (unit03 참고) `viewModelScope` 안에서 잡은 Activity·View 참조는 회전 뒤에도 남는다.
 
-❗️**AsyncTask**: API 30에서 deprecated 되었다. 공식 문서가 이유로 Context 누수, 콜백 누락, 구성 변경 시 크래시를 든다. 코루틴이나 `java.util.concurrent`의 Executor를 쓴다.
+> ⚠️ **AsyncTask**: API 30에서 deprecated 되었다. 공식 문서가 이유로 Context 누수, 콜백 누락, 구성 변경 시 크래시를 든다. 코루틴이나 `java.util.concurrent`의 Executor를 쓴다.
 
 <br>
 

@@ -124,7 +124,7 @@ export async function createPost(formData: FormData) {
 
 동적 세그먼트가 있는 경로는 `type`이 필수다. `revalidatePath`는 **그 경로만** 갱신하고 같은 태그를 쓰는 다른 페이지는 건드리지 않는다. 그래서 `revalidatePath("/blog")`와 `updateTag("posts")`를 함께 호출하는 패턴을 쓴다.
 
-❗️**범위를 넓게 잡는 습관의 비용**: 넓은 `layout` 무효화는 서버 부하를 키운다(§2-3). 태그로 좁힐 수 있으면 태그를 우선한다.
+> ⚠️ **범위를 넓게 잡는 습관의 비용**: 넓은 `layout` 무효화는 서버 부하를 키운다(§2-3). 태그로 좁힐 수 있으면 태그를 우선한다.
 
 <br>
 

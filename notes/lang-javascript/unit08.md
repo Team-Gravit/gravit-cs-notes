@@ -4,6 +4,8 @@
 
 <br>
 
+<a id="choosing-collection"></a>
+
 ### 1. 고르는 기준
 
 | **상황** | **알맞은 것** | **예** |
@@ -17,6 +19,8 @@
 정해진 모양의 데이터라면 객체로 충분해요. `Map`은 키와 값을 계속 넣고 빼는 **저장소**가 필요할 때 골라요.
 
 <br>
+
+<a id="object-keys"></a>
 
 ### 2. 객체 키의 타입과 순서
 
@@ -37,6 +41,8 @@ console.log(Object.keys(menus));
 > ⚠️ 빈 객체에도 `toString`처럼 물려받은 프로퍼티가 있어요(unit11 참고). 그래서 `"toString" in {}`은 `true`예요. 직접 넣은 키인지는 `Object.hasOwn(menus, key)`로 확인해요.
 
 <br>
+
+<a id="map"></a>
 
 ### 3. `Map`
 
@@ -61,9 +67,11 @@ console.log(visits.size); // 2
 | **`for...of`** | 바로 쓸 수 없음 | `[키, 값]`을 차례로 꺼냄 |
 | **JSON 변환** | 가능 | 직접 바꿔야 함 |
 
-❗️**값은 `set`으로 넣어야 해요**: `visits["모리"] = 3`으로 적어도 오류는 나지 않지만 `Map`의 데이터가 아니라 객체의 프로퍼티로 저장돼요. `get`과 `has`로 찾을 수 없고 `size`도 늘지 않아요.
+> ⚠️ **값은 `set`으로 넣어야 해요**: `visits["모리"] = 3`으로 적어도 오류는 나지 않지만 `Map`의 데이터가 아니라 객체의 프로퍼티로 저장돼요. `get`과 `has`로 찾을 수 없고 `size`도 늘지 않아요.
 
 <br>
+
+<a id="object-as-key"></a>
 
 ### 4. 객체를 키로 쓸 때
 
@@ -87,6 +95,8 @@ console.log(status.get({ id: 1 }));
 `{ id: 1 }`을 새로 만들면 내용이 같아도 다른 객체라 찾지 못해요. 서버에서 데이터를 다시 받을 때마다 객체가 새로 만들어진다면, 객체 대신 `user.id`를 키로 쓰는 편이 안전해요.
 
 <br>
+
+<a id="set"></a>
 
 ### 5. `Set`으로 중복 없애기
 
@@ -124,6 +134,8 @@ ID가 같으면 나중에 넣은 객체가 남아요. 다시 배열이 필요하
 
 <br>
 
+<a id="json-conversion"></a>
+
 ### 6. JSON으로 바꾸기
 
 `Map`과 `Set`을 `JSON.stringify`에 바로 넣으면 내용이 빠진 `{}`가 돼요. 서버에 보내거나 `localStorage`에 저장하기 전에 **객체나 배열로 바꿔야 해요**.
@@ -147,6 +159,8 @@ console.log(JSON.stringify(data));
 > ⚠️ 객체로 바꾸면 키가 다시 문자열이 돼요. 숫자 `1`이 키였다면 `"1"`이 되고, 객체가 키였다면 `"[object Object]"`로 겹쳐요.
 
 <br>
+
+<a id="weakmap"></a>
 
 ### 7. `WeakMap`이 필요한 때
 
@@ -174,6 +188,8 @@ console.log(getTotal(order)); // 7500
 그래서 목록을 보여 주거나 개수를 세야 하면 `Map`을 쓰고, 필요 없는 항목을 직접 지워요(be-nodejs unit09 참고).
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 

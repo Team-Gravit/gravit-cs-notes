@@ -230,4 +230,4 @@ Extra: Backward index scan; Using index
 
 `EXPLAIN`은 예상치다. **`EXPLAIN ANALYZE`**(PostgreSQL, MySQL 8.0.18 이상)는 쿼리를 **실제로 실행**해 실제 시간과 행 수를 함께 보여 준다. 예상 행 수와 실제가 크게 다르면 통계를 갱신한다(PostgreSQL `ANALYZE`, MySQL `ANALYZE TABLE`).
 
-❗️**인덱스는 락 범위에도 영향을 준다**: InnoDB는 `UPDATE`·`DELETE`가 스캔한 레코드에 락을 건다. 알맞은 인덱스가 없어 풀 스캔하면 기본 격리 수준(REPEATABLE READ)에서는 모든 행이 잠겨 락 대기와 데드락 위험이 커진다(unit03).
+> ⚠️ **인덱스는 락 범위에도 영향을 준다**: InnoDB는 `UPDATE`·`DELETE`가 스캔한 레코드에 락을 건다. 알맞은 인덱스가 없어 풀 스캔하면 기본 격리 수준(REPEATABLE READ)에서는 모든 행이 잠겨 락 대기와 데드락 위험이 커진다(unit03).

@@ -170,7 +170,7 @@ async def main():
 asyncio.run(main())
 ```
 
-❗️**블로킹 호출 금지**: 코루틴 안에서 `time.sleep`, `requests.get` 같은 동기 함수를 호출하면 이벤트 루프 전체가 멈춘다. 불가피하면 `await asyncio.to_thread(func)`로 스레드에 위임한다.
+> ⚠️ **블로킹 호출 금지**: 코루틴 안에서 `time.sleep`, `requests.get` 같은 동기 함수를 호출하면 이벤트 루프 전체가 멈춘다. 불가피하면 `await asyncio.to_thread(func)`로 스레드에 위임한다.
 
 <br>
 

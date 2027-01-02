@@ -32,7 +32,7 @@
 | **Java ArrayDeque**         | 크기가 늘어나는 배열(원형 큐 방식, unit03 참고) | 시작·끝 인덱스만 옮긴다. 공간이 차면 키우므로 상각 O(1) |
 | **Python collections.deque** | 고정 길이 블록(64칸)을 이중 연결 리스트로 이은 구조 | 추가·제거가 다른 원소를 옮기지 않는다 |
 
-❗️**중간 원소 접근**: 양 끝에 최적화되어 있어 중간 삭제는 O(n)이다. 중간 접근은 구현마다 달라 C++ `std::deque`는 O(1)이지만 Python은 O(n)이다. Python 문서도 deque의 인덱스 접근을 "양 끝은 O(1), 중간은 O(n)"이라 밝히고, 임의 접근이 잦으면 리스트를 쓰라고 한다. ArrayDeque도 `remove(Object)`, `contains`는 선형 시간이다.
+> ⚠️ **중간 원소 접근**: 양 끝에 최적화되어 있어 중간 삭제는 O(n)이다. 중간 접근은 구현마다 달라 C++ `std::deque`는 O(1)이지만 Python은 O(n)이다. Python 문서도 deque의 인덱스 접근을 "양 끝은 O(1), 중간은 O(n)"이라 밝히고, 임의 접근이 잦으면 리스트를 쓰라고 한다. ArrayDeque도 `remove(Object)`, `contains`는 선형 시간이다.
 
 <br>
 

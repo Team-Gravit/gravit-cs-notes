@@ -249,7 +249,7 @@ async function processInChunks(items, size = 500) {
 }
 ```
 
-❗️**Promise만으로는 양보되지 않는다**: `await Promise.resolve()` 뒤의 코드는 마이크로태스크라서 렌더링보다 먼저 실행된다. 양보하려면 `setTimeout`, `MessageChannel`, `scheduler.yield()`처럼 **새 태스크로 이어지는 방법**을 써야 한다.
+> ⚠️ **Promise만으로는 양보되지 않는다**: `await Promise.resolve()` 뒤의 코드는 마이크로태스크라서 렌더링보다 먼저 실행된다. 양보하려면 `setTimeout`, `MessageChannel`, `scheduler.yield()`처럼 **새 태스크로 이어지는 방법**을 써야 한다.
 
 <br>
 

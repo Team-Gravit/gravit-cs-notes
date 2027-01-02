@@ -219,7 +219,7 @@ class SearchViewModel(
 - **`init`에서 무조건 로딩**: 복원된 값이 있는데도 재요청하면 SavedStateHandle의 의미가 없다. 저장된 값으로 먼저 UI를 그리고 필요할 때만 갱신한다
 - **Fragment·Activity 스코프 혼동**: 두 Fragment가 데이터를 공유해야 하는데 각자 `viewModels()`를 쓰면 서로 다른 인스턴스를 받는다 (4절)
 
-❗️**ViewModel은 UI 상태의 보관소이지 영속 저장소가 아니다**: 앱을 껐다 켜도 남아야 하는 데이터는 Room·DataStore 같은 영속 계층에 두고, ViewModel은 그 데이터를 UI에 맞게 가공해 노출하는 역할에 집중한다.
+> ⚠️ **ViewModel은 UI 상태의 보관소이지 영속 저장소가 아니다**: 앱을 껐다 켜도 남아야 하는 데이터는 Room·DataStore 같은 영속 계층에 두고, ViewModel은 그 데이터를 UI에 맞게 가공해 노출하는 역할에 집중한다.
 
 <br>
 

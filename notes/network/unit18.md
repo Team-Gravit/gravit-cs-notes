@@ -38,7 +38,7 @@ unit11에서 응용 계층 프로토콜로 소개한 **HTTP**의 심화 내용�
 | **멀티플렉싱**         | 여러 요청·응답 스트림이 **하나의 TCP 연결에서 프레임을 번갈아 보내며** 병렬 처리됨 — HTTP 계층의 HOL 블로킹 해소 |
 | **헤더 압축(HPACK)**   | 요청마다 반복되는 헤더의 전송량을 줄임 (3-1 참고)                                  |
 
-❗️**남는 문제**: HTTP/2도 TCP 위에서 동작한다. RFC 9113도 "TCP head-of-line blocking is not addressed by this protocol"이라고 밝힌다. 패킷 하나가 유실되면 TCP가 순서를 보장하느라 그 뒤에 도착한 **모든 스트림의 데이터가 함께 대기**한다(유실 복구는 unit16 참고).
+> ⚠️ **남는 문제**: HTTP/2도 TCP 위에서 동작한다. RFC 9113도 "TCP head-of-line blocking is not addressed by this protocol"이라고 밝힌다. 패킷 하나가 유실되면 TCP가 순서를 보장하느라 그 뒤에 도착한 **모든 스트림의 데이터가 함께 대기**한다(유실 복구는 unit16 참고).
 
 <img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/network/unit18/tcp-hol-blocking.png" width="100%">
 

@@ -4,6 +4,8 @@ JavaScript에서는 `const`, `let`, `var`로 변수를 선언해요. 무엇으�
 
 <br>
 
+<a id="declaration-keywords"></a>
+
 ### 1. 세 가지 선언 방식
 
 `const`와 `let`은 한 가지만 달라요. `let`에는 값을 다시 담을 수 있고, `const`에는 담을 수 없어요. `var`는 예전부터 있던 방식이라 규칙이 많이 달라요.
@@ -17,6 +19,8 @@ JavaScript에서는 `const`, `let`, `var`로 변수를 선언해요. 무엇으�
 새 코드에서는 **`const`를 기본으로** 쓰고, 나중에 다른 값을 담아야 할 때만 `let`을 써요. 그러면 `const`를 본 사람은 이 변수에 다른 값이 담기지 않는다는 것을 바로 알 수 있어요. `var`는 요즘 잘 사용하지 않지만 오래된 코드에서 볼 수 있어요.
 
 <br>
+
+<a id="reassign-vs-redeclare"></a>
 
 ### 2. 다시 대입하기와 다시 선언하기
 
@@ -41,6 +45,8 @@ console.log(user); // 코코
 
 <br>
 
+<a id="const-limits"></a>
+
 ### 3. `const`가 막는 것과 막지 않는 것
 
 `const`로 선언한 변수에 다시 대입하면 `TypeError`가 나요. 나중에 값을 담을 수 없으니 선언할 때 값도 함께 넣어야 해요.
@@ -63,6 +69,8 @@ try {
 
 <br>
 
+<a id="hoisting"></a>
+
 ### 4. 호이스팅
 
 JavaScript는 스코프의 코드를 실행하기 전에 **그 안의 선언을 먼저 처리해요**. 그래서 선언이 위로 끌어 올려진 것처럼 동작하는데, 이것을 **호이스팅**(Hoisting)이라고 해요.
@@ -77,9 +85,11 @@ console.log(message); // 안녕
 
 미리 처리하는 것은 **선언뿐**이에요. `"안녕"`을 담는 일은 그 줄을 실행할 때 일어나요.
 
-❗️**코드가 옮겨지는 것은 아니에요**: 코드는 적힌 자리에 그대로 있어요. 실행하기 전에 어떤 변수가 있는지 먼저 확인할 뿐이에요.
+> ⚠️ **코드가 옮겨지는 것은 아니에요**: 코드는 적힌 자리에 그대로 있어요. 실행하기 전에 어떤 변수가 있는지 먼저 확인할 뿐이에요.
 
 <br>
+
+<a id="temporal-dead-zone"></a>
 
 ### 5. 선언 전에 읽을 수 없는 구간
 
@@ -122,6 +132,8 @@ console.log(greet()); // 안녕
 
 <br>
 
+<a id="function-hoisting"></a>
+
 ### 6. 함수의 호이스팅
 
 `function`으로 시작하는 **함수 선언문**은 함수 전체가 미리 준비돼요. 그래서 선언보다 위에서 호출할 수 있어요.
@@ -146,6 +158,8 @@ function add(a, b) {
 
 <br>
 
+<a id="declaration-errors"></a>
+
 ### 7. 오류 메시지로 원인 찾기
 
 변수와 함수를 잘못 사용해서 난 오류는 메시지만 보고도 원인을 구분할 수 있어요. Chrome과 Node.js에서 나오는 메시지예요.
@@ -161,6 +175,8 @@ function add(a, b) {
 > ⚠️ `is not defined`와 `Cannot access`는 둘 다 `ReferenceError`지만 고치는 방법이 달라요. `is not defined`는 **이름이나 스코프**를, `Cannot access`는 **실행 순서**를 확인하세요.
 
 <br>
+
+<a id="summary"></a>
 
 ### 8. 정리
 
