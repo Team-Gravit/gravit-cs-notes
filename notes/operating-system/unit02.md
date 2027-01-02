@@ -6,21 +6,32 @@ CPU 코어 하나는 한 번에 하나의 명령어 흐름만 실행한다. 여�
 
 <br>
 
+<a id="process-vs-program"></a>
+
 ### 1. 프로세스의 정의
 
-- **프로그램(Program)**은 디스크에 저장된 실행 가능한 파일로, 수동적(Passive)인 존재이다. 반면 **프로세스(Process)**는 메모리에 적재되어 실행 중인 프로그램으로, 능동적(Active)인 존재이다.
+**프로그램(Program)**은 디스크에 저장된 실행 가능한 파일이고, **프로세스(Process)**는 그것이 메모리에 적재되어 실행 중인 것이다.
 
-<img src="https://github.com/user-attachments/assets/c48bd1ee-2643-4598-89cd-78d17cd8ed4f" alt="Frame 1171275940" width="100%" />
+<img src="https://github.com/user-attachments/assets/c48bd1ee-2643-4598-89cd-78d17cd8ed4f" alt="디스크에 저장된 프로그램이 메모리에 적재되어 프로세스가 되는 모습" width="100%" />
 
-> ⚠️ 흔한 오해: "프로그램 하나 = 프로세스 하나"가 아니다. 하나의 프로그램에서 여러 프로세스가 생성될 수 있다. 예를 들어 Chrome 브라우저를 두 개 실행하면 두 개의 독립적인 프로세스가 생성된다.
+| **구분** | **프로그램** | **프로세스** |
+| --- | --- | --- |
+| **성격** | 정적(Static), 수동적(Passive) | 동적(Dynamic), 능동적(Active) |
+| **구성** | 코드와 데이터 | Code, Data, Stack, Heap |
+| **자원** | 자원 미할당 | CPU, 메모리 등 자원 할당 |
+| **프로그램 카운터** | 없음 | 있음 (다음 실행 명령 추적) |
+
+> ⚠️ 흔한 오해: "프로그램 하나 = 프로세스 하나"가 아니다. 같은 프로그램을 터미널 두 곳에서 실행하면 프로세스가 둘이 된다. Chrome처럼 하나만 띄워도 여러 프로세스로 나뉘어 동작하는 프로그램도 있다.
 
 <br>
+
+<a id="memory-layout"></a>
 
 ### 2. 프로세스의 메모리 구조
 
 프로세스는 메모리 상에서 네 가지 영역으로 구성된다. (영역별 상세는 unit10 참고)
 
-<img src="https://github.com/user-attachments/assets/c2ddcd0b-56d0-4c01-9950-4cebf8ad73b5" alt="Frame 1171275941" width="100%" />
+<img src="https://github.com/user-attachments/assets/c2ddcd0b-56d0-4c01-9950-4cebf8ad73b5" alt="코드, 데이터, 힙, 스택 영역으로 나뉜 프로세스의 메모리 구조" width="100%" />
 
 | **영역** | **내용** | **특징** |
 | --- | --- | --- |
@@ -33,6 +44,8 @@ CPU 코어 하나는 한 번에 하나의 명령어 흐름만 실행한다. 여�
 
 <br>
 
+<a id="process-context"></a>
+
 ### 3. 프로세스 문맥(Process Context)
 
 **프로세스 문맥**은 프로세스의 특정 시점의 상태를 표현하는 모든 정보다. 운영체제는 이를 저장해 두었다가 복원해서 프로세스를 중단하고 재개한다.
@@ -41,19 +54,21 @@ CPU 코어 하나는 한 번에 하나의 명령어 흐름만 실행한다. 여�
 | --- | --- | --- |
 | **하드웨어 문맥** | 프로그램 카운터(PC, 다음 실행할 명령어 주소), CPU 레지스터 값 | CPU에서 어디까지 실행했는가 |
 | **메모리 문맥** | 주소 공간 (Code, Data, Stack, Heap) | 어떤 데이터를 가지고 있는가 |
-| **커널 문맥** | PCB, 커널 스택(시스템 콜 실행 시 사용) | 운영체제가 어떻게 관리하고 있는가 |
+| **커널 문맥** | PCB, 커널 스택(시스템 콜·인터럽트 처리 시 사용) | 운영체제가 어떻게 관리하고 있는가 |
 
 <br>
+
+<a id="process-state"></a>
 
 ### 4. 프로세스 상태(Process State)
 
 프로세스는 실행되면서 여러 상태를 오간다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit02/process-states.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit02/process-states.png" alt="New, Ready, Running, Waiting, Terminated 다섯 상태와 전이 원인을 보여 주며, Waiting에서 Running으로 바로 가는 화살표는 없는 상태 전이도" width="100%">
 
 | **상태** | **설명** |
 | --- | --- |
-| **New (생성)** | 프로세스가 생성된 상태 |
+| **New (생성)** | 프로세스가 생성되고 있는 중인 상태 |
 | **Ready (준비)** | CPU를 할당받을 준비가 완료된 상태. 다른 조건은 모두 만족하고 CPU만 기다림 |
 | **Running (실행)** | CPU를 할당받아 명령어를 실행 중인 상태 |
 | **Waiting (대기)** | I/O 작업 등 이벤트 발생을 기다리는 상태. CPU를 할당받아도 실행 불가 |
@@ -74,24 +89,30 @@ CPU 코어 하나는 한 번에 하나의 명령어 흐름만 실행한다. 여�
 
 <br>
 
+<a id="suspended-state"></a>
+
 ### 4-1. 확장된 상태: Suspended (중단)
 
 메모리가 부족할 때 운영체제는 프로세스를 디스크로 **스왑 아웃(Swap out)**하여 메모리 공간을 확보한다. (스와핑은 unit10 참고)
 
-<img src="https://github.com/user-attachments/assets/40243641-2340-4163-a893-a5983fd205a2" alt="Frame (4)" width="100%" />
+<img src="https://github.com/user-attachments/assets/40243641-2340-4163-a893-a5983fd205a2" alt="Suspended Ready와 Suspended Waiting을 더한 프로세스 상태 전이도" width="100%" />
 
 - **Suspended Ready**: 메모리에서 디스크로 스왑된 Ready 상태
 - **Suspended Waiting**: 메모리에서 디스크로 스왑된 Waiting 상태
+
+여기서 Suspended는 스왑 아웃된 상태를 가리키는 이론 모델의 용어다. 작업 제어로 잠시 멈춘 프로세스(`ps`의 `T` 상태)에도 suspend라는 말을 쓰지만, 이때는 실행을 잠시 멈췄다는 뜻이며 스왑 아웃되었다는 뜻으로 쓴 말이 아니다.
 
 > ⚠️ 흔한 오해: Waiting과 Suspended는 같은 말이 아니다. Waiting은 자신이 요청한 이벤트가 완료되면 Ready로 전이되지만, Suspended는 메모리에 없으므로 외부(운영체제)가 다시 메모리에 적재해 줘야 실행할 수 있다. 둘은 겹칠 수 있다(Suspended Waiting).
 
 <br>
 
+<a id="pcb"></a>
+
 ### 5. 프로세스 제어 블록(Process Control Block, PCB)
 
 **PCB**는 운영체제가 각 프로세스를 관리하기 위해 유지하는 자료구조로, 프로세스에 대한 모든 정보를 담고 있다. 커널의 주소 공간에 저장되므로 사용자 프로세스가 마음대로 고칠 수 없다. 문맥 교환 때 하드웨어 문맥을 맡아 두는 곳이 PCB다.
 
-<img src="https://github.com/user-attachments/assets/23f2e592-4b11-4c75-a251-fb61d177d9d6" alt="Frame 1171275945 (1)" width="100%" />
+<img src="https://github.com/user-attachments/assets/23f2e592-4b11-4c75-a251-fb61d177d9d6" alt="프로세스 제어 블록(PCB)에 담기는 정보의 구성" width="100%" />
 
 | **정보** | **내용** |
 | --- | --- |
@@ -106,27 +127,35 @@ CPU 코어 하나는 한 번에 하나의 명령어 흐름만 실행한다. 여�
 
 <br>
 
+<a id="context-switch"></a>
+
 ### 6. 문맥 교환(Context Switch)
 
 **문맥 교환**은 CPU가 현재 실행 중인 프로세스를 중단하고 다른 프로세스를 실행하기 위해 프로세스 문맥을 저장하고 복원하는 과정이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit02/context-switch.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit02/context-switch.png" alt="프로세스 A의 PC를 PCB_A에 저장하고 PCB_B에서 프로세스 B의 PC를 복원하며, 그 사이에는 어느 프로세스도 실행되지 않는 문맥 교환 흐름" width="100%">
 
 A가 `PC=0x1040`에서 중단되면 이 값이 PCB_A에 저장되고, B의 PCB에 있던 `PC=0x2008`이 CPU에 복원된다. 나중에 A가 다시 선택되면 PCB_A에서 `0x1040`을 읽어 **중단된 바로 그 명령어부터** 이어 간다. 그림에서 두 박스 사이에는 어느 프로세스도 실행되지 않는 구간이 있다.
 
-**문맥 교환이 발생하는 경우**
+**문맥 교환으로 이어질 수 있는 경우**
 
-| **원인** | **예시** |
-| --- | --- |
-| **하드웨어 인터럽트** | I/O 완료, 타이머 만료 |
-| **소프트웨어 인터럽트(트랩)** | 예외 상황, 시스템 콜 |
-| **시분할** | CPU 할당 시간(Time Quantum) 만료, 더 높은 우선순위의 프로세스 등장 |
+운영체제가 CPU를 넘기려면 먼저 커널이 실행되어야 한다. 커널에 들어가는 계기와 전환하는 이유는 구분해서 본다.
 
-> ⚠️ 흔한 오해: 시스템 콜이나 인터럽트가 곧 문맥 교환은 아니다. 처리를 마치고 같은 프로세스로 복귀하면 문맥 교환이 아니다. 문맥 교환은 CPU가 **다른 프로세스로 전환될 때만** 발생한다. (시스템 콜은 unit03, 인터럽트는 unit04 참고)
+| **구분** | **종류** | **예** |
+| --- | --- | --- |
+| **커널에 들어가는 계기** | 하드웨어 인터럽트 | I/O 완료, 타이머 만료 |
+| **커널에 들어가는 계기** | 소프트웨어 인터럽트(트랩) | 예외 상황, 시스템 콜 |
+| **전환하는 이유** | 시간 만료 | 시분할의 CPU 할당 시간(Time Quantum) 만료 |
+| **전환하는 이유** | I/O·이벤트 대기 | 실행 중인 프로세스가 Waiting이 됨 |
+| **전환하는 이유** | 우선순위 | 더 높은 우선순위의 프로세스 등장 |
+
+> ⚠️ 흔한 오해: 시스템 콜이나 인터럽트가 곧 문맥 교환은 아니다. 처리를 마치고 같은 프로세스로 복귀하면 문맥 교환이 아니다. 문맥 교환은 CPU의 실행이 **다른 프로세스나 스레드로 넘어갈 때** 발생한다. (시스템 콜은 unit03, 인터럽트는 unit04 참고)
+
+같은 프로세스의 스레드끼리 전환할 때는 주소 공간이 그대로라서 페이지 테이블을 바꾸지 않는다. (unit06 참고)
 
 **문맥 교환 오버헤드**
 
-문맥 교환은 CPU가 실제 작업을 수행하지 않는 순수한 오버헤드다.
+문맥 교환은 CPU가 실제 작업을 수행하지 않는 순수한 오버헤드다. 아래 캐시·TLB 요인은 전환이 끝난 뒤에도 새 프로세스를 느리게 한다.
 
 | **요인** | **왜 생기는가** |
 | --- | --- |
@@ -134,15 +163,33 @@ A가 `PC=0x1040`에서 중단되면 이 값이 PCB_A에 저장되고, B의 PCB�
 | **캐시 미스 증가** | 새 프로세스의 데이터가 캐시에 없어 처음에는 미스가 많다 (cold start) |
 | **TLB(Translation Lookaside Buffer) 처리** | 주소 공간이 바뀌므로 이전 프로세스의 주소 변환 결과를 그대로 쓸 수 없다 |
 
-캐시는 보통 물리 주소로 태그되어 있어 문맥 교환 때마다 통째로 비울 필요가 없다. 비용은 비우는 작업이 아니라, 이전 프로세스가 캐시를 채워 둔 탓에 새 프로세스가 느려지는 데서 나온다([Mogul & Borg](https://dl.acm.org/doi/pdf/10.1145/106975.106982)). TLB는 ASID/PCID 같은 태그가 있으면 구분해서 쓸 수 있고, Linux x86은 PCID를 활용한다. 태그가 없으면 전환할 때 TLB를 비워야 한다. (TLB는 unit11 참고)
+- **캐시**: 물리 주소로 태그되거나 가상 주소에 프로세스 ID가 함께 태그된 캐시는 문맥 교환 때 통째로 비울 필요가 없다. 비용은 이전 프로세스가 캐시를 채워 둔 탓에 새 프로세스가 느려지는 데서 나온다([Mogul & Borg](https://dl.acm.org/doi/pdf/10.1145/106975.106982), unit13 참고).
+- **TLB**: ASID/PCID 같은 태그가 있으면 프로세스별로 구분해 쓰고(Linux x86은 PCID 활용), 없으면 전환할 때 비워야 한다(unit11 참고).
 
 <br>
 
-### 7. 프로세스 스케줄링 큐
+<a id="multiprogramming-time-sharing"></a>
+
+### 7. 멀티프로그래밍과 시분할
+
+상태 전이와 문맥 교환이 있으면 CPU 하나를 여러 프로세스가 나눠 쓸 수 있다. 언제 CPU를 넘기느냐가 두 방식을 가른다.
+
+| **방식** | **핵심** | **효과** |
+| --- | --- | --- |
+| **멀티프로그래밍 (Multiprogramming)** | 여러 프로세스를 메모리에 동시에 적재. 한 프로세스가 I/O 대기 중일 때 다른 프로세스 실행 | CPU 유휴 시간을 줄여 CPU 이용률 극대화 |
+| **시분할 (Time Sharing)** | CPU 시간을 작은 단위로 분할해 각 프로세스에 순환 할당 | 빠른 응답 시간, 여러 사용자가 동시에 쓰는 것처럼 느낌 |
+
+멀티프로그래밍은 Running → Waiting이 일어날 때 CPU를 넘기고, 시분할은 Running → Ready(시간 만료)로 CPU를 빼앗는다.
+
+<br>
+
+<a id="scheduling-queues"></a>
+
+### 8. 프로세스 스케줄링 큐
 
 운영체제는 여러 큐를 사용하여 프로세스를 관리한다.
 
-<img src="https://github.com/user-attachments/assets/5e71a53a-6885-4432-a30f-d9c2304a7505" alt="Frame 1171275947" width="100%" />
+<img src="https://github.com/user-attachments/assets/5e71a53a-6885-4432-a30f-d9c2304a7505" alt="작업 큐, 준비 큐, 장치 큐를 오가는 프로세스의 흐름" width="100%" />
 
 | **큐** | **담긴 프로세스** |
 | --- | --- |
@@ -161,9 +208,11 @@ t=25  디스크 I/O 완료 인터럽트 → P1 PCB 상태=Ready, Ready Queue 맨
 
 <br>
 
-### 8. 스케줄러의 종류
+<a id="schedulers"></a>
 
-스케줄러는 프로세스에게 자원을 할당하는 순서와 방법을 결정한다.
+### 9. 스케줄러의 종류
+
+스케줄러는 프로세스에게 자원을 할당하는 순서와 방법을 결정한다. 스케줄러를 비교하는 기준인 **Degree of Multiprogramming**은 메모리에 동시에 존재하는 프로세스의 수다.
 
 | **스케줄러** | **역할** | **Degree of Multiprogramming** | **빈도** |
 | --- | --- | --- | --- |
@@ -171,11 +220,13 @@ t=25  디스크 I/O 완료 인터럽트 → P1 PCB 상태=Ready, Ready Queue 맨
 | **중기 스케줄러** (Swapper) | 메모리 부족 시 프로세스를 디스크로 스왑 아웃, 여유가 생기면 스왑 인 | 스왑 아웃 때 감소, 스왑 인 때 증가 | 중간 |
 | **단기 스케줄러** (CPU Scheduler) | Ready Queue에서 실행할 프로세스를 골라 CPU 할당 | 변화 없음 (이미 메모리에 있는 프로세스끼리 전환) | 가장 높음 |
 
-단기 스케줄러는 문맥 교환마다 호출되므로 가장 자주 실행되고, 그만큼 빨라야 한다. **Degree of Multiprogramming**은 메모리에 동시에 존재하는 프로세스의 수다.
+세 스케줄러가 모든 운영체제에 다 있는 것은 아니며, 단기 스케줄러만 있는 시스템도 있다. 단기 스케줄러는 문맥 교환마다 호출되므로 가장 자주 실행되고, 그만큼 빨라야 한다.
 
 <br>
 
-### 9. 프로세스 식별자(Process Identifier, PID)
+<a id="pid"></a>
+
+### 10. 프로세스 식별자(Process Identifier, PID)
 
 운영체제는 각 프로세스를 고유한 **PID**로 식별한다.
 
@@ -185,32 +236,8 @@ ps -p 1234    # 특정 PID 정보
 pstree        # 프로세스 트리 구조
 ```
 
-- **PID = 0**: Linux에서는 CPU마다 하나씩 있는 idle 태스크다. 이름 `swapper`가 남아 있지만 지금은 스와핑과 관계가 없고, 일반 프로세스 목록에는 보이지 않는다. 커널이 부팅 중 직접 만들며 `fork`로 생성되지 않는다 ([LKML](https://lists.openwall.net/linux-kernel/2010/01/05/224))
+- **PID = 0**: CPU가 할 일이 없을 때 도는 idle 태스크다. Linux에서는 CPU마다 하나씩 있고, 일반 프로세스 목록에는 보이지 않는다
 - **PID = 1**: init 또는 systemd. PID 0에서 만들어진 커널 스레드가 `/sbin/init`을 실행해 시작되며, 사용자 프로세스의 조상이 된다
 - **PPID**: 부모 프로세스의 PID
-
-<br>
-
-### 10. 프로세스 vs 프로그램
-
-| **구분** | **프로그램** | **프로세스** |
-| --- | --- | --- |
-| **정의** | 디스크에 저장된 실행 파일 | 메모리에서 실행 중인 프로그램 |
-| **상태** | 정적(Static), 수동적(Passive) | 동적(Dynamic), 능동적(Active) |
-| **구성** | 코드와 데이터 | Code, Data, Stack, Heap |
-| **자원** | 자원 미할당 | CPU, 메모리 등 자원 할당 |
-| **프로그램 카운터** | 없음 | 존재 (다음 실행 명령 추적) |
-| **개수** | 하나의 실행 파일 | 동일 프로그램에서 여러 프로세스 가능 |
-
-<br>
-
-### 11. 멀티프로그래밍과 시분할
-
-| **방식** | **핵심** | **효과** |
-| --- | --- | --- |
-| **멀티프로그래밍 (Multiprogramming)** | 여러 프로세스를 메모리에 동시에 적재. 한 프로세스가 I/O 대기 중일 때 다른 프로세스 실행 | CPU 유휴 시간을 줄여 CPU 이용률 극대화 |
-| **시분할 (Time Sharing)** | CPU 시간을 작은 단위로 분할해 각 프로세스에 순환 할당 | 빠른 응답 시간, 여러 사용자가 동시에 쓰는 것처럼 느낌 |
-
-두 방식 모두 프로세스 상태 전이와 문맥 교환 위에서 동작한다. 멀티프로그래밍은 Running → Waiting이 일어날 때 CPU를 넘기고, 시분할은 Running → Ready(시간 만료)로 CPU를 빼앗는다.
 
 <br>

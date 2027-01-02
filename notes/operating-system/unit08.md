@@ -1,12 +1,14 @@
 ## 동기화와 병행성(Synchronization & Concurrency)
 
-**동기화**는 여러 프로세스나 스레드가 공유 자원에 접근할 때 데이터의 일관성을 지키는 메커니즘이다. **병행성(concurrency)**은 여러 작업의 실행이 시간상 겹쳐 진행되는 성질이다. 코어가 하나여도 시분할로 번갈아 실행되면 병행이고, 코어 여러 개가 같은 순간에 실행하는 **병렬성(parallelism)**은 그 한 가지 방법일 뿐이다(unit06 참고). 실행이 겹치는 순간부터 공유 데이터가 깨질 수 있고, 그것을 막는 것이 이 유닛의 주제다.
+**동기화**는 여러 프로세스나 스레드가 공유 자원에 접근할 때 데이터의 일관성을 지키는 메커니즘이다. **동시성**(concurrency, 병행성)은 여러 작업의 실행이 시간상 겹쳐 진행되는 성질이다. 코어가 하나여도 시분할로 번갈아 실행되면 동시성이 있고, 코어 여러 개가 같은 순간에 실행하는 **병렬성**(parallelism)은 그 한 가지 방법일 뿐이다(unit06 참고). 실행이 겹치는 순간부터 공유 데이터가 깨질 수 있고, 그것을 막는 것이 이 유닛의 주제다.
 
 <br>
 
-### 1. 동기화가 필요한 이유 — 경쟁 상태
+<a id="race-condition"></a>
 
-`counter++`는 기계어로 **읽기 → 더하기 → 쓰기** 세 단계다. 두 스레드가 이 단계를 겹쳐 실행하면 갱신 하나가 사라진다.
+### 1. 동기화가 필요한 이유 — 경쟁 조건
+
+`counter++`는 기계어로 **읽기 → 더하기 → 쓰기** 세 단계다. 두 스레드가 이 단계를 겹쳐 실행하면 갱신 하나가 사라질 수 있다.
 
 ```
 초기: counter = 5
@@ -16,13 +18,15 @@ A: 더해 쓰기 → counter = 6
 B: 더해 쓰기 → counter = 6   (기대값 7)
 ```
 
-결과가 실행 순서(타이밍)에 따라 달라지는 상황을 **경쟁 상태(race condition)**라 한다. 해결은 공유 데이터를 만지는 코드 구간을 **한 번에 하나만** 실행하게 만드는 것이다. 공유 자체를 없애는 방법(스레드 지역 변수, 불변 데이터)이 가능하면 그쪽이 가장 단순하다.
+결과가 실행 순서(타이밍)에 따라 달라지는 상황을 **경쟁 조건**(race condition)이라 한다. 해결은 공유 데이터를 만지는 코드 구간을 **한 번에 하나만** 실행하게 만드는 것이다. 공유 자체를 없애는 방법(스레드 지역 변수, 불변 데이터)이 가능하면 그쪽이 가장 단순하다.
 
 <br>
 
+<a id="critical-section"></a>
+
 ### 2. 임계 영역 문제
 
-**임계 영역(critical section)**은 공유 데이터에 접근하는 코드 구간이다. 프로세스 코드는 네 영역으로 나뉜다.
+**임계 영역**(critical section)은 공유 데이터에 접근하는 코드 구간이다. 프로세스 코드는 네 영역으로 나뉜다.
 
 ```c
 do {
@@ -45,7 +49,14 @@ do {
 
 <br>
 
+<a id="hardware-software-sync"></a>
+
 ### 3. 하드웨어와 소프트웨어 동기화
+
+아래 방식을 읽으려면 두 말이 필요하다.
+
+- **원자적**: 중간에 다른 실행이 끼어들 수 없이 한 번에 끝난다
+- **busy waiting**: CPU를 놓지 않고 루프를 돌며 기다린다
 
 | **방식** | **핵심** | **한계** |
 | --- | --- | --- |
@@ -53,7 +64,7 @@ do {
 | **CAS** | 예상값과 같을 때만 새 값으로 원자적 교체 | 실패하면 재시도 |
 | **피터슨 알고리즘** | `flag`와 `turn` 변수만 사용(2개 프로세스) | busy waiting, 메모리 재배치에 취약 |
 
-**TestAndSet**은 락 변수 하나로 스핀락을 만든다.
+**TestAndSet**은 락 변수 하나로 스핀 락을 만든다.
 
 ```c
 while (test_and_set(&lock))
@@ -79,6 +90,8 @@ lock = FALSE;
 
 <br>
 
+<a id="semaphore"></a>
+
 ### 4. 세마포어 (Semaphore)
 
 정수 값 하나와 두 개의 원자적 연산으로 이루어진 동기화 도구다.
@@ -86,7 +99,7 @@ lock = FALSE;
 - **wait() (P)**: 값을 1 줄인다. 자원이 없으면 대기 큐에서 잠든다(block)
 - **signal() (V)**: 값을 1 늘린다. 기다리는 프로세스가 있으면 하나를 깨운다(wakeup)
 
-잠들기 때문에 스핀락과 달리 CPU를 낭비하지 않는다. 이 유닛의 값 추적은 "값이 음수면 대기 중인 프로세스 수"인 교재 방식이다. POSIX `sem_wait`는 교재 방식과 달리 값을 음수로 만들지 않는다.
+잠들기 때문에 스핀 락과 달리 CPU를 낭비하지 않는다. 이 유닛의 값 추적은 "값이 음수면 그 절댓값이 대기 중인 프로세스 수"인 교재 방식이다. POSIX `sem_wait`는 교재 방식과 달리 값을 음수로 만들지 않는다.
 
 ```
 초기: mutex = 1
@@ -111,6 +124,8 @@ P2: 실행 재개, 임계 영역 진입
 
 <br>
 
+<a id="monitor-condition-variable"></a>
+
 ### 5. 모니터와 조건 변수
 
 **모니터**는 세마포어보다 고수준의 동기화 도구로, 공유 데이터와 그것을 다루는 함수를 하나로 묶고, **한 번에 하나의 스레드만** 내부를 실행하게 한다. 상호 배제를 언어가 대신 지켜 주므로 세마포어보다 실수가 적다. Java의 `synchronized`가 모니터 개념을 언어에 넣은 것이다.
@@ -118,7 +133,9 @@ P2: 실행 재개, 임계 영역 진입
 "버퍼가 찰 때까지 기다린다"처럼 **조건을 기다리는 일**은 **조건 변수**가 맡는다.
 
 - **wait(cond, mutex)**: 뮤텍스를 풀고 잠든다. 이 둘은 원자적으로 실행되어, 풀고 잠들기 사이에 신호를 놓치지 않는다. 깨어나면 뮤텍스를 다시 잡은 뒤 돌아온다
-- **signal(cond)**: 기다리는 스레드 하나를 깨운다. broadcast는 모두 깨운다
+- **signal(cond)**: 기다리는 스레드를 하나 깨운다(POSIX는 적어도 하나를 깨운다고 규정한다). broadcast는 모두 깨운다
+
+세마포어의 `signal`은 늘어난 값으로 남지만, 조건 변수의 `signal`은 기다리는 스레드가 없으면 그냥 사라진다. 그래서 `count` 같은 상태 변수를 따로 두고, 락을 쥔 채 먼저 검사한 뒤 기다린다.
 
 ```c
 pthread_mutex_lock(&m);
@@ -128,7 +145,7 @@ item = take();
 pthread_mutex_unlock(&m);
 ```
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/cond-while.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/cond-while.png" alt="생산자의 신호로 깨어난 소비자 A보다 소비자 B가 먼저 항목을 꺼내 가서, A가 조건을 다시 검사하고 또 기다린다" width="100%">
 
 `wait`가 돌아왔다는 사실은 조건이 참이라는 보증이 아니다. 이유는 둘이다.
 
@@ -139,7 +156,13 @@ pthread_mutex_unlock(&m);
 
 <br>
 
+<a id="classic-problems"></a>
+
 ### 6. 고전적 동기화 문제
+
+앞의 도구를 어떻게 조합하는지 보여 주는 세 문제다.
+
+<a id="producer-consumer"></a>
 
 ### 6-1. 생산자-소비자 문제 (유한 버퍼)
 
@@ -164,9 +187,9 @@ signal(full);                 signal(empty);
 
 순서를 바꿔 `wait(mutex)`를 먼저 하면 어떻게 될까.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/pc-order-deadlock.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/pc-order-deadlock.png" alt="버퍼가 가득 찼을 때 생산자가 mutex를 쥔 채 empty에서 잠들고, 소비자는 mutex를 얻지 못해 서로 멈춘다" width="100%">
 
-생산자가 mutex를 쥔 채 `empty`에서 잠들면, 빈 칸을 만들 소비자는 mutex를 못 얻어 `signal(empty)`에 도달하지 못한다. 서로 상대의 진행을 기다리는 **교착 상태**다(unit09 참고). 대칭으로 버퍼가 비었을 때 소비자가 mutex를 쥔 채 `full`에서 잠들어도 같다.
+생산자가 mutex를 쥔 채 `empty`에서 잠들면, 빈 칸을 만들 소비자는 mutex를 못 얻어 `signal(empty)`에 도달하지 못한다. 서로 상대의 진행을 기다리는 **교착 상태**(Deadlock, 데드락)다(unit09 참고). 대칭으로 버퍼가 비었을 때 소비자가 mutex를 쥔 채 `full`에서 잠들어도 같다.
 
 조건 변수로 풀면 `mutex` 하나와 조건 변수 둘(`notEmpty`, `notFull`)을 쓴다. 생산자는 `while (count == N) wait(notFull)`로 기다리고, 넣은 뒤 `signal(notEmpty)`를 보낸다. 대기 중 락이 자동으로 풀리므로 순서 문제가 없다.
 
@@ -174,9 +197,13 @@ signal(full);                 signal(empty);
 
 <br>
 
+<a id="readers-writers"></a>
+
 ### 6-2. 독자-저자 문제 (Readers-Writers)
 
 여러 독자는 동시에 읽어도 되지만, 저자는 독자와 다른 저자가 모두 없을 때만 쓸 수 있다. `readcount`(읽는 독자 수), `mutex`(readcount 보호), `wrt`(저자 배타)를 쓴다. 첫 독자가 `wrt`를 잡아 저자를 막고, 마지막 독자가 `wrt`를 푼다.
+
+누구를 먼저 들이느냐에 따라 **기아**(계속 밀려 차례가 오지 않는 것)가 생길 수 있다.
 
 | **방식** | **동작** | **부작용** |
 | --- | --- | --- |
@@ -186,19 +213,21 @@ signal(full);                 signal(empty);
 
 기아는 대기 시간에 따라 우선순위를 올리는 **에이징**이나 도착 순서 큐로 완화한다.
 
-**읽기-쓰기 락 vs 뮤텍스**: 뮤텍스는 읽기끼리도 한 줄로 세우지만 읽기-쓰기 락은 읽기를 동시에 허용한다. 읽기 비중이 높고 읽기 작업이 오래 걸릴수록 유리하다.
+**읽기-쓰기 락 vs 뮤텍스**: 뮤텍스는 읽기끼리도 한 줄로 세우지만 읽기-쓰기 락은 읽기를 동시에 허용한다. 읽기 비중이 높고 읽기 작업이 오래 걸릴수록 유리하다. Java `ReentrantReadWriteLock` 문서도 읽는 스레드가 쓰는 스레드보다 많고 읽기 연산의 비용이 동기화 비용을 넘을 때 보람이 있다고 설명한다.
 
-> ⚠️ 읽기-쓰기 락이 항상 이득은 아니다. 독자 한 명마다 `readcount`를 갱신하는 관리 비용이 들어서, 읽기가 매우 짧으면 이 비용이 읽기 자체보다 커져 뮤텍스보다 느릴 수 있다. 쓰기 비율이 높으면 동시에 읽을 기회가 줄어 이점이 없다. Java `ReentrantReadWriteLock` 문서도 읽는 스레드가 쓰는 스레드보다 많고 읽기 연산의 비용이 동기화 비용을 넘을 때 보람이 있다고 설명한다.
+> ⚠️ 읽기-쓰기 락이 항상 이득은 아니다. 독자 한 명마다 `readcount`를 갱신하는 관리 비용이 들어서, 읽기가 매우 짧으면 뮤텍스보다 느릴 수 있다. 쓰기 비율이 높으면 동시에 읽을 기회가 줄어 이점이 없다.
 
 <br>
 
+<a id="dining-philosophers"></a>
+
 ### 6-3. 식사하는 철학자 문제
 
-원탁에 철학자 N명과 젓가락 N개가 있고(고전 설정은 5명·5개), 먹으려면 양쪽 젓가락 2개가 필요하다. 모두가 같은 쪽(예: 왼쪽) 젓가락을 먼저 집으면 다음 젓가락을 영원히 기다린다. 그림은 3명으로 줄인 것이고 5명도 구조가 같다.
+원탁에 철학자 N명과 젓가락 N개가 있고(고전 설정은 5명·5개), 먹으려면 양쪽 젓가락 2개가 필요하다. 모두가 같은 쪽(예: 왼쪽) 젓가락을 먼저 집으면 다음 젓가락을 영원히 기다리는 교착 상태가 된다. 그림은 3명으로 줄인 것이고 5명도 구조가 같다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/philosophers-deadlock.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/philosophers-deadlock.png" alt="철학자 셋이 젓가락을 하나씩 쥔 채 옆 사람의 젓가락을 기다려 순환 대기가 생긴다" width="100%">
 
-데드락 4조건(unit09 참고) 중 하나를 깨는 방식으로 푼다.
+교착 상태의 4조건(unit09 참고) 중 하나를 깨는 방식으로 푼다.
 
 | **방법** | **깨는 조건** | **방식** |
 | --- | --- | --- |
@@ -207,6 +236,8 @@ signal(full);                 signal(empty);
 | **두 젓가락 동시 집기** | 점유 대기 | 둘 다 가능할 때만 집는다. 하나만 쥔 채 기다리는 일이 없다 |
 
 <br>
+
+<a id="sync-problems"></a>
 
 ### 7. 동기화가 만드는 문제
 
@@ -220,42 +251,54 @@ signal(full);                 signal(empty);
 
 <br>
 
+<a id="priority-inversion"></a>
+
 ### 7-1. 우선순위 역전 (Priority Inversion)
 
 낮은 우선순위 L이 락을 쥐고 있어 높은 우선순위 H가 기다리는데, 중간 우선순위 M이 L을 선점해 버리는 상황이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/priority-inversion.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/priority-inversion.png" alt="L이 쥔 락을 H가 기다리는 동안 M이 L을 밀어내어 H가 M의 실행 시간만큼 늦어진다" width="100%">
 
 H가 기다리는 것은 L의 락 해제인데, L은 M에게 밀려 CPU를 못 받는다. H의 대기는 M의 실행이 끝나야 풀린다. M이 하나가 아니라 계속 도착한다면 H의 대기 시간에는 **상한이 없다**(무한정 지연).
 
-**실제 사례**: 1997년 화성 탐사선 Mars Pathfinder에서 높은 우선순위의 버스 관리 태스크가 낮은 우선순위의 기상 데이터 태스크가 쥔 뮤텍스를 기다렸고, 중간 우선순위의 통신 태스크가 기상 태스크를 선점했다. 버스 관리 태스크가 오래 실행되지 못하자 워치독 타이머가 시스템을 재설정했다. 뮤텍스의 우선순위 상속 플래그를 켜서 해결했다.
+**실제 사례**: 1997년 화성 탐사선 Mars Pathfinder에서 높은 우선순위의 버스 관리 태스크가 낮은 우선순위의 기상 데이터 태스크가 쥔 뮤텍스를 기다렸고, 중간 우선순위의 통신 태스크가 기상 태스크를 선점했다. 버스 스케줄 태스크는 버스 관리 태스크가 주기 안에 일을 끝내지 못한 것(마감 위반)을 감지해 시스템을 재설정했다. 뮤텍스의 우선순위 상속 플래그를 켜서 해결했다.
 
 <br>
+
+<a id="priority-inheritance"></a>
 
 ### 7-2. 우선순위 상속 (Priority Inheritance)
 
 락을 쥔 L이 H를 막고 있는 동안만 L의 우선순위를 H 수준으로 올린다. L이 M보다 높아져 M이 선점하지 못하므로, H의 대기는 L이 임계 영역을 끝내는 시간으로 제한된다. 락을 풀면 원래 우선순위로 돌아간다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/priority-inheritance.png" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/operating-system/unit08/priority-inheritance.png" alt="L이 H의 우선순위를 물려받아 M보다 먼저 임계 영역을 끝내고, H가 실행된 뒤에 M이 실행된다" width="100%">
+
+상속은 락이 필요한 순간에만 우선순위를 올린다. 다만 소유자가 다른 락을 기다리면 그 락의 소유자에게도 상속이 이어져 연쇄된다.
 
 <br>
+
+<a id="priority-inversion-alternatives"></a>
 
 ### 7-3. 다른 해결 방법
 
 | **방법** | **동작** | **트레이드오프** |
 | --- | --- | --- |
-| **우선순위 상속** | 대기자가 생기면 소유자를 대기자 우선순위로 올린다 | 락이 필요한 순간에만 올리지만, 소유자가 다른 락을 기다리면 상속이 연쇄된다 |
 | **우선순위 상한(Ceiling)** | 소유자는 락을 보유하는 동안 그 락에 미리 정한 상한 우선순위로 실행한다 | 대기자가 없어도 올라가 다른 작업이 밀린다 |
 | **인터럽트 비활성화** | 임계 영역 동안 선점을 막는다 | 구현은 가장 단순하지만 인터럽트 지연이 생기므로 아주 짧은 구간에만 쓴다(unit04 참고) |
 
+> ⚠️ 인터럽트를 꺼도 다른 코어의 스레드는 임계 영역에 들어올 수 있다. 인터럽트 비활성화는 단일 코어에서만 상호 배제가 되고, 커널 내부처럼 특권이 있는 코드에서만 쓸 수 있다.
+
 <br>
+
+<a id="choosing-tools"></a>
 
 ### 8. 어떤 도구를 쓸까
 
 | **상황** | **도구** | **이유** |
 | --- | --- | --- |
-| **아주 짧은 구간, 멀티코어** | 스핀락 (TestAndSet/CAS) | 잠들고 깨는 비용보다 잠깐 도는 편이 싸다 |
+| **아주 짧은 구간, 멀티코어** | 스핀 락 (TestAndSet/CAS) | 잠들고 깨는 비용보다 잠깐 도는 편이 싸다. 단일 코어에서는 헛돌기 쉽다(unit06 참고) |
 | **임계 영역 보호** | 뮤텍스 | 소유권이 있어 상속 같은 기능을 쓸 수 있다 |
+| **읽기가 많고 읽기 작업이 긴 경우** | 읽기-쓰기 락 | 읽기끼리 동시에 진행한다 |
 | **자원 개수 제한, 순서 신호** | 세마포어 | 값으로 개수와 신호를 표현한다 |
 | **조건을 기다리는 협력** | 모니터 + 조건 변수 | 락과 대기를 한 구조로 묶어 실수를 줄인다 |
 
