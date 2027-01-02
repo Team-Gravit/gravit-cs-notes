@@ -1,0 +1,32 @@
+<svg width="720" height="510" viewBox="0 0 720 510" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="20" y="50" style="font-weight:700">엔터티: 학생</text>
+<text class="w" x="315" y="110" text-anchor="middle">속성 (열마다 하나)</text>
+<line x1="315" y1="124" x2="115" y2="176" stroke="#B43FD3" stroke-width="3"/>
+<line x1="315" y1="124" x2="315" y2="176" stroke="#B43FD3" stroke-width="3"/>
+<line x1="315" y1="124" x2="505" y2="176" stroke="#B43FD3" stroke-width="3"/>
+<rect class="res" x="20" y="180" width="190" height="64"/>
+<text class="t" x="115.0" y="212.0">학번</text>
+<rect class="res" x="210" y="180" width="200" height="64"/>
+<text class="t" x="310.0" y="212.0">이름</text>
+<rect class="res" x="410" y="180" width="180" height="64"/>
+<text class="t" x="500.0" y="212.0">학과</text>
+<rect class="ok" x="20" y="244" width="190" height="64"/>
+<text class="ts" x="115.0" y="276.0">20201212</text>
+<rect class="ok" x="210" y="244" width="200" height="64"/>
+<text class="ts" x="310.0" y="276.0">김하늘</text>
+<rect class="ok" x="410" y="244" width="180" height="64"/>
+<text class="ts" x="500.0" y="276.0">컴퓨터공학</text>
+<rect class="box" x="20" y="308" width="190" height="64"/>
+<text class="ts" x="115.0" y="340.0">20215912</text>
+<rect class="box" x="210" y="308" width="200" height="64"/>
+<text class="ts" x="310.0" y="340.0">이바다</text>
+<rect class="box" x="410" y="308" width="180" height="64"/>
+<text class="ts" x="500.0" y="340.0">전자공학</text>
+<rect class="box" x="20" y="372" width="190" height="64"/>
+<text class="ts" x="115.0" y="404.0">20223742</text>
+<rect class="box" x="210" y="372" width="200" height="64"/>
+<text class="ts" x="310.0" y="404.0">박나래</text>
+<rect class="box" x="410" y="372" width="180" height="64"/>
+<text class="ts" x="500.0" y="404.0">기계공학</text>
+<text class="cap" x="360" y="480">행 하나(학생 한 명)가 인스턴스 하나</text>
+</svg>

@@ -27,7 +27,7 @@
 
 개념 단계의 산출물인 **E-R 다이어그램**은 요구사항에서 엔터티를 추출하고 엔터티 간 관계를 정의해 그린다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit01/image1.png" alt="엔터티와 엔터티 사이의 관계를 표현한 E-R 다이어그램 예시" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit01/er-diagram.png" alt="고객과 상품 엔터티가 주문 관계로 이어지고 각각 속성을 가진 E-R 다이어그램" width="100%">
 
 > 💡 논리 모델링을 "특정 DBMS에 맞게 매핑하는 과정"으로 설명하기도 하지만, 논리 모델은 특정 DBMS나 저장 기술에 독립적인 설계이고 타입·인덱스·파티셔닝 결정은 물리 모델의 몫이다.
 
@@ -67,7 +67,7 @@
 
 **인스턴스**는 엔터티에 저장된 개별 데이터 한 건이다.
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit01/image2.png" alt="엔터티, 속성, 인스턴스가 각각 무엇을 가리키는지 보여 주는 예시" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit01/entity-attribute-instance.png" alt="학생 엔터티의 표에서 열은 속성이고 행 하나는 인스턴스다" width="100%">
 
 > ⚠️ "회원"은 엔터티이고 "홍길동"은 인스턴스다. 종류와 개별 값을 섞으면 "회원 테이블에 홍길동 컬럼을 만든다"는 식의 모델이 나온다. 또 설정값처럼 다른 엔터티와 관계 없이 독립적으로 쓰이는 테이블도 있어서, 관계가 없다고 곧바로 잘못된 엔터티는 아니다.
 

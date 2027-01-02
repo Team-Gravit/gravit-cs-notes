@@ -41,7 +41,7 @@ Codd의 1970년 논문은 당시 시스템이 쓰던 트리(계층) 구조나 �
 | **카디널리티** | 튜플의 수 | 행의 개수 |
 | **차수** | 속성의 수 | 컬럼의 개수 |
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit03/image1.png" alt="릴레이션의 구조와 구성 요소를 부르는 용어를 표시한 그림" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit03/relation-terms.png" alt="학생 릴레이션에서 열은 속성, 행은 튜플이고 카디널리티와 차수는 각각 3이다" width="100%">
 
 **카디널리티와 차수 계산**
 

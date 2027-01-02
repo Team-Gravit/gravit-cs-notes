@@ -48,7 +48,7 @@ CREATE TABLE products (
 
 기본 동작은 NO ACTION·RESTRICT를 말한다. CASCADE나 SET NULL을 지정하면 자식이 있어도 부모 쪽 연산이 진행된다(3절).
 
-<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit05/image1.png" alt="자식 테이블의 외래 키가 부모 테이블의 키를 참조하는 관계" width="100%">
+<img src="https://raw.githubusercontent.com/Team-Gravit/gravit-cs-notes/main/images/database/unit05/fk-reference.png" alt="직원 테이블의 외래 키 department_id가 부서 테이블의 기본 키를 가리킨다" width="100%">
 
 <br>
 
