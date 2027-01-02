@@ -1,0 +1,21 @@
+<svg width="720" height="470" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="328" y1="76" x2="145" y2="172" marker-end="url(#k)"/>
+<line class="solid" x1="392" y1="76" x2="575" y2="172" marker-end="url(#k)"/>
+<line class="solid" x1="123" y1="224" x2="165" y2="332" marker-end="url(#k)"/>
+<line class="solid" x1="213" y1="356" x2="575" y2="205" marker-end="url(#k)"/>
+<line class="solid" x1="216" y1="370" x2="502" y2="370" marker-end="url(#k)"/>
+<line class="solid" x1="553" y1="337" x2="595" y2="228" marker-end="url(#k)"/>
+<circle class="res" cx="360" cy="60" r="34"/><text class="t" x="360" y="60">a</text>
+<circle class="box" cx="110" cy="190" r="34"/><text class="t" x="110" y="190">b</text>
+<circle class="box" cx="610" cy="190" r="34"/><text class="t" x="610" y="190">c</text>
+<circle class="box" cx="180" cy="370" r="34"/><text class="t" x="180" y="370">e</text>
+<circle class="box" cx="540" cy="370" r="34"/><text class="t" x="540" y="370">d</text>
+<text class="l" x="220" y="100" text-anchor="middle" dominant-baseline="central">8</text>
+<text class="l" x="500" y="100" text-anchor="middle" dominant-baseline="central">10</text>
+<text class="l" x="115" y="290" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="l" x="375" y="258" text-anchor="middle" dominant-baseline="central">2</text>
+<text class="r" x="360" y="398" text-anchor="middle" dominant-baseline="central">−5</text>
+<text class="l" x="605" y="298" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="g" x="270" y="46" text-anchor="middle" dominant-baseline="central">출발</text>
+<text class="cap" x="360" y="450">방향 그래프, 음수 간선 e→d</text>
+</svg>

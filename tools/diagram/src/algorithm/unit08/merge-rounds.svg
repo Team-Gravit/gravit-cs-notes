@@ -1,0 +1,55 @@
+<svg width="720" height="602" viewBox="0 0 720 602" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="24" y="30" style="font-weight:700">병합 전: 크기 1</text>
+<rect class="box" x="25" y="54" width="68" height="60" rx="12"/><text class="t" x="59" y="84">38</text>
+<rect class="box" x="111" y="54" width="68" height="60" rx="12"/><text class="t" x="145" y="84">27</text>
+<rect class="box" x="197" y="54" width="68" height="60" rx="12"/><text class="t" x="231" y="84">43</text>
+<rect class="box" x="283" y="54" width="68" height="60" rx="12"/><text class="t" x="317" y="84">3</text>
+<rect class="box" x="369" y="54" width="68" height="60" rx="12"/><text class="t" x="403" y="84">9</text>
+<rect class="box" x="455" y="54" width="68" height="60" rx="12"/><text class="t" x="489" y="84">82</text>
+<rect class="box" x="541" y="54" width="68" height="60" rx="12"/><text class="t" x="575" y="84">10</text>
+<rect class="box" x="627" y="54" width="68" height="60" rx="12"/><text class="t" x="661" y="84">25</text>
+<line class="solid" x1="59" y1="118" x2="93" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="145" y1="118" x2="127" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="231" y1="118" x2="259" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="317" y1="118" x2="293" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="403" y1="118" x2="425" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="489" y1="118" x2="459" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="575" y1="118" x2="591" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="661" y1="118" x2="625" y2="158" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="186" style="font-weight:700">1회차: 크기 2</text>
+<rect class="res" x="59" y="210" width="68" height="60" rx="12"/><text class="t" x="93" y="240">27</text>
+<rect class="res" x="127" y="210" width="68" height="60" rx="12"/><text class="t" x="161" y="240">38</text>
+<rect class="res" x="225" y="210" width="68" height="60" rx="12"/><text class="t" x="259" y="240">3</text>
+<rect class="res" x="293" y="210" width="68" height="60" rx="12"/><text class="t" x="327" y="240">43</text>
+<rect class="res" x="391" y="210" width="68" height="60" rx="12"/><text class="t" x="425" y="240">9</text>
+<rect class="res" x="459" y="210" width="68" height="60" rx="12"/><text class="t" x="493" y="240">82</text>
+<rect class="res" x="557" y="210" width="68" height="60" rx="12"/><text class="t" x="591" y="240">10</text>
+<rect class="res" x="625" y="210" width="68" height="60" rx="12"/><text class="t" x="659" y="240">25</text>
+<line class="solid" x1="127" y1="274" x2="170" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="293" y1="274" x2="238" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="459" y1="274" x2="482" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="625" y1="274" x2="550" y2="314" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="342" style="font-weight:700">2회차: 크기 4</text>
+<rect class="res" x="68" y="366" width="68" height="60" rx="12"/><text class="t" x="102" y="396">3</text>
+<rect class="res" x="136" y="366" width="68" height="60" rx="12"/><text class="t" x="170" y="396">27</text>
+<rect class="res" x="204" y="366" width="68" height="60" rx="12"/><text class="t" x="238" y="396">38</text>
+<rect class="res" x="272" y="366" width="68" height="60" rx="12"/><text class="t" x="306" y="396">43</text>
+<rect class="res" x="380" y="366" width="68" height="60" rx="12"/><text class="t" x="414" y="396">9</text>
+<rect class="res" x="448" y="366" width="68" height="60" rx="12"/><text class="t" x="482" y="396">10</text>
+<rect class="res" x="516" y="366" width="68" height="60" rx="12"/><text class="t" x="550" y="396">25</text>
+<rect class="res" x="584" y="366" width="68" height="60" rx="12"/><text class="t" x="618" y="396">82</text>
+<line class="solid" x1="204" y1="430" x2="300" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="516" y1="430" x2="420" y2="470" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="498" style="font-weight:700">3회차: 크기 8, 정렬 완료</text>
+<rect class="ok" x="88" y="522" width="68" height="60" rx="12"/><text class="t" x="122" y="552">3</text>
+<rect class="ok" x="156" y="522" width="68" height="60" rx="12"/><text class="t" x="190" y="552">9</text>
+<rect class="ok" x="224" y="522" width="68" height="60" rx="12"/><text class="t" x="258" y="552">10</text>
+<rect class="ok" x="292" y="522" width="68" height="60" rx="12"/><text class="t" x="326" y="552">25</text>
+<rect class="ok" x="360" y="522" width="68" height="60" rx="12"/><text class="t" x="394" y="552">27</text>
+<rect class="ok" x="428" y="522" width="68" height="60" rx="12"/><text class="t" x="462" y="552">38</text>
+<rect class="ok" x="496" y="522" width="68" height="60" rx="12"/><text class="t" x="530" y="552">43</text>
+<rect class="ok" x="564" y="522" width="68" height="60" rx="12"/><text class="t" x="598" y="552">82</text>
+</svg>

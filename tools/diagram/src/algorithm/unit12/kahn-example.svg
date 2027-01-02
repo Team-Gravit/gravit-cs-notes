@@ -1,0 +1,25 @@
+<svg width="720" height="464" viewBox="0 0 720 464" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<circle class="box" cx="90" cy="210" r="36"/><text class="t" x="90" y="210">1</text>
+<circle class="box" cx="270" cy="120" r="36"/><text class="t" x="270" y="120">2</text>
+<circle class="box" cx="450" cy="120" r="36"/><text class="t" x="450" y="120">3</text>
+<circle class="box" cx="630" cy="120" r="36"/><text class="t" x="630" y="120">4</text>
+<circle class="box" cx="270" cy="300" r="36"/><text class="t" x="270" y="300">5</text>
+<circle class="box" cx="450" cy="300" r="36"/><text class="t" x="450" y="300">6</text>
+<circle class="box" cx="630" cy="300" r="36"/><text class="t" x="630" y="300">7</text>
+<line class="solid" x1="124" y1="193" x2="231" y2="140" marker-end="url(#k)"/>
+<line class="solid" x1="124" y1="227" x2="231" y2="280" marker-end="url(#k)"/>
+<line class="solid" x1="308" y1="120" x2="406" y2="120" marker-end="url(#k)"/>
+<line class="solid" x1="297" y1="147" x2="419" y2="269" marker-end="url(#k)"/>
+<line class="solid" x1="308" y1="300" x2="406" y2="300" marker-end="url(#k)"/>
+<line class="solid" x1="488" y1="120" x2="586" y2="120" marker-end="url(#k)"/>
+<line class="solid" x1="477" y1="273" x2="599" y2="151" marker-end="url(#k)"/>
+<line class="solid" x1="630" y1="158" x2="630" y2="256" marker-end="url(#k)"/>
+<text class="l" x="90" y="148" text-anchor="middle">진입 0</text>
+<text class="l" x="270" y="58" text-anchor="middle">진입 1</text>
+<text class="l" x="450" y="58" text-anchor="middle">진입 1</text>
+<text class="l" x="630" y="58" text-anchor="middle">진입 2</text>
+<text class="l" x="270" y="366" text-anchor="middle">진입 1</text>
+<text class="l" x="450" y="366" text-anchor="middle">진입 2</text>
+<text class="l" x="630" y="366" text-anchor="middle">진입 1</text>
+<text class="cap" x="360" y="434">진입 차수가 0인 1번에서 시작한다</text>
+</svg>

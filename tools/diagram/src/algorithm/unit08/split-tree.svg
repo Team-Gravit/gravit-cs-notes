@@ -1,0 +1,55 @@
+<svg width="720" height="602" viewBox="0 0 720 602" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="l" x="24" y="30" style="font-weight:700">원본 배열</text>
+<rect class="box" x="88" y="54" width="68" height="60" rx="12"/><text class="t" x="122" y="84">38</text>
+<rect class="box" x="156" y="54" width="68" height="60" rx="12"/><text class="t" x="190" y="84">27</text>
+<rect class="box" x="224" y="54" width="68" height="60" rx="12"/><text class="t" x="258" y="84">43</text>
+<rect class="box" x="292" y="54" width="68" height="60" rx="12"/><text class="t" x="326" y="84">3</text>
+<rect class="box" x="360" y="54" width="68" height="60" rx="12"/><text class="t" x="394" y="84">9</text>
+<rect class="box" x="428" y="54" width="68" height="60" rx="12"/><text class="t" x="462" y="84">82</text>
+<rect class="box" x="496" y="54" width="68" height="60" rx="12"/><text class="t" x="530" y="84">10</text>
+<rect class="box" x="564" y="54" width="68" height="60" rx="12"/><text class="t" x="598" y="84">25</text>
+<line class="solid" x1="224" y1="118" x2="204" y2="158" marker-end="url(#k)"/>
+<line class="solid" x1="496" y1="118" x2="516" y2="158" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="186" style="font-weight:700">1차 분할</text>
+<rect class="res" x="68" y="210" width="68" height="60" rx="12"/><text class="t" x="102" y="240">38</text>
+<rect class="res" x="136" y="210" width="68" height="60" rx="12"/><text class="t" x="170" y="240">27</text>
+<rect class="res" x="204" y="210" width="68" height="60" rx="12"/><text class="t" x="238" y="240">43</text>
+<rect class="res" x="272" y="210" width="68" height="60" rx="12"/><text class="t" x="306" y="240">3</text>
+<rect class="res" x="380" y="210" width="68" height="60" rx="12"/><text class="t" x="414" y="240">9</text>
+<rect class="res" x="448" y="210" width="68" height="60" rx="12"/><text class="t" x="482" y="240">82</text>
+<rect class="res" x="516" y="210" width="68" height="60" rx="12"/><text class="t" x="550" y="240">10</text>
+<rect class="res" x="584" y="210" width="68" height="60" rx="12"/><text class="t" x="618" y="240">25</text>
+<line class="solid" x1="170" y1="274" x2="127" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="238" y1="274" x2="281" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="482" y1="274" x2="439" y2="314" marker-end="url(#k)"/>
+<line class="solid" x1="550" y1="274" x2="593" y2="314" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="342" style="font-weight:700">2차 분할</text>
+<rect class="res" x="59" y="366" width="68" height="60" rx="12"/><text class="t" x="93" y="396">38</text>
+<rect class="res" x="127" y="366" width="68" height="60" rx="12"/><text class="t" x="161" y="396">27</text>
+<rect class="res" x="225" y="366" width="68" height="60" rx="12"/><text class="t" x="259" y="396">43</text>
+<rect class="res" x="293" y="366" width="68" height="60" rx="12"/><text class="t" x="327" y="396">3</text>
+<rect class="res" x="391" y="366" width="68" height="60" rx="12"/><text class="t" x="425" y="396">9</text>
+<rect class="res" x="459" y="366" width="68" height="60" rx="12"/><text class="t" x="493" y="396">82</text>
+<rect class="res" x="557" y="366" width="68" height="60" rx="12"/><text class="t" x="591" y="396">10</text>
+<rect class="res" x="625" y="366" width="68" height="60" rx="12"/><text class="t" x="659" y="396">25</text>
+<line class="solid" x1="93" y1="430" x2="59" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="161" y1="430" x2="145" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="259" y1="430" x2="231" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="327" y1="430" x2="317" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="425" y1="430" x2="403" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="493" y1="430" x2="489" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="591" y1="430" x2="575" y2="470" marker-end="url(#k)"/>
+<line class="solid" x1="659" y1="430" x2="661" y2="470" marker-end="url(#k)"/>
+
+<text class="l" x="24" y="498" style="font-weight:700">3차 분할: 크기 1</text>
+<rect class="res" x="25" y="522" width="68" height="60" rx="12"/><text class="t" x="59" y="552">38</text>
+<rect class="res" x="111" y="522" width="68" height="60" rx="12"/><text class="t" x="145" y="552">27</text>
+<rect class="res" x="197" y="522" width="68" height="60" rx="12"/><text class="t" x="231" y="552">43</text>
+<rect class="res" x="283" y="522" width="68" height="60" rx="12"/><text class="t" x="317" y="552">3</text>
+<rect class="res" x="369" y="522" width="68" height="60" rx="12"/><text class="t" x="403" y="552">9</text>
+<rect class="res" x="455" y="522" width="68" height="60" rx="12"/><text class="t" x="489" y="552">82</text>
+<rect class="res" x="541" y="522" width="68" height="60" rx="12"/><text class="t" x="575" y="552">10</text>
+<rect class="res" x="627" y="522" width="68" height="60" rx="12"/><text class="t" x="661" y="552">25</text>
+</svg>

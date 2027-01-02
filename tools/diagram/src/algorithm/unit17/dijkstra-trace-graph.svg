@@ -1,0 +1,25 @@
+<svg width="720" height="430" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<line class="solid" x1="124" y1="110" x2="326" y2="110"/>
+<line class="solid" x1="394" y1="110" x2="596" y2="110"/>
+<line class="solid" x1="90" y1="144" x2="90" y2="276"/>
+<line class="solid" x1="332" y1="129" x2="118" y2="291"/>
+<line class="solid" x1="630" y1="144" x2="630" y2="276"/>
+<line class="solid" x1="124" y1="310" x2="326" y2="310"/>
+<line class="solid" x1="394" y1="310" x2="596" y2="310"/>
+<circle class="res" cx="90" cy="110" r="34"/><text class="t" x="90" y="110">a</text>
+<circle class="box" cx="360" cy="110" r="34"/><text class="t" x="360" y="110">b</text>
+<circle class="box" cx="630" cy="110" r="34"/><text class="t" x="630" y="110">c</text>
+<circle class="box" cx="90" cy="310" r="34"/><text class="t" x="90" y="310">d</text>
+<circle class="box" cx="360" cy="310" r="34"/><text class="t" x="360" y="310">e</text>
+<circle class="box" cx="630" cy="310" r="34"/><text class="t" x="630" y="310">f</text>
+<text class="l" x="225" y="84" text-anchor="middle" dominant-baseline="central">2</text>
+<text class="l" x="495" y="84" text-anchor="middle" dominant-baseline="central">2</text>
+<text class="l" x="60" y="210" text-anchor="middle" dominant-baseline="central">4</text>
+<text class="l" x="208" y="188" text-anchor="middle" dominant-baseline="central">7</text>
+<text class="l" x="660" y="210" text-anchor="middle" dominant-baseline="central">3</text>
+<text class="l" x="225" y="338" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="l" x="495" y="338" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="g" x="90" y="46" text-anchor="middle" dominant-baseline="central">출발</text>
+<text class="g" x="630" y="372" text-anchor="middle" dominant-baseline="central">도착</text>
+<text class="cap" x="360" y="412">무방향 그래프, 숫자는 간선 가중치</text>
+</svg>

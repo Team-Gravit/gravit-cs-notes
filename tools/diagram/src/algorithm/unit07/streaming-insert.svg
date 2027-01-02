@@ -18,6 +18,6 @@
 <rect class="res" x="260" y="400" width="100" height="70" rx="14"/><text class="t" x="310" y="435">22</text>
 <rect class="res" x="370" y="400" width="100" height="70" rx="14"/><text class="t" x="420" y="435">25</text>
 <rect class="res" x="480" y="400" width="100" height="70" rx="14"/><text class="t" x="530" y="435">64</text>
-<rect class="bad" x="40" y="500" width="640" height="80" rx="14"/><text class="ts" x="360" y="540">병합·퀵 정렬: 전부 모인 뒤에야 시작</text>
+<rect class="bad" x="40" y="500" width="640" height="80" rx="14"/><text class="ts" x="360" y="540">합병·퀵: 전부 모여야 전체 정렬 완성</text>
 <text class="cap" x="360" y="620">삽입 정렬은 값이 올 때마다 정렬 상태를 유지한다</text>
 </svg>
