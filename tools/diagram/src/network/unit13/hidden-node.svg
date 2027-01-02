@@ -1,0 +1,13 @@
+<svg width="720" height="500" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<circle cx="210" cy="220" r="190" style="fill:none;stroke:#D33;stroke-width:3;stroke-dasharray:10 8"/>
+<circle cx="360" cy="220" r="190" style="fill:none;stroke:#111;stroke-width:3;stroke-dasharray:10 8"/>
+<circle cx="510" cy="220" r="190" style="fill:none;stroke:#B43FD3;stroke-width:3;stroke-dasharray:10 8"/>
+<text class="t" x="210" y="160" style="fill:#D33">A</text>
+<text class="t" x="360" y="160">B</text>
+<text class="t" x="510" y="160" style="fill:#B43FD3">C</text>
+<path class="solid" d="M188,270 L210,204 L232,270 M198,240 L222,240"/>
+<path class="solid" d="M338,270 L360,204 L382,270 M348,240 L372,240"/>
+<path class="solid" d="M488,270 L510,204 L532,270 M498,240 L522,240"/>
+<path class="solid" style="stroke-width:3" d="M192,192 Q180,204 192,216 M228,192 Q240,204 228,216 M342,192 Q330,204 342,216 M378,192 Q390,204 378,216 M492,192 Q480,204 492,216 M528,192 Q540,204 528,216"/>
+<text class="cap" x="360" y="468">A·C는 서로 못 듣고, B에는 둘 다 닿는다</text>
+</svg>

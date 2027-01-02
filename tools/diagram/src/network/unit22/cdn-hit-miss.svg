@@ -11,9 +11,9 @@
 <rect class="ok" x="35.0" y="479.0" width="310" height="96" rx="14"/>
 <text class="t" x="190" y="509.0">④ 같은 요청</text>
 <text class="ts" x="190" y="545.0" style="font-weight:500;fill:#555">캐시 있음 (히트)</text>
-<path class="flow" d="M349.0,161.0 C359.0,161.0 359.0,283.0 369.0,283.0" marker-end="url(#p)"/>
-<text class="w" x="360.0" y="232.0" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">원본 요청</text>
-<path class="solid" d="M371.0,283.0 C361.0,283.0 361.0,405.0 351.0,405.0" marker-end="url(#k)"/>
-<text class="l" x="360.0" y="354.0" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">원본 전달</text>
+<path class="flow" d="M345.0,161.0 H530.0 V229.0" marker-end="url(#p)"/>
+<text class="w" x="437.0" y="144.0" text-anchor="middle">원본 요청</text>
+<path class="solid" d="M530.0,331.0 V405.0 H351.0" marker-end="url(#k)"/>
+<text class="l" x="437.0" y="388.0" text-anchor="middle">원본 전달</text>
 <text class="cap" x="360.0" y="630">히트면 오리진까지 가지 않는다</text>
 </svg>

@@ -1,0 +1,8 @@
+<svg width="720" height="410" viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#222" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M360 90V130 M185 170V130H535V170 M185 240V320 M535 240V320"/>
+<g fill="#fff">
+<rect x="285" y="20" width="150" height="70" rx="14"/><rect x="110" y="170" width="150" height="70" rx="14"/><rect x="460" y="170" width="150" height="70" rx="14"/><rect x="110" y="320" width="150" height="70" rx="14"/><rect x="460" y="320" width="150" height="70" rx="14"/>
+</g>
+</g>
+</svg>

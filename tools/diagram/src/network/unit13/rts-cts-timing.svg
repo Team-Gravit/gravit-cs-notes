@@ -1,0 +1,23 @@
+<svg width="720" height="750" viewBox="0 0 720 750" xmlns="http://www.w3.org/2000/svg"><!--DEFS-->
+<text class="t" x="110" y="40">송신</text>
+<text class="t" x="310" y="40">수신</text>
+<text class="t" x="560" y="40">다른 노드들</text>
+<line class="tick" x1="110" y1="70" x2="110" y2="670"/>
+<line class="tick" x1="310" y1="70" x2="310" y2="670"/>
+<line class="tick" x1="180" y1="210" x2="450" y2="210"/>
+<line class="tick" x1="380" y1="326" x2="580" y2="326"/>
+<line class="tick" x1="180" y1="550" x2="690" y2="550"/>
+<path class="solid" d="M100 88 H120 M110 88 V148 M100 148 H120"/><text class="l" x="126" y="128">DIFS</text>
+<rect class="box" x="45" y="154" width="130" height="56" rx="10"/><text class="t" x="110" y="182">RTS</text>
+<path class="solid" d="M300 216 H320 M310 216 V264 M300 264 H320"/><text class="l" x="326" y="250">SIFS</text>
+<rect class="box" x="245" y="270" width="130" height="56" rx="10"/><text class="t" x="310" y="298">CTS</text>
+<path class="solid" d="M100 332 H120 M110 332 V380 M100 380 H120"/><text class="l" x="126" y="366">SIFS</text>
+<rect class="box" x="45" y="386" width="130" height="56" rx="10"/><text class="t" x="110" y="414">프레임</text>
+<path class="solid" d="M300 448 H320 M310 448 V488 M300 488 H320"/><text class="l" x="326" y="478">SIFS</text>
+<rect class="box" x="245" y="494" width="130" height="56" rx="10"/><text class="t" x="310" y="522">ACK</text>
+<rect class="res" x="450" y="210" width="106" height="340" rx="10"/><text class="ts" x="503" y="362">NAV</text><text class="ts" x="503" y="398">(RTS)</text>
+<rect class="res" x="580" y="326" width="106" height="224" rx="10"/><text class="ts" x="633" y="420">NAV</text><text class="ts" x="633" y="456">(CTS)</text>
+<path class="solid" d="M520 556 H540 M530 556 V600 M520 600 H540"/><text class="l" x="546" y="588">DIFS</text>
+<rect class="box" x="450" y="606" width="236" height="56" rx="10"/><text class="t" x="568" y="634">경쟁 윈도우</text>
+<text class="cap" x="360" y="724">NAV와 이어지는 DIFS까지 매체 접근을 미룬다</text>
+</svg>
