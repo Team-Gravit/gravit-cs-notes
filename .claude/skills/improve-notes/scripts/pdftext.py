@@ -5,9 +5,10 @@
   python3 .claude/skills/improve-notes/scripts/pdftext.py <https URL> 단어 [단어…]  그 단어가 있는 쪽의 글자
   python3 .claude/skills/improve-notes/scripts/pdftext.py <https URL> p12 p13      그 쪽의 글자
 """
-import hashlib, re, subprocess, sys, tempfile
+import hashlib, re, subprocess, sys, tempfile, threading
 from pathlib import Path
 
+LOCK = threading.Lock()  # 같은 PDF를 동시에 두 번 받지 않는다
 CACHE = Path(tempfile.gettempdir()) / "gravit-pdf"
 LIMIT = 24000  # 한 번에 보여 줄 글자 수
 SWIFT = """import PDFKit
@@ -16,6 +17,10 @@ for i in 0..<d.pageCount { print("\\u{0C}" + (d.page(at: i)?.string ?? "")) }
 """
 
 def pages(url):
+    with LOCK:
+        return _pages(url)
+
+def _pages(url):
     """쪽별 글자 목록. 받을 수 없거나 PDF가 아니면 None."""
     if not re.match(r"https?://", url):
         return None
@@ -23,8 +28,11 @@ def pages(url):
     key = CACHE / hashlib.sha256(url.encode()).hexdigest()[:20]
     txt, pdf, sw = key.with_suffix(".txt"), key.with_suffix(".pdf"), CACHE / "pdf.swift"
     if not txt.exists():
-        r = subprocess.run(["curl", "-sfL", "--proto", "=http,https", "--max-time", "90", "--max-filesize", "60000000",
-                            "-A", "Mozilla/5.0", "-o", str(pdf), "--", url])
+        for ua in ([], ["-A", "Mozilla/5.0"]):  # 사이트마다 받아 주는 쪽이 다르다
+            r = subprocess.run(["curl", "-sfL", "--proto", "=http,https", "--max-time", "90", "--max-filesize", "60000000",
+                                *ua, "-o", str(pdf), "--", url])
+            if r.returncode == 0:
+                break
         if r.returncode or not pdf.exists() or pdf.read_bytes()[:5] != b"%PDF-":
             return None
         sw.write_text(SWIFT)
